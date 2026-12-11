@@ -1,6 +1,6 @@
 /* Exercices courts du bloc DevOps. En Python, chaque réponse est vérifiée par exécution ; en YAML, Dockerfile ou
    PromQL (champ lang), le code complété ou corrigé doit s'analyser sans erreur (scripts/validate.mjs). */
-const R = String.raw;
+const R = (s, ...v) => String.raw(s, ...v).replace(/€\{/g, "${"); // €{ … } : un ${ … } de Groovy
 
 export default {
   "dk-00": [
@@ -131,6 +131,132 @@ RUN pip install --no-cache-dir -r requirements.txt
 USER 1000
 CMD uvicorn main:app --host 0.0.0.0 --port 8000`, ligne: 6, correction: 'CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]',
       explain: "En forme shell, le PID 1 est @@/bin/sh@@, qui ne relaie pas SIGTERM : Docker attend, puis envoie SIGKILL. En forme JSON, uvicorn est le PID 1 et s'arrête proprement. (La ligne 3, avant les dépendances, coûte du cache mais ne casse rien.)" }
+  ],
+  "jk-01": [
+    { type: "ordre", lang: "text", consigne: "Remets dans l'ordre ce qui se passe quand un développeur pousse sur une branche suivie par Jenkins.", lignes: [
+      "git push vers GitHub",
+      "le webhook prévient le contrôleur Jenkins",
+      "le contrôleur place le build dans la file d'attente",
+      "un agent exécute les stages du Jenkinsfile",
+      "le résultat revient dans la pull request"],
+      explain: "Le contrôleur reçoit l'événement et répartit ; l'agent exécute ; le statut (vert ou rouge) est renvoyé à GitHub." }
+  ],
+  "jk-02": [
+    { type: "trous", lang: "groovy", consigne: "Complète la charpente d'un pipeline déclaratif.", code: R`pipeline {
+  ⟦agent⟧ any
+  ⟦stages⟧ {
+    stage('Tests') {
+      ⟦steps⟧ {
+        sh 'pytest -q'
+      }
+    }
+  }
+}`,
+      explain: "Un pipeline déclaratif contient toujours un @@agent@@ et des @@stages@@ ; dans chaque stage, les commandes vont dans @@steps@@." },
+    { type: "ligne", lang: "groovy", consigne: "Jenkins refuse ce fichier : « Unknown stage section ». Quelle ligne est en cause ?", code: R`pipeline {
+  agent any
+  stages {
+    stage('Build') {
+      sh 'make build'
+    }
+  }
+}`, ligne: 5, correction: "      steps { sh 'make build' }",
+      explain: "Depuis la version 0.5 du pipeline déclaratif, les étapes d'un stage doivent être dans un bloc @@steps@@." }
+  ],
+  "jk-03": [
+    { type: "trous", lang: "groovy", consigne: "Le stage Tests s'exécute dans un conteneur Python fixé ; le pipeline n'a pas d'agent global.", code: R`pipeline {
+  agent ⟦none⟧
+  stages {
+    stage('Tests') {
+      agent { ⟦docker⟧ { image '⟦python:3.12-slim⟧' } }
+      steps { sh 'pytest -q' }
+    }
+  }
+}`,
+      explain: "@@agent none@@ oblige chaque stage à déclarer le sien ; @@docker { image … }@@ crée un conteneur de cette image pour le stage. La version fixée garde le build reproductible." }
+  ],
+  "jk-04": [
+    { type: "ligne", lang: "groovy", consigne: "La console affiche « Warning: A secret was passed to \"sh\" using Groovy String interpolation ». Quelle ligne corriger ?", code: R`pipeline {
+  agent any
+  environment { REG = credentials('ghcr') }
+  stages {
+    stage('Push') {
+      steps {
+        sh "docker login ghcr.io -u €{REG_USR} -p €{REG_PSW}"
+        sh 'docker push ghcr.io/demo/api:$BUILD_NUMBER'
+      }
+    }
+  }
+}`, ligne: 7, correction: "        sh 'echo $REG_PSW | docker login ghcr.io -u $REG_USR --password-stdin'",
+      explain: "Entre guillemets doubles, Groovy écrit le mot de passe dans la commande avant de la lancer. Entre guillemets simples, le shell lit la variable d'environnement ; @@--password-stdin@@ évite en plus de passer le secret en argument." },
+    { type: "trous", lang: "groovy", consigne: "Expose le jeton d'API (un secret texte d'identifiant @@sonar@@) seulement le temps de l'analyse.", code: R`⟦withCredentials⟧([⟦string⟧(credentialsId: 'sonar', variable: 'SONAR_TOKEN')]) {
+  sh 'sonar-scanner -Dsonar.token=$SONAR_TOKEN'
+}`,
+      explain: "@@withCredentials@@ limite la variable au bloc ; @@string@@ est la liaison des secrets texte (@@usernamePassword@@ pour un identifiant et un mot de passe, @@file@@ pour un fichier)." }
+  ],
+  "jk-05": [
+    { type: "trous", lang: "groovy", consigne: "Production seulement sur main, Release seulement pour un tag, prévisualisation pour les pull requests.", code: R`stage('Production') {
+  when { ⟦branch⟧ 'main' }
+  steps { sh './deploy.sh prod' }
+}
+stage('Release') {
+  when { ⟦buildingTag⟧() }
+  steps { sh './release.sh' }
+}
+stage('Prévisualisation') {
+  when { ⟦changeRequest⟧() }
+  steps { sh './deploy.sh preview' }
+}`,
+      explain: "@@branch@@ compare @@BRANCH_NAME@@, @@buildingTag()@@ est vrai pour un build de tag, @@changeRequest()@@ pour une pull request." }
+  ],
+  "jk-06": [
+    { type: "ligne", lang: "groovy", consigne: "Quand les tests échouent, le rapport JUnit n'apparaît jamais dans Jenkins. Quelle ligne déplacer dans un bloc post ?", code: R`pipeline {
+  agent any
+  stages {
+    stage('Tests') {
+      steps {
+        sh 'pytest -q --junitxml=reports/tests.xml'
+        junit 'reports/*.xml'
+      }
+    }
+  }
+}`, ligne: 7, correction: "        // junit part dans post { always { junit 'reports/*.xml' } }",
+      explain: "Quand @@pytest@@ échoue, @@steps@@ s'arrête : @@junit@@ ne s'exécute pas. Dans @@post { always { junit … } }@@, le rapport est publié quel que soit le résultat." },
+    { type: "trous", lang: "groovy", consigne: "Le build s'arrête au bout de 20 minutes et deux builds de la même branche ne tournent jamais ensemble.", code: R`options {
+  ⟦timeout⟧(time: 20, unit: 'MINUTES')
+  ⟦disableConcurrentBuilds⟧()
+}`,
+      explain: "@@timeout@@ libère l'agent si un build reste bloqué ; @@disableConcurrentBuilds@@ évite deux déploiements simultanés." }
+  ],
+  "jk-08": [
+    { type: "trous", lang: "groovy", consigne: "Traduction de « runs-on + container: python:3.12-slim », « if: github.ref == 'refs/heads/main' » et « if: always() ».", code: R`pipeline {
+  agent { docker { image 'python:3.12-slim' } }
+  stages {
+    stage('Tests') {
+      steps { sh 'pytest -q --junitxml=reports/tests.xml' }
+      ⟦post⟧ { ⟦always⟧ { junit 'reports/*.xml' } }
+    }
+    stage('Image') {
+      ⟦when⟧ { branch 'main' }
+      steps { sh 'docker build -t api:$BUILD_NUMBER .' }
+    }
+  }
+}`,
+      explain: "@@if: always()@@ devient @@post { always }@@, @@if:@@ sur la branche devient @@when { branch … }@@, et @@github.run_number@@ devient @@BUILD_NUMBER@@." }
+  ],
+  "jk-09": [
+    { type: "ligne", lang: "groovy", consigne: "Revue de code : quelle ligne cache un problème au lieu de le corriger ?", code: R`pipeline {
+  agent { docker { image 'python:3.12-slim' } }
+  options { timeout(time: 20, unit: 'MINUTES') }
+  stages {
+    stage('Tests') {
+      steps {
+        retry(5) { sh 'pytest -q' }
+      }
+    }
+  }
+}`, ligne: 7, correction: "        sh 'pytest -q'",
+      explain: "Relancer cinq fois les tests fait passer un test instable « à l'usure » et quintuple la durée d'un vrai échec. On corrige ou on isole le test ; @@retry@@ sert aux opérations réseau." }
   ],
   "dk-04": [
     { type: "trous", lang: "docker", consigne: "Complète ce Dockerfile : dossier de travail, copie du code, port documenté.", code: R`FROM python:3.12-slim

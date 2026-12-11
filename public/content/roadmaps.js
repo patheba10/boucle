@@ -24,7 +24,10 @@ export default [
         lessons: ["dk-00", "dk-04", "dk-06", "dk-09", "dk-13", "dk-14", "ci-13"], links: [["Docker : bien démarrer", "https://docs.docker.com/get-started/"]] },
       { id: "do-cicd", title: "CI/CD", desc: "Pipelines qui testent, construisent et déploient à chaque push. Cache, matrices, secrets, environnements, déploiement continu.",
         skills: ["GitHub Actions / GitLab CI", "tests automatisés", "build et push d'images", "gestion des secrets"], project: "Pipeline GitHub Actions : lint → tests → build Docker → push vers un registre → déploiement.",
-        lessons: ["ci-02", "ci-04", "ci-06", "ci-09", "ci-15", "ci-21", "ci-23"], links: [["GitHub Actions", "https://docs.github.com/fr/actions"]] }
+        lessons: ["ci-02", "ci-04", "ci-06", "ci-09", "ci-15", "ci-21", "ci-23"], links: [["GitHub Actions", "https://docs.github.com/fr/actions"]] },
+      { id: "do-jenkins", title: "Jenkins", desc: "Le serveur de CI/CD autohébergé des grandes entreprises : Jenkinsfile déclaratif, agents et conteneurs, credentials, multibranche, validations manuelles.",
+        skills: ["Jenkinsfile déclaratif", "agents Docker", "credentials et withCredentials", "when, parallel, post", "migration depuis GitHub Actions"], project: "Un Jenkins en conteneur qui teste, construit et publie l'image de ton API à chaque push sur main.",
+        lessons: ["jk-01", "jk-02", "jk-04", "jk-05", "jk-06", "jk-08", "jk-10"], links: [["Documentation Jenkins : Pipeline", "https://www.jenkins.io/doc/book/pipeline/"]] }
     ]},
     { title: "Infrastructure", nodes: [
       { id: "do-iac", title: "Infrastructure as Code", desc: "Décrire l'infrastructure dans du code versionné : plan, apply, state distant, modules réutilisables.",

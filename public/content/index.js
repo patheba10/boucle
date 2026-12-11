@@ -4,6 +4,7 @@ import cpp from "./courses/cpp.js";
 import data from "./courses/data.js";
 import git from "./courses/git.js";
 import cicd from "./courses/cicd.js";
+import jenkins from "./courses/jenkins.js";
 import linux from "./courses/linux.js";
 import docker from "./courses/docker.js";
 import kubernetes from "./courses/kubernetes.js";
@@ -27,7 +28,7 @@ import { PROJETS as projets } from "./projets/index.js";
 import { EXERCICES } from "./exercices/index.js";
 import { DEFIS } from "./defis/index.js";
 
-export const COURSES = [python, data, git, cicd, linux, docker, kubernetes, exploitation, terraform, aws, sql, api, dl, elec, logique, embarque, algo, sysdesign, entretiens, cpp];
+export const COURSES = [python, data, git, cicd, jenkins, linux, docker, kubernetes, exploitation, terraform, aws, sql, api, dl, elec, logique, embarque, algo, sysdesign, entretiens, cpp];
 for (const c of COURSES) for (const l of c.lessons) {
   if (EXERCICES[l.id]) l.exercices = [...(l.exercices || []), ...EXERCICES[l.id]];
   if (DEFIS[l.id]) l.defis = [...(l.defis || []), ...DEFIS[l.id]];
@@ -39,7 +40,7 @@ export const ROADMAPS = roadmaps;
 export const GROUPES = [
   { titre: "Programmer", desc: "Les langages et les bases de l'informatique.", cours: ["py", "cpp", "algo", "api"] },
   { titre: "Données et IA", desc: "Analyser des données, les interroger, entraîner et déployer des modèles.", cours: ["data", "sql", "dl"] },
-  { titre: "DevOps et SRE", desc: "Livrer et exploiter : Git, Linux, conteneurs, pipelines, fiabilité.", cours: ["git", "linux", "docker", "kubernetes", "cicd", "exploitation"] },
+  { titre: "DevOps et SRE", desc: "Livrer et exploiter : Git, Linux, conteneurs, pipelines, fiabilité.", cours: ["git", "linux", "docker", "kubernetes", "cicd", "jenkins", "exploitation"] },
   { titre: "Cloud et architecture", desc: "L'infrastructure par le code, AWS et la conception de systèmes.", cours: ["terraform", "aws", "sysdesign"] },
   { titre: "Hardware et embarqué", desc: "Du transistor au microcontrôleur.", cours: ["elec", "logique", "embarque"] },
   { titre: "Carrière", desc: "Préparer les entretiens et décrocher le poste.", cours: ["entretiens"] }
