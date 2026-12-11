@@ -148,7 +148,7 @@ CATALOG["prometheus-alertmanager"] = (sh) => {
   if (!sh.fs.exists(AM_FILE)) { sh.fs.mkdir("/etc/prometheus", "root", { parents: true }); sh.fs.write(AM_FILE, AM_DEFAULT, "root"); }
   st(sh);
   addService(sh, "prometheus-alertmanager", { desc: "Alertmanager for prometheus", exec: "/usr/bin/prometheus-alertmanager --config.file=" + AM_FILE, ports: [9093], enabled: true, active: true,
-    check: (sh2) => { const e = loadAm(sh2); return e.length ? { ok: false, msg: 'level=ERROR caller=coordinator.go:118 component=configuration msg="Loading configuration file failed" file=' + AM_FILE + ' err="' + e[0].replace(/"/g, '\\"').replace(/\n/g, " ") + '"' } : { ok: true }; } });
+    check: (sh2) => { const e = loadAm(sh2); return e.length ? { ok: false, msg: 'level=ERROR caller=coordinator.go:118 component=configuration msg="Loading configuration file failed" file=' + AM_FILE + ' err=' + JSON.stringify(e[0].replace(/\n/g, " ")) } : { ok: true }; } });
   loadAm(sh);
 };
 
