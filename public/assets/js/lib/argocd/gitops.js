@@ -223,7 +223,7 @@ function git(sh, args, io) {
       if (msg === null) throw new GitErr("Boucle : écris le message avec -m, par exemple git commit -m \"Passe la boutique en 1.1\" (l'éditeur de texte n'est pas simulé).");
       if (!msg.trim()) throw new GitErr("Aborting commit due to empty commit message.");
       const head = headTree(sh, repo);
-      if (sameTree(head, repo.index)) { io.out(status(sh, dir, repo, false).replace(/^On branch main\n/, "On branch main\n")); return 1; }
+      if (sameTree(head, repo.index)) { io.out(status(sh, dir, repo, false)); return 1; }
       const first = !repo.head;
       const c = newCommit(sh, repo.head, msg, repo.index);
       repo.head = c.id;

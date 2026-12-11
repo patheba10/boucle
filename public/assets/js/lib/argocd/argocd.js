@@ -15,6 +15,8 @@ import { resolveRemote, short, diffOps } from "./gitops.js";
 export const VERSION = "v2.13.2+dc43124";
 export const IN_CLUSTER = "https://kubernetes.default.svc";
 const INSTANCE = "app.kubernetes.io/instance";
+const FINALIZER = "resources-finalizer.argocd.argoproj.io";
+const hasFinalizer = (o) => (o.metadata.finalizers || []).some((f) => f === FINALIZER);
 const INSTALL_RE = /^https:\/\/raw\.githubusercontent\.com\/argoproj\/argo-cd\/(stable|v[\d.]+)\/manifests\/(install|core-install)\.yaml$/;
 
 KINDS.Application = { plural: "applications", short: ["app", "apps", "application"], api: "argoproj.io/v1alpha1" };
@@ -94,7 +96,7 @@ export function renderSource(sh, app, override = null) {
       for (const m of r.manifests) docs.push({ doc: m.doc, source: m.source });
     } catch (e) {
       if (e instanceof TypeError || e instanceof ReferenceError) throw e;
-      return { commit, error: genErr("`helm template . --name-template " + (h.releaseName || app.metadata.name) + " --namespace " + ns + " --include-crds` failed exit status 1: " + String(e.reason || e.message).replace(/^Error: /, "Error: ")) };
+      return { commit, error: genErr("`helm template . --name-template " + (h.releaseName || app.metadata.name) + " --namespace " + ns + " --include-crds` failed exit status 1: " + String(e.reason || e.message)) };
     }
   } else if (tree[pre + "kustomization.yaml"] !== undefined) {
     return { commit, error: "Boucle : Kustomize n'est pas simulé ici. Utilise des manifestes simples ou un chart Helm dans ce dossier." };
@@ -249,7 +251,7 @@ export function argoTick(sh) {
   // Application supprimée : avec le finalizer, Argo CD supprime aussi ses ressources (suppression en cascade).
   for (const [name, fin] of Object.entries(a.known)) if (!apps.some((x) => x.metadata.name === name)) { if (fin) for (const o of tracked(cl, name)) cl.remove(o); delete a.known[name]; }
   for (const app of apps) {
-    a.known[app.metadata.name] = (app.metadata.finalizers || []).includes("resources-finalizer.argocd.argoproj.io");
+    a.known[app.metadata.name] = hasFinalizer(app);
     let c = compare(sh, app); writeStatus(sh, app, c);
     const auto = (app.spec.syncPolicy || {}).automated;
     if (!auto || c.error) continue;
@@ -527,7 +529,7 @@ const kubectl0 = COMMANDS.kubectl;
 COMMANDS.kubectl = COMMANDS.k = (sh, args, io) => {
   if (sh.k8s) argoTick(sh);
   const fi = args.findIndex((x) => x === "-f" || x === "--filename");
-  if (sh.k8s && args[0] === "apply" && fi >= 0) {
+  if (sh.k8s && args.includes("apply") && fi >= 0) {
     const f = args[fi + 1] || "";
     if (INSTALL_RE.test(f)) {
       const ni = args.findIndex((x) => x === "-n" || x === "--namespace"); const ns = ni >= 0 ? args[ni + 1] : sh.k8s.ns;
@@ -581,6 +583,6 @@ EXTRA_CHECKS.argocd = (sh, v, push) => {
     if (spec.valueFiles) push(JSON.stringify((src.helm || {}).valueFiles || []) === JSON.stringify(spec.valueFiles), "Elle utilise les fichiers de valeurs " + spec.valueFiles.join(", "));
     if (spec.revisionIsHead) { const head = resolveRemote(sh, src.repoURL, "HEAD"); push(!!head && ((s.operationState || {}).syncResult || {}).revision === head.id && (s.operationState || {}).phase === "Succeeded", "La dernière synchronisation a déployé le dernier commit du dépôt"); }
     if (spec.minHistory) push((s.history || []).length >= spec.minHistory, "Son historique compte au moins " + spec.minHistory + " déploiements");
-    if (spec.finalizer) push((app.metadata.finalizers || []).includes("resources-finalizer.argocd.argoproj.io"), "Elle supprime ses ressources quand on la supprime (finalizer)");
+    if (spec.finalizer) push(hasFinalizer(app), "Elle supprime ses ressources quand on la supprime (finalizer)");
   }
 };
