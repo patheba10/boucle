@@ -528,6 +528,72 @@ data:
   DATABASE_PASSWORD: VHIzcy1TM2NyZXQtMjAyNg==`, ligne: 7, correction: "  # DATABASE_PASSWORD fourni par Sealed Secrets ou External Secrets, jamais en clair dans Git",
       explain: "@@VHIzcy1TM2NyZXQtMjAyNg==@@ se décode en une commande (@@base64 -d@@) : c'est le mot de passe en clair. Dans Git, on met un secret chiffré (SealedSecret, SOPS) ou une référence à un coffre." }
   ],
+  "hm-01": [
+    { type: "ordre", lang: "text", consigne: "Remets dans l'ordre le trajet d'une nouvelle version déployée avec Helm.", lignes: [
+      "la CI construit et pousse l'image api:1.2",
+      "la CI met image.tag à 1.2 dans values-prod.yaml",
+      "helm upgrade --install rend les gabarits avec les valeurs",
+      "Helm applique les manifestes et enregistre la révision suivante",
+      "en cas de problème, helm rollback revient à la révision précédente"],
+      explain: "L'image est construite une fois ; le chart ne change pas, seules les valeurs changent ; chaque déploiement laisse une révision à laquelle revenir." }
+  ],
+  "hm-02": [
+    { type: "trous", lang: "bash", consigne: "Vérifie le chart, regarde ce qu'il produirait, puis installe-le sous le nom boutique.", code: R`helm ⟦lint⟧ ./api
+helm ⟦template⟧ boutique ./api
+helm ⟦install⟧ boutique ./api --set image.tag=1.0`,
+      explain: "@@lint@@ vérifie le chart, @@template@@ montre les manifestes sans rien envoyer, @@install@@ crée la release." }
+  ],
+  "hm-03": [
+    { type: "trous", lang: "text", consigne: "Complète ces lignes de gabarit : image avec appVersion par défaut, ressources recopiées à la bonne indentation.", code: R`          image: "{{ .Values.image.repository }}:{{ .Values.image.tag | ⟦default⟧ .Chart.AppVersion }}"
+          {{- with .Values.resources }}
+          resources:
+            {{- ⟦toYaml⟧ . | ⟦nindent⟧ 12 }}
+          {{- end }}`,
+      explain: "@@default@@ prend la valeur de droite si celle de gauche est vide ; @@toYaml@@ transforme le dictionnaire en YAML ; @@nindent 12@@ l'indente de 12 espaces après un saut de ligne." },
+    { type: "ligne", lang: "text", consigne: "helm install répond : parse error at (boutique/templates/deployment.yaml:4): function \"nindnet\" not defined. Quelle ligne corriger ?", code: R`metadata:
+  name: {{ include "boutique.fullname" . }}
+  labels:
+    {{- include "boutique.labels" . | nindnet 4 }}
+spec:
+  replicas: {{ .Values.replicaCount }}`, ligne: 4, correction: "    {{- include \"boutique.labels\" . | nindent 4 }}",
+      explain: "Le numéro de ligne du message pointe directement l'action fautive : une fonction mal orthographiée est refusée dès l'analyse du gabarit." }
+  ],
+  "hm-04": [
+    { type: "trous", lang: "text", consigne: "L'Ingress n'est produit que si ingress.enabled est vrai.", code: R`{{- ⟦if⟧ .Values.ingress.enabled }}
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ ⟦include⟧ "boutique.fullname" . }}
+{{- ⟦end⟧ }}`,
+      explain: "Tout le fichier est entouré du @@if@@ : faux, il ne produit rien, et Helm retire l'objet à la mise à jour suivante." }
+  ],
+  "hm-05": [
+    { type: "ordre", lang: "bash", consigne: "La version 1.1 pose problème en production. Remets les commandes dans l'ordre pour diagnostiquer et revenir en arrière.", lignes: [
+      "helm history boutique",
+      "helm get values boutique",
+      "helm rollback boutique 1",
+      "helm history boutique"],
+      explain: "On regarde l'historique et les valeurs en place, on revient à la révision saine, puis on vérifie : la dernière ligne doit être « Rollback to 1 »." },
+    { type: "trous", lang: "bash", consigne: "La commande de déploiement d'une CI : installe si besoin, attend les Pods, et revient seule en arrière en cas d'échec.", code: R`helm upgrade ⟦--install⟧ boutique ./boutique -f values-prod.yaml ⟦--atomic⟧ --wait --timeout 5m`,
+      explain: "@@--install@@ rend la commande valable pour la première fois comme pour les suivantes ; @@--atomic@@ (avec @@--wait@@) annule une mise à jour qui échoue." }
+  ],
+  "hm-06": [
+    { type: "ligne", lang: "yaml", consigne: "En production, l'image demandée est boutique-api:1.1 au lieu de 1.10. Quelle ligne de values-prod.yaml en est la cause ?", code: R`replicaCount: 3
+image:
+  tag: 1.10
+env:
+  APP_ENV: production`, ligne: 3, correction: "  tag: \"1.10\"",
+      explain: "Sans guillemets, YAML lit @@1.10@@ comme le nombre 1.1. Les versions s'écrivent toujours entre guillemets." }
+  ],
+  "hm-07": [
+    { type: "ligne", lang: "yaml", consigne: "Revue de code de values-prod.yaml, versionné dans Git. Quelle ligne doit bloquer la fusion ?", code: R`replicaCount: 3
+image:
+  tag: "1.4.2"
+database:
+  host: postgres.prod.svc
+  password: Tr3s-S3cret-2026`, ligne: 6, correction: "  existingSecret: boutique-db   # Secret géré par External Secrets",
+      explain: "Les valeurs sont versionnées et lisibles par @@helm get values@@ : un secret n'y a pas sa place. Le chart référence un Secret créé à part." }
+  ],
   "dk-04": [
     { type: "trous", lang: "docker", consigne: "Complète ce Dockerfile : dossier de travail, copie du code, port documenté.", code: R`FROM python:3.12-slim
 ⟦WORKDIR⟧ /app

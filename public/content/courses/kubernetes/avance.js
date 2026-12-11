@@ -63,21 +63,13 @@ kubectl get hpa
     }
   },
   {
-    id: "k8s-11", section: "Aller plus loin", title: "Droits (RBAC) et Helm", xp: 100,
+    id: "k8s-11", section: "Aller plus loin", title: "Droits (RBAC)", xp: 100,
     theory: R`<p><strong>RBAC</strong> : par défaut, un compte n'a aucun droit. On accorde le strict nécessaire :</p>
 <ul><li>un <strong>ServiceAccount</strong> est l'identité d'un programme (un Pod, le pipeline de CI) ;</li><li>un <strong>Role</strong> liste des permissions dans un namespace : des <em>verbes</em> (@@get@@, @@list@@, @@watch@@, @@create@@, @@update@@, @@patch@@, @@delete@@) sur des <em>ressources</em> (@@pods@@, @@deployments@@ dans le groupe d'API @@apps@@…) ; un <strong>ClusterRole</strong> vaut pour tout le cluster ;</li><li>un <strong>RoleBinding</strong> donne un Role à des sujets (utilisateurs, groupes, ServiceAccounts) ;</li><li>@@kubectl auth can-i VERBE RESSOURCE --as=…@@ vérifie le résultat.</li></ul>
-<p><strong>Helm</strong> est le gestionnaire de paquets de Kubernetes. Un <em>chart</em> est un ensemble de manifests à trous (des gabarits) remplis par un fichier @@values.yaml@@ ; chaque installation est une <em>release</em> versionnée :</p>
-~~~text
-helm repo add bitnami https://charts.bitnami.com/bitnami
-helm install cache bitnami/redis --set auth.enabled=false -n boutique
-helm upgrade cache bitnami/redis -f valeurs-prod.yaml
-helm rollback cache 1
-helm list -A
-~~~
-<p>Helm n'est pas simulé ici : refais ces commandes sur ton cluster kind. Kustomize (intégré à @@kubectl apply -k@@) est l'alternative sans gabarits : une base et des surcouches par environnement.</p>`,
+<p>Pour empaqueter une application et la déployer par environnement, le cours <a href="#helm">Helm</a> prend le relais. Kustomize (intégré à @@kubectl apply -k@@) est l'alternative sans gabarits : une base et des surcouches par environnement.</p>`,
     quiz: [
       { q: "Le pipeline de CI doit mettre à jour l'image d'un Deployment dans le namespace boutique. Quel droit lui donner ?", options: ["cluster-admin", "Un Role dans boutique avec get, list, patch et update sur deployments, lié à son ServiceAccount", "Tous les droits sur les Secrets", "Aucun : kubectl n'a pas besoin de droits"], answer: 1, explain: "Le moindre privilège : un namespace, une ressource, les verbes nécessaires." },
-      { q: "À quoi sert values.yaml dans un chart Helm ?", options: ["À stocker les logs", "À remplir les gabarits du chart (image, répliques, ressources) sans modifier le chart", "À définir les droits", "À lister les nœuds"], answer: 1, explain: "Un même chart, des fichiers de valeurs par environnement." }
+      { q: "Comment vérifier qu'un ServiceAccount a bien le droit de mettre à jour un Deployment ?", options: ["En lisant le Role à la main seulement", "kubectl auth can-i patch deployments --as=system:serviceaccount:boutique:ci -n boutique", "kubectl get pods", "En lui donnant cluster-admin pour tester"], answer: 1, explain: "auth can-i interroge l'API avec l'identité donnée : la vérification la plus sûre." }
     ],
     challenge: {
       kind: "script", file: K + "/rbac.yaml", editorLang: "yaml",
