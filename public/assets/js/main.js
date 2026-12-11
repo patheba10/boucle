@@ -1,5 +1,5 @@
 /* Boucle — routeur et pages. */
-import { COURSES, ROADMAPS, INSTALL, CERTS, PROJETS, GROUPES } from "../../content/index.js";
+import { COURSES, ROADMAPS, INSTALL, INSTALL_DEVOPS, CERTS, PROJETS, GROUPES } from "../../content/index.js";
 import { pageCerts, pageCert, bindCert } from "./lib/examview.js";
 import { pageProjets, pageProjet, bindProjet, projetsDeRoadmap, projetProgress } from "./lib/projets.js";
 import { rater, reussir, aReviser, prochaine, cle as cleRev, decoder } from "./lib/revision.js";
@@ -195,7 +195,7 @@ function pageHome() {
     "</div></section>" +
     revisionCarte() +
     '<section class="card daily"><div class="daily-ic">' + I.target + '</div><div class="daily-txt"><b>Défi du jour</b><p>' + name + " · " + esc(dp.l.title) + (dDone ? " · déjà réussi, bravo." : " · un défi tiré au sort chaque jour.") + '</p></div><a class="btn ' + (dDone ? "" : "primary") + '" href="#' + dp.l.id + '">' + (dDone ? "Revoir" : "Relever le défi") + "</a></section>" +
-    '<section style="display:flex;flex-direction:column;gap:14px"><div class="sec-h"><h2>Cours</h2><a href="#installer">Installer ton environnement</a></div>' + groupesHTML() + "</section>" +
+    '<section style="display:flex;flex-direction:column;gap:14px"><div class="sec-h"><h2>Cours</h2><span class="sec-liens"><a href="#installer">Installer ton environnement</a><a href="#installer-devops">Outils DevOps</a></span></div>' + groupesHTML() + "</section>" +
     '<section style="display:flex;flex-direction:column;gap:14px"><div class="sec-h"><h2>Roadmaps métier</h2><a href="#roadmaps">Tout voir</a></div><div class="grid3">' +
       ROADMAPS.map(r => { const p = rmProgress(r); return '<a class="card rm-card" href="#' + r.id + '" style="--c:' + color(r.id) + '"><span class="k">' + esc(r.kicker) + "</span><h3>" + r.name + "</h3><p>" + esc(r.intro) + '</p><div class="bar"><i style="width:' + p.pct + '%"></i></div><div class="meta-row"><span>' + p.d + " / " + p.n + " étapes acquises</span><span>" + p.pct + " %</span></div></a>"; }).join("") +
     "</div></section>";
@@ -557,10 +557,10 @@ function bindRoadmap(r) {
   }));
 }
 
-function pageInstaller() {
-  return '<div class="crumbs"><a href="#home">Accueil</a><span>/</span><span>Installer</span></div>' +
-    '<section style="display:flex;flex-direction:column;gap:10px"><h1 style="font-size:clamp(30px,4vw,42px);font-weight:800">' + esc(INSTALL.title) + '</h1><p class="lead">' + inl(INSTALL.intro) + "</p></section>" +
-    INSTALL.sections.map((sec, i) => '<section class="card block" id="' + sec.id + '"><div class="block-h"><span class="n">' + (i + 1) + "</span><h2>" + esc(sec.title) + '</h2></div><div class="prose">' + theoryHTML(sec.body, "bash", false) + "</div></section>").join("");
+function pageInstaller(G, autre) {
+  return '<div class="crumbs"><a href="#home">Accueil</a><span>/</span><span>' + esc(G.title) + "</span></div>" +
+    '<section style="display:flex;flex-direction:column;gap:10px"><h1 style="font-size:clamp(30px,4vw,42px);font-weight:800">' + esc(G.title) + '</h1><p class="lead">' + inl(G.intro) + '</p><p><a href="#' + autre[0] + '">' + esc(autre[1]) + " →</a></p></section>" +
+    G.sections.map((sec, i) => '<section class="card block" id="' + sec.id + '"><div class="block-h"><span class="n">' + (i + 1) + "</span><h2>" + esc(sec.title) + '</h2></div><div class="prose">' + theoryHTML(sec.body, "bash", false) + "</div></section>").join("");
 }
 
 const STARTERS = {
@@ -603,7 +603,7 @@ function render() {
   const el = app(); let bind = null;
   const course = COURSES.find(c => c.route === route);
   if (course) { el.innerHTML = pageCourse(course); }
-  else if (route === "installer") { el.innerHTML = pageInstaller(); bind = () => { snipSetup = {}; bindSnippets(app()); }; }
+  else if (route === "installer" || route === "installer-devops") { el.innerHTML = route === "installer" ? pageInstaller(INSTALL, ["installer-devops", "Installer les outils DevOps (Docker, Kubernetes, Jenkins, AWS…)"]) : pageInstaller(INSTALL_DEVOPS, ["installer", "Installer ton environnement (Python, VS Code, Git, WSL)"]); bind = () => { snipSetup = {}; bindSnippets(app()); }; }
   else if (route === "roadmaps") el.innerHTML = pageRoadmaps();
   else if (route === "cours") el.innerHTML = pageCours();
   else if (route === "revision") { el.innerHTML = pageRevision(); bind = bindRevision; }

@@ -21,6 +21,7 @@ import sysdesign from "./courses/sysdesign.js";
 import entretiens from "./courses/entretiens.js";
 import roadmaps from "./roadmaps.js";
 import installer from "./guides/installer.js";
+import installerDevops from "./guides/devops.js";
 import { CERTS as certs } from "./certifs/index.js";
 import { PROJETS as projets } from "./projets/index.js";
 import { EXERCICES } from "./exercices/index.js";
@@ -44,5 +45,6 @@ export const GROUPES = [
   { titre: "Carrière", desc: "Préparer les entretiens et décrocher le poste.", cours: ["entretiens"] }
 ];
 export const INSTALL = installer;
+export const INSTALL_DEVOPS = installerDevops;
 export const CERTS = certs;
 export const PROJETS = projets;

@@ -47,7 +47,7 @@ def test_accueil(page):
 
 
 def test_pages_principales_sans_erreur(page):
-    for route in ["cours", "python", "data", "git", "cicd", "cpp", "roadmaps", "devops", "installer", "atelier", "py-01", "np-01", "git-01", "git-12", "ci-01", "ci-20", "ci-22", "linux", "lx-01", "lx-10", "lx-14", "lx-19", "lx-21", "docker", "dk-01", "dk-06", "dk-09", "dk-11", "dk-12", "kubernetes", "k8s-01", "k8s-05", "k8s-07", "k8s-12", "exploitation", "ex-02", "ex-06", "ex-10", "ex-11", "terraform", "tf-02", "tf-05", "tf-08", "tf-11", "aws", "aws-02", "aws-04", "aws-08", "aws-12", "sql", "sql-01", "sql-10", "sql-16", "api", "api-04", "api-09", "api-11", "dl", "dl-05", "dl-09", "dl-10", "dl-13", "dl-15", "dl-16", "dl-20", "electronique", "el-01", "el-07", "el-12", "logique", "ln-01", "ln-08", "ln-10", "embarque", "em-01", "em-07", "em-13", "em-15", "em-17", "iot", "algo", "al-01", "al-08", "al-09", "al-12", "al-19", "al-20", "system-design", "sd-01", "sd-04", "sd-09", "entretiens", "it-02", "it-05", "certifs", "cert-clf", "cert-saa", "cert-entretien-devops", "cert-entretien-ml", "cert-entretien-embarque", "projets", "pj-plateforme", "pj-incidents", "pj-web-ha", "pj-serverless", "pj-ml-api", "pj-vision-mobile", "cloud", "ml", "pj-capteur-iot", "pj-tinyml-gestes", "cpp-10", "ci-23", "ci-24", "pj-site-durci"]:
+    for route in ["cours", "python", "data", "git", "cicd", "cpp", "roadmaps", "devops", "installer", "installer-devops", "atelier", "py-01", "np-01", "git-01", "git-12", "ci-01", "ci-20", "ci-22", "linux", "lx-01", "lx-10", "lx-14", "lx-19", "lx-21", "docker", "dk-01", "dk-06", "dk-09", "dk-11", "dk-12", "kubernetes", "k8s-01", "k8s-05", "k8s-07", "k8s-12", "exploitation", "ex-02", "ex-06", "ex-10", "ex-11", "terraform", "tf-02", "tf-05", "tf-08", "tf-11", "aws", "aws-02", "aws-04", "aws-08", "aws-12", "sql", "sql-01", "sql-10", "sql-16", "api", "api-04", "api-09", "api-11", "dl", "dl-05", "dl-09", "dl-10", "dl-13", "dl-15", "dl-16", "dl-20", "electronique", "el-01", "el-07", "el-12", "logique", "ln-01", "ln-08", "ln-10", "embarque", "em-01", "em-07", "em-13", "em-15", "em-17", "iot", "algo", "al-01", "al-08", "al-09", "al-12", "al-19", "al-20", "system-design", "sd-01", "sd-04", "sd-09", "entretiens", "it-02", "it-05", "certifs", "cert-clf", "cert-saa", "cert-entretien-devops", "cert-entretien-ml", "cert-entretien-embarque", "projets", "pj-plateforme", "pj-incidents", "pj-web-ha", "pj-serverless", "pj-ml-api", "pj-vision-mobile", "cloud", "ml", "pj-capteur-iot", "pj-tinyml-gestes", "cpp-10", "ci-23", "ci-24", "pj-site-durci"]:
         page.goto(page.base + "#" + route)
         expect(page.locator("#app")).not_to_be_empty()
     assert page.errors == []
@@ -220,6 +220,21 @@ def test_installer_libelles_des_blocs(page):
     assert "powershell" in labels and "terminal" in labels
     assert "c++" not in labels
     expect(page.locator(".snippet .run")).to_have_count(0)  # rien d'exécutable sur cette page
+
+
+def test_installer_outils_devops(page):
+    """Le guide des outils DevOps : lié depuis l'accueil et l'autre guide, blocs étiquetés, rien d'exécutable."""
+    page.goto(page.base)
+    page.locator("a[href='#installer-devops']").first.click()
+    expect(page.locator("h1")).to_have_text("Installer les outils DevOps")
+    expect(page.locator(".block-h h2")).to_have_count(10)
+    labels = page.locator(".snippet-bar .lbl").all_inner_texts()
+    assert "powershell" in labels and "terminal" in labels and "yaml" in labels
+    expect(page.locator(".snippet .run")).to_have_count(0)
+    page.locator("a[href='#installer']").last.click()
+    expect(page.locator("h1")).to_have_text("Installer ton environnement")
+    expect(page.locator("a[href='#installer-devops']").last).to_be_visible()
+    assert page.errors == []
 
 
 def test_parite_navigateur_toutes_les_solutions(page):

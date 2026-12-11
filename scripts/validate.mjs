@@ -15,7 +15,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import vm from "node:vm";
-import { COURSES, ROADMAPS, INSTALL, CERTS, PROJETS, GROUPES, EXERCICES_IDS } from "../public/content/index.js";
+import { COURSES, ROADMAPS, INSTALL, INSTALL_DEVOPS, CERTS, PROJETS, GROUPES, EXERCICES_IDS } from "../public/content/index.js";
 import { lintCert, buildExam, grade } from "../public/assets/js/lib/exam.js";
 import { sqlRunProgram, sqlCheckProgram, parseSqlCheck } from "../public/assets/js/lib/sql.js";
 import { cProgram } from "../public/assets/js/lib/engines.js";
@@ -212,7 +212,7 @@ function verifierDefisGradues(c, l) {
 
 /* ---------- Structure ---------- */
 const ids = new Set();
-const routes = new Set(["home", "roadmaps", "atelier", "installer", "projets", "certifs", "cours", "revision"]);
+const routes = new Set(["home", "roadmaps", "atelier", "installer", "installer-devops", "projets", "certifs", "cours", "revision"]);
 for (const c of COURSES) {
   if (!c.route || !c.badge) fail(c.id, "cours sans route ou badge");
   if (routes.has(c.route)) fail(c.id, "route en double : " + c.route);
@@ -255,7 +255,14 @@ for (const p of PROJETS) {
 for (const c of COURSES) { const n = GROUPES.filter((g) => g.cours.includes(c.id)).length; if (n !== 1) fail(c.id, "cours présent dans " + n + " groupe(s) de la page Cours (il en faut exactement 1)"); }
 for (const g of GROUPES) for (const id of g.cours) if (!COURSES.some((c) => c.id === id)) fail("groupes", "cours inconnu : " + id);
 for (const id of EXERCICES_IDS) if (!ids.has(id)) fail("exercices", "leçon inconnue : " + id);
-for (const sec of INSTALL.sections) if (!sec.id || !sec.title || !sec.body) fail("installer", "section incomplète");
+for (const [nom, G] of [["installer", INSTALL], ["installer-devops", INSTALL_DEVOPS]]) {
+  const ids = new Set();
+  for (const sec of G.sections) {
+    if (!sec.id || !sec.title || !sec.body) fail(nom, "section incomplète");
+    else if (ids.has(sec.id)) fail(nom, "id de section en double : " + sec.id);
+    else { ids.add(sec.id); ok(); }
+  }
+}
 ok();
 
 /* ---------- Certifications : banques de questions ---------- */

@@ -118,6 +118,7 @@ code, .mono { font-family: var(--f-mono); }
 .sec-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .sec-h h2 { font-size: 22px; }
 .sec-h a { color: var(--muted); font-size: 14px; font-weight: 600; }
+.sec-liens { display: flex; gap: 14px; flex-wrap: wrap; }
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
