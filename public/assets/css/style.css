@@ -649,3 +649,11 @@ details.setup > .prose { padding: 0 22px 20px; }
 .ex.fait .ex-ligne.choisie { border-color: var(--ok); }
 .ex-corr { display: block; margin-top: 6px; }
 @media (max-width: 520px) { .ex-ligne code { font-size: 13px; } }
+/* ---------- Jenkins simulé (lib/jenkins/) : affiché dans le cadre sombre de l'éditeur, comme le rapport GitHub Actions ---------- */
+.jk-res { margin: 0; padding: 7px 11px; border-radius: 8px; font-size: 13.5px; color: var(--code-fg); border: 1.5px solid var(--code-line); }
+.jk-res.success { border-color: var(--tk-str); }
+.jk-res.success b { color: var(--tk-str); }
+.jk-res.failure { border-color: #FF8F87; }
+.jk-res.failure b { color: #FF8F87; }
+.jk-console summary { cursor: pointer; font-weight: 600; font-size: 13.5px; color: var(--code-fg); }
+.jk-console pre.out { margin-top: 8px; max-height: 340px; overflow: auto; font-size: 12.5px; background: var(--code-bg-2); color: var(--code-fg); }

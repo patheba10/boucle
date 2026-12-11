@@ -535,6 +535,22 @@ def test_module_docker(page):
     assert page.errors == []
 
 
+def test_jenkinsfile_analyse(page):
+    """Un extrait Jenkinsfile s'analyse dans le navigateur : graphe des stages, builds simulés, console."""
+    page.goto(page.base + "#ci-20")
+    sn = page.locator(".snippet[data-lang='groovy']")
+    expect(sn.locator(".snippet-bar .lbl")).to_have_text("jenkinsfile")
+    sn.locator(".run").click()
+    expect(sn.locator(".wf-ok")).to_be_visible()
+    expect(sn.locator(".jk-res")).to_contain_text("Réussi")
+    expect(sn.locator(".wf-job")).to_have_count(2)
+    sn.locator("[data-ev='1']").click()
+    expect(sn.locator(".wf-job.skipped")).to_have_count(1)
+    sn.locator(".jk-console summary").click()
+    expect(sn.locator(".jk-console pre")).to_contain_text("Stage \"Déployer\" skipped due to when conditional")
+    assert page.errors == []
+
+
 def test_defis_gradues(page):
     """Un défi gradué a son onglet, son code et sa progression, séparés du défi principal."""
     page.goto(page.base + "#al-13")
