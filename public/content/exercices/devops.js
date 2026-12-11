@@ -1,7 +1,28 @@
-/* Exercices courts du bloc DevOps (leçons Python du cours CI/CD). Chaque réponse est vérifiée par exécution. */
+/* Exercices courts du bloc DevOps. En Python, chaque réponse est vérifiée par exécution ; en YAML, Dockerfile ou
+   PromQL (champ lang), le code complété ou corrigé doit s'analyser sans erreur (scripts/validate.mjs). */
 const R = String.raw;
 
 export default {
+  "dk-04": [
+    { type: "trous", lang: "docker", consigne: "Complète ce Dockerfile : dossier de travail, copie du code, port documenté.", code: R`FROM python:3.12-slim
+⟦WORKDIR⟧ /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+⟦COPY⟧ . .
+⟦EXPOSE⟧ 8000
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]`,
+      explain: "@@WORKDIR@@ crée le dossier et s'y place pour les instructions suivantes ; @@COPY . .@@ copie le code après les dépendances, pour garder le cache de @@pip install@@ ; @@EXPOSE@@ documente le port, sans le publier (c'est le rôle de @@docker run -p@@)." },
+    { type: "ligne", lang: "docker", consigne: "L'image se construit, le conteneur tourne, mais @@curl localhost:8080@@ ne répond jamais après @@docker run -p 8080:8000 api@@. Quelle ligne est en cause ?", code: R`FROM python:3.12-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY . .
+EXPOSE 8000
+CMD ["uvicorn", "main:app", "--host", "127.0.0.1", "--port", "8000"]`, ligne: 7,
+      correction: R`CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]`,
+      indices: ["Le port est bien publié et documenté : regarde sur quelle adresse le serveur écoute."],
+      explain: "Dans un conteneur, @@127.0.0.1@@ est l'interface locale du conteneur lui-même : le trafic qui arrive par @@-p@@ passe par son interface réseau, que le serveur n'écoute pas. Il faut écouter sur @@0.0.0.0@@ (toutes les interfaces)." }
+  ],
   "ci-23": [
     { type: "sortie", consigne: "La stratégie « cache, puis mise à jour », simulée.", code: R`cache = {"police.woff2": "v1"}
 serveur = {"police.woff2": "v2"}

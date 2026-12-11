@@ -1,7 +1,7 @@
 /* Exercices courts : correction des trois formats et mélange déterministe. */
 import test from "node:test";
 import assert from "node:assert/strict";
-import { trous, codeComplet, codeOrdre, verifierSortie, verifierTrous, verifierOrdre, melange, diagnostic, indicesExercice } from "../../public/assets/js/lib/exercices.js";
+import { trous, codeComplet, codeOrdre, verifierSortie, verifierTrous, verifierOrdre, melange, diagnostic, indicesExercice, verifierLigne, codeCorrige } from "../../public/assets/js/lib/exercices.js";
 import { norm } from "../../public/assets/js/lib/util.js";
 
 test("sortie : espaces de fin et lignes vides finales ignorés", () => {
@@ -98,4 +98,18 @@ test("indices : jamais toute la réponse, sur tous les exercices du site", async
     if (ex.type === "ordre") assert.ok(ex.lignes.length - (ex.lignes.length > 3 ? 2 : 1) >= 2, id + "/" + i);
   });
   assert.ok(n > 90, n + " exercices");
+});
+
+test("ligne fautive : vérification, diagnostic, indices, code corrigé", () => {
+  const ex = { type: "ligne", code: "a\nb\nc\nd\ne\nf", ligne: 4, correction: "D" };
+  assert.ok(verifierLigne(ex, 4));
+  assert.ok(!verifierLigne(ex, 3));
+  assert.match(diagnostic(ex, 0), /Clique sur la ligne/);
+  assert.equal(diagnostic(ex, 2), "Ce n'est pas la ligne 2 : le problème est plus bas.");
+  assert.equal(diagnostic(ex, 6), "Ce n'est pas la ligne 6 : le problème est plus haut.");
+  assert.deepEqual(indicesExercice(ex), ["Le problème est entre les lignes 3 et 5."]);
+  assert.deepEqual(indicesExercice({ ...ex, ligne: 1 }), ["Le problème est entre les lignes 1 et 3."]);
+  assert.deepEqual(indicesExercice({ ...ex, ligne: 6 }), ["Le problème est entre les lignes 4 et 6."]);
+  assert.deepEqual(indicesExercice({ type: "ligne", code: "a\nb\nc", ligne: 2, correction: "B" }), []);
+  assert.equal(codeCorrige(ex), "a\nb\nc\nD\ne\nf");
 });
