@@ -9,6 +9,8 @@ class AnsErr extends Error { constructor(msg, code = 4) { super(msg); this.code 
 const banner = (s) => s + " " + "*".repeat(Math.max(3, 79 - s.length));
 const dirOf = (p) => p.replace(/\/[^/]*$/, "") || "/";
 const LOCAL = new Set(["localhost", "127.0.0.1"]);
+/** Texte littéral dans une expression régulière (tous les caractères spéciaux échappés, \\ compris). */
+const litteral = (x) => String(x).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 /* ===================== Jinja2 (sous-ensemble) ===================== */
 function lookup(vars, path) {
@@ -266,7 +268,7 @@ export function playbook(sh, args0, io) {
       for (const r of [].concat(p.roles || [])) {
         const name = typeof r === "string" ? r : r && (r.role || r.name);
         const dir = pbDir + "/roles/" + name;
-        if (!name || !fileNode(sh, dir)) throw new AnsErr("the role '" + name + "' was not found in " + pbDir + "/roles:/home/eleve/.ansible/roles:/usr/share/ansible/roles:/etc/ansible/roles:" + pbDir + "\n\nThe error appears to be in '" + pbPath + "': line " + (text.split("\n").findIndex((l) => new RegExp("^\\s*-\\s*(role:\\s*)?" + name + "\\s*$").test(l)) + 1) + ", column 7, but may\nbe elsewhere in the file depending on the exact syntax problem.", 4);
+        if (!name || !fileNode(sh, dir)) throw new AnsErr("the role '" + name + "' was not found in " + pbDir + "/roles:/home/eleve/.ansible/roles:/usr/share/ansible/roles:/etc/ansible/roles:" + pbDir + "\n\nThe error appears to be in '" + pbPath + "': line " + (text.split("\n").findIndex((l) => new RegExp("^\\s*-\\s*(role:\\s*)?" + litteral(name) + "\\s*$").test(l)) + 1) + ", column 7, but may\nbe elsewhere in the file depending on the exact syntax problem.", 4);
         const part = (d) => (fileNode(sh, dir + "/" + d + "/main.yml") ? readYaml(dir + "/" + d + "/main.yml") : null);
         Object.assign(p.__roleDefaults, part("defaults") || {});
         Object.assign(p.__roleVars, part("vars") || {}, typeof r === "object" && r.vars ? r.vars : {});
@@ -277,7 +279,7 @@ export function playbook(sh, args0, io) {
   } catch (e) { if (!(e instanceof AnsErr)) throw e; io.err("ERROR! " + e.message + "\n"); return e.code || 4; }
   for (const p of plays) {
     if (!p || p.hosts === undefined) { io.err("ERROR! the field 'hosts' is required but was not set\n"); return 4; }
-    for (const t of [...(p.pre_tasks || []), ...(p.__roleTasks || []), ...(p.tasks || []), ...(p.post_tasks || []), ...(p.__roleHandlers || []), ...(p.handlers || [])]) { let m; try { m = moduleOf(t); } catch (e) { io.err("ERROR! " + e.message + "\n\nThe error appears to be in '" + pbPath + "'.\n"); return 4; } if (!MODULES[m]) { io.err("ERROR! couldn't resolve module/action '" + m + "'. This often indicates a misspelling, missing collection, or incorrect module path.\n\nThe error appears to be in '" + pbPath + "': line " + (text.split("\n").findIndex((l) => new RegExp("^\\s*-?\\s*" + m.replace(/\./g, "\\.") + "\\s*:").test(l)) + 1) + ", column 7, but may\nbe elsewhere in the file depending on the exact syntax problem.\n"); return 4; } }
+    for (const t of [...(p.pre_tasks || []), ...(p.__roleTasks || []), ...(p.tasks || []), ...(p.post_tasks || []), ...(p.__roleHandlers || []), ...(p.handlers || [])]) { let m; try { m = moduleOf(t); } catch (e) { io.err("ERROR! " + e.message + "\n\nThe error appears to be in '" + pbPath + "'.\n"); return 4; } if (!MODULES[m]) { io.err("ERROR! couldn't resolve module/action '" + m + "'. This often indicates a misspelling, missing collection, or incorrect module path.\n\nThe error appears to be in '" + pbPath + "': line " + (text.split("\n").findIndex((l) => new RegExp("^\\s*-?\\s*" + litteral(m) + "\\s*:").test(l)) + 1) + ", column 7, but may\nbe elsewhere in the file depending on the exact syntax problem.\n"); return 4; } }
   }
   if (o.syntax) { io.out("\nplaybook: " + o.files[0] + "\n"); return 0; }
   const recap = {}; let out = ""; let failedAny = false; let unreachAny = false;
