@@ -315,7 +315,10 @@ COMMANDS.helm = (sh, args, io) => {
 };
 
 /* ----- critères ----- */
-/** { nom: { namespace, status, revision, chart, values: { "image.tag": "1.1" }, minRevisions } } */
+/** { nom: { namespace, status, revision, chart, values: { "image.tag": "1.1" }, minRevisions, rolledBackTo } }
+    `values` compare les valeurs FOURNIES par l'utilisateur (--set, -f), comme `helm get values`, et non les
+    valeurs fusionnées avec values.yaml : une valeur laissée à son défaut n'y figure pas. Pour vérifier un
+    réglage effectif, contrôler plutôt l'objet produit (critère k8s). */
 EXTRA_CHECKS.helm = (sh, v, push) => {
   const h = store(sh);
   for (const [name, spec] of Object.entries(v)) {
