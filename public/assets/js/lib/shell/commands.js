@@ -100,7 +100,7 @@ function startProc(sh, name) { const s = sh.services[name]; sh.procs = sh.procs.
 function log(sh, unit, src, msg, prio = 6) { sh.journal.push({ unit, src, msg, prio, ts: new Date(NOW().getTime() + sh.journal.length * 1000) }); }
 
 /* Paquets installables avec apt */
-const CATALOG = {
+export const CATALOG = {
   nginx: (sh) => {
     sh.fs.mkdir("/etc/nginx/sites-available", "root", { parents: true }); sh.fs.mkdir("/etc/nginx/sites-enabled", "root", { parents: true }); sh.fs.mkdir("/var/www/html", "root", { parents: true }); sh.fs.mkdir("/var/log/nginx", "root", { parents: true });
     sh.fs.write("/etc/nginx/nginx.conf", "user www-data;\nworker_processes auto;\nevents {\n\tworker_connections 768;\n}\nhttp {\n\tinclude /etc/nginx/sites-enabled/*;\n}\n", "root");
@@ -917,6 +917,10 @@ C("jq", (sh, args, io) => {
   const apply = (vals, f) => {
     f = f.trim(); if (f.includes("|")) return f.split("|").reduce((v, g) => apply(v, g), vals);
     if (f === "." ) return vals; if (f === "keys") return vals.map((v) => Object.keys(v).sort()); if (f === "length") return vals.map((v) => (Array.isArray(v) ? v.length : v && typeof v === "object" ? Object.keys(v).length : String(v).length));
+    if (f === "@tsv" || f === "@csv") return vals.map((v) => (Array.isArray(v) ? v.map((x) => (f === "@csv" && typeof x === "string" ? '"' + x + '"' : x === null ? "" : String(x))).join(f === "@tsv" ? "\t" : ",") : v));
+    const jm = /^join\("(.*)"\)$/.exec(f); if (jm) return vals.map((v) => (Array.isArray(v) ? v.map((x) => (x === null ? "" : String(x))).join(jm[1]) : v));
+    if (/^\[.*\]$/.test(f) && f.length > 2 && !/^\[\d*\]$/.test(f)) return vals.map((v) => f.slice(1, -1).split(",").map((e) => apply([v], e)[0]));
+    if (/^".*"$/.test(f)) return vals.map((v) => f.slice(1, -1).replace(/\\\(([^)]*)\)/g, (_, e) => { const x = apply([v], e)[0]; return x === null ? "null" : typeof x === "string" ? x : JSON.stringify(x); }));
     let m = /^select\((.+?)\s*(==|!=|>|<|>=|<=)\s*(.+)\)$/.exec(f);
     if (m) { const right = JSON.parse(m[3].replace(/'/g, '"')); return vals.filter((v) => { const l = apply([v], m[1])[0]; return ({ "==": l === right, "!=": l !== right, ">": l > right, "<": l < right, ">=": l >= right, "<=": l <= right })[m[2]]; }); }
     let out = vals;
