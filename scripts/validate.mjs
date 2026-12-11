@@ -19,7 +19,10 @@ import { COURSES, ROADMAPS, INSTALL, CERTS, PROJETS, GROUPES, EXERCICES_IDS } fr
 import { lintCert, buildExam, grade } from "../public/assets/js/lib/exam.js";
 import { sqlRunProgram, sqlCheckProgram, parseSqlCheck } from "../public/assets/js/lib/sql.js";
 import { cProgram } from "../public/assets/js/lib/engines.js";
-import { trous, codeComplet, codeOrdre, verifierOrdre, melange } from "../public/assets/js/lib/exercices.js";
+import { trous, codeComplet, codeOrdre, codeCorrige, verifierOrdre, melange } from "../public/assets/js/lib/exercices.js";
+import { loadAll as chargerYaml } from "../public/assets/js/vendor/js-yaml.mjs";
+import { parseDockerfile } from "../public/assets/js/lib/docker/dockerfile.js";
+import { parse as parsePromql } from "../public/assets/js/lib/prom/promql.js";
 import { NIVEAUX, LANGS_DEFIS } from "../public/assets/js/lib/defis.js";
 import { runScript, evaluate as evaluateGit } from "../public/assets/js/lib/gitsim.js";
 import { lint as lintWorkflow, evaluate as evaluateWorkflow } from "../public/assets/js/lib/workflow.js";
@@ -124,14 +127,35 @@ function executer(lang, code) {
   if (norm(g.out) !== norm(m.out)) return { out: "", err: "sorties différentes entre gcc et le navigateur" };
   return g;
 }
+// Fichiers qu'on ne peut pas exécuter (YAML, Dockerfile, PromQL…) : le code complété doit s'analyser sans erreur.
+const ANALYSEURS = {
+  yaml: (code) => { chargerYaml(code); },
+  docker: (code) => { parseDockerfile(code); },
+  promql: (code) => { parsePromql(code); },
+  bash: () => {}, text: () => {}, groovy: () => {}, hcl: () => {}, ini: () => {}, json: (code) => { JSON.parse(code); }
+};
+function analyser(lang, code) {
+  try { ANALYSEURS[lang](code); return ""; } catch (e) { return e.message; }
+}
 function verifierExercices(c, l) {
   (l.exercices || []).forEach((ex, i) => {
     const ou = l.id + " exercice " + (i + 1), lang = ex.lang || l.lang || c.lang;
-    if (!["sortie", "trous", "ordre"].includes(ex.type)) return fail(ou, "type inconnu : " + ex.type);
+    if (!["sortie", "trous", "ordre", "ligne"].includes(ex.type)) return fail(ou, "type inconnu : " + ex.type);
     if (!ex.explain) return fail(ou, "explication manquante");
     if (ex.indices !== undefined && (!Array.isArray(ex.indices) || !ex.indices.length || ex.indices.some((t) => typeof t !== "string" || !t.trim()))) return fail(ou, "indices : liste de textes non vides attendue");
-    if (lang !== "py" && lang !== "c") return fail(ou, "langage non exécutable : " + lang);
+    const statique = !!ANALYSEURS[lang];
+    if (lang !== "py" && lang !== "c" && !statique) return fail(ou, "langage inconnu des exercices : " + lang);
+    if (statique && ex.type === "sortie") return fail(ou, "exercice « sortie » impossible en " + lang + " (rien à exécuter)");
     let code;
+    if (ex.type === "ligne") {
+      const n = String(ex.code || "").split("\n").length;
+      if (!Number.isInteger(ex.ligne) || ex.ligne < 1 || ex.ligne > n) return fail(ou, "ligne fautive hors du code : " + ex.ligne);
+      if (n < 3) return fail(ou, "il faut au moins 3 lignes");
+      if (typeof ex.correction !== "string" || ex.correction === ex.code.split("\n")[ex.ligne - 1]) return fail(ou, "correction manquante ou identique à la ligne fautive");
+      code = codeCorrige(ex);
+      if (lang === "py" || lang === "c") { const r = executer(lang, code); if (r.err) return fail(ou, "le code corrigé ne s'exécute pas : " + r.err); return ok(); }
+      const err = analyser(lang, code); return err ? fail(ou, "le code corrigé ne s'analyse pas : " + err) : ok();
+    }
     if (ex.type === "sortie") {
       if (!ex.code || ex.reponse == null) return fail(ou, "code ou réponse manquant");
       code = ex.code;
@@ -145,6 +169,7 @@ function verifierExercices(c, l) {
       if (verifierOrdre(ex, melange(ex.lignes.length, l.id + "/" + i))) return fail(ou, "le mélange donne déjà le bon ordre");
       code = codeOrdre(ex);
     }
+    if (statique) { const err = analyser(lang, code); return err ? fail(ou, "le code complété ne s'analyse pas : " + err) : ok(); }
     const r = executer(lang, code);
     if (r.err) return fail(ou, "le code ne s'exécute pas : " + r.err);
     const attendu = ex.type === "sortie" ? ex.reponse : ex.attendu;

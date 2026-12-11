@@ -1,9 +1,11 @@
-/* Exercices courts (audit #6) : prédire la sortie, compléter le code, remettre les lignes dans l'ordre.
+/* Exercices courts (audit #6) : prédire la sortie, compléter le code, remettre les lignes dans l'ordre, trouver la ligne fautive.
    Format dans une leçon : exercices: [
      { type: "sortie", code, reponse, explain },              // l'élève écrit ce que le code affiche
      { type: "trous", code: "… ⟦réponse⟧ … ⟦a§b⟧ …", explain },  // une ou plusieurs réponses acceptées par trou, séparées par §
-     { type: "ordre", lignes: [... dans le bon ordre], avant, apres, explain } ]   // présentées mélangées ; avant et apres :
+     { type: "ordre", lignes: [... dans le bon ordre], avant, apres, explain },   // présentées mélangées ; avant et apres :
                                                                              // code fixe affiché autour des lignes
+     { type: "ligne", code, ligne: 3, correction, explain } ]   // l'élève clique la ligne fautive (numérotée à partir de 1) ;
+                                                                // correction : la ligne corrigée, montrée après coup
    Chaque exercice peut avoir `indices` (textes, du plus général au plus précis) ; des indices calculés suivent.
    Le langage est celui de la leçon (ou `lang` sur l'exercice). scripts/validate.mjs exécute chaque code pour vérifier
    que la réponse attendue est juste. Les fonctions de correction sont pures et testées (tests/unit/exercices.test.mjs). */
@@ -31,6 +33,9 @@ export const verifierSortie = (ex, saisie) => norm(droits(saisie)) === norm(droi
 /** Une réponse de trou est juste si elle égale l'une des réponses acceptées, aux espaces près autour des opérateurs. */
 export const verifierTrous = (ex, saisies) => trous(ex.code).map((ok, i) => ok.some((r) => compacte(r) === compacte(saisies[i] || "")));
 export const verifierOrdre = (ex, ordre) => ordre.every((k, i) => ex.lignes[k] === ex.lignes[i]);
+export const verifierLigne = (ex, choix) => choix === ex.ligne;
+/** Le code d'un exercice « ligne » une fois la ligne fautive corrigée (pour le valider en CI). */
+export const codeCorrige = (ex) => ex.code.split("\n").map((l, i) => (i + 1 === ex.ligne ? ex.correction : l)).join("\n");
 
 const pluriel = (n, mot) => n + " " + mot + (n > 1 ? "s" : "");
 const sansEspaces = (s) => s.replace(/\s+/g, "");
@@ -58,6 +63,10 @@ export function diagnostic(ex, reponse, lang) {
       (casse.length ? " Trou " + casse.map((i) => i + 1).join(", ") + " : attention aux majuscules et minuscules, le langage les distingue." : "") +
       (vides.length === faux.length ? "" : vides.length ? " " + (vides.length > 1 ? "Des trous sont restés vides." : "Un trou est resté vide.") : "");
   }
+  if (ex.type === "ligne") {
+    if (!reponse) return "Clique sur la ligne qui pose problème, puis vérifie.";
+    return "Ce n'est pas la ligne " + reponse + " : le problème est plus " + (reponse < ex.ligne ? "bas" : "haut") + ".";
+  }
   const places = reponse.filter((k, i) => ex.lignes[k] === ex.lignes[i]).length;
   return (places ? pluriel(places, "ligne") + " sur " + ex.lignes.length + (places > 1 ? " sont déjà à leur place." : " est déjà à sa place.") : "Aucune ligne n'est encore à sa place.") + " Pense à ce qui doit exister avant d'être utilisé.";
 }
@@ -84,6 +93,9 @@ export function indicesExercice(ex) {
     const l = ex.lignes;
     auto.push("La première ligne est @@" + l[0].trim() + "@@.");
     if (l.length > 3) auto.push("La dernière ligne est @@" + l[l.length - 1].trim() + "@@.");
+  } else if (ex.type === "ligne") {
+    const n = ex.code.split("\n").length, de = Math.max(1, Math.min(ex.ligne - 1, n - 2)), a = Math.min(n, de + 2);
+    if (n > 4) auto.push("Le problème est entre les lignes " + de + " et " + a + ".");
   }
   return auteur.concat(auto);
 }
@@ -102,7 +114,9 @@ export function melange(n, graine) {
 /** Texte avec du code entre @@ @@, échappé une seule fois. */
 const texte = (s) => String(s).split(/@@([\s\S]+?)@@/).map((p, i) => (i % 2 ? "<code>" + esc(p) + "</code>" : esc(p))).join("");
 
-const TITRES = { sortie: "Que va afficher ce code ?", trous: "Complète le code", ordre: "Remets les lignes dans l'ordre" };
+const TITRES = { sortie: "Que va afficher ce code ?", trous: "Complète le code", ordre: "Remets les lignes dans l'ordre", ligne: "Trouve la ligne fautive" };
+/** Explication, suivie de la correction pour un exercice « ligne ». */
+const explication = (ex) => texte(ex.explain) + (ex.type === "ligne" ? '<span class="ex-corr">Correction, ligne ' + ex.ligne + " : <code>" + esc(ex.correction.trim()) + "</code></span>" : "");
 
 export function exercicesHTML(l, L, highlight, lang, I) {
   const exs = l.exercices || [];
@@ -121,12 +135,14 @@ export function exercicesHTML(l, L, highlight, lang, I) {
         corps = (ex.avant ? '<pre class="ex-code ex-fixe">' + highlight(ex.avant.replace(/\n$/, ""), lg) + "</pre>" : "") +
           '<ol class="ex-ordre" data-ordre="' + ordre.join(",") + '">' + ordre.map((k) => ligneHTML(ex.lignes[k], lg, highlight)).join("") + "</ol>" +
           (ex.apres ? '<pre class="ex-code ex-fixe">' + highlight(ex.apres.replace(/^\n/, ""), lg) + "</pre>" : "");
+      } else if (ex.type === "ligne") {
+        corps = '<ol class="ex-lignes">' + ex.code.split("\n").map((t, k) => '<li><button type="button" class="ex-ligne' + (fait && k + 1 === ex.ligne ? " choisie" : "") + '" data-ligne="' + (k + 1) + '" aria-pressed="' + (fait && k + 1 === ex.ligne) + '"><code>' + (highlight(t, lg) || " ") + "</code></button></li>").join("") + "</ol>";
       }
       return '<div class="ex' + (fait ? " fait" : "") + '" data-ex="' + i + '"><p class="quiz-q">' + (i + 1) + ". " + TITRES[ex.type] + "</p>" + (ex.consigne ? '<p class="ex-consigne">' + texte(ex.consigne) + "</p>" : "") + corps +
         '<div class="row"><button class="btn sm' + (fait ? "" : " primary") + '" type="button" data-ex-verif>' + (vu ? "Réponse vue" : fait ? "Réussi" : "Vérifier") + "</button>" +
         (fait ? "" : '<button class="btn sm" type="button" data-ex-indice>' + I.bulb + "<span>" + libelleIndice(indicesExercice(ex), 0) + "</span></button>" +
           '<button class="btn sm" type="button" data-ex-reponse>' + I.eye + "<span>Voir la réponse</span></button>") +
-        '</div><div data-ex-indices></div><div data-ex-fb>' + (fait ? '<p class="explain"><b>' + (vu ? "Réponse." : "Exact.") + "</b> " + texte(ex.explain) + "</p>" : "") + "</div></div>";
+        '</div><div data-ex-indices></div><div data-ex-fb>' + (fait ? '<p class="explain"><b>' + (vu ? "Réponse." : "Exact.") + "</b> " + explication(ex) + "</p>" : "") + "</div></div>";
     }).join("") + "</section>";
 }
 
@@ -154,6 +170,11 @@ export function bindExercices(l, L, { gain, save, highlight, lang, I }) {
         const nouv = ol.children[j]; const cible = nouv && nouv.querySelector(b.hasAttribute("data-monter") ? "[data-monter]" : "[data-descendre]"); if (cible) cible.focus();
       });
     }
+    if (ex.type === "ligne") $(".ex-lignes", bloc).addEventListener("click", (e) => {
+      const b = e.target.closest("[data-ligne]"); if (!b || bloc.classList.contains("fait")) return;
+      $$(".ex-ligne", bloc).forEach((x) => { x.classList.toggle("choisie", x === b); x.setAttribute("aria-pressed", String(x === b)); });
+    });
+    const choisir = (n) => $$(".ex-ligne", bloc).forEach((x) => { const oui = +x.dataset.ligne === n; x.classList.toggle("choisie", oui); x.setAttribute("aria-pressed", String(oui)); });
     const bIndice = $("[data-ex-indice]", bloc);
     if (bIndice) {
       const liste = indicesExercice(ex); let n = 0;
@@ -175,8 +196,9 @@ export function bindExercices(l, L, { gain, save, highlight, lang, I }) {
       }
       if (ex.type === "sortie") $(".ex-saisie", bloc).value = norm(ex.reponse);
       else if (ex.type === "trous") { const t = trous(ex.code); $$(".trou", bloc).forEach((c, k) => { c.value = t[k][0]; c.classList.remove("faux"); }); }
+      else if (ex.type === "ligne") choisir(ex.ligne);
       else { const ol = $(".ex-ordre", bloc); ol.dataset.ordre = ex.lignes.map((_, k) => k).join(","); ol.innerHTML = ex.lignes.map((t) => ligneHTML(t, lg, highlight)).join(""); }
-      fb.innerHTML = '<p class="explain"><b>Réponse.</b> ' + texte(ex.explain) + "</p>";
+      fb.innerHTML = '<p class="explain"><b>Réponse.</b> ' + explication(ex) + "</p>";
       bloc.classList.add("fait");
       const v = $("[data-ex-verif]", bloc); v.textContent = "Réponse vue"; v.classList.remove("primary");
       bReponse.remove(); if (bIndice) bIndice.remove();
@@ -189,9 +211,10 @@ export function bindExercices(l, L, { gain, save, highlight, lang, I }) {
       else if (ex.type === "trous") {
         const champs = $$(".trou", bloc); rep = champs.map((c) => c.value); const res = verifierTrous(ex, rep);
         champs.forEach((c, k) => c.classList.toggle("faux", !res[k])); ok = res.every(Boolean);
-      } else { rep = $(".ex-ordre", bloc).dataset.ordre.split(",").map(Number); ok = verifierOrdre(ex, rep); }
+      } else if (ex.type === "ligne") { const c = $(".ex-ligne.choisie", bloc); rep = c ? +c.dataset.ligne : 0; ok = verifierLigne(ex, rep); }
+      else { rep = $(".ex-ordre", bloc).dataset.ordre.split(",").map(Number); ok = verifierOrdre(ex, rep); }
       if (ok) {
-        fb.innerHTML = '<p class="explain"><b>Exact.</b> ' + texte(ex.explain) + "</p>";
+        fb.innerHTML = '<p class="explain"><b>Exact.</b> ' + explication(ex) + "</p>";
         bloc.classList.add("fait");
         if (bIndice) bIndice.remove();
         if (bReponse) bReponse.remove();

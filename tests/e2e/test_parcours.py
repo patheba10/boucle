@@ -481,6 +481,29 @@ def test_voir_reponse_exercice(page):
     assert page.errors == []
 
 
+def test_exercice_ligne_fautive(page):
+    """Trouver la ligne fautive d'un Dockerfile : diagnostic, réussite, correction affichée, état conservé."""
+    page.goto(page.base + "#dk-04")
+    ex = page.locator("#exercices [data-ex]").nth(1)
+    expect(ex.locator(".quiz-q")).to_contain_text("Trouve la ligne fautive")
+    ex.locator("[data-ex-verif]").click()
+    expect(ex.locator(".explain.no")).to_contain_text("Clique sur la ligne")
+    ex.locator("[data-ligne='3']").click()
+    expect(ex.locator("[data-ligne='3']")).to_have_attribute("aria-pressed", "true")
+    ex.locator("[data-ex-verif]").click()
+    expect(ex.locator(".explain.no")).to_contain_text("plus bas")
+    ex.locator("[data-ligne='7']").click()
+    expect(ex.locator("[data-ligne='3']")).to_have_attribute("aria-pressed", "false")
+    ex.locator("[data-ex-verif]").click()
+    expect(ex.locator(".explain b")).to_have_text("Exact.")
+    expect(ex.locator(".ex-corr")).to_contain_text("0.0.0.0")
+    page.reload()
+    ex = page.locator("#exercices [data-ex]").nth(1)
+    expect(ex).to_have_class(re.compile("fait"))
+    expect(ex.locator(".ex-ligne.choisie")).to_have_attribute("data-ligne", "7")
+    assert page.errors == []
+
+
 def test_defis_gradues(page):
     """Un défi gradué a son onglet, son code et sa progression, séparés du défi principal."""
     page.goto(page.base + "#al-13")
