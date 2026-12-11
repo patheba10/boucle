@@ -4,6 +4,24 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Ver
 
 ## [Non publié]
 
+## [0.52.0] — 2026-12-11
+
+Sprint 18.6 : module Argo CD. Fin du milestone « Module Argo CD ».
+
+### Ajouté
+- **Simulateur Argo CD et dépôt GitOps** (#199) :
+  - `git` dans le terminal, réduit au GitOps (branche main) : init, clone, status, add, rm, commit, push, pull, log, diff, revert ;
+  - contrôleur Argo CD sur le cluster kind simulé : état voulu rendu tel quel ou avec Helm, Synced / OutOfSync, santé, synchronisation manuelle et automatique, prune, selfHeal, historique, retour arrière ;
+  - CLI `argocd` (login, app create / get / sync / diff / history / rollback / set / delete), installation par le manifeste officiel, Applications déclaratives avec finalizer.
+- **Cours Argo CD** (#201) :
+  - 11 leçons : à quoi ça sert, installation, première Application, Applications déclaratives, déploiement par commit, dérive, Helm et environnements, retour arrière, pièges, mini-projet, entretien ;
+  - 7 défis ;
+  - 11 exercices courts.
+
+### Modifié
+- Roadmap DevOps : nouveau nœud Argo CD après Helm.
+- `kubectl get applications` affiche l'état de synchronisation et la santé.
+
 ## [0.51.0] — 2026-12-11
 
 Sprint 18.5 : module Helm. Fin du milestone « Module Helm ».
