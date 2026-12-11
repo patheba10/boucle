@@ -35,7 +35,7 @@ export default [
         lessons: ["ci-17"], links: [["Tutoriels Terraform", "https://developer.hashicorp.com/terraform/tutorials"]] },
       { id: "do-ansible", title: "Gestion de configuration", desc: "Configurer des serveurs de façon reproductible et idempotente.",
         skills: ["Ansible playbooks", "inventaires", "rôles", "idempotence"], project: "Un playbook qui installe Nginx, déploie une config et redémarre le service seulement si elle change.",
-        links: [["Documentation Ansible", "https://docs.ansible.com/"]] },
+        lessons: ["an-01", "ex-09", "ex-10", "an-02", "an-03", "an-04", "an-06"], links: [["Documentation Ansible", "https://docs.ansible.com/"]] },
       { id: "do-k8s", title: "Kubernetes", desc: "Orchestration de conteneurs : Pods, Deployments, Services, Ingress, ConfigMaps, Secrets, probes, autoscaling, Helm.",
         skills: ["kubectl", "Deployments, Services", "Ingress", "Helm", "probes et ressources"], project: "Déployer ton API sur un cluster local (kind ou k3s) avec Helm, readiness probe et HPA.",
         links: [["Bases de Kubernetes", "https://kubernetes.io/docs/tutorials/kubernetes-basics/"], ["Helm", "https://helm.sh/docs/"]] }

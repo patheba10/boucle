@@ -603,8 +603,12 @@ function bindAtelier() {
 }
 
 /* ===================== Routeur ===================== */
+// Anciennes adresses : un cours scindé ou renommé garde ses liens.
+const ALIAS = { exploitation: "observabilite" };
 function render() {
-  const route = (location.hash || "#home").slice(1) || "home";
+  const brute = (location.hash || "#home").slice(1) || "home";
+  if (ALIAS[brute]) { history.replaceState(null, "", "#" + ALIAS[brute]); }
+  const route = ALIAS[brute] || brute;
   const el = app(); let bind = null;
   const course = COURSES.find(c => c.route === route);
   if (course) { el.innerHTML = pageCourse(course); }
