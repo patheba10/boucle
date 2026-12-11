@@ -5,7 +5,7 @@
      Python marche donc hors ligne une fois qu'il a servi une fois ; JSCPP fait partie du site (précache).
    - Polices Google : cache, mis à jour en arrière-plan. */
 // <precache> généré par scripts/precache.mjs, ne pas modifier à la main
-const VERSION = "0fa363a8329f";
+const VERSION = "1be1b8ebc4c8";
 const PRECACHE = [
   "./",
   "assets/css/style.css",
@@ -112,6 +112,7 @@ const PRECACHE = [
   "content/courses/docker/commun.js",
   "content/courses/docker/compose.js",
   "content/courses/docker/images.js",
+  "content/courses/docker/module.js",
   "content/courses/docker/reseau.js",
   "content/courses/docker/situations.js",
   "content/courses/elec.js",

@@ -21,7 +21,7 @@ export default [
     { title: "Construire et livrer", nodes: [
       { id: "do-docker", title: "Conteneurs Docker", desc: "Images, couches, Dockerfile multi-stage, volumes, réseaux, Docker Compose. Images légères et non-root.",
         skills: ["Dockerfile", "multi-stage builds", "docker compose", "registres d'images"], project: "Conteneuriser une API FastAPI + PostgreSQL avec Compose, image finale < 150 Mo.",
-        lessons: ["ci-13"], links: [["Docker : bien démarrer", "https://docs.docker.com/get-started/"]] },
+        lessons: ["dk-00", "dk-04", "dk-06", "dk-09", "dk-13", "dk-14", "ci-13"], links: [["Docker : bien démarrer", "https://docs.docker.com/get-started/"]] },
       { id: "do-cicd", title: "CI/CD", desc: "Pipelines qui testent, construisent et déploient à chaque push. Cache, matrices, secrets, environnements, déploiement continu.",
         skills: ["GitHub Actions / GitLab CI", "tests automatisés", "build et push d'images", "gestion des secrets"], project: "Pipeline GitHub Actions : lint → tests → build Docker → push vers un registre → déploiement.",
         lessons: ["ci-02", "ci-04", "ci-06", "ci-09", "ci-15", "ci-21", "ci-23"], links: [["GitHub Actions", "https://docs.github.com/fr/actions"]] }
