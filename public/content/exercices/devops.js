@@ -594,6 +594,89 @@ database:
   password: Tr3s-S3cret-2026`, ligne: 6, correction: "  existingSecret: boutique-db   # Secret géré par External Secrets",
       explain: "Les valeurs sont versionnées et lisibles par @@helm get values@@ : un secret n'y a pas sa place. Le chart référence un Secret créé à part." }
   ],
+  "ac-01": [
+    { type: "ordre", lang: "text", consigne: "Remets dans l'ordre le trajet d'une nouvelle version dans un flux GitOps.", lignes: [
+      "le développeur fusionne sa pull request dans le dépôt de l'application",
+      "la CI construit et pousse l'image api:1.4",
+      "la CI ouvre une pull request qui change le tag dans le dépôt GitOps",
+      "la pull request GitOps est relue et fusionnée",
+      "Argo CD voit le nouveau commit et synchronise le cluster"],
+      explain: "La CI s'arrête à Git : c'est Argo CD, dans le cluster, qui applique. La revue de la pull request GitOps vaut validation du déploiement." }
+  ],
+  "ac-02": [
+    { type: "trous", lang: "bash", consigne: "Installe Argo CD dans son namespace, puis affiche le mot de passe initial.", code: R`kubectl create ⟦namespace⟧ argocd
+kubectl apply -n ⟦argocd⟧ --server-side -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+argocd admin ⟦initial-password⟧ -n argocd`,
+      explain: "Le manifeste s'applique dans le namespace @@argocd@@ ; @@argocd admin initial-password@@ lit le Secret @@argocd-initial-admin-secret@@." }
+  ],
+  "ac-03": [
+    { type: "trous", lang: "bash", consigne: "Crée l'Application qui déploie apps/boutique dans le namespace boutique du cluster local, puis synchronise-la.", code: R`argocd app create boutique --repo https://github.com/eleve/gitops.git \
+  --⟦path⟧ apps/boutique \
+  --dest-server https://kubernetes.default.svc --dest-namespace boutique \
+  --sync-option ⟦CreateNamespace⟧=true
+argocd app ⟦sync⟧ boutique`,
+      explain: "@@--path@@ est relatif à la racine du dépôt ; @@CreateNamespace=true@@ évite l'échec « namespaces not found » ; en mode manuel, rien n'est appliqué avant @@sync@@." }
+  ],
+  "ac-04": [
+    { type: "ligne", lang: "yaml", consigne: "Cette Application est appliquée sans erreur, mais Argo CD ne la voit jamais. Quelle ligne est fautive ?", code: R`apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: boutique
+  namespace: boutique
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/eleve/gitops.git
+    path: apps/boutique`, ligne: 5, correction: "  namespace: argocd",
+      explain: "Par défaut, le contrôleur ne surveille que les Applications de son propre namespace (@@argocd@@). Le namespace de déploiement se met dans @@spec.destination.namespace@@." },
+    { type: "trous", lang: "yaml", consigne: "Synchronisation automatique, qui supprime ce qui a disparu de Git et annule les modifications manuelles.", code: R`  syncPolicy:
+    ⟦automated⟧:
+      ⟦prune⟧: true
+      ⟦selfHeal⟧: true`,
+      explain: "@@automated@@ applique chaque nouveau commit ; @@prune@@ supprime les objets retirés ; @@selfHeal@@ corrige la dérive." }
+  ],
+  "ac-05": [
+    { type: "ordre", lang: "bash", consigne: "Remets dans l'ordre les commandes qui déploient la version 1.1 par Git.", lignes: [
+      "sed -i 's/api:1.0/api:1.1/' apps/boutique/deployment.yaml",
+      "git diff",
+      "git commit -am \"Boutique 1.1\"",
+      "git push",
+      "argocd app get boutique"],
+      explain: "On modifie, on relit, on commite, puis on pousse : sans @@git push@@, Argo CD ne voit rien. La dernière commande vérifie « Synced to HEAD »." }
+  ],
+  "ac-06": [
+    { type: "trous", lang: "bash", consigne: "Active la correction automatique de la dérive et la suppression des objets retirés de Git.", code: R`argocd app set boutique --⟦self-heal⟧ --⟦auto-prune⟧`,
+      explain: "Ces deux options n'existent qu'avec une synchronisation automatique ; elles sont désactivées par défaut par prudence." }
+  ],
+  "ac-07": [
+    { type: "ligne", lang: "yaml", consigne: "La synchronisation échoue avec « open .../charts/boutique/charts/boutique/values-prod.yaml: no such file or directory ». Quelle ligne corriger ?", code: R`  source:
+    repoURL: https://github.com/eleve/gitops.git
+    path: charts/boutique
+    targetRevision: HEAD
+    helm:
+      valueFiles:
+        - charts/boutique/values-prod.yaml`, ligne: 7, correction: "        - values-prod.yaml",
+      explain: "Les fichiers de @@valueFiles@@ sont relatifs au dossier du chart (@@path@@), pas à la racine du dépôt." }
+  ],
+  "ac-08": [
+    { type: "ordre", lang: "bash", consigne: "La 2.0 casse la production. Remets dans l'ordre le retour arrière par Git, sans toucher à la synchronisation automatique.", lignes: [
+      "argocd app get boutique",
+      "git log --oneline",
+      "git revert --no-edit HEAD",
+      "git push",
+      "argocd app history boutique"],
+      explain: "On constate (Degraded), on identifie le commit, on l'annule par un nouveau commit, on pousse ; l'historique montre le redéploiement." }
+  ],
+  "ac-09": [
+    { type: "ligne", lang: "yaml", consigne: "Revue d'une pull request sur le dépôt GitOps. Quelle ligne doit bloquer la fusion ?", code: R`apiVersion: v1
+kind: Secret
+metadata:
+  name: boutique-db
+type: Opaque
+stringData:
+  password: Pr0d-S3cret-2026`, ligne: 7, correction: "# Secret créé par External Secrets depuis le coffre",
+      explain: "Le dépôt GitOps est lu par beaucoup de monde et garde tout l'historique : un secret n'y entre que chiffré (Sealed Secrets, SOPS) ou sous forme de référence (External Secrets)." }
+  ],
   "dk-04": [
     { type: "trous", lang: "docker", consigne: "Complète ce Dockerfile : dossier de travail, copie du code, port documenté.", code: R`FROM python:3.12-slim
 ⟦WORKDIR⟧ /app

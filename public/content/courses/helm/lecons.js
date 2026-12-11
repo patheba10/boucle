@@ -412,3 +412,6 @@ helm history boutique -n prod
     ]
   }
 ];
+
+/** Le chart de la boutique, chemins relatifs au dossier du chart (réutilisé par le cours Argo CD). */
+export const CHART_FILES = { "Chart.yaml": CHART, "values.yaml": VALUES, "templates/_helpers.tpl": HELPERS, "templates/deployment.yaml": DEPLOY, "templates/service.yaml": SERVICE, "templates/ingress.yaml": INGRESS, "values-prod.yaml": VALUES_PROD };

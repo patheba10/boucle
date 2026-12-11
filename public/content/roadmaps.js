@@ -41,7 +41,10 @@ export default [
         lessons: ["k8s-00", "k8s-02", "k8s-03", "k8s-05", "k8s-06", "k8s-07", "k8s-08", "k8s-13", "k8s-14"], links: [["Bases de Kubernetes", "https://kubernetes.io/docs/tutorials/kubernetes-basics/"], ["Helm", "https://helm.sh/docs/"]] },
       { id: "do-helm", title: "Helm", desc: "Empaqueter une application Kubernetes : charts, gabarits, valeurs par environnement, releases versionnées et retour arrière.",
         skills: ["charts et gabarits", "values.yaml par environnement", "helm upgrade --install", "rollback", "dépendances"], project: "Le chart de ton API, déployé en staging et en production sur kind avec --atomic.",
-        lessons: ["hm-01", "hm-02", "hm-03", "hm-05", "hm-06", "hm-08"], links: [["Documentation Helm", "https://helm.sh/docs/"]] }
+        lessons: ["hm-01", "hm-02", "hm-03", "hm-05", "hm-06", "hm-08"], links: [["Documentation Helm", "https://helm.sh/docs/"]] },
+      { id: "do-argocd", title: "Argo CD (GitOps)", desc: "Déployer en GitOps : Git comme source de vérité, synchronisation automatique, dérive corrigée, environnements et retour arrière.",
+        skills: ["Applications Argo CD", "sync, prune, selfHeal", "Helm par environnement", "App of Apps", "retour arrière par git revert"], project: "La boutique déployée par Git en staging et en production, la CI ouvrant une pull request dans le dépôt GitOps.",
+        lessons: ["ac-01", "ac-03", "ac-04", "ac-05", "ac-06", "ac-08", "ac-10"], links: [["Documentation Argo CD", "https://argo-cd.readthedocs.io/en/stable/"]] }
     ]},
     { title: "Exploitation", nodes: [
       { id: "do-obs", title: "Observabilité", desc: "Métriques, logs et traces pour comprendre un système en production, et des alertes utiles plutôt que bruyantes.",
