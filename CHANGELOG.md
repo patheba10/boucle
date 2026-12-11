@@ -4,6 +4,24 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Ver
 
 ## [Non publié]
 
+## [0.51.0] — 2026-12-11
+
+Sprint 18.5 : module Helm. Fin du milestone « Module Helm ».
+
+### Ajouté
+- **Moteur Helm simulé** (#192) :
+  - gabarits Go (conditions, boucles, `with`, `define` / `include`, fonctions Sprig courantes) avec les messages d'erreur de Helm ;
+  - commande `helm` dans le terminal : create, lint, template, install, upgrade, history, rollback, get, status, uninstall ;
+  - releases versionnées dans des Secrets, objets appliqués au cluster kind simulé.
+- **Cours Helm** (#194) :
+  - 9 leçons : à quoi ça sert, structure d'un chart, gabarits et valeurs, helpers et conditions, mises à jour et retour arrière, valeurs par environnement, pièges, mini-projet, entretien ;
+  - 6 défis ;
+  - 11 exercices courts.
+
+### Modifié
+- Roadmap DevOps : nouveau nœud Helm après Kubernetes.
+- k8s-11 devient « Droits (RBAC) » et renvoie au cours Helm.
+
 ## [0.50.0] — 2026-12-11
 
 Sprint 18.4 : module Kubernetes complet. Fin du milestone « Module Kubernetes ».
