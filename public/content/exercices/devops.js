@@ -3,6 +3,135 @@
 const R = String.raw;
 
 export default {
+  "dk-00": [
+    { type: "ordre", lang: "text", consigne: "Remets dans l'ordre le trajet d'une modification, du commit à la surveillance.", lignes: [
+      "git push : le Dockerfile et le code arrivent dans le dépôt",
+      "la CI construit l'image et lance les tests dedans",
+      "la CI pousse l'image testée dans le registre",
+      "Kubernetes tire l'image du registre et lance les conteneurs",
+      "Prometheus mesure les conteneurs en production"],
+      explain: "Code, build, déploiement, surveillance : l'image est construite une seule fois par la CI, puis la même image est déployée et surveillée." }
+  ],
+  "dk-01": [
+    { type: "ordre", lang: "bash", consigne: "Télécharge nginx, lance-le sur le port 8080, vérifie qu'il répond, puis fais le ménage.", lignes: [
+      "docker pull nginx:1.27-alpine",
+      "docker run -d --name web -p 8080:80 nginx:1.27-alpine",
+      "curl -s localhost:8080",
+      "docker stop web",
+      "docker rm web"],
+      explain: "On arrête un conteneur avant de le supprimer (ou @@docker rm -f@@ fait les deux). @@-p 8080:80@@ relie le port 8080 de la machine au port 80 du conteneur." }
+  ],
+  "dk-02": [
+    { type: "trous", lang: "bash", consigne: "Suis les journaux du conteneur web en continu, ouvre un shell dedans, puis liste aussi les conteneurs arrêtés.", code: R`docker ⟦logs⟧ -f web
+docker ⟦exec⟧ -it web sh
+docker ps ⟦-a§--all⟧`,
+      explain: "@@logs -f@@ suit la sortie du processus principal ; @@exec -it@@ lance une commande dans un conteneur qui tourne ; @@ps -a@@ montre aussi les conteneurs arrêtés et leur code de sortie." }
+  ],
+  "dk-03": [
+    { type: "trous", lang: "bash", consigne: "Donne à l'image locale api:1.0 le nom qu'elle aura sur GHCR, puis affiche les couches qui la composent.", code: R`docker ⟦tag§image tag⟧ api:1.0 ghcr.io/ton-pseudo/api:1.0
+docker ⟦history§image history⟧ api:1.0`,
+      explain: "Un tag n'est qu'un nom de plus pour la même image (même empreinte). @@docker history@@ liste les couches, avec l'instruction qui a créé chacune et sa taille." }
+  ],
+  "dk-05": [
+    { type: "ordre", lang: "docker", consigne: "Ordonne ce Dockerfile pour qu'une modification du code ne réinstalle pas les dépendances.", lignes: [
+      "FROM python:3.12-slim",
+      "WORKDIR /app",
+      "COPY requirements.txt .",
+      "RUN pip install --no-cache-dir -r requirements.txt",
+      "COPY . .",
+      'CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]'],
+      explain: "Le cache s'arrête à la première instruction dont l'entrée change. Les dépendances changent rarement : elles passent avant le code, qui change à chaque commit." },
+    { type: "ligne", lang: "text", consigne: "Avec ce @@.dockerignore@@, @@docker build@@ échoue sur @@pip install -r requirements.txt@@ : « No such file or directory ». Quelle ligne en est la cause ?", code: R`.git
+.venv
+__pycache__/
+*.txt
+tests/`, ligne: 4, correction: "*.log",
+      explain: "@@*.txt@@ exclut aussi @@requirements.txt@@ du contexte de construction : @@COPY@@ ne le trouve plus. Exclure les journaux (@@*.log@@), ou ajouter l'exception @@!requirements.txt@@." }
+  ],
+  "dk-06": [
+    { type: "trous", lang: "docker", consigne: "Construction multi-étapes : récupère les paquets construits dans l'étape build, puis fais tourner l'application sans les droits root.", code: R`FROM python:3.12 AS build
+WORKDIR /app
+COPY requirements.txt .
+RUN pip wheel --no-cache-dir --wheel-dir /wheels -r requirements.txt
+
+FROM python:3.12-slim
+WORKDIR /app
+COPY ⟦--from=build⟧ /wheels /wheels
+RUN pip install --no-cache-dir /wheels/* && rm -rf /wheels
+COPY . .
+⟦USER⟧ 1000
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]`,
+      explain: "@@COPY --from=build@@ copie depuis l'étape nommée : compilateurs et caches restent dans l'étape build, absente de l'image finale. @@USER 1000@@ fait tourner les instructions suivantes et le conteneur sous un utilisateur non root." },
+    { type: "ligne", lang: "docker", consigne: "Ce Dockerfile part en revue de code. Quelle ligne doit être refusée ?", code: R`FROM python:3.12-slim
+WORKDIR /app
+ENV API_KEY=sk-live-4f9a2c7e1b
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY . .
+CMD ["python", "main.py"]`, ligne: 3, correction: "# API_KEY arrive à l'exécution : docker run -e API_KEY ...",
+      explain: "Une valeur dans @@ENV@@ est gravée dans l'image : n'importe qui la lit avec @@docker inspect@@ ou @@docker history@@. Les secrets se passent au lancement du conteneur." }
+  ],
+  "dk-07": [
+    { type: "trous", lang: "bash", consigne: "Crée un réseau, lance PostgreSQL dessus, puis donne à l'API l'adresse de la base.", code: R`docker network ⟦create⟧ boutique
+docker run -d --name db --⟦network⟧ boutique -e POSTGRES_PASSWORD=dev postgres:16
+docker run -d --name api --network boutique -e DATABASE_URL=postgresql://postgres:dev@⟦db⟧:5432/postgres api:1.0`,
+      explain: "Sur un réseau créé par l'utilisateur, Docker résout le nom de chaque conteneur : l'API joint la base par @@db@@, jamais par @@localhost@@ (qui serait l'API elle-même)." }
+  ],
+  "dk-08": [
+    { type: "trous", lang: "bash", consigne: "Garde les données de PostgreSQL dans un volume nommé, pour qu'elles survivent au conteneur.", code: R`docker volume ⟦create⟧ pgdata
+docker run -d --name db -e POSTGRES_PASSWORD=dev -v ⟦pgdata⟧:⟦/var/lib/postgresql/data⟧ postgres:16`,
+      explain: "@@-v volume:chemin@@ monte le volume sur le dossier de données de PostgreSQL. @@docker rm db@@ supprime le conteneur, pas le volume : un nouveau conteneur retrouve les données." }
+  ],
+  "dk-09": [
+    { type: "trous", lang: "yaml", consigne: "L'API ne doit démarrer qu'une fois la base prête à accepter des connexions.", code: R`services:
+  api:
+    build: .
+    ports: ["8000:8000"]
+    depends_on:
+      db:
+        condition: ⟦service_healthy⟧
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: dev
+    ⟦healthcheck⟧:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      retries: 10`,
+      explain: "Le @@healthcheck@@ dit à Compose quand la base est vraiment prête ; @@condition: service_healthy@@ fait attendre l'API jusque-là." },
+    { type: "ligne", lang: "yaml", consigne: "@@docker compose up@@ démarre les deux services, mais l'API répond « connection refused » à chaque requête vers la base. Quelle ligne corriger ?", code: R`services:
+  api:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      DATABASE_URL: postgresql://postgres:dev@localhost:5432/postgres
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: dev`, ligne: 6, correction: "      DATABASE_URL: postgresql://postgres:dev@db:5432/postgres",
+      explain: "Compose crée un réseau où chaque service est joignable par son nom : la base s'appelle @@db@@. @@localhost@@ désigne le conteneur de l'API lui-même." }
+  ],
+  "dk-10": [
+    { type: "trous", lang: "bash", consigne: "Connecte-toi à GHCR avec un jeton lu sur l'entrée standard, puis publie l'image.", code: R`echo "$GHCR_TOKEN" | docker ⟦login⟧ ghcr.io -u ton-pseudo --password-stdin
+docker ⟦push⟧ ghcr.io/ton-pseudo/api:1.0`,
+      explain: "@@--password-stdin@@ évite que le jeton apparaisse dans l'historique du shell ou la liste des processus. @@push@@ n'envoie que les couches que le registre n'a pas déjà." }
+  ],
+  "dk-13": [
+    { type: "ligne", lang: "docker", consigne: "Cette image ne donne plus le même résultat d'une semaine à l'autre, sans qu'aucun fichier ait changé. Quelle ligne en est la cause ?", code: R`FROM python:latest
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY . .
+CMD ["python", "main.py"]`, ligne: 1, correction: "FROM python:3.12-slim",
+      explain: "@@latest@@ pointe vers la dernière publication : la base change sans prévenir (et pèse plus d'un Go). Une version fixée rend la construction reproductible." },
+    { type: "ligne", lang: "docker", consigne: "@@docker stop api@@ attend toujours 10 secondes, puis tue le conteneur sans que l'application ait fermé ses connexions. Quelle ligne corriger ?", code: R`FROM python:3.12-slim
+WORKDIR /app
+COPY . .
+RUN pip install --no-cache-dir -r requirements.txt
+USER 1000
+CMD uvicorn main:app --host 0.0.0.0 --port 8000`, ligne: 6, correction: 'CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]',
+      explain: "En forme shell, le PID 1 est @@/bin/sh@@, qui ne relaie pas SIGTERM : Docker attend, puis envoie SIGKILL. En forme JSON, uvicorn est le PID 1 et s'arrête proprement. (La ligne 3, avant les dépendances, coûte du cache mais ne casse rien.)" }
+  ],
   "dk-04": [
     { type: "trous", lang: "docker", consigne: "Complète ce Dockerfile : dossier de travail, copie du code, port documenté.", code: R`FROM python:3.12-slim
 ⟦WORKDIR⟧ /app
