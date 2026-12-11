@@ -10,6 +10,7 @@ import "../helm/helm.js";
 import "../prom/cli.js";
 import "../ansible/ansible.js";
 import "../terraform/terraform.js";
+import "../argocd/argocd.js";
 import "../aws/cli.js";
 
 class ExitSig { constructor(code) { this.code = code; } }
