@@ -4,6 +4,25 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Ver
 
 ## [Non publié]
 
+## [0.49.0] — 2026-12-11
+
+Sprint 18.3 : module Ansible. Fin du milestone « Module Ansible ».
+
+### Ajouté
+- **Cours Ansible** (#186) :
+  - 10 leçons : à quoi ça sert, inventaire, playbooks, gabarits et handlers, rôles, idempotence et mode check, Vault, pièges, mini-projet, entretien ;
+  - 6 défis ;
+  - 13 exercices courts.
+- **Simulateur Ansible** : rôles et priorité des variables, `vars_files`, `ansible-vault` (encrypt, decrypt, view), `ansible-galaxy init`, `no_log`.
+
+### Modifié
+- Le cours « Exploitation » devient deux cours, « Ansible » et « Observabilité et SRE ». La progression est conservée et l'ancienne adresse redirige.
+- Roadmap DevOps : le nœud « Gestion de configuration » est relié à ses leçons.
+
+### Corrigé
+- Le fichier d'un défi « script » s'écrit même quand son dossier n'existe pas.
+- Échappement complet des expressions régulières construites dans le simulateur Ansible (alerte CodeQL).
+
 ## [0.48.0] — 2026-12-11
 
 Sprint 18.2 : module Jenkins. Fin du milestone « Module Jenkins ».
