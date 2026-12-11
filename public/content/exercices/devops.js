@@ -373,6 +373,161 @@ ansible web -i inventaire.ini ⟦-b§--become⟧ -m apt -a 'name=htop state=pres
       ansible.builtin.shell: useradd -m -G dev deploy`, ligne: 9, correction: "      ansible.builtin.user: name=deploy groups=dev create_home=true",
       explain: "@@useradd@@ échoue si le compte existe déjà : le second passage casse. Le module @@user@@ vérifie l'état et ne fait rien quand tout est en place." }
   ],
+  "k8s-00": [
+    { type: "ordre", lang: "text", consigne: "Remets dans l'ordre ce qui se passe après kubectl apply -f deployment.yaml.", lignes: [
+      "l'API server authentifie, valide et enregistre le Deployment dans etcd",
+      "le contrôleur de Deployment crée un ReplicaSet, qui crée les Pods",
+      "le scheduler choisit un nœud pour chaque Pod",
+      "le kubelet du nœud lance les conteneurs",
+      "le Pod prêt est ajouté aux Endpoints du Service"],
+      explain: "Chaque composant réagit à ce que les autres écrivent dans l'API server : c'est la chaîne de réconciliation." }
+  ],
+  "k8s-01": [
+    { type: "trous", lang: "bash", consigne: "Liste les Pods avec leur nœud, lis les événements du Pod web, puis ses journaux.", code: R`kubectl ⟦get⟧ pods -o wide
+kubectl ⟦describe⟧ pod web
+kubectl ⟦logs⟧ web`,
+      explain: "@@get@@ pour l'état, @@describe@@ pour les événements (placement, téléchargement de l'image, redémarrages), @@logs@@ pour la sortie de l'application." }
+  ],
+  "k8s-02": [
+    { type: "ligne", lang: "yaml", consigne: "kubectl apply refuse ce Deployment : « selector does not match template labels ». Quelle ligne corriger ?", code: R`apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: api
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      containers:
+        - name: api
+          image: ghcr.io/eleve/boutique-api:1.0`, ligne: 13, correction: "        app: api",
+      explain: "Le Deployment gère les Pods qui portent les labels de son @@selector@@ : ceux qu'il crée (le @@template@@) doivent donc les porter." }
+  ],
+  "k8s-03": [
+    { type: "ligne", lang: "yaml", consigne: "Les Pods de l'API écoutent sur le port 8000. Le Service a bien trois Endpoints, mais chaque requête répond « connection refused ». Quelle ligne corriger ?", code: R`apiVersion: v1
+kind: Service
+metadata:
+  name: api
+spec:
+  selector:
+    app: api
+  ports:
+    - port: 80
+      targetPort: 80`, ligne: 10, correction: "      targetPort: 8000",
+      explain: "@@port@@ est celui du Service, @@targetPort@@ celui du conteneur. Mieux encore : nommer le port du conteneur (@@http@@) et écrire @@targetPort: http@@." }
+  ],
+  "k8s-04": [
+    { type: "trous", lang: "bash", consigne: "Passe l'API en version 1.1, suis le déploiement, puis reviens en arrière.", code: R`kubectl set ⟦image⟧ deploy/api api=ghcr.io/eleve/boutique-api:1.1
+kubectl rollout ⟦status⟧ deploy/api
+kubectl rollout ⟦undo⟧ deploy/api`,
+      explain: "@@rollout status@@ attend que les nouveaux Pods soient prêts ; @@rollout undo@@ revient à la révision précédente du ReplicaSet." }
+  ],
+  "k8s-05": [
+    { type: "trous", lang: "yaml", consigne: "Toutes les clés du ConfigMap api-config et du Secret api-secret deviennent des variables d'environnement.", code: R`      containers:
+        - name: api
+          image: ghcr.io/eleve/boutique-api:1.0
+          envFrom:
+            - ⟦configMapRef⟧:
+                name: api-config
+            - ⟦secretRef⟧:
+                name: api-secret`,
+      explain: "@@envFrom@@ importe toutes les clés ; @@env@@ avec @@valueFrom@@ en prend une seule. Une modification du ConfigMap n'est vue qu'au redémarrage des Pods." }
+  ],
+  "k8s-06": [
+    { type: "ligne", lang: "yaml", consigne: "Sous charge, les Pods de l'API redémarrent avec la raison OOMKilled. L'application consomme environ 300 Mo. Quelle ligne corriger ?", code: R`        - name: api
+          image: ghcr.io/eleve/boutique-api:1.0
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              memory: 128Mi`, ligne: 8, correction: "              memory: 512Mi",
+      explain: "Dépasser @@limits.memory@@ tue le conteneur (OOMKilled). Ici la limite est même inférieure à la request : on la fixe au-dessus de la consommation réelle mesurée." },
+    { type: "trous", lang: "yaml", consigne: "Le Pod ne reçoit du trafic que quand /health répond ; il est redémarré s'il ne répond plus.", code: R`          ⟦readinessProbe⟧:
+            httpGet:
+              path: /health
+              port: http
+          ⟦livenessProbe⟧:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 10`,
+      explain: "La readiness retire le Pod des Endpoints ; la liveness le redémarre. Le délai initial évite de tuer une application encore en train de démarrer." }
+  ],
+  "k8s-07": [
+    { type: "ordre", lang: "text", consigne: "Un Pod est en CrashLoopBackOff. Remets la démarche de diagnostic dans l'ordre.", lignes: [
+      "kubectl get pods : repérer le Pod et le nombre de redémarrages",
+      "kubectl describe pod : lire les événements et le code de sortie (OOMKilled ?)",
+      "kubectl logs --previous : lire la trace du conteneur qui a planté",
+      "corriger le manifeste ou l'image, puis kubectl apply",
+      "kubectl rollout status : vérifier que les nouveaux Pods sont prêts"],
+      explain: "De l'extérieur vers l'intérieur : l'état, les événements, puis les journaux du conteneur précédent (le conteneur courant vient de redémarrer)." }
+  ],
+  "k8s-08": [
+    { type: "trous", lang: "yaml", consigne: "L'Ingress envoie boutique.localhost vers le port 80 du Service api.", code: R`apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: boutique
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: boutique.localhost
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              ⟦service⟧:
+                name: ⟦api⟧
+                port:
+                  number: ⟦80⟧`,
+      explain: "L'Ingress vise un Service et son port, pas les Pods. Sans contrôleur d'Ingress (ici @@nginx@@), l'objet ne fait rien." }
+  ],
+  "k8s-10": [
+    { type: "trous", lang: "yaml", consigne: "Entre 3 et 10 répliques, pour viser 70 % de la CPU demandée.", code: R`apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: api
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: api
+  ⟦minReplicas⟧: 3
+  ⟦maxReplicas⟧: 10
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: ⟦70⟧`,
+      explain: "L'utilisation se calcule par rapport aux @@requests@@ : sans requests CPU, le HPA ne peut rien calculer. Il faut aussi metrics-server." }
+  ],
+  "k8s-13": [
+    { type: "ligne", lang: "yaml", consigne: "Après un rollout undo, l'API tourne toujours avec le bogue de la nouvelle version. Quelle ligne l'explique ?", code: R`    spec:
+      containers:
+        - name: api
+          image: ghcr.io/eleve/boutique-api:latest
+          imagePullPolicy: Always
+          ports:
+            - name: http
+              containerPort: 8000`, ligne: 4, correction: "          image: ghcr.io/eleve/boutique-api:1.4.2",
+      explain: "Avec @@latest@@, l'ancienne révision pointe vers le même tag, qui désigne maintenant la nouvelle image : revenir en arrière ne change rien. Un tag immuable par version rend le retour arrière fiable." },
+    { type: "ligne", lang: "yaml", consigne: "Ce manifeste est prêt à être commité dans le dépôt de l'application. Quelle ligne doit bloquer la revue ?", code: R`apiVersion: v1
+kind: Secret
+metadata:
+  name: api-secret
+type: Opaque
+data:
+  DATABASE_PASSWORD: VHIzcy1TM2NyZXQtMjAyNg==`, ligne: 7, correction: "  # DATABASE_PASSWORD fourni par Sealed Secrets ou External Secrets, jamais en clair dans Git",
+      explain: "@@VHIzcy1TM2NyZXQtMjAyNg==@@ se décode en une commande (@@base64 -d@@) : c'est le mot de passe en clair. Dans Git, on met un secret chiffré (SealedSecret, SOPS) ou une référence à un coffre." }
+  ],
   "dk-04": [
     { type: "trous", lang: "docker", consigne: "Complète ce Dockerfile : dossier de travail, copie du code, port documenté.", code: R`FROM python:3.12-slim
 ⟦WORKDIR⟧ /app
