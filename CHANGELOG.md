@@ -4,6 +4,24 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Ver
 
 ## [Non publié]
 
+## [0.53.0] — 2026-12-11
+
+Sprint 18.7 : module Prometheus. Fin du milestone « Module Prometheus ».
+
+### Ajouté
+- **Collecte, exporters et Alertmanager simulés** (#204) :
+  - `prometheus.yml` lu et validé (messages de Prometheus 2.55) ; cibles, métrique `up` et `/api/v1/targets` ; cibles locales interrogées sur leur `/metrics` et lues au format d'exposition ;
+  - paquets `prometheus-node-exporter` et `prometheus-alertmanager` ;
+  - Alertmanager : routage, regroupement, inhibitions, silences ; `amtool` (check-config, config routes [test], alert query, silence) ;
+  - jq : tableaux, `@tsv`, `@csv`, `join`, interpolation.
+- **Module Prometheus du cours Observabilité** (#206) :
+  - 7 leçons : à quoi ça sert, collecte, exporters et instrumentation, Alertmanager, pièges, mini-projet, entretien ;
+  - 3 défis ;
+  - 9 exercices courts.
+
+### Modifié
+- Roadmap DevOps : les nœuds Observabilité et Fiabilité (SRE) sont reliés à leurs leçons.
+
 ## [0.52.0] — 2026-12-11
 
 Sprint 18.6 : module Argo CD. Fin du milestone « Module Argo CD ».
