@@ -19,8 +19,10 @@ import { run, isPyReady, preloadPy } from "./lib/engines.js";
 import { check, consoleHTML, statusHTML, loadFailHTML } from "./lib/checker.js";
 import { gitTermHTML, mountGitTerm, runSnippetHTML } from "./lib/gitterm.js";
 import { evaluate as evaluateGit } from "./lib/gitsim.js";
-import { evaluate as evaluateWorkflow } from "./lib/workflow.js";
+import { evaluate as evaluateWf } from "./lib/workflow.js";
 import { reportHTML } from "./lib/wfview.js";
+import { evaluate as evaluateJenkins } from "./lib/jenkins/jenkinsfile.js";
+import { reportHTML as reportJenkins } from "./lib/jenkins/jkview.js";
 import { shTermHTML, mountShTerm, runShSnippet, runScriptTests } from "./lib/shterm.js";
 import { evaluate as evaluateShell } from "./lib/shell/shell.js";
 
@@ -64,11 +66,11 @@ function theoryHTML(src, lang, canRun) {
     if (parts[i].trim()) h += inl(parts[i]);
     if (i + 3 < parts.length) {
       const l = parts[i + 1], opts = parts[i + 2], code = parts[i + 3];
-      const runnable = canRun && (l === "py" || l === "cpp" || l === "c" || l === "git" || l === "yaml" || l === "sh" || l === "sql") && !/norun|\btf\b/.test(opts);
+      const runnable = canRun && (l === "py" || l === "cpp" || l === "c" || l === "git" || l === "yaml" || l === "groovy" || l === "sh" || l === "sql") && !/norun|\btf\b/.test(opts);
       const stdin = (/stdin:(.*)$/.exec(opts) || [])[1];
       const tfOnly = /\btf\b/.test(opts); // code TensorFlow : vérifié en CI avec le vrai TensorFlow, à exécuter sur sa machine ou dans Colab
       h += '<div class="snippet" data-lang="' + l + '"' + (stdin ? ' data-stdin="' + esc(stdin.trim()) + '"' : "") + '><div class="snippet-bar"><span class="lbl">' + (LANG_LABEL[l] || l) + (tfOnly ? " · TensorFlow (sur ta machine ou dans Colab)" : "") + (stdin ? " · entrée : " + esc(stdin.trim()) : "") + "</span>" +
-        (runnable ? '<button class="run" type="button">' + I.play + (l === "yaml" ? "Analyser" : "Exécuter") + "</button>" : "") + "</div><pre>" + highlight(code, l) + '</pre><textarea hidden>' + esc(code) + "</textarea></div>";
+        (runnable ? '<button class="run" type="button">' + I.play + (l === "yaml" || l === "groovy" ? "Analyser" : "Exécuter") + "</button>" : "") + "</div><pre>" + highlight(code, l) + '</pre><textarea hidden>' + esc(code) + "</textarea></div>";
     }
   }
   return h;
@@ -80,10 +82,11 @@ function bindSnippets(root) {
     const b = $(".run", sn); if (!b) return;
     b.addEventListener("click", async () => {
       const lang = sn.dataset.lang, code = $("textarea", sn).value;
-      let res = $(".res", sn); if (!res) { res = document.createElement(lang === "yaml" ? "div" : "pre"); res.className = "res" + (lang === "yaml" ? " wf-res" : ""); sn.appendChild(res); }
+      let res = $(".res", sn); if (!res) { res = document.createElement(lang === "yaml" || lang === "groovy" ? "div" : "pre"); res.className = "res" + (lang === "yaml" || lang === "groovy" ? " wf-res" : ""); sn.appendChild(res); }
       if (lang === "git") { res.innerHTML = runSnippetHTML(code); return; }
       if (lang === "sh") { res.innerHTML = runShSnippet(code, snipSetup); return; }
       if (lang === "yaml") { mountReport(res, () => code, null); return; }
+      if (lang === "groovy") { mountReport(res, () => code, null, reportJenkins); return; }
       b.disabled = true; res.innerHTML = statusHTML(firstLoad(lang));
       try { const r = await run(lang, code, lang === "sql" ? snipDb : sn.dataset.stdin || "", t => { res.innerHTML = statusHTML(t); }); res.innerHTML = consoleHTML(r, lang); }
       catch (e) { res.innerHTML = loadFailHTML(lang, e); }
@@ -267,16 +270,16 @@ function pageLesson(x) {
         (lang === "git" ? gitTermHTML("gt-" + l.id) : shTermHTML("st-" + l.id)) +
         '<div class="ide-actions"><button class="btn sm primary" type="button" data-act="check">' + I.check + 'Vérifier</button><span class="kbd">↑ ↓ : commandes précédentes</span></div>' +
       "</div><div data-slot=\"hint\"></div><div data-slot=\"verdict\"></div></section>";
-  } else if (ch && (lang === "yaml" || lang === "sh")) {
+  } else if (ch && (lang === "yaml" || lang === "groovy" || lang === "sh")) {
     right = '<section class="card block" id="defi"><div class="block-h"><span class="n">3</span><h2>Défi</h2><span class="chip' + (st.chDone ? " ok" : " acc") + '">' + (st.chDone ? I.check + "Réussi" : "+" + Math.round(l.xp * 0.6) + " XP") + "</span></div>" +
       '<div class="prose">' + inl(ch.prompt) + "</div>" +
-      '<div class="ide" style="--c:' + color(c.id) + '"><div class="ide-bar"><span class="file"><i></i>' + esc(lang === "sh" ? (ch.file || "script.sh").split("/").pop() : ch.file || ".github/workflows/ci.yml") + "</span>" +
+      '<div class="ide" style="--c:' + color(c.id) + '"><div class="ide-bar"><span class="file"><i></i>' + esc(lang === "sh" ? (ch.file || "script.sh").split("/").pop() : ch.file || (lang === "groovy" ? "Jenkinsfile" : ".github/workflows/ci.yml")) + "</span>" +
         '<button class="tb" type="button" data-act="hint">' + I.bulb + "Indice</button>" +
         '<button class="tb" type="button" data-act="sol">' + I.eye + "Solution</button>" +
         '<button class="tb" type="button" data-act="reset">' + I.reset + "Réinitialiser</button></div>" +
         editorHTML("ed-" + l.id, ch.editorLang || lang, code) +
         '<div class="ide-actions"><button class="btn sm primary" type="button" data-act="check">' + I.check + esc(ch.checkLabel || (lang === "sh" ? "Tester le script" : "Vérifier")) + '</button><span class="kbd">' + esc(ch.checkNote || (lang === "sh" ? "Le script est lancé avec plusieurs jeux d'arguments" : "Le pipeline se redessine pendant que tu écris")) + "</span></div>" +
-        (lang === "yaml" ? '<div class="wf-live" aria-live="polite"></div>' : "") +
+        (lang === "yaml" || lang === "groovy" ? '<div class="wf-live" aria-live="polite"></div>' : "") +
       "</div><div data-slot=\"hint\"></div><div data-slot=\"verdict\"></div></section>";
   } else if (ch) {
     right = '<section class="card block" id="defi">' + defiCorpsHTML(x, 0) + "</section>";
@@ -335,7 +338,7 @@ function bindLesson(x) {
   if (!ch) return;
   if (lang === "git" || (lang === "sh" && ch.kind !== "script")) { bindTermChallenge(x, L, lang); return; }
   if (lang === "sh") { bindScriptChallenge(x, L); return; }
-  if (lang === "yaml") { bindYamlChallenge(x, L); return; }
+  if (lang === "yaml" || lang === "groovy") { bindYamlChallenge(x, L); return; }
   bindEditeur(x, L, 0);
 }
 
@@ -456,31 +459,33 @@ function critHTML(res, okMsg) {
 }
 
 /* Rapport d'un workflow (problèmes + simulation), redessiné à la demande. */
-function mountReport(root, getText, events) {
+function mountReport(root, getText, events, render = reportHTML) {
   let sel = 0;
   const paint = () => {
-    root.innerHTML = reportHTML(getText(), events, sel);
+    root.innerHTML = render(getText(), events, sel);
     $$("[data-ev]", root).forEach(b => b.addEventListener("click", () => { sel = +b.dataset.ev; paint(); }));
   };
   paint();
   return paint;
 }
 
-/* Défi YAML : on analyse le workflow et on simule des événements, sans runner. */
+/* Défi YAML (GitHub Actions) ou Jenkinsfile : on analyse le fichier et on simule des événements, sans runner. */
 function bindYamlChallenge(x, L) {
-  const { l } = x; const ch = l.challenge;
+  const { c, l } = x; const ch = l.challenge;
+  const jenkins = (l.lang || c.lang) === "groovy";
+  const evaluateWorkflow = jenkins ? evaluateJenkins : evaluateWf;
   // Événements à simuler : ceux du défi, sinon ceux des scénarios vérifiés (échecs simulés compris).
-  const events = ch.events || (ch.checks.scenarios || []).map(s => (s.fail ? Object.assign({}, s.event, { fail: s.fail }) : s.event)).filter((e, i, a) => a.findIndex(o => JSON.stringify(o) === JSON.stringify(e)) === i);
+  const events = ch.events || (ch.checks.scenarios || []).map(s => (!jenkins && s.fail ? Object.assign({}, s.event, { fail: s.fail }) : s.event)).filter((e, i, a) => a.findIndex(o => JSON.stringify(o) === JSON.stringify(e)) === i);
   let tSave, tPaint, paint;
   const ed = mountEditor($('[data-ed="ed-' + l.id + '"]'), v => {
     clearTimeout(tSave); tSave = setTimeout(() => { S.code[l.id] = v; save(); }, 300);
     clearTimeout(tPaint); tPaint = setTimeout(() => paint(), 350);
   }, () => doCheck());
-  paint = mountReport($(".wf-live"), () => ed.get(), events.length ? events : null);
+  paint = mountReport($(".wf-live"), () => ed.get(), events.length ? events : null, jenkins ? reportJenkins : reportHTML);
   const slot = $('[data-slot="verdict"]');
   function doCheck() {
     const res = evaluateWorkflow(ed.get(), ch.checks); const ok = res.every(r => r.ok);
-    slot.innerHTML = critHTML(res, "Bravo, ton workflow fait exactement ce qui est demandé.");
+    slot.innerHTML = critHTML(res, jenkins ? "Bravo, ton pipeline Jenkins fait exactement ce qui est demandé." : "Bravo, ton workflow fait exactement ce qui est demandé.");
     if (ok && !L.ch) { L.ch = true; gain(Math.round(Math.round(l.xp * 0.6) * (L.sol ? 0.5 : 1)), L.sol ? "défi réussi (solution vue)" : "défi réussi"); refreshSteps(x); }
     else if (!ok) { L.fails = (L.fails || 0) + 1; save(); }
   }

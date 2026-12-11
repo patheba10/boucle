@@ -26,6 +26,7 @@ import { parse as parsePromql } from "../public/assets/js/lib/prom/promql.js";
 import { NIVEAUX, LANGS_DEFIS } from "../public/assets/js/lib/defis.js";
 import { runScript, evaluate as evaluateGit } from "../public/assets/js/lib/gitsim.js";
 import { lint as lintWorkflow, evaluate as evaluateWorkflow } from "../public/assets/js/lib/workflow.js";
+import { parse as parseJenkins, evaluate as evaluateJenkins } from "../public/assets/js/lib/jenkins/jenkinsfile.js";
 import { createShell, evaluate as evaluateShell } from "../public/assets/js/lib/shell/shell.js";
 import { splitCommands, runScriptTests } from "../public/assets/js/lib/shterm.js";
 
@@ -132,7 +133,9 @@ const ANALYSEURS = {
   yaml: (code) => { chargerYaml(code); },
   docker: (code) => { parseDockerfile(code); },
   promql: (code) => { parsePromql(code); },
-  bash: () => {}, text: () => {}, groovy: () => {}, hcl: () => {}, ini: () => {}, json: (code) => { JSON.parse(code); }
+  bash: () => {}, text: () => {},
+  // Un Jenkinsfile complet est analysé ; un fragment (un stage, une étape) n'est vérifié que pour sa structure.
+  groovy: (code) => { if (/^\s*pipeline\s*\{/.test(code)) { const e = parseJenkins(code).issues.find((i) => i.level === "error"); if (e) throw new Error("ligne " + e.line + " : " + e.msg); } }, hcl: () => {}, ini: () => {}, json: (code) => { JSON.parse(code); }
 };
 function analyser(lang, code) {
   try { ANALYSEURS[lang](code); return ""; } catch (e) { return e.message; }
@@ -230,7 +233,7 @@ for (const c of COURSES) for (const l of c.lessons) {
   const lang = l.lang || c.lang;
   if (l.challenge && lang === "git") for (const k of ["prompt", "setup", "checks", "solution", "hint"]) if (!l.challenge[k]) fail(l.id, "défi Git sans " + k);
   if (l.challenge && lang === "sh") for (const k of (l.challenge.kind === "script" ? ["prompt", "starter", "solution", "tests", "hint"] : ["prompt", "checks", "solution", "hint"])) if (!l.challenge[k]) fail(l.id, "défi Linux sans " + k);
-  if (l.challenge && lang === "yaml") for (const k of ["prompt", "starter", "checks", "solution", "hint"]) if (l.challenge[k] == null) fail(l.id, "défi YAML sans " + k);
+  if (l.challenge && (lang === "yaml" || lang === "groovy")) for (const k of ["prompt", "starter", "checks", "solution", "hint"]) if (l.challenge[k] == null) fail(l.id, "défi YAML sans " + k);
   if (l.practice && (!l.practice.title || !l.practice.body)) fail(l.id, "pratique sans titre ou sans contenu");
 }
 for (const r of ROADMAPS) for (const s of r.stages) for (const n of s.nodes) {
@@ -302,6 +305,14 @@ for (const c of COURSES) for (const l of c.lessons) {
       else ok();
       continue;
     }
+    if (lang === "groovy") {
+      if (/norun/.test(opts) || !/^\s*pipeline\s*\{/.test(code)) continue;
+      const { issues } = parseJenkins(code); const erreurs = issues.filter((i) => i.level === "error");
+      const voulu = /erreurs/.test(opts); // extrait volontairement faux
+      if (voulu) erreurs.length ? ok() : fail(l.id, "extrait Jenkinsfile marqué « erreurs » mais valide");
+      else erreurs.length ? fail(l.id, "extrait Jenkinsfile : ligne " + erreurs[0].line + " : " + erreurs[0].msg) : ok();
+      continue;
+    }
     if (lang === "sql") {
       if (/norun/.test(opts)) continue;
       const r = runPy(sqlRunProgram(l.db || c.db || "", code)); const voulu = /erreur/.test(opts);
@@ -359,6 +370,17 @@ for (const c of COURSES) for (const l of c.lessons) {
       const w = lintWorkflow(ch.solution).issues.filter((i) => i.level === "warn");
       w.length ? fail(l.id, "la solution déclenche un avertissement : ligne " + w[0].line + " : " + w[0].msg) : ok();
       evaluateWorkflow(ch.starter, ch.checks).every((r) => r.ok) ? fail(l.id, "le code de départ remplit déjà tous les critères") : ok();
+    } catch (e) { fail(l.id, String(e.message || e)); }
+    process.stdout.write(".");
+    continue;
+  }
+  if (clang === "groovy") {
+    try {
+      const fin = evaluateJenkins(ch.solution, ch.checks).filter((r) => !r.ok);
+      fin.length ? fail(l.id, "la solution ne remplit pas : " + fin.map((r) => r.label).join(" ; ")) : ok();
+      const w = parseJenkins(ch.solution).issues.filter((i) => i.level === "warn");
+      w.length ? fail(l.id, "la solution déclenche un avertissement : ligne " + w[0].line + " : " + w[0].msg) : ok();
+      evaluateJenkins(ch.starter, ch.checks).every((r) => r.ok) ? fail(l.id, "le code de départ remplit déjà tous les critères") : ok();
     } catch (e) { fail(l.id, String(e.message || e)); }
     process.stdout.write(".");
     continue;

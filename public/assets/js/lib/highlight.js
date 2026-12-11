@@ -1,4 +1,4 @@
-/* Coloration syntaxique légère pour Python, C++ et YAML (sortie HTML échappée). */
+/* Coloration syntaxique légère : Python, C++, YAML, Dockerfile, shell, SQL, JSON, Jenkinsfile (sortie HTML échappée). */
 import { esc } from "./util.js";
 
 const KW = {
@@ -55,6 +55,22 @@ function highlightDocker(code) {
   return out + esc(code.slice(last));
 }
 
+/* Jenkinsfile (Groovy déclaratif) : commentaires, chaînes, sections, étapes, nombres. */
+const GROOVY = /(\/\/[^\n]*|\/\*[\s\S]*?(?:\*\/|$))|('''[\s\S]*?(?:'''|$)|"""[\s\S]*?(?:"""|$)|'(?:\\.|[^'\\\n])*'?|"(?:\\.|[^"\\\n])*"?)|\b(pipeline|agent|any|none|stages|stage|steps|post|environment|options|parameters|triggers|tools|when|parallel|input|always|success|failure|unstable|changed|fixed|regression|aborted|unsuccessful|cleanup|docker|dockerfile|label|true|false|null|def|return|if|else)\b|\b(sh|bat|echo|script|checkout|git|junit|archiveArtifacts|dir|retry|timeout|withCredentials|withEnv|credentials|stash|unstash|error|sleep|cleanWs|branch|buildingTag|changeRequest|expression|not|allOf|anyOf|tag|usernamePassword|string|booleanParam|choice|cron|pollSCM|disableConcurrentBuilds|buildDiscarder|logRotator|image|args)\b|(\b\d+(?:\.\d+)?\b)/g;
+const GROOVY_CLS = [null, "com", "str", "kw", "fn", "num"];
+function highlightGroovy(code) {
+  GROOVY.lastIndex = 0; let out = "", last = 0, m;
+  while ((m = GROOVY.exec(code))) {
+    if (m[0] === "") { GROOVY.lastIndex++; continue; }
+    out += esc(code.slice(last, m.index)); last = GROOVY.lastIndex;
+    const g = m.findIndex((x, i) => i > 0 && x !== undefined);
+    // Dans une chaîne à guillemets doubles, ${…} est interpolé par Groovy : on le fait ressortir.
+    const t = g === 2 && m[0][0] === '"' ? esc(m[0]).replace(/\$\{[^}]*\}/g, (x) => '</span><span class="tk-pre">' + x + '</span><span class="tk-str">') : esc(m[0]);
+    out += '<span class="tk-' + GROOVY_CLS[g] + '">' + t + "</span>";
+  }
+  return out + esc(code.slice(last));
+}
+
 /* JSON : clés, chaînes, nombres, littéraux. */
 const JSONRX = /("(?:[^"\\]|\\.)*")(\s*:)?|(-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)|\b(true|false|null)\b/g;
 function highlightJson(code) {
@@ -85,6 +101,7 @@ export function highlight(code, lang) {
   if (lang === "json") return highlightJson(code);
   if (lang === "yaml") return highlightYaml(code);
   if (lang === "docker") return highlightDocker(code);
+  if (lang === "groovy") return highlightGroovy(code);
   if (lang === "sh") return highlightSh(code);
   if (lang === "log") return highlightLog(code);
   const rx = RX[lang];
