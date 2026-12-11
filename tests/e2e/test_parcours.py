@@ -47,7 +47,7 @@ def test_accueil(page):
 
 
 def test_pages_principales_sans_erreur(page):
-    for route in ["cours", "python", "data", "git", "cicd", "cpp", "roadmaps", "devops", "installer", "installer-devops", "dk-00", "dk-13", "dk-14", "jenkins", "jk-01", "jk-07", "jk-09", "jk-10", "jk-11", "atelier", "py-01", "np-01", "git-01", "git-12", "ci-01", "ci-20", "ci-22", "linux", "lx-01", "lx-10", "lx-14", "lx-19", "lx-21", "docker", "dk-01", "dk-06", "dk-09", "dk-11", "dk-12", "kubernetes", "k8s-01", "k8s-05", "k8s-07", "k8s-12", "k8s-00", "k8s-13", "k8s-14", "helm", "hm-01", "hm-05", "hm-07", "hm-08", "hm-09", "observabilite", "ansible", "an-01", "an-02", "an-05", "an-06", "an-07", "ex-02", "ex-06", "ex-10", "ex-11", "terraform", "tf-02", "tf-05", "tf-08", "tf-11", "aws", "aws-02", "aws-04", "aws-08", "aws-12", "sql", "sql-01", "sql-10", "sql-16", "api", "api-04", "api-09", "api-11", "dl", "dl-05", "dl-09", "dl-10", "dl-13", "dl-15", "dl-16", "dl-20", "electronique", "el-01", "el-07", "el-12", "logique", "ln-01", "ln-08", "ln-10", "embarque", "em-01", "em-07", "em-13", "em-15", "em-17", "iot", "algo", "al-01", "al-08", "al-09", "al-12", "al-19", "al-20", "system-design", "sd-01", "sd-04", "sd-09", "entretiens", "it-02", "it-05", "certifs", "cert-clf", "cert-saa", "cert-entretien-devops", "cert-entretien-ml", "cert-entretien-embarque", "projets", "pj-plateforme", "pj-incidents", "pj-web-ha", "pj-serverless", "pj-ml-api", "pj-vision-mobile", "cloud", "ml", "pj-capteur-iot", "pj-tinyml-gestes", "cpp-10", "ci-23", "ci-24", "pj-site-durci"]:
+    for route in ["cours", "python", "data", "git", "cicd", "cpp", "roadmaps", "devops", "installer", "installer-devops", "dk-00", "dk-13", "dk-14", "jenkins", "jk-01", "jk-07", "jk-09", "jk-10", "jk-11", "atelier", "py-01", "np-01", "git-01", "git-12", "ci-01", "ci-20", "ci-22", "linux", "lx-01", "lx-10", "lx-14", "lx-19", "lx-21", "docker", "dk-01", "dk-06", "dk-09", "dk-11", "dk-12", "kubernetes", "k8s-01", "k8s-05", "k8s-07", "k8s-12", "k8s-00", "k8s-13", "k8s-14", "helm", "hm-01", "hm-05", "hm-07", "hm-08", "hm-09", "argocd", "ac-01", "ac-02", "ac-06", "ac-09", "ac-10", "ac-11", "observabilite", "ansible", "an-01", "an-02", "an-05", "an-06", "an-07", "ex-02", "ex-06", "ex-10", "ex-11", "terraform", "tf-02", "tf-05", "tf-08", "tf-11", "aws", "aws-02", "aws-04", "aws-08", "aws-12", "sql", "sql-01", "sql-10", "sql-16", "api", "api-04", "api-09", "api-11", "dl", "dl-05", "dl-09", "dl-10", "dl-13", "dl-15", "dl-16", "dl-20", "electronique", "el-01", "el-07", "el-12", "logique", "ln-01", "ln-08", "ln-10", "embarque", "em-01", "em-07", "em-13", "em-15", "em-17", "iot", "algo", "al-01", "al-08", "al-09", "al-12", "al-19", "al-20", "system-design", "sd-01", "sd-04", "sd-09", "entretiens", "it-02", "it-05", "certifs", "cert-clf", "cert-saa", "cert-entretien-devops", "cert-entretien-ml", "cert-entretien-embarque", "projets", "pj-plateforme", "pj-incidents", "pj-web-ha", "pj-serverless", "pj-ml-api", "pj-vision-mobile", "cloud", "ml", "pj-capteur-iot", "pj-tinyml-gestes", "cpp-10", "ci-23", "ci-24", "pj-site-durci"]:
         page.goto(page.base + "#" + route)
         expect(page.locator("#app")).not_to_be_empty()
     assert page.errors == []
@@ -417,6 +417,33 @@ def test_cours_helm(page):
     page.goto(page.base + "#k8s-11")
     expect(page.locator("h1")).to_have_text("Droits (RBAC)")
     expect(page.locator("a[href='#helm']").first).to_be_visible()
+    assert page.errors == []
+
+
+def test_cours_argocd(page):
+    """Cours Argo CD : défi d'Application déclarative vérifié par le contrôleur simulé ; exercice « ligne
+    fautive » sur le namespace des Applications ; défi terminal par git et argocd."""
+    page.goto(page.base + "#argocd")
+    titres = page.locator("a[href^='#ac-']").all_inner_texts()
+    assert "À quoi sert Argo CD ?" in titres[0]
+    page.goto(page.base + "#ac-04")
+    page.click('[data-act="check"]')
+    expect(page.locator('[data-slot="verdict"] .verdict.no')).to_be_visible()
+    page.click('[data-act="sol"]')
+    page.click('[data-act="sol"]')
+    page.click('[data-act="check"]')
+    expect(page.locator('[data-slot="verdict"] .verdict.ok')).to_be_visible()
+    ex = page.locator("#exercices [data-ex]").nth(0)
+    ex.locator("[data-ligne='5']").click()
+    ex.locator("[data-ex-verif]").click()
+    expect(ex.locator(".ex-corr")).to_contain_text("namespace: argocd")
+    page.goto(page.base + "#ac-05")
+    for cmd in ["sed -i 's/boutique-api:1.0/boutique-api:1.1/' apps/boutique/deployment.yaml", 'git commit -am "Boutique 1.1"', "git push", "argocd app get boutique"]:
+        page.fill(".gterm-in", cmd)
+        page.press(".gterm-in", "Enter")
+    expect(page.locator(".gterm-out")).to_contain_text("Synced to HEAD")
+    page.click('[data-act="check"]')
+    expect(page.locator('[data-slot="verdict"] .verdict.ok')).to_be_visible()
     assert page.errors == []
 
 
