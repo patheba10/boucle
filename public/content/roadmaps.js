@@ -38,7 +38,7 @@ export default [
         lessons: ["an-01", "ex-09", "ex-10", "an-02", "an-03", "an-04", "an-06"], links: [["Documentation Ansible", "https://docs.ansible.com/"]] },
       { id: "do-k8s", title: "Kubernetes", desc: "Orchestration de conteneurs : Pods, Deployments, Services, Ingress, ConfigMaps, Secrets, probes, autoscaling, Helm.",
         skills: ["kubectl", "Deployments, Services", "Ingress", "Helm", "probes et ressources"], project: "Déployer ton API sur un cluster local (kind ou k3s) avec Helm, readiness probe et HPA.",
-        links: [["Bases de Kubernetes", "https://kubernetes.io/docs/tutorials/kubernetes-basics/"], ["Helm", "https://helm.sh/docs/"]] }
+        lessons: ["k8s-00", "k8s-02", "k8s-03", "k8s-05", "k8s-06", "k8s-07", "k8s-08", "k8s-13", "k8s-14"], links: [["Bases de Kubernetes", "https://kubernetes.io/docs/tutorials/kubernetes-basics/"], ["Helm", "https://helm.sh/docs/"]] }
     ]},
     { title: "Exploitation", nodes: [
       { id: "do-obs", title: "Observabilité", desc: "Métriques, logs et traces pour comprendre un système en production, et des alertes utiles plutôt que bruyantes.",
