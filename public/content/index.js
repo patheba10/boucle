@@ -8,6 +8,7 @@ import jenkins from "./courses/jenkins.js";
 import linux from "./courses/linux.js";
 import docker from "./courses/docker.js";
 import kubernetes from "./courses/kubernetes.js";
+import helm from "./courses/helm.js";
 import ansible from "./courses/ansible.js";
 import observabilite from "./courses/observabilite.js";
 import terraform from "./courses/terraform.js";
@@ -29,7 +30,7 @@ import { PROJETS as projets } from "./projets/index.js";
 import { EXERCICES } from "./exercices/index.js";
 import { DEFIS } from "./defis/index.js";
 
-export const COURSES = [python, data, git, cicd, jenkins, linux, docker, kubernetes, ansible, observabilite, terraform, aws, sql, api, dl, elec, logique, embarque, algo, sysdesign, entretiens, cpp];
+export const COURSES = [python, data, git, cicd, jenkins, linux, docker, kubernetes, helm, ansible, observabilite, terraform, aws, sql, api, dl, elec, logique, embarque, algo, sysdesign, entretiens, cpp];
 for (const c of COURSES) for (const l of c.lessons) {
   if (EXERCICES[l.id]) l.exercices = [...(l.exercices || []), ...EXERCICES[l.id]];
   if (DEFIS[l.id]) l.defis = [...(l.defis || []), ...DEFIS[l.id]];
@@ -41,7 +42,7 @@ export const ROADMAPS = roadmaps;
 export const GROUPES = [
   { titre: "Programmer", desc: "Les langages et les bases de l'informatique.", cours: ["py", "cpp", "algo", "api"] },
   { titre: "Données et IA", desc: "Analyser des données, les interroger, entraîner et déployer des modèles.", cours: ["data", "sql", "dl"] },
-  { titre: "DevOps et SRE", desc: "Livrer et exploiter : Git, Linux, conteneurs, pipelines, configuration, observabilité.", cours: ["git", "linux", "docker", "kubernetes", "cicd", "jenkins", "ansible", "observabilite"] },
+  { titre: "DevOps et SRE", desc: "Livrer et exploiter : Git, Linux, conteneurs, pipelines, configuration, observabilité.", cours: ["git", "linux", "docker", "kubernetes", "helm", "cicd", "jenkins", "ansible", "observabilite"] },
   { titre: "Cloud et architecture", desc: "L'infrastructure par le code, AWS et la conception de systèmes.", cours: ["terraform", "aws", "sysdesign"] },
   { titre: "Hardware et embarqué", desc: "Du transistor au microcontrôleur.", cours: ["elec", "logique", "embarque"] },
   { titre: "Carrière", desc: "Préparer les entretiens et décrocher le poste.", cours: ["entretiens"] }
