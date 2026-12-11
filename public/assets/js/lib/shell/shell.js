@@ -6,6 +6,7 @@ import { globRegex, posixRegex } from "./text.js";
 import { COMMANDS, makeWorld, addService, EXTRA_CHECKS, SETUP_HOOKS } from "./commands.js";
 import "../docker/cli.js";
 import "../k8s/kubectl.js";
+import "../helm/helm.js";
 import "../prom/cli.js";
 import "../ansible/ansible.js";
 import "../terraform/terraform.js";
