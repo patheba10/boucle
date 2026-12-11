@@ -258,6 +258,121 @@ stage('Prévisualisation') {
 }`, ligne: 7, correction: "        sh 'pytest -q'",
       explain: "Relancer cinq fois les tests fait passer un test instable « à l'usure » et quintuple la durée d'un vrai échec. On corrige ou on isole le test ; @@retry@@ sert aux opérations réseau." }
   ],
+  "an-01": [
+    { type: "ordre", lang: "text", consigne: "Remets dans l'ordre la mise en route d'un nouveau serveur d'application.", lignes: [
+      "Terraform crée la machine virtuelle et son réseau",
+      "Ansible y installe Docker, durcit SSH et crée le compte deploy",
+      "la CI construit et publie l'image de l'application",
+      "l'application est déployée sur le serveur préparé",
+      "Prometheus collecte ses métriques"],
+      explain: "Terraform crée l'infrastructure, Ansible la configure, la CI livre l'application, puis on la surveille." }
+  ],
+  "ex-08": [
+    { type: "trous", lang: "bash", consigne: "Teste la connexion au groupe web, puis installe htop en root avec une commande ad hoc.", code: R`ansible web -i inventaire.ini ⟦-m⟧ ping
+ansible web -i inventaire.ini ⟦-b§--become⟧ -m apt -a 'name=htop state=present'`,
+      explain: "@@-m@@ choisit le module ; @@-b@@ (become) passe root pour les modules qui en ont besoin, comme @@apt@@." }
+  ],
+  "ex-09": [
+    { type: "ligne", lang: "yaml", consigne: "Le playbook échoue : « value of state must be one of: reloaded, restarted, started, stopped ». Quelle ligne corriger ?", code: R`- name: Serveur web
+  hosts: web
+  become: true
+  tasks:
+    - name: Installer nginx
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+    - name: nginx tourne
+      ansible.builtin.service:
+        name: nginx
+        state: start`, ligne: 12, correction: "        state: started",
+      explain: "Les modules décrivent un état, pas une action : @@started@@ (« il tourne »), pas @@start@@." }
+  ],
+  "ex-10": [
+    { type: "trous", lang: "yaml", consigne: "La configuration générée recharge nginx, seulement quand elle change.", code: R`  tasks:
+    - name: Configuration du site
+      ansible.builtin.⟦template⟧:
+        src: site.conf.j2
+        dest: /etc/nginx/sites-available/boutique
+      ⟦notify⟧: Recharger nginx
+  ⟦handlers⟧:
+    - name: Recharger nginx
+      ansible.builtin.service:
+        name: nginx
+        state: reloaded`,
+      explain: "@@template@@ remplit le gabarit Jinja2 ; @@notify@@ réveille le handler, qui ne tourne qu'une fois, et seulement si la tâche a changé quelque chose." }
+  ],
+  "an-02": [
+    { type: "trous", lang: "yaml", consigne: "Applique le rôle common, puis le rôle nginx avec un titre propre à ce projet.", code: R`- name: Serveur web
+  hosts: web
+  become: true
+  ⟦roles⟧:
+    - common
+    - ⟦role⟧: nginx
+      vars:
+        titre: Boutique de Gatineau`,
+      explain: "Un élément de @@roles@@ est un nom, ou un objet @@role:@@ avec ses @@vars@@, qui priment sur les @@defaults@@ du rôle." },
+    { type: "ordre", lang: "text", consigne: "Range ces valeurs de variables de la plus faible à la plus forte priorité.", lignes: [
+      "defaults/main.yml du rôle",
+      "group_vars/web.yml",
+      "vars: du play",
+      "vars/main.yml du rôle",
+      "-e en ligne de commande"],
+      explain: "Les @@defaults@@ sont faits pour être surchargés ; @@-e@@ gagne toujours. Le niveau intermédiaire va de l'inventaire vers le play, puis vers les @@vars@@ du rôle." }
+  ],
+  "an-03": [
+    { type: "trous", lang: "yaml", consigne: "Le script d'initialisation ne doit tourner qu'une fois, et la lecture de version ne doit jamais compter comme un changement.", code: R`- name: Initialiser la base
+  ansible.builtin.command: /opt/boutique/init-db.sh
+  args:
+    ⟦creates⟧: /opt/boutique/.db-initialisee
+
+- name: Version installée
+  ansible.builtin.command: /opt/boutique/boutique --version
+  register: version
+  ⟦changed_when⟧: false`,
+      explain: "@@creates@@ saute la commande si le fichier existe déjà ; @@changed_when: false@@ dit qu'une lecture ne modifie rien. Les deux rendent ces tâches idempotentes." },
+    { type: "ligne", lang: "yaml", consigne: "Au second passage, @@~/.bashrc@@ contient deux fois la ligne. Quelle tâche est en cause ?", code: R`- name: Poste de l'équipe
+  hosts: web
+  tasks:
+    - name: Dossier des outils
+      ansible.builtin.file:
+        path: /home/eleve/outils
+        state: directory
+    - name: Outils dans le PATH
+      ansible.builtin.shell: echo 'export PATH=$PATH:/home/eleve/outils' >> /home/eleve/.bashrc`, ligne: 9, correction: "      ansible.builtin.lineinfile: path=/home/eleve/.bashrc line='export PATH=$PATH:/home/eleve/outils'",
+      explain: "@@>>@@ ajoute la ligne à chaque passage. @@lineinfile@@ décrit un état : la ligne est présente, une seule fois." }
+  ],
+  "an-04": [
+    { type: "ordre", lang: "bash", consigne: "Chiffre le fichier de secrets, vérifie-le, puis lance le playbook.", lignes: [
+      "ansible-vault encrypt secrets.yml --vault-password-file ~/.vault_pass",
+      "head -1 secrets.yml",
+      "ansible-vault view secrets.yml --vault-password-file ~/.vault_pass",
+      "ansible-playbook -i inventaire.ini site.yml --vault-password-file ~/.vault_pass"],
+      explain: "@@head -1@@ montre l'en-tête @@$ANSIBLE_VAULT;1.1;AES256@@ : le fichier peut être commité. Le playbook a besoin du même mot de passe pour le déchiffrer." },
+    { type: "trous", lang: "yaml", consigne: "Charge les secrets chiffrés et empêche toute fuite dans la sortie.", code: R`- hosts: web
+  become: true
+  ⟦vars_files⟧:
+    - secrets.yml
+  tasks:
+    - name: Fichier de connexion
+      ansible.builtin.copy:
+        content: "DB_PASSWORD={{ db_password }}\n"
+        dest: /etc/boutique/db.env
+        mode: "⟦0600⟧"
+      ⟦no_log⟧: true`,
+      explain: "@@vars_files@@ charge (et déchiffre) le fichier ; @@0600@@ réserve le fichier à root ; @@no_log@@ masque la tâche dans la sortie, même en erreur." }
+  ],
+  "an-05": [
+    { type: "ligne", lang: "yaml", consigne: "Revue de code : quelle ligne rendra ce playbook non idempotent ?", code: R`- name: Comptes
+  hosts: all
+  become: true
+  tasks:
+    - name: Groupe des développeurs
+      ansible.builtin.group:
+        name: dev
+    - name: Compte deploy
+      ansible.builtin.shell: useradd -m -G dev deploy`, ligne: 9, correction: "      ansible.builtin.user: name=deploy groups=dev create_home=true",
+      explain: "@@useradd@@ échoue si le compte existe déjà : le second passage casse. Le module @@user@@ vérifie l'état et ne fait rien quand tout est en place." }
+  ],
   "dk-04": [
     { type: "trous", lang: "docker", consigne: "Complète ce Dockerfile : dossier de travail, copie du code, port documenté.", code: R`FROM python:3.12-slim
 ⟦WORKDIR⟧ /app

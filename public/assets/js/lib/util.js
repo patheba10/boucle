@@ -12,7 +12,7 @@ export const norm = (s) => String(s).replace(/\r/g, "").split("\n").map((l) => l
 /* Couleur d'un cours, d'une roadmap ou d'une certification : les identifiants sans couleur propre prennent celle
    de leur famille (audit #28). */
 const FAMILLE = {
-  docker: "devops", kubernetes: "devops", jenkins: "devops", exploitation: "devops", terraform: "cloud", aws: "cloud", sysdesign: "cloud",
+  docker: "devops", kubernetes: "devops", jenkins: "devops", exploitation: "devops", ansible: "devops", observabilite: "devops", terraform: "cloud", aws: "cloud", sysdesign: "cloud",
   sql: "data", dl: "ml", api: "py", algo: "py", elec: "cpp", logique: "cpp", embarque: "cpp", iot: "cpp", entretiens: "accent",
   clf: "cloud", saa: "cloud", "entretien-devops": "devops", "entretien-ml": "ml", "entretien-embarque": "cpp"
 };
