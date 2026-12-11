@@ -4,6 +4,24 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Ver
 
 ## [Non publié]
 
+## [0.47.0] — 2026-12-11
+
+Sprint 18.1 : socle des modules DevOps et module Docker complet. Fin des milestones « Modules DevOps : socle » et « Module Docker ».
+
+### Ajouté
+- **Exercice « ligne fautive »** : cliquer la ligne qui casse un Dockerfile, un YAML ou une requête, avec diagnostic, indice et correction (#174).
+- **Exercices courts sur YAML, Dockerfile, PromQL et commandes** : la validation analyse le code complété ou corrigé (#174).
+- **Guide « Installer les outils DevOps »** (#installer-devops) : WSL 2, Docker, kind, Helm, Argo CD, Jenkins, Ansible, Prometheus et Grafana, compte AWS et CLI, Windows d'abord (#175).
+- **Module Docker** (#178) :
+  - « À quoi sert Docker ? » ;
+  - 18 exercices courts ;
+  - « Pièges et erreurs classiques » ;
+  - mini-projet API + PostgreSQL ;
+  - trois questions d'entretien de plus.
+
+### Modifié
+- Roadmap DevOps : le nœud « Conteneurs Docker » est relié à ses leçons.
+
 ## [0.46.0] — 2026-11-23
 
 Sprint 17.1 : aide aux exercices. Fin du milestone « Aide aux exercices ».
