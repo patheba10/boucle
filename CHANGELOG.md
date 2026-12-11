@@ -4,6 +4,18 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Ver
 
 ## [Non publié]
 
+## [0.48.0] — 2026-12-11
+
+Sprint 18.2 : module Jenkins. Fin du milestone « Module Jenkins ».
+
+### Ajouté
+- **Simulateur Jenkinsfile** (#181) : analyse du pipeline déclaratif avec les messages d'erreur de Jenkins, builds simulés (branche, pull request, tag, stage en échec, validation refusée), graphe des stages, blocs post, console avec secrets masqués et alerte d'interpolation Groovy. Coloration Groovy ; les extraits Jenkinsfile s'analysent dans les leçons.
+- **Cours Jenkins** (#183) :
+  - 11 leçons, dont 6 défis simulés ;
+  - 12 exercices courts ;
+  - « Pièges et erreurs classiques », mini-projet et questions d'entretien.
+- Roadmap DevOps : nœud « Jenkins ».
+
 ## [0.47.0] — 2026-12-11
 
 Sprint 18.1 : socle des modules DevOps et module Docker complet. Fin des milestones « Modules DevOps : socle » et « Module Docker ».
