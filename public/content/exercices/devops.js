@@ -677,6 +677,63 @@ stringData:
   password: Pr0d-S3cret-2026`, ligne: 7, correction: "# Secret créé par External Secrets depuis le coffre",
       explain: "Le dépôt GitOps est lu par beaucoup de monde et garde tout l'historique : un secret n'y entre que chiffré (Sealed Secrets, SOPS) ou sous forme de référence (External Secrets)." }
   ],
+  "pm-00": [
+    { type: "ordre", lang: "text", consigne: "Remets dans l'ordre le trajet d'une erreur, du code au téléphone de l'astreinte.", lignes: [
+      "l'API incrémente http_requests_total{code=\"500\"}",
+      "Prometheus lit /metrics lors de la collecte suivante",
+      "la règle TauxErreursEleve est vraie depuis 5 minutes : elle passe en firing",
+      "Prometheus envoie l'alerte à Alertmanager",
+      "Alertmanager la route vers le récepteur astreinte"],
+      explain: "Prometheus mesure et évalue ; Alertmanager décide qui prévenir. Entre les deux, « for » évite de réveiller quelqu'un pour un pic bref." }
+  ],
+  "pm-01": [
+    { type: "trous", lang: "yaml", consigne: "Ajoute un job boutique qui collecte localhost:8000 toutes les 30 secondes, avec le label env: prod.", code: R`scrape_configs:
+  - ⟦job_name⟧: boutique
+    ⟦scrape_interval⟧: 30s
+    static_configs:
+      - ⟦targets⟧: ["localhost:8000"]
+        labels:
+          env: prod`,
+      explain: "@@job_name@@ devient le label @@job@@, chaque cible le label @@instance@@ ; les @@labels@@ s'ajoutent à toutes les séries de ces cibles." },
+    { type: "ligne", lang: "yaml", consigne: "promtool check config répond : \"http://localhost:9100\" is not a valid hostname. Quelle ligne corriger ?", code: R`scrape_configs:
+  - job_name: local
+    static_configs:
+      - targets: ["http://localhost:9100"]`, ligne: 4, correction: "      - targets: [\"localhost:9100\"]",
+      explain: "Une cible s'écrit @@hôte:port@@, sans schéma ni chemin : ils se règlent avec @@scheme@@ et @@metrics_path@@ au niveau du job." }
+  ],
+  "pm-02": [
+    { type: "ligne", lang: "promql", consigne: "Cette requête est censée donner le débit de requêtes par seconde, mais elle renvoie un nombre qui ne fait qu'augmenter. Quelle ligne corriger ?", code: R`sum by (route) (
+  http_requests_total
+)`, ligne: 2, correction: "  rate(http_requests_total[5m])",
+      explain: "Un compteur ne fait que monter : on lit toujours son débit avec @@rate()@@ (ou @@increase()@@ pour un total sur la fenêtre)." },
+    { type: "trous", lang: "promql", consigne: "Part de mémoire disponible sur chaque machine collectée par node_exporter.", code: R`⟦node_memory_MemAvailable_bytes⟧ / ⟦node_memory_MemTotal_bytes⟧`,
+      explain: "Deux gauges de node_exporter, divisées série par série (mêmes labels @@job@@ et @@instance@@)." }
+  ],
+  "pm-03": [
+    { type: "trous", lang: "yaml", consigne: "Les alertes de sévérité page vont à l'astreinte ; tout le reste à l'équipe.", code: R`route:
+  ⟦receiver⟧: equipe
+  routes:
+    - ⟦matchers⟧: ['severity="page"']
+      receiver: astreinte`,
+      explain: "La route racine porte le récepteur par défaut ; les routes enfants sont essayées dans l'ordre, la première qui correspond gagne." },
+    { type: "ligne", lang: "yaml", consigne: "amtool check-config répond : undefined receiver \"astreinte\" used in route. Quelle ligne corriger ?", code: R`route:
+  receiver: equipe
+  routes:
+    - matchers: ['severity="page"']
+      receiver: astreinte
+receivers:
+  - name: equipe
+  - name: astriente`, ligne: 8, correction: "  - name: astreinte",
+      explain: "Chaque récepteur cité dans l'arbre de routage doit être déclaré, avec exactement le même nom." },
+    { type: "trous", lang: "bash", consigne: "Mets en sourdine TauxErreursEleve pendant 2 heures, le temps du correctif.", code: R`amtool ⟦silence⟧ add alertname=TauxErreursEleve --comment="correctif en cours" -d ⟦2h⟧ --alertmanager.url=http://localhost:9093`,
+      explain: "Un silence est temporaire et commenté ; @@amtool silence query@@ les liste, @@amtool silence expire@@ les lève." }
+  ],
+  "pm-04": [
+    { type: "ligne", lang: "promql", consigne: "Cette alerte doit se déclencher quand le job api disparaît complètement de la découverte de services. Pourquoi ne se déclenche-t-elle jamais ? Quelle ligne corriger ?", code: R`# Alerte : le job api a disparu
+# (plus aucune cible découverte)
+up{job="api"} == 0`, ligne: 3, correction: "absent(up{job=\"api\"})",
+      explain: "Sans cible, il n'y a plus de série @@up@@ : @@== 0@@ ne renvoie rien. @@absent()@@ renvoie 1 quand la série n'existe pas." }
+  ],
   "dk-04": [
     { type: "trous", lang: "docker", consigne: "Complète ce Dockerfile : dossier de travail, copie du code, port documenté.", code: R`FROM python:3.12-slim
 ⟦WORKDIR⟧ /app

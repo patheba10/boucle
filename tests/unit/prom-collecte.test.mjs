@@ -6,6 +6,8 @@ import { createShell, evaluate } from "../../public/assets/js/lib/shell/shell.js
 import { parseConfig, parseExposition } from "../../public/assets/js/lib/prom/scrape.js";
 import { parseAmConfig, routeFor } from "../../public/assets/js/lib/prom/alertmanager.js";
 import { DEFAULT_CONFIG } from "../../public/assets/js/lib/prom/cli.js";
+import { AM_DEFAULT } from "../../public/assets/js/lib/prom/alertmanager.js";
+import * as cours from "../../public/content/courses/exploitation/prometheus.js";
 
 const ok = (sh, checks) => evaluate(sh, checks).every((x) => x.ok);
 const ALERTES = `groups:
@@ -112,4 +114,9 @@ test("Alertmanager : configuration, routes, alertes reçues, inhibition, silence
   sh.fs.write("/etc/prometheus/alertmanager.yml", "route:\n  receiver: absent\nreceivers: []\n", "root");
   r = sh.run("sudo systemctl restart prometheus-alertmanager"); assert.notEqual(r.code, 0);
   r = sh.run("amtool alert query --alertmanager.url=http://localhost:9093"); assert.match(r.err, /connection refused/);
+});
+
+test("le cours reprend les configurations par défaut du serveur simulé", () => {
+  assert.equal(cours.DEFAULT_CONFIG, DEFAULT_CONFIG);
+  assert.equal(cours.AM_DEFAULT, AM_DEFAULT);
 });
