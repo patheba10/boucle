@@ -4,6 +4,21 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Ver
 
 ## [Non publié]
 
+## [0.50.0] — 2026-12-11
+
+Sprint 18.4 : module Kubernetes complet. Fin du milestone « Module Kubernetes ».
+
+### Ajouté
+- **Module Kubernetes** (#189) :
+  - « À quoi sert Kubernetes ? » ;
+  - 14 exercices courts sur de vrais manifestes et commandes ;
+  - « Pièges et erreurs classiques » ;
+  - mini-projet sur kind (API, PostgreSQL, Ingress, HPA, PDB) ;
+  - trois questions d'entretien de plus.
+
+### Modifié
+- Roadmap DevOps : le nœud Kubernetes est relié à ses leçons.
+
 ## [0.49.0] — 2026-12-11
 
 Sprint 18.3 : module Ansible. Fin du milestone « Module Ansible ».
