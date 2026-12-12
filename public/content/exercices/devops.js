@@ -734,6 +734,74 @@ receivers:
 up{job="api"} == 0`, ligne: 3, correction: "absent(up{job=\"api\"})",
       explain: "Sans cible, il n'y a plus de série @@up@@ : @@== 0@@ ne renvoie rien. @@absent()@@ renvoie 1 quand la série n'existe pas." }
   ],
+  "gf-01": [
+    { type: "trous", lang: "json", consigne: "Un panneau qui affiche le débit par route, une série nommée par route, en requêtes par seconde.", code: R`{
+  "type": "⟦timeseries⟧",
+  "title": "Requêtes par route",
+  "gridPos": { "x": 0, "y": 0, "w": 12, "h": 8 },
+  "targets": [{ "expr": "sum by (route) (rate(http_requests_total[5m]))", "⟦legendFormat⟧": "{{route}}" }],
+  "fieldConfig": { "defaults": { "unit": "⟦reqps⟧" } }
+}`,
+      explain: "@@timeseries@@ pour une évolution, @@legendFormat@@ pour nommer les séries à partir des labels, @@reqps@@ pour des requêtes par seconde." },
+    { type: "ligne", lang: "json", consigne: "Grafana refuse ce panneau : « déborde de la grille ». Quelle ligne corriger ?", code: R`{
+  "type": "stat",
+  "title": "Taux d'erreurs",
+  "gridPos": { "x": 16, "y": 0, "w": 12, "h": 4 },
+  "targets": [{ "expr": "up" }]
+}`, ligne: 4, correction: "  \"gridPos\": { \"x\": 16, \"y\": 0, \"w\": 8, \"h\": 4 },",
+      explain: "La grille fait 24 colonnes : @@x + w@@ ne doit pas dépasser 24 (16 + 12 = 28)." }
+  ],
+  "gf-02": [
+    { type: "ligne", lang: "promql", consigne: "La variable instance est à choix multiple. Avec deux instances choisies, le panneau affiche « No data ». Quelle ligne corriger ?", code: R`sum by (route) (
+  rate(http_requests_total{instance="$instance"}[5m])
+)`, ligne: 2, correction: "  rate(http_requests_total{instance=~\"$instance\"}[5m])",
+      explain: "Avec plusieurs valeurs, Grafana écrit @@(api-1:8000|api-2:8000)@@ : c'est une expression régulière, il faut @@=~@@." },
+    { type: "trous", lang: "json", consigne: "Une variable remplie avec les instances du job api, à choix multiple, avec « All ».", code: R`{
+  "name": "instance",
+  "type": "query",
+  "query": "⟦label_values⟧(up{job=\"api\"}, instance)",
+  "⟦multi⟧": true,
+  "⟦includeAll⟧": true
+}`,
+      explain: "@@label_values(série, label)@@ remplit la liste ; @@multi@@ et @@includeAll@@ autorisent plusieurs valeurs et « All »." }
+  ],
+  "gf-03": [
+    { type: "trous", lang: "json", consigne: "Seuils d'une jauge de mémoire : vert, orange à 80, rouge à 90.", code: R`{
+"thresholds": {
+  "mode": "absolute",
+  "steps": [
+    { "color": "green", "value": ⟦null⟧ },
+    { "color": "orange", "value": ⟦80⟧ },
+    { "color": "red", "value": ⟦90⟧ }
+  ]
+}
+}`,
+      explain: "La première étape a @@value: null@@ : c'est la couleur de base ; chaque étape suivante s'applique à partir de sa valeur." },
+    { type: "ligne", lang: "json", consigne: "Le taux d'erreurs (un ratio entre 0 et 1) s'affiche « 0.07% » au lieu de « 7% ». Quelle ligne corriger ?", code: R`{
+  "type": "stat",
+  "title": "Taux d'erreurs",
+  "fieldConfig": { "defaults": { "unit": "percent" } }
+}`, ligne: 4, correction: "  \"fieldConfig\": { \"defaults\": { \"unit\": \"percentunit\" } }",
+      explain: "@@percent@@ suppose une valeur déjà entre 0 et 100 ; @@percentunit@@ multiplie le ratio par 100 à l'affichage." }
+  ],
+  "gf-04": [
+    { type: "trous", lang: "yaml", consigne: "Source de données Prometheus provisionnée, interrogée par le serveur Grafana, par défaut.", code: R`apiVersion: 1
+datasources:
+  - name: Prometheus
+    type: ⟦prometheus⟧
+    uid: prometheus
+    access: ⟦proxy⟧
+    url: http://localhost:⟦9090⟧
+    isDefault: true`,
+      explain: "@@access: proxy@@ : c'est le serveur Grafana qui interroge Prometheus ; 9090 est le port de Prometheus." },
+    { type: "ordre", lang: "bash", consigne: "Remets dans l'ordre le provisionnement d'un tableau de bord.", lignes: [
+      "sudo cp datasource.yaml /etc/grafana/provisioning/datasources/",
+      "sudo cp dashboards.yaml /etc/grafana/provisioning/dashboards/",
+      "sudo cp boutique.json /var/lib/grafana/dashboards/",
+      "sudo systemctl restart grafana-server",
+      "curl -s -u admin:admin localhost:3000/api/search"],
+      explain: "Les fichiers d'abord, puis le redémarrage (le provisionnement est lu au démarrage), puis la vérification par l'API." }
+  ],
   "dk-04": [
     { type: "trous", lang: "docker", consigne: "Complète ce Dockerfile : dossier de travail, copie du code, port documenté.", code: R`FROM python:3.12-slim
 ⟦WORKDIR⟧ /app

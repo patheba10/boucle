@@ -49,7 +49,7 @@ export default [
     { title: "Exploitation", nodes: [
       { id: "do-obs", title: "Observabilité", desc: "Métriques, logs et traces pour comprendre un système en production, et des alertes utiles plutôt que bruyantes.",
         skills: ["Prometheus", "Grafana", "logs structurés", "OpenTelemetry"], project: "Instrumenter l'API, exposer /metrics, un tableau Grafana et une alerte sur le taux d'erreurs.",
-        lessons: ["pm-00", "ex-01", "ex-02", "ex-03", "pm-01", "pm-02", "ex-04", "pm-03", "pm-05"], links: [["Prometheus", "https://prometheus.io/docs/introduction/overview/"], ["OpenTelemetry", "https://opentelemetry.io/docs/"]] },
+        lessons: ["pm-00", "ex-01", "ex-02", "ex-03", "pm-01", "pm-02", "ex-04", "pm-03", "pm-05", "gf-00", "gf-01", "gf-02", "gf-03", "gf-04", "gf-06"], links: [["Prometheus", "https://prometheus.io/docs/introduction/overview/"], ["OpenTelemetry", "https://opentelemetry.io/docs/"]] },
       { id: "do-sec", title: "DevSecOps", desc: "Sécurité intégrée au pipeline : scans de dépendances et d'images, secrets hors du code, moindre privilège.",
         skills: ["scan d'images (Trivy)", "gestion des secrets", "moindre privilège", "OWASP Top 10"], project: "Ajouter un scan Trivy au pipeline qui bloque les vulnérabilités critiques.",
         lessons: ["ci-11", "ci-12", "ci-24"], links: [["Trivy", "https://trivy.dev/"], ["OWASP Top 10", "https://owasp.org/www-project-top-ten/"]] },

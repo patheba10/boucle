@@ -16,7 +16,7 @@ function timeseries(r) {
   if (!S.length) return '<div class="gf-nodata">No data</div>';
   const all = S.flatMap((s) => s.points.map((x) => x[1])).filter((v) => Number.isFinite(v));
   const fc = (p.fieldConfig || {}).defaults || {};
-  let lo = fc.min ?? Math.min(0, ...all), hi = fc.max ?? Math.max(...all);
+  let lo = fc.min ?? Math.min(0, ...all), hi = fc.max ?? Math.max(...all) * 1.12;
   if (hi === lo) hi = lo + 1;
   const W = 300, H = 90, t0 = NOW - 3600;
   const xy = (t, v) => ((t - t0) / 3600 * W).toFixed(1) + "," + (H - ((v - lo) / (hi - lo)) * H).toFixed(1);
