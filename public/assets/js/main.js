@@ -24,7 +24,8 @@ import { reportHTML } from "./lib/wfview.js";
 import { evaluate as evaluateJenkins } from "./lib/jenkins/jenkinsfile.js";
 import { reportHTML as reportJenkins } from "./lib/jenkins/jkview.js";
 import { shTermHTML, mountShTerm, runShSnippet, runScriptTests } from "./lib/shterm.js";
-import { evaluate as evaluateShell } from "./lib/shell/shell.js";
+import { evaluate as evaluateShell, createShell } from "./lib/shell/shell.js";
+import { dashboardHTML } from "./lib/grafana/view.js";
 
 const toast = (msg) => rawToast(msg, I.bolt);
 function gain(n, msg) { S.xp += n; markDay(); save(); updateStats(); toast("+" + n + " XP · " + msg); }
@@ -280,6 +281,7 @@ function pageLesson(x) {
         editorHTML("ed-" + l.id, ch.editorLang || lang, code) +
         '<div class="ide-actions"><button class="btn sm primary" type="button" data-act="check">' + I.check + esc(ch.checkLabel || (lang === "sh" ? "Tester le script" : "Vérifier")) + '</button><span class="kbd">' + esc(ch.checkNote || (lang === "sh" ? "Le script est lancé avec plusieurs jeux d'arguments" : "Le pipeline se redessine pendant que tu écris")) + "</span></div>" +
         (lang === "yaml" || lang === "groovy" ? '<div class="wf-live" aria-live="polite"></div>' : "") +
+        (lang === "sh" && ch.preview === "grafana" ? '<div class="wf-live gf-live" aria-live="polite"></div>' : "") +
       "</div><div data-slot=\"hint\"></div><div data-slot=\"verdict\"></div></section>";
   } else if (ch) {
     right = '<section class="card block" id="defi">' + defiCorpsHTML(x, 0) + "</section>";
@@ -432,8 +434,12 @@ function bindTermChallenge(x, L, lang) {
 
 /* Défi de script Bash : écrit dans l'éditeur, lancé avec plusieurs jeux d'arguments. */
 function bindScriptChallenge(x, L) {
-  const { l } = x; const ch = l.challenge; let tSave;
-  const ed = mountEditor($('[data-ed="ed-' + l.id + '"]'), v => { clearTimeout(tSave); tSave = setTimeout(() => { S.code[l.id] = v; save(); }, 300); }, () => doCheck());
+  const { l } = x; const ch = l.challenge; let tSave, tPaint;
+  // Aperçu Grafana : le tableau de bord de l'éditeur, calculé sur le Prometheus du défi.
+  const live = $(".gf-live"); let world = null;
+  const paint = () => { if (!live) return; try { world = world || createShell(ch.setup || {}); live.innerHTML = dashboardHTML(ed.get(), world.prom.P); } catch (e) { live.innerHTML = '<div class="gf"><div class="gf-err">' + esc(e.message) + "</div></div>"; } };
+  const ed = mountEditor($('[data-ed="ed-' + l.id + '"]'), v => { clearTimeout(tSave); tSave = setTimeout(() => { S.code[l.id] = v; save(); }, 300); clearTimeout(tPaint); tPaint = setTimeout(paint, 400); }, () => doCheck());
+  paint();
   const slot = $('[data-slot="verdict"]');
   function doCheck() {
     const res = runScriptTests(ch, ed.get()); const ok = res.every(r => r.ok);
@@ -443,11 +449,11 @@ function bindScriptChallenge(x, L) {
     else if (!ok) { L.fails = (L.fails || 0) + 1; save(); }
   }
   $('[data-act="check"]').addEventListener("click", doCheck);
-  $('[data-act="reset"]').addEventListener("click", () => { ed.set(ch.starter); delete S.code[l.id]; save(); slot.innerHTML = ""; });
+  $('[data-act="reset"]').addEventListener("click", () => { ed.set(ch.starter); delete S.code[l.id]; save(); slot.innerHTML = ""; paint(); });
   bindIndices(ch);
   const solBtn = $('[data-act="sol"]'); let armed = false;
   solBtn.addEventListener("click", () => {
-    if (L.ch || L.sol || armed) { if (!L.ch && !L.sol) { L.sol = true; save(); } ed.set(ch.solution); armed = false; solBtn.innerHTML = I.eye + "Solution"; $('[data-slot="hint"]').innerHTML = '<div class="hint-box"><b>Solution chargée.</b> Lis-la ligne par ligne, puis clique sur Tester.' + (L.ch ? "" : " Le défi rapportera la moitié des XP.") + "</div>"; }
+    if (L.ch || L.sol || armed) { if (!L.ch && !L.sol) { L.sol = true; save(); } ed.set(ch.solution); paint(); armed = false; solBtn.innerHTML = I.eye + "Solution"; $('[data-slot="hint"]').innerHTML = '<div class="hint-box"><b>Solution chargée.</b> Lis-la ligne par ligne, puis clique sur Tester.' + (L.ch ? "" : " Le défi rapportera la moitié des XP.") + "</div>"; }
     else { armed = true; solBtn.innerHTML = I.eye + "Confirmer (½ XP)"; setTimeout(() => { if (armed) { armed = false; solBtn.innerHTML = I.eye + "Solution"; } }, 4000); }
   });
 }
