@@ -4,6 +4,16 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Ver
 
 ## [Non publié]
 
+## [0.56.0] — 2026-12-12
+
+Sprint 18.10 : projet fil rouge. Fin du milestone « Projet fil rouge DevOps » et de l'intégration des neuf outils DevOps.
+
+### Ajouté
+- **Projet fil rouge « la chaîne DevOps complète »** (#219) : Ansible prépare la machine de CI, Jenkins construit et publie l'image Docker, Argo CD déploie le chart Helm sur kind, Prometheus, Alertmanager et Grafana surveillent ; EKS en option payante, budget d'abord. 8 exigences, 7 jalons cochables, critères de réussite, 10 leçons liées.
+
+### Modifié
+- Feuille de route DevOps : nouveau nœud « Cloud AWS » et dernière étape « Projet fil rouge » ; portfolio conseillé mis à jour.
+
 ## [0.55.0] — 2026-12-12
 
 Sprint 18.9 : module AWS. Fin du milestone « Module AWS : coûts et Lambda ».
