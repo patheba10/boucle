@@ -17,6 +17,7 @@ const HOURS = 11 * 24; // depuis le début du mois de l'exercice
 const FREE_TYPES = ["t3.micro", "t3.small", "t4g.micro", "t4g.small", "c7i-flex.large", "m7i-flex.large"];
 const INSTANCE_RATE = { "t3.medium": 0.0464, "t3.large": 0.0928, "m5.large": 0.107, "c5.large": 0.094, "t2.micro": 0.0128 };
 
+const LAMBDA_SERVICE = "lambda.amazonaws.com";
 function x(acct) { if (!acct.extra) acct.extra = { budgets: {}, costs: [], code: {}, invocations: {}, logs: {}, seq: 0 }; return acct.extra; }
 const live = (acct, type) => acct.list(type).filter((r) => !r.meta.deleted);
 const natOfEip = (acct, alloc) => live(acct, "aws_nat_gateway").find((n) => n.attrs.allocation_id === alloc);
@@ -138,9 +139,10 @@ add("lambda create-function", "lambda:CreateFunction", (c) => {
   if (!runtime || !handler) throw err("InvalidParameterValueException", "CreateFunction", "Runtime and Handler are mandatory parameters for functions created with deployment packages.");
   if (/^python3\.[0-8]$/.test(runtime) || /^python2/.test(runtime)) throw err("InvalidParameterValueException", "CreateFunction", "The runtime parameter of " + runtime + " is no longer supported for creating or updating AWS Lambda functions. We recommend you use a supported runtime while creating or updating functions.");
   if (!/^python3\.(9|1[0-3])$/.test(runtime)) throw err("InvalidParameterValueException", "CreateFunction", "Boucle : seuls les environnements python3.9 à python3.13 sont simulés (" + runtime + ").");
+  const isLambdaService = (p) => p === LAMBDA_SERVICE;
   const rn = (/^arn:aws:iam::(\d{12}):role\/(.+)$/.exec(c.o.role) || []);
   const role = rn[2] && rn[1] === ACCOUNT_ID ? c.acct.get("aws_iam_role", rn[2]) : null;
-  let trusts = false; try { trusts = role && [].concat(JSON.parse(role.attrs.assume_role_policy).Statement || []).some((s) => s.Effect === "Allow" && [].concat((s.Principal || {}).Service || []).includes("lambda.amazonaws.com")); } catch { trusts = false; }
+  let trusts = false; try { trusts = role && [].concat(JSON.parse(role.attrs.assume_role_policy).Statement || []).some((s) => s.Effect === "Allow" && [].concat((s.Principal || {}).Service || []).some(isLambdaService)); } catch { trusts = false; }
   if (!trusts) throw err("InvalidParameterValueException", "CreateFunction", "The role defined for the function cannot be assumed by Lambda.");
   const zip = zipOf(c, "CreateFunction");
   let env = null;
