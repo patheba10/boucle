@@ -673,7 +673,7 @@ details.setup > .prose { padding: 0 22px 20px; }
 .gf-warn { border: 1px solid rgba(242, 198, 109, .5); color: var(--tk-num); }
 .gf-err ul, .gf-warn ul { margin: 4px 0 0; padding-left: 18px; }
 .gf-scroll { overflow-x: auto; }
-.gf-grid { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 6px; min-width: 620px; background: #111217; padding: 6px; border-radius: 6px; }
+.gf-grid { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 6px; min-width: 460px; background: #111217; padding: 6px; border-radius: 6px; }
 .gf-panel { background: #181b1f; border: 1px solid rgba(204, 204, 220, .08); border-radius: 4px; padding: 6px 8px; display: flex; flex-direction: column; gap: 4px; min-width: 0; overflow: hidden; }
 .gf-panel h4 { margin: 0; font-size: 12px; font-weight: 500; color: #ccccdc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .gf-row { font-size: 13px; font-weight: 600; color: #fff; align-self: end; border-bottom: 1px solid rgba(204, 204, 220, .12); }
