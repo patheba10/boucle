@@ -4,6 +4,23 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Ver
 
 ## [Non publié]
 
+## [0.55.0] — 2026-12-12
+
+Sprint 18.9 : module AWS. Fin du milestone « Module AWS : coûts et Lambda ».
+
+### Ajouté
+- **Coûts et Lambda dans le compte AWS simulé** (#214) :
+  - `aws budgets` (création, liste, alertes, suppression) et `aws ce get-cost-and-usage` calculé à partir des ressources du compte ;
+  - NAT Gateways et adresses IP Elastic : liste, suppression, libération (`InvalidIPAddress.InUse` tant que la passerelle existe) ;
+  - `aws lambda` (create-function, update-function-code, get-function, list-functions, delete-function, invoke) avec exécution du handler Python, erreurs et journaux réalistes ; `aws logs describe-log-groups` et `aws logs tail` ;
+  - `zip` et `unzip` dans le terminal ; critères `awsCosts` et `lambda`.
+- **Compléments du cours AWS** (#216) :
+  - 7 leçons : à quoi sert AWS, Lambda en pratique, EKS (optionnel et payant), budgets et alertes, ressources oubliées, pièges, mini-projet ;
+  - 3 défis (terminal Lambda, budget, chasse aux coûts) et 6 exercices courts.
+
+### Modifié
+- Feuille de route Cloud : chaque nœud renvoie aux leçons AWS correspondantes.
+
 ## [0.54.0] — 2026-12-12
 
 Sprint 18.8 : module Grafana. Fin du milestone « Module Grafana ».
