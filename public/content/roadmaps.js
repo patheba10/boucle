@@ -68,26 +68,26 @@ export default [
     { title: "Concepts", nodes: [
       { id: "cl-concepts", title: "Modèles et vocabulaire", desc: "IaaS, PaaS, SaaS, régions et zones de disponibilité, élasticité, modèle de responsabilité partagée, paiement à l'usage.",
         skills: ["IaaS / PaaS / SaaS", "régions et AZ", "responsabilité partagée", "CapEx vs OpEx"], project: "Comparer sur une page le coût d'une VM 24/7 et d'une fonction serverless pour la même charge.",
-        links: [["AWS Skill Builder", "https://skillbuilder.aws/"], ["Microsoft Learn Azure", "https://learn.microsoft.com/fr-fr/training/azure/"]] },
+        lessons: ["aws-00", "aws-01"], links: [["AWS Skill Builder", "https://skillbuilder.aws/"], ["Microsoft Learn Azure", "https://learn.microsoft.com/fr-fr/training/azure/"]] },
       { id: "cl-iam", title: "Identités et accès (IAM)", desc: "Utilisateurs, rôles, politiques, MFA, moindre privilège. La première chose à bien configurer sur un compte.",
         skills: ["rôles vs utilisateurs", "politiques JSON", "MFA", "moindre privilège"], project: "Un rôle IAM qui ne peut lire qu'un seul bucket, testé avec un accès refusé ailleurs.",
-        lessons: ["ci-12"], links: [["AWS IAM", "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html"]] }
+        lessons: ["ci-12", "aws-02", "aws-03"], links: [["AWS IAM", "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html"]] }
     ]},
     { title: "Services cœur", nodes: [
       { id: "cl-compute", title: "Calcul", desc: "Machines virtuelles, conteneurs managés, fonctions serverless. Choisir selon la charge, le démarrage et le coût.",
         skills: ["EC2 / Azure VM / Compute Engine", "Lambda / Azure Functions / Cloud Run", "auto-scaling"], project: "Une fonction serverless déclenchée par l'arrivée d'un fichier dans un bucket.",
-        links: [["AWS Lambda", "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html"]] },
+        lessons: ["aws-06", "aws-07", "aws-13"], links: [["AWS Lambda", "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html"]] },
       { id: "cl-storage", title: "Stockage et bases de données", desc: "Stockage objet, bloc et fichier ; bases relationnelles managées et NoSQL ; sauvegardes et cycles de vie.",
         skills: ["S3 / Blob Storage / Cloud Storage", "RDS / Cloud SQL", "DynamoDB / Cosmos DB", "politiques de cycle de vie"], project: "Héberger un site statique sur stockage objet derrière un CDN.",
-        links: [["Amazon S3", "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"]] },
+        lessons: ["aws-08", "aws-09"], links: [["Amazon S3", "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"]] },
       { id: "cl-network", title: "Réseau cloud", desc: "VPC, sous-réseaux publics et privés, tables de routage, NAT, security groups, load balancers, DNS managé.",
         skills: ["VPC et CIDR", "sous-réseaux public / privé", "security groups", "load balancer"], project: "Un VPC à deux AZ : app en sous-réseau privé, load balancer en public.",
-        links: [["Amazon VPC", "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html"]] }
+        lessons: ["aws-04", "aws-05"], links: [["Amazon VPC", "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html"]] }
     ]},
     { title: "Architecture", nodes: [
       { id: "cl-archi", title: "Architectures résilientes", desc: "Haute disponibilité multi-AZ, découplage par files de messages, cache, reprise après sinistre (RTO / RPO).",
         skills: ["multi-AZ", "files (SQS, Pub/Sub)", "cache", "RTO / RPO"], project: "Schéma d'architecture d'une app qui survit à la perte d'une zone, avec justification de chaque choix.",
-        links: [["AWS Well-Architected", "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"]] },
+        lessons: ["aws-10"], links: [["AWS Well-Architected", "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"]] },
       { id: "cl-iac", title: "Déployer par le code", desc: "Toute l'infrastructure cloud décrite en Terraform ou CloudFormation, déployée par pipeline.",
         skills: ["Terraform", "CloudFormation / Bicep", "environnements dev / prod"], project: "Recréer tout ton environnement de zéro avec une seule commande.",
         lessons: ["ci-17"], links: [["Tutoriels Terraform", "https://developer.hashicorp.com/terraform/tutorials"]] }
@@ -95,13 +95,13 @@ export default [
     { title: "Avancé", nodes: [
       { id: "cl-containers", title: "Conteneurs managés", desc: "ECS, EKS, AKS, GKE : faire tourner des conteneurs sans gérer les nœuds soi-même, ou presque.",
         skills: ["EKS / AKS / GKE", "registres (ECR, ACR)", "IAM pour pods"], project: "Déployer la même image sur un service managé et comparer coût et effort avec une VM.",
-        links: [["Amazon EKS", "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html"]] },
+        lessons: ["aws-16"], links: [["Amazon EKS", "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html"]] },
       { id: "cl-sec", title: "Sécurité cloud", desc: "Chiffrement au repos et en transit, gestion des clés et des secrets, journaux d'audit, détection des menaces.",
         skills: ["KMS", "Secrets Manager / Key Vault", "CloudTrail", "chiffrement"], project: "Activer les journaux d'audit et une alerte sur une connexion root.",
-        links: [["AWS Security", "https://docs.aws.amazon.com/security/"]] },
+        lessons: ["aws-17"], links: [["AWS Security", "https://docs.aws.amazon.com/security/"]] },
       { id: "cl-finops", title: "FinOps", desc: "Visibilité et maîtrise des coûts : tags, budgets, alertes, instances réservées, arrêt automatique des environnements de dev.",
         skills: ["tags de coûts", "budgets et alertes", "rightsizing", "Savings Plans"], project: "Un budget avec alerte à 80 % et un script qui arrête les VM de dev la nuit.",
-        links: [["FinOps Foundation", "https://www.finops.org/introduction/what-is-finops/"]] }
+        lessons: ["aws-11", "aws-14", "aws-15"], links: [["FinOps Foundation", "https://www.finops.org/introduction/what-is-finops/"]] }
     ]}
   ],
   certs: ["AWS Certified Cloud Practitioner", "AWS Certified Solutions Architect – Associate", "Microsoft Azure Fundamentals (AZ-900)", "Microsoft Azure Administrator (AZ-104)"],

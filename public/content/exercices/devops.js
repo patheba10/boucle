@@ -802,6 +802,50 @@ datasources:
       "curl -s -u admin:admin localhost:3000/api/search"],
       explain: "Les fichiers d'abord, puis le redémarrage (le provisionnement est lu au démarrage), puis la vérification par l'API." }
   ],
+  "aws-13": [
+    { type: "trous", lang: "bash", consigne: "Invoque la fonction bonjour avec un JSON brut et range la réponse dans reponse.json.", code: R`aws lambda ⟦invoke⟧ --function-name bonjour \
+  --cli-binary-format ⟦raw-in-base64-out⟧ \
+  --payload '{"nom": "Demba"}' ⟦reponse.json⟧`,
+      explain: "Sans @@--cli-binary-format raw-in-base64-out@@, la CLI v2 attend du base64 ; le dernier argument est le fichier qui reçoit la réponse." },
+    { type: "ligne", lang: "bash", consigne: "La création échoue : « Unable to load paramfile … the file is binary ». Quelle ligne corriger ?", code: R`aws lambda create-function --function-name bonjour \
+  --runtime python3.12 --handler app.handler \
+  --role arn:aws:iam::123456789012:role/lambda-boutique-exec \
+  --zip-file file://function.zip`, ligne: 4, correction: "  --zip-file fileb://function.zip",
+      explain: "Une archive est binaire : @@fileb://@@. @@file://@@ est pour le texte (JSON, YAML)." }
+  ],
+  "aws-14": [
+    { type: "trous", lang: "json", consigne: "Une alerte quand la dépense prévue du mois dépasse le budget.", code: R`{
+  "Notification": {
+    "NotificationType": "⟦FORECASTED⟧",
+    "ComparisonOperator": "⟦GREATER_THAN⟧",
+    "Threshold": ⟦100⟧,
+    "ThresholdType": "PERCENTAGE"
+  },
+  "Subscribers": [{ "SubscriptionType": "EMAIL", "Address": "eleve@example.com" }]
+}`,
+      explain: "@@FORECASTED@@ prévient sur la tendance du mois, avant que la dépense réelle (@@ACTUAL@@) n'atteigne le budget." }
+  ],
+  "aws-15": [
+    { type: "ordre", lang: "bash", consigne: "Remets dans l'ordre le nettoyage d'une NAT Gateway oubliée et de son adresse.", lignes: [
+      "aws ce get-cost-and-usage … --group-by Type=DIMENSION,Key=SERVICE",
+      "aws ec2 describe-nat-gateways",
+      "aws ec2 delete-nat-gateway --nat-gateway-id nat-0d86bba51e6d90028",
+      "aws ec2 release-address --allocation-id eipalloc-0996f2df46b0a6a19"],
+      explain: "On trouve le service qui coûte, puis la ressource ; la passerelle d'abord, son adresse ensuite (sinon @@InvalidIPAddress.InUse@@)." },
+    { type: "trous", lang: "bash", consigne: "Liste les adresses IP Elastic attachées à rien.", code: R`aws ec2 describe-addresses --query 'Addresses[?⟦AssociationId⟧==null].AllocationId' --output ⟦text⟧`,
+      explain: "Une adresse sans @@AssociationId@@ ne sert à rien mais coûte 0,005 $ de l'heure." }
+  ],
+  "aws-17": [
+    { type: "ligne", lang: "yaml", consigne: "Revue de ce workflow de déploiement sur AWS. Quelle ligne doit bloquer la fusion ?", code: R`permissions:
+  id-token: write
+env:
+  AWS_REGION: ca-central-1
+  AWS_ACCESS_KEY_ID: AKIAIOSFODNN7EXAMPLE
+jobs:
+  deploy:
+    runs-on: ubuntu-latest`, ligne: 5, correction: "# rôle IAM pris par OIDC (aws-actions/configure-aws-credentials, role-to-assume)",
+      explain: "Une clé d'accès dans un fichier versionné finit tôt ou tard dans de mauvaises mains. La CI prend un rôle par OIDC, avec des identifiants temporaires." }
+  ],
   "dk-04": [
     { type: "trous", lang: "docker", consigne: "Complète ce Dockerfile : dossier de travail, copie du code, port documenté.", code: R`FROM python:3.12-slim
 ⟦WORKDIR⟧ /app
