@@ -7,7 +7,7 @@ import { evaluate as iamEval, AWS_MANAGED, lintPolicy, s3Arn } from "./iam.js";
 
 const T0 = "2026-11-12T09:30:00+00:00";
 const DEFAULT_IP = "198.51.100.23";
-class CliErr extends Error { constructor(msg, code = 254) { super(msg); this.code = code; } }
+export class CliErr extends Error { constructor(msg, code = 254) { super(msg); this.code = code; } }
 
 /* ===================== identités ===================== */
 /** Profils de la CLI : { nom: { user | role, policies: [arn | document], ip, mfa } }. */
@@ -174,7 +174,7 @@ export function reach(acct, inst, port, fromIp = DEFAULT_IP) {
 export function webPort(inst) { const u = String(inst.attrs.user_data || ""); if (/http\.server/.test(u)) return +((/http\.server\s+(\d+)/.exec(u) || [])[1] || 8000); return /nginx|apache2|httpd/.test(u) ? 80 : null; }
 
 /* ===================== commande ===================== */
-const ACTIONS = {
+export const ACTIONS = {
   "sts get-caller-identity": "sts:GetCallerIdentity",
   "s3 ls": "s3:ListAllMyBuckets", "s3 mb": "s3:CreateBucket", "s3 rb": "s3:DeleteBucket", "s3 cp": "s3:PutObject", "s3 rm": "s3:DeleteObject",
   "s3api get-bucket-policy": "s3:GetBucketPolicy", "s3api put-bucket-policy": "s3:PutBucketPolicy", "s3api get-bucket-versioning": "s3:GetBucketVersioning", "s3api put-bucket-versioning": "s3:PutBucketVersioning", "s3api put-public-access-block": "s3:PutBucketPublicAccessBlock", "s3api get-public-access-block": "s3:GetBucketPublicAccessBlock",
@@ -187,6 +187,8 @@ const ACTIONS = {
   "configure list": null, "configure get": null
 };
 const OPS = { ListAllMyBuckets: "ListBuckets", ListBucket: "ListObjectsV2" };
+/** Opérations ajoutées par d'autres modules (extra.js) : { "service opération": (ctx) => code }. */
+export const MORE = {};
 function parseOpts(args) {
   const o = { _: [] };
   for (let i = 0; i < args.length; i++) {
@@ -256,6 +258,7 @@ function aws(sh, args, io) {
   const bucketPol = (b) => (b && b.attrs.policy) || null;
 
   try {
+    if (MORE[key]) return MORE[key]({ sh, acct, o, io, out, authorize, need, readArg, region, prof, key });
     switch (key) {
       case "sts get-caller-identity":
         authorize("sts:GetCallerIdentity");
