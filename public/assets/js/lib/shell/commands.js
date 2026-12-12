@@ -810,7 +810,7 @@ export function httpFor(sh, url) {
 }
 const REASON = { 200: "OK", 201: "Created", 204: "No Content", 301: "Moved Permanently", 302: "Found", 400: "Bad Request", 401: "Unauthorized", 403: "Forbidden", 404: "Not Found", 500: "Internal Server Error", 502: "Bad Gateway", 503: "Service Unavailable" };
 C("curl", (sh, args, io) => {
-  const { o, rest } = need("curl", opts(args, "sSiIfLvo:X:d:H:w:", { silent: "s", include: "i", head: "I", fail: "f", location: "L", output: "o:", request: "X:", data: "d:", header: "H:", "write-out": "w:" }));
+  const { o, rest } = need("curl", opts(args, "sSiIfLkvo:X:d:H:w:u:", { insecure: "k", user: "u:", silent: "s", include: "i", head: "I", fail: "f", location: "L", output: "o:", request: "X:", data: "d:", header: "H:", "write-out": "w:" }));
   const url0 = rest[0]; if (!url0) fail("curl: try 'curl --help' or 'curl --manual' for more information", 2);
   const url = /^https?:\/\//.test(url0) ? url0 : "http://" + url0;
   const r = httpFor(sh, url);

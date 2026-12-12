@@ -657,3 +657,48 @@ details.setup > .prose { padding: 0 22px 20px; }
 .jk-res.failure b { color: #FF8F87; }
 .jk-console summary { cursor: pointer; font-weight: 600; font-size: 13.5px; color: var(--code-fg); }
 .jk-console pre.out { margin-top: 8px; max-height: 340px; overflow: auto; font-size: 12.5px; background: var(--code-bg-2); color: var(--code-fg); }
+
+/* Aperçu Grafana (défis de tableaux de bord) : palette sombre de Grafana, grille de 24 colonnes. */
+.gf { display: flex; flex-direction: column; gap: 8px; min-width: 0; color: #ccccdc; }
+.gf-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.gf-head b { font-size: 14px; color: #fff; }
+.gf-range { font-family: var(--f-mono); font-size: 11.5px; padding: 2px 8px; border: 1px solid rgba(204, 204, 220, .2); border-radius: 4px; }
+.gf-vars { display: flex; flex-wrap: wrap; gap: 6px; }
+.gf-var { display: inline-flex; align-items: baseline; gap: 6px; font-size: 12px; padding: 2px 8px; border: 1px solid rgba(204, 204, 220, .2); border-radius: 4px; }
+.gf-var em { font-style: normal; color: #8e8e9e; }
+.gf-var small { color: #8e8e9e; }
+.gf-err, .gf-warn { border-radius: 6px; padding: 8px 12px; font-size: 13px; line-height: 1.45; }
+.gf-err { border: 1.5px solid #FF8F87; }
+.gf-err b { color: #FF8F87; }
+.gf-warn { border: 1px solid rgba(242, 198, 109, .5); color: var(--tk-num); }
+.gf-err ul, .gf-warn ul { margin: 4px 0 0; padding-left: 18px; }
+.gf-scroll { overflow-x: auto; }
+.gf-grid { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 6px; min-width: 620px; background: #111217; padding: 6px; border-radius: 6px; }
+.gf-panel { background: #181b1f; border: 1px solid rgba(204, 204, 220, .08); border-radius: 4px; padding: 6px 8px; display: flex; flex-direction: column; gap: 4px; min-width: 0; overflow: hidden; }
+.gf-panel h4 { margin: 0; font-size: 12px; font-weight: 500; color: #ccccdc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gf-row { font-size: 13px; font-weight: 600; color: #fff; align-self: end; border-bottom: 1px solid rgba(204, 204, 220, .12); }
+.gf-nodata, .gf-perr { margin: auto; font-size: 12px; color: #8e8e9e; text-align: center; }
+.gf-perr { color: #FF8F87; font-family: var(--f-mono); font-size: 11px; }
+.gf-ts { display: flex; gap: 4px; flex: 1; min-height: 40px; }
+.gf-ts svg { flex: 1; width: 100%; height: 100%; min-height: 40px; border-left: 1px solid rgba(204, 204, 220, .12); border-bottom: 1px solid rgba(204, 204, 220, .12); }
+.gf-axis { display: flex; flex-direction: column; justify-content: space-between; font-family: var(--f-mono); font-size: 9.5px; color: #8e8e9e; text-align: right; }
+.gf-time { display: flex; justify-content: space-between; font-family: var(--f-mono); font-size: 9.5px; color: #8e8e9e; padding-left: 28px; }
+.gf-legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 11px; }
+.gf-legend i { display: inline-block; width: 10px; height: 3px; margin-right: 4px; vertical-align: middle; border-radius: 2px; }
+.gf-legend b { font-weight: 500; color: #fff; }
+.gf-stats { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; align-items: stretch; }
+.gf-stat, .gf-gauge { flex: 1 1 80px; display: flex; flex-direction: column; justify-content: center; align-items: center; border-radius: 3px; padding: 2px; min-width: 0; }
+.gf-stat b { font-size: 22px; font-weight: 500; line-height: 1.1; }
+.gf-stat span, .gf-gauge span { font-size: 10.5px; color: inherit; opacity: .8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.gf-gauge svg { width: 100%; max-height: 80px; }
+.gf-gauge text { font-size: 13px; font-family: var(--f-body); }
+.gf-bars { display: flex; flex-direction: column; gap: 4px; }
+.gf-bar { display: grid; grid-template-columns: minmax(0, 1fr) 2fr auto; gap: 6px; align-items: center; font-size: 11px; }
+.gf-bar span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gf-bar div { height: 10px; background: rgba(204, 204, 220, .1); border-radius: 2px; overflow: hidden; }
+.gf-bar i { display: block; height: 100%; }
+.gf-table { overflow: auto; font-size: 11px; }
+.gf-table table { border-collapse: collapse; width: 100%; }
+.gf-table th, .gf-table td { text-align: left; padding: 2px 6px; border-bottom: 1px solid rgba(204, 204, 220, .08); white-space: nowrap; }
+.gf-table th { color: #8e8e9e; font-weight: 500; }
+.gf-text { font-size: 12px; line-height: 1.45; }
