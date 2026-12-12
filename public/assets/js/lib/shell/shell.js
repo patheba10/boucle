@@ -13,6 +13,7 @@ import "../terraform/terraform.js";
 import "../argocd/argocd.js";
 import "../grafana/server.js";
 import "../aws/cli.js";
+import "../aws/extra.js";
 
 class ExitSig { constructor(code) { this.code = code; } }
 class ReturnSig { constructor(code) { this.code = code; } }
