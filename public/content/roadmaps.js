@@ -42,6 +42,9 @@ export default [
       { id: "do-helm", title: "Helm", desc: "Empaqueter une application Kubernetes : charts, gabarits, valeurs par environnement, releases versionnées et retour arrière.",
         skills: ["charts et gabarits", "values.yaml par environnement", "helm upgrade --install", "rollback", "dépendances"], project: "Le chart de ton API, déployé en staging et en production sur kind avec --atomic.",
         lessons: ["hm-01", "hm-02", "hm-03", "hm-05", "hm-06", "hm-08"], links: [["Documentation Helm", "https://helm.sh/docs/"]] },
+      { id: "do-aws", title: "Cloud AWS", desc: "Le fournisseur cloud le plus demandé : IAM, réseau, calcul (EC2, Lambda, EKS), stockage, supervision, et surtout la maîtrise des coûts.",
+        skills: ["IAM et moindre privilège", "VPC et security groups", "Lambda", "budgets et alertes", "EKS (optionnel)"], project: "Une API sans serveur en Terraform, déployée par la CI sans clé (OIDC), protégée par un budget avec alertes.",
+        lessons: ["aws-00", "aws-02", "aws-04", "aws-13", "aws-14", "aws-15", "aws-16", "aws-18"], links: [["AWS Skill Builder", "https://skillbuilder.aws/"]] },
       { id: "do-argocd", title: "Argo CD (GitOps)", desc: "Déployer en GitOps : Git comme source de vérité, synchronisation automatique, dérive corrigée, environnements et retour arrière.",
         skills: ["Applications Argo CD", "sync, prune, selfHeal", "Helm par environnement", "App of Apps", "retour arrière par git revert"], project: "La boutique déployée par Git en staging et en production, la CI ouvrant une pull request dans le dépôt GitOps.",
         lessons: ["ac-01", "ac-03", "ac-04", "ac-05", "ac-06", "ac-08", "ac-10"], links: [["Documentation Argo CD", "https://argo-cd.readthedocs.io/en/stable/"]] }
@@ -56,10 +59,15 @@ export default [
       { id: "do-sre", title: "Fiabilité (SRE)", desc: "SLI, SLO et budget d'erreur, gestion d'incidents, postmortems sans blâme, réduction du travail manuel.",
         skills: ["SLI / SLO", "budget d'erreur", "runbooks", "postmortems"], project: "Définir 2 SLO pour ton API et un runbook d'incident.",
         lessons: ["ex-06", "ex-07", "pm-06"], links: [["Google SRE Book", "https://sre.google/sre-book/table-of-contents/"]] }
+    ]},
+    { title: "Projet fil rouge", nodes: [
+      { id: "do-fil-rouge", title: "La chaîne complète", desc: "Les outils du parcours assemblés : Ansible prépare la CI, Jenkins construit l'image Docker, Argo CD déploie le chart Helm sur kind, Prometheus et Grafana surveillent ; EKS en option payante. Cahier des charges et jalons dans le projet « Fil rouge » en bas de page.",
+        skills: ["Ansible → Jenkins → Docker", "GitOps : Helm et Argo CD", "Prometheus, Alertmanager, Grafana", "retour arrière par git revert", "EKS (optionnel)"], project: "Un commit sur l'API arrive en staging sans commande manuelle, surveillé, avec un retour arrière chronométré.",
+        lessons: ["an-06", "jk-08", "dk-06", "hm-05", "ac-05", "ac-10", "pm-03", "gf-05", "aws-16"], links: [["Documentation Argo CD", "https://argo-cd.readthedocs.io/en/stable/"], ["kind", "https://kind.sigs.k8s.io/"]] }
     ]}
   ],
   certs: ["Certified Kubernetes Administrator (CKA)", "HashiCorp Terraform Associate", "AWS Certified DevOps Engineer – Professional"],
-  portfolio: "Une app conteneurisée, déployée sur Kubernetes par un pipeline CI/CD, infra en Terraform, avec tableau de bord Grafana. Un README qui explique l'architecture vaut autant que le code."
+  portfolio: "Le projet fil rouge : une app conteneurisée, construite par Jenkins, déployée en GitOps par Argo CD sur Kubernetes, surveillée avec Prometheus et Grafana. Un README qui explique l'architecture vaut autant que le code."
 },
 {
   id: "cloud", name: "Cloud", kicker: "Concevoir pour l'échelle",
