@@ -4,6 +4,24 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Ver
 
 ## [Non publié]
 
+## [0.54.0] — 2026-12-12
+
+Sprint 18.8 : module Grafana. Fin du milestone « Module Grafana ».
+
+### Ajouté
+- **Grafana simulé** (#209) :
+  - tableaux de bord JSON lus et vérifiés (erreurs bloquantes et avertissements), variables (`label_values`, custom, « All »), panneaux calculés avec le moteur PromQL, unités et seuils ;
+  - aperçu en direct du tableau de bord sous l'éditeur des défis ;
+  - paquet `grafana` et service `grafana-server`, provisionnement des sources de données et des tableaux de bord, API en lecture, journal ;
+  - curl accepte `-u` et `-k`.
+- **Module Grafana du cours Observabilité** (#211) :
+  - 8 leçons : à quoi ça sert, premier tableau de bord, variables, seuils et lisibilité, provisionnement, pièges, mini-projet, entretien ;
+  - 4 défis, dont 3 avec aperçu ;
+  - 10 exercices courts.
+
+### Modifié
+- Roadmap DevOps : le nœud Observabilité inclut les leçons Grafana.
+
 ## [0.53.0] — 2026-12-11
 
 Sprint 18.7 : module Prometheus. Fin du milestone « Module Prometheus ».
