@@ -4,5 +4,6 @@ import embarque from "./embarque.js";
 import devops from "./devops.js";
 import algo from "./algo.js";
 import robotique from "./robotique.js";
+import cuda from "./cuda.js";
 
-export const EXERCICES = { ...py, ...algo, ...embarque, ...devops, ...robotique };
+export const EXERCICES = { ...py, ...algo, ...embarque, ...devops, ...robotique, ...cuda };

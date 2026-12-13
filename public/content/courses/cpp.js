@@ -1,13 +1,15 @@
-/* Cours C++ */
+/* Cours C++ (et sa section CUDA, dans cpp/cuda.js) */
+import cuda from "./cpp/cuda.js";
+
 const R = String.raw;
 
 export default {
   id: "cpp", route: "cpp", badge: "C++", name: "C++", tag: "$ g++", lang: "cpp",
-  blurb: "La mémoire, les types et les pointeurs. Un interpréteur pédagogique tourne dans le navigateur.",
-  note: "Les défis tournent dans un interpréteur C++ pédagogique : iostream, types de base, boucles, fonctions, tableaux, pointeurs et récursion. string, vector, références et classes sont vus en théorie, à pratiquer avec g++ sur ta machine.",
+  blurb: "La mémoire, les types et les pointeurs, puis la programmation du GPU avec CUDA. Un interpréteur pédagogique tourne dans le navigateur.",
+  note: "Les défis tournent dans un interpréteur C++ pédagogique : iostream, types de base, boucles, fonctions, tableaux, pointeurs et récursion. string, vector, références et classes sont vus en théorie, à pratiquer avec g++ sur ta machine. La section CUDA utilise CUDA C, émulé sur le processeur faute de GPU dans le navigateur : mêmes règles qu'un vrai GPU, sans la vitesse.",
   lessons: [
   {
-    id: "cpp-01", title: "Premier programme", xp: 30,
+    id: "cpp-01", section: "Les bases du C++", title: "Premier programme", xp: 30,
     theory: R`<p>Tout programme C++ démarre dans la fonction @@main@@. @@cout@@ (de la bibliothèque @@<iostream>@@) écrit dans la console avec l'opérateur @@<<@@.</p>
 ~~~cpp
 #include <iostream>
@@ -516,6 +518,7 @@ int main() {
       { q: R`Que garantit le @@const@@ à la fin de @@getSolde() const@@ ?`, options: ["Le solde ne change jamais", "La méthode ne modifie pas l'objet", "La méthode est plus rapide", "La valeur renvoyée est une constante globale"], answer: 1,
         explain: "Une méthode const peut être appelée sur un objet const et ne modifie pas ses attributs." }
     ]
-  }
+  },
+  ...cuda
   ]
 };
