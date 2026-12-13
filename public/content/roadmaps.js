@@ -1,4 +1,6 @@
 /* Roadmaps métier */
+import robotique from "./robotique.js";
+
 export default [
 {
   id: "devops", name: "DevOps", kicker: "Livrer vite, sans casser",
@@ -202,5 +204,6 @@ export default [
   ],
   certs: ["AWS Certified Machine Learning Engineer – Associate", "Google Cloud Professional Machine Learning Engineer", "Microsoft Azure AI Engineer Associate"],
   portfolio: "Un projet de bout en bout : données brutes → modèle évalué honnêtement → API déployée → suivi en production. Un notebook clair et une démo en ligne comptent beaucoup."
-}
+},
+robotique
 ];

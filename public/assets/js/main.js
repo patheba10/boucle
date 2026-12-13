@@ -114,7 +114,7 @@ function setNav(route) {
   const lesson = byId(route);
   $$(".nav a").forEach(a => {
     const t = a.getAttribute("href").slice(1);
-    const on = t === route || (t === "cours" && (COURSES.some(c => c.route === route) || !!lesson)) || (t === "roadmaps" && ROADMAPS.some(r => r.id === route)) || (t === "projets" && PROJETS.some(p => p.id === route)) || (t === "certifs" && route.startsWith("cert-"));
+    const on = t === route || (t === "cours" && (COURSES.some(c => c.route === route) || !!lesson)) || (t === "roadmaps" && route !== "robotique" && ROADMAPS.some(r => r.id === route)) || (t === "projets" && PROJETS.some(p => p.id === route)) || (t === "certifs" && route.startsWith("cert-"));
     if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   });
 }
@@ -542,11 +542,27 @@ function pageRoadmaps() {
     '<div class="grid3">' + ROADMAPS.map(r => { const p = rmProgress(r); const nodes = r.stages.reduce((a, s) => a + s.nodes.length, 0); return '<a class="card rm-card" href="#' + r.id + '" style="--c:' + color(r.id) + '"><span class="k">' + esc(r.kicker) + "</span><h3>" + r.name + "</h3><p>" + esc(r.intro) + '</p><div class="skills"><span class="chip">' + r.stages.length + " paliers</span><span class=\"chip\">" + nodes + " étapes</span><span class=\"chip\">" + r.certs.length + ' certifications</span></div><div class="bar"><i style="width:' + p.pct + '%"></i></div><div class="meta-row"><span>' + p.d + " / " + p.n + " acquises</span><span>" + p.pct + " %</span></div></a>"; }).join("") + "</div>";
 }
 
+/* Blocs propres à une roadmap qui suit un programme (roadmap Robotique) : rythme, budget, matériel, sécurité,
+   prompt de binôme, technologies ajoutées, conseils d'embauche. Tous les champs sont facultatifs. */
+function guideHTML(g) {
+  const bloc = (n, titre, corps) => '<section class="card block rm-guide"><div class="block-h"><span class="n">' + n + "</span><h2>" + titre + '</h2></div><div class="prose">' + corps + "</div></section>";
+  const liste = (xs) => "<ul>" + xs.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul>";
+  let n = 0; let h = "";
+  if (g.rythme || g.source) h += bloc(++n, "Le programme", (g.rythme ? "<p>" + esc(g.rythme) + "</p>" : "") + (g.source ? '<p class="rm-source">D\'après <a href="' + esc(g.source[1]) + '" target="_blank" rel="noopener">' + esc(g.source[0]) + "</a>, reformulé et complété ; les ajouts sont signalés « Ajout Boucle ».</p>" : ""));
+  if (g.budget) h += bloc(++n, "Trois budgets", '<div class="rm-budget">' + g.budget.map((b) => '<div><b>' + esc(b.nom) + '</b><span class="mono">' + esc(b.prix) + "</span><p>" + esc(b.detail) + "</p></div>").join("") + "</div>" + (g.budgetNote ? '<p class="rm-note">' + esc(g.budgetNote) + "</p>" : ""));
+  if (g.materiel) h += bloc(++n, "Le matériel, mois par mois", '<div class="rm-table"><table><thead><tr><th>Quand</th><th>Quoi</th><th>Prix indicatif</th></tr></thead><tbody>' + g.materiel.map(([q, m, p]) => "<tr><td>" + esc(q) + "</td><td>" + esc(m) + "</td><td>" + esc(p) + "</td></tr>").join("") + "</tbody></table></div>");
+  if (g.securite) h += bloc(++n, "Règles de sécurité", liste(g.securite));
+  if (g.prompt) h += bloc(++n, "Ton binôme de laboratoire", "<p>Colle ces instructions dans un projet Claude (ou un autre assistant) : il te fera prédire avant d'expliquer et rappellera la sécurité à chaque circuit.</p>" + '<div class="rm-prompt"><pre><code>' + esc(g.prompt) + '</code></pre><button class="btn" type="button" data-copier>Copier</button></div>');
+  if (g.ajouts) h += bloc(++n, "Ajouts Boucle", "<p>Technologies absentes de l'article mais courantes dans les équipes robotiques ; elles sont intégrées aux étapes ci-dessous.</p><ul>" + g.ajouts.map(([t, why, u]) => '<li><a href="' + esc(u) + '" target="_blank" rel="noopener"><b>' + esc(t) + "</b></a> : " + esc(why) + "</li>").join("") + "</ul>");
+  if (g.embauche) h += bloc(++n, "Portfolio et embauche", liste(g.embauche));
+  return h;
+}
 function pageRoadmap(r) {
   const p = rmProgress(r);
   return '<div style="--c:' + color(r.id) + ';display:flex;flex-direction:column;gap:26px">' +
     '<div class="crumbs"><a href="#home">Accueil</a><span>/</span><a href="#roadmaps">Roadmaps</a><span>/</span><span>' + r.name + "</span></div>" +
     '<section class="card rm-hero"><span class="k">' + esc(r.kicker) + "</span><h1>Roadmap " + r.name + '</h1><p class="lead">' + esc(r.intro) + '</p><div class="prog"><div class="bar"><i id="rm-bar" style="width:' + p.pct + '%"></i></div><b id="rm-count">' + p.d + " / " + p.n + "</b></div></section>" +
+    (r.guide ? guideHTML(r.guide) : "") +
     r.stages.map((s, si) => '<section class="stage"><div class="stage-h"><span class="no">' + String(si + 1).padStart(2, "0") + "</span><h2>" + esc(s.title) + "</h2><span>" + s.nodes.length + ' étapes</span></div><div class="nodes">' +
       s.nodes.map(n => {
         const on = nodeOn(n), auto = nodeAuto(n), k = nodeLessons(n);
@@ -561,6 +577,10 @@ function pageRoadmap(r) {
       '<div class="card"><h3>Projet portfolio</h3><p>' + esc(r.portfolio) + "</p></div></section>" + projetsDeRoadmap(S, PROJETS, r.id, color) + "</div>";
 }
 function bindRoadmap(r) {
+  $$("[data-copier]").forEach(b => b.addEventListener("click", () => {
+    const code = b.parentElement.querySelector("code"); const fin = () => { b.textContent = "Copié"; setTimeout(() => { b.textContent = "Copier"; }, 1500); };
+    try { navigator.clipboard.writeText(code.textContent).then(fin, () => { getSelection().selectAllChildren(code); }); } catch { getSelection().selectAllChildren(code); }
+  }));
   $$("[data-node] input:not([disabled])").forEach(inp => inp.addEventListener("change", () => {
     const art = inp.closest("[data-node]"); const id = art.dataset.node;
     if (inp.checked) { S.roadmap[id] = true; art.classList.add("done"); markDay(); toast("Étape acquise"); } else { delete S.roadmap[id]; art.classList.remove("done"); }
