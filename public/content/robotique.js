@@ -74,10 +74,10 @@ Règles :
         lessons: ["em-06", "em-07", "em-08", "em-09", "em-10"], links: [["Random Nerd Tutorials : ESP32", "https://randomnerdtutorials.com/getting-started-with-esp32/"], ["Exemples Arduino", "https://docs.arduino.cc/built-in-examples/"], ["PlatformIO", "https://docs.platformio.org/"]] },
       { id: "rb-moteurs", title: "Moteurs, ponts en H et encodeurs", desc: "Piloter un moteur à courant continu par un pont en H (L298N pour apprendre, TB6612FNG ou DRV8833 pour construire), lire un encodeur, trouver la zone morte, découvrir la commande vectorielle avec SimpleFOC.",
         skills: ["pont en H", "MOSFET", "encodeurs", "zone morte", "SimpleFOC"], project: "La courbe vitesse en fonction du rapport cyclique PWM, zone morte comprise.",
-        lessons: ["el-08", "el-09", "em-08"], links: [["SimpleFOC", "https://docs.simplefoc.com/"], ["DroneBot Workshop", "https://dronebotworkshop.com/"]] },
+        lessons: ["ro-07", "el-08", "el-09", "em-08"], links: [["SimpleFOC", "https://docs.simplefoc.com/"], ["DroneBot Workshop", "https://dronebotworkshop.com/"]] },
       { id: "rb-capteurs", title: "Capteurs, filtrage et commande proportionnelle", desc: "Distance (HC-SR04, VL53L0X), centrale inertielle (MPU-6050, BNO085) sur I2C, filtre complémentaire puis Kalman, et une première boucle de commande proportionnelle.",
         skills: ["I2C", "centrale inertielle", "filtre de Kalman", "commande P"], project: "Deux robots filmés : un suiveur de ligne et un robot qui garde sa distance au mur.",
-        lessons: ["em-11", "em-14"], links: [["Kalman and Bayesian Filters in Python", "https://rlabbe.github.io/Kalman-and-Bayesian-Filters-in-Python/"], ["Coursera : Embedding Sensors and Motors", "https://www.coursera.org/specializations/embedding-sensors-motors"]] }
+        lessons: ["ro-08", "ro-09", "em-11", "em-14"], links: [["Kalman and Bayesian Filters in Python", "https://rlabbe.github.io/Kalman-and-Bayesian-Filters-in-Python/"], ["Coursera : Embedding Sensors and Motors", "https://www.coursera.org/specializations/embedding-sensors-motors"]] }
     ]},
     { title: "Mois 3 · CAO, circuits imprimés et bras à six moteurs", nodes: [
       { id: "rb-cao", title: "CAO et impression 3D", desc: "Concevoir une pièce, tenir compte des tolérances d'impression, itérer : support de moteur, doigts de pince. Onshape ou Fusion (licence personnelle gratuite), FreeCAD en libre.",
@@ -93,13 +93,13 @@ Règles :
     { title: "Mois 4 · ROS 2", nodes: [
       { id: "rb-ros2", title: "Les bases de ROS 2", desc: "Nœuds, topics, services, actions, messages personnalisés, fichiers de lancement. ROS 2 Jazzy sur Ubuntu 24.04 (ou la version récente sur Ubuntu 26.04) ; ignorer les tutoriels ROS 1 (catkin, roscore). Ajout Boucle : tout dans un conteneur Docker.",
         skills: ["nœuds et topics", "services et actions", "launch", "Docker pour ROS 2"], project: "Un système de trois nœuds avec un message personnalisé et un fichier de lancement, dans une image Docker.",
-        lessons: ["dk-01", "dk-09", "cpp-11", "py-12"], links: [["Tutoriels ROS 2", "https://docs.ros.org/en/jazzy/Tutorials.html"], ["ETH : Programming for Robotics (ROS)", "https://rsl.ethz.ch/education-students/lectures/ros.html"]] },
+        lessons: ["ro-00", "ro-01", "ro-02", "ro-05", "ro-06", "dk-01", "dk-09", "cpp-11", "py-12"], links: [["Tutoriels ROS 2", "https://docs.ros.org/en/jazzy/Tutorials.html"], ["ETH : Programming for Robotics (ROS)", "https://rsl.ethz.ch/education-students/lectures/ros.html"]] },
       { id: "rb-urdf", title: "Décrire et observer le robot", desc: "URDF et xacro, repères TF, ros2_control. Ajout Boucle : RViz2 et Foxglove pour voir ce que le robot perçoit, rosbag2 pour enregistrer une séance et la rejouer.",
         skills: ["URDF / xacro", "TF", "ros2_control", "RViz2, Foxglove", "rosbag2"], project: "Le robot décrit en xacro, affiché dans RViz2, et un arbre TF cassé volontairement puis réparé.",
-        links: [["Articulated Robotics", "https://articulatedrobotics.xyz/tutorials/"], ["ros2_control", "https://github.com/ros-controls/ros2_control"], ["Foxglove", "https://docs.foxglove.dev/"]] },
+        lessons: ["ro-04"], links: [["Articulated Robotics", "https://articulatedrobotics.xyz/tutorials/"], ["ros2_control", "https://github.com/ros-controls/ros2_control"], ["Foxglove", "https://docs.foxglove.dev/"]] },
       { id: "rb-nav", title: "Simulation, cartographie et navigation", desc: "Gazebo ou MuJoCo, un lidar simulé, slam_toolbox pour la carte, Nav2 pour se déplacer. Ajout Boucle : les arbres de comportement (BehaviorTree.CPP) qui pilotent Nav2, et Webots si Gazebo résiste.",
         skills: ["Gazebo / MuJoCo", "SLAM", "Nav2", "arbres de comportement"], project: "Un robot simulé qui cartographie une pièce puis y navigue seul.",
-        links: [["Gazebo", "https://gazebosim.org/docs/latest/getstarted/"], ["Nav2", "https://docs.nav2.org/"], ["BehaviorTree.CPP", "https://www.behaviortree.dev/"]] },
+        lessons: ["ro-03", "ro-11"], links: [["Gazebo", "https://gazebosim.org/docs/latest/getstarted/"], ["Nav2", "https://docs.nav2.org/"], ["BehaviorTree.CPP", "https://www.behaviortree.dev/"]] },
       { id: "rb-microros", title: "micro-ROS : le microcontrôleur dans ROS 2", desc: "Ajout Boucle. L'ESP32 publie ses encodeurs et reçoit ses consignes comme un nœud ROS 2, le Raspberry Pi ou le PC faisant tourner le reste. C'est l'architecture de la plupart des robots mobiles.",
         skills: ["micro-ROS", "agent micro-ROS", "FreeRTOS", "contrôleur bas niveau"], project: "L'ESP32 publie la vitesse des roues sur un topic ROS 2, visible dans RViz2.",
         lessons: ["em-12"], links: [["micro-ROS", "https://micro.ros.org/"], ["linorobot2", "https://github.com/linorobot/linorobot2"]] }
@@ -110,10 +110,10 @@ Règles :
         links: [["3Blue1Brown : algèbre linéaire", "https://www.3blue1brown.com/topics/linear-algebra"], ["MIT 18.06", "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"]] },
       { id: "rb-controle", title: "PID, espace d'état et LQR", desc: "Régler P, PD puis PID à partir de mesures enregistrées, comprendre l'oscillation, comparer PID et LQR sur un pendule inversé simulé.",
         skills: ["PID", "réglage par mesures", "espace d'état", "LQR"], project: "PID contre LQR sur un cart-pole simulé, avec les courbes de réponse.",
-        links: [["Brian Douglas (vidéos)", "https://www.youtube.com/@BrianBDouglas"], ["Underactuated Robotics (MIT)", "https://underactuated.mit.edu/"]] },
+        lessons: ["ro-08"], links: [["Brian Douglas (vidéos)", "https://www.youtube.com/@BrianBDouglas"], ["Underactuated Robotics (MIT)", "https://underactuated.mit.edu/"]] },
       { id: "rb-cinematique", title: "Cinématique directe et inverse", desc: "Calculer la position de la pince à partir des angles, puis l'inverse, repérer les singularités, planifier avec MoveIt 2.",
         skills: ["cinématique directe", "cinématique inverse", "singularités", "MoveIt 2"], project: "Le bras atteint un point donné au centimètre ; erreur mesurée en cinq points d'une grille.",
-        links: [["Modern Robotics (Coursera)", "https://www.coursera.org/specializations/modernrobotics"], ["MoveIt 2", "https://moveit.picknik.ai/main/index.html"], ["PythonRobotics", "https://github.com/AtsushiSakai/PythonRobotics"]] },
+        lessons: ["ro-10"], links: [["Modern Robotics (Coursera)", "https://www.coursera.org/specializations/modernrobotics"], ["MoveIt 2", "https://moveit.picknik.ai/main/index.html"], ["PythonRobotics", "https://github.com/AtsushiSakai/PythonRobotics"]] },
       { id: "rb-vision", title: "Vision : de la caméra à la saisie", desc: "Calibrer une caméra, détecter un objet avec OpenCV, passer du pixel à une position de saisie. Ajout Boucle : les marqueurs AprilTag pour une localisation fiable avant les réseaux de neurones.",
         skills: ["calibration caméra", "OpenCV", "AprilTag", "pixel vers saisie"], project: "La caméra trouve le cube et le bras le saisit.",
         lessons: ["dl-13", "dl-14"], links: [["OpenCV : cours gratuits", "https://opencv.org/university/free-courses/"], ["AprilTag", "https://april.eecs.umich.edu/software/apriltag"], ["Stanford CS231n", "https://cs231n.stanford.edu/"]] }
@@ -130,7 +130,7 @@ Règles :
         lessons: ["dl-16", "dl-17", "dl-20", "dk-06"], links: [["industrial_ci", "https://github.com/ros-industrial/industrial_ci"]] },
       { id: "rb-portfolio", title: "Portfolio et candidatures", desc: "Six projets présentés avec vidéo, mesures et échecs, un schéma de câblage propre, un jeu de données public, puis dix candidatures envoyées.",
         skills: ["page portfolio", "vidéos courtes", "journal d'échecs", "méthode STAR"], project: "La page portfolio publiée et dix candidatures envoyées.",
-        lessons: ["it-02", "it-04", "it-05"], links: [["Hugging Face : jeux de données LeRobot", "https://huggingface.co/datasets?other=LeRobot"]] }
+        lessons: ["ro-14", "it-02", "it-04", "it-05"], links: [["Hugging Face : jeux de données LeRobot", "https://huggingface.co/datasets?other=LeRobot"]] }
     ]}
   ],
   certs: ["Modern Robotics, Northwestern University (Coursera)", "NVIDIA Deep Learning Institute : cours de robotique et d'Isaac Sim", "Certified SOLIDWORKS Associate (CSWA), pour la CAO"],
