@@ -4,6 +4,21 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Ver
 
 ## [Non publié]
 
+## [0.57.0] — 2026-12-13
+
+Sprint 18.11 : onglet Robotique. Fin du milestone « Onglet Robotique ».
+
+### Ajouté
+- **Onglet Robotique** (#222) :
+  - roadmap en six mois, un palier par mois (circuits et soudure, moteurs et capteurs, CAO et bras SO-101, ROS 2, contrôle et vision, apprentissage robotique), 21 étapes reliées aux leçons existantes ;
+  - blocs du programme : trois budgets, matériel mois par mois, règles de sécurité, prompt de binôme de laboratoire copiable, conseils de portfolio et d'embauche ;
+  - technologies ajoutées à l'article source : PlatformIO, micro-ROS, Docker pour ROS 2, RViz2, Foxglove et rosbag2, BehaviorTree.CPP, AprilTag, Webots, CI ROS 2 ;
+  - projet « Un bras robotique qui apprend par imitation » (SO-101 et LeRobot).
+
+### Modifié
+- Navigation : onglet « Robotique » entre Projets et Certifs.
+- Les roadmaps acceptent un champ `guide` facultatif pour les programmes qui ont un budget, du matériel et des règles de sécurité.
+
 ## [0.56.0] — 2026-12-12
 
 Sprint 18.10 : projet fil rouge. Fin du milestone « Projet fil rouge DevOps » et de l'intégration des neuf outils DevOps.
