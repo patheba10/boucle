@@ -3,5 +3,6 @@ import py from "./py.js";
 import embarque from "./embarque.js";
 import devops from "./devops.js";
 import algo from "./algo.js";
+import robotique from "./robotique.js";
 
-export const EXERCICES = { ...py, ...algo, ...embarque, ...devops };
+export const EXERCICES = { ...py, ...algo, ...embarque, ...devops, ...robotique };
