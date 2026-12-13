@@ -14,6 +14,7 @@ import "../argocd/argocd.js";
 import "../grafana/server.js";
 import "../aws/cli.js";
 import "../aws/extra.js";
+import "../ros2/ros2.js";
 
 class ExitSig { constructor(code) { this.code = code; } }
 class ReturnSig { constructor(code) { this.code = code; } }

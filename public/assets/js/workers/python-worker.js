@@ -20,6 +20,8 @@ async function init() {
   pyodide.FS.writeFile(HOME + "/boucle_harness.py", harness);
   // Keras en NumPy, utilisé à la place de TensorFlow (absent de Pyodide) : voir harness._prepare_keras
   pyodide.FS.writeFile(HOME + "/minikeras.py", await (await fetch(new URL("../../py/minikeras.py", self.location))).text());
+  // rclpy simulé (ROS 2 absent de Pyodide), utilisé à la place de rclpy : voir harness._prepare_rclpy
+  pyodide.FS.writeFile(HOME + "/minirclpy.py", await (await fetch(new URL("../../py/minirclpy.py", self.location))).text());
   // Interpréteur C du cours d'embarqué, et l'en-tête du microcontrôleur simulé
   for (const f of ["minic.py", "mcu.h"]) pyodide.FS.writeFile(HOME + "/" + f, await (await fetch(new URL("../../py/" + f, self.location))).text());
   pyodide.runPython(
