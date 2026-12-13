@@ -4,6 +4,22 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Ver
 
 ## [Non publié]
 
+## [0.59.0] — 2026-12-13
+
+Sprint 18.13 : CUDA dans le cours C++. Fin du milestone « Section CUDA du cours C++ ».
+
+### Ajouté
+- **minicuda** (#230) : CUDA C émulé sur le processeur, faute de GPU dans le navigateur et en CI.
+  - noyaux `__global__`, lancement `<<<grille, bloc>>>` asynchrone, `dim3` et indices de threads ;
+  - mémoire du CPU et du GPU séparées, API `cudaMalloc`, `cudaMemcpy`, `cudaMallocManaged`, erreurs collantes et de configuration ;
+  - `__shared__` et `__syncthreads()`, opérations atomiques ;
+  - accès illégaux et courses critiques détectés et reproduits, signalés en fin de programme comme le ferait compute-sanitizer.
+- **Section « CUDA : programmer le GPU » du cours C++** (#231) : 12 leçons, du premier noyau à la réduction en mémoire partagée, avec la performance, l'écosystème, les pièges, un mini-projet et les questions d'entretien ; 6 défis et 7 exercices.
+
+### Modifié
+- Roadmap ML : nouveau nœud « Calcul sur GPU avec CUDA » ; roadmap Robotique : l'étape de déploiement embarqué renvoie à la section CUDA.
+- Le cours C++ est découpé en deux sections : « Les bases du C++ » et « CUDA : programmer le GPU ».
+
 ## [0.58.0] — 2026-12-13
 
 Sprint 18.12 : cours Robotique et ROS 2. Fin du milestone « Cours Robotique interactif ».
