@@ -125,9 +125,9 @@ Règles :
       { id: "rb-rl", title: "Apprentissage par renforcement en simulation", desc: "Entraîner une politique en simulation (Isaac Lab, MuJoCo, legged_gym) et comprendre l'écart entre la simulation et le réel.",
         skills: ["RL", "Isaac Lab", "MuJoCo", "écart sim-réel"], project: "Une politique entraînée en simulation, avec la courbe d'apprentissage et ce qui ne passerait pas au réel.",
         links: [["Isaac Lab", "https://isaac-sim.github.io/IsaacLab/main/index.html"], ["MuJoCo", "https://github.com/google-deepmind/mujoco"]] },
-      { id: "rb-deployer", title: "Déployer sur le robot", desc: "Ajout Boucle. Faire tourner le modèle sur la cible (Raspberry Pi, Jetson) : quantification, image Docker, et une CI qui construit et teste les paquets ROS 2 à chaque push.",
+      { id: "rb-deployer", title: "Déployer sur le robot", desc: "Ajout Boucle. Faire tourner le modèle sur la cible (Raspberry Pi, Jetson et ses cœurs CUDA) : quantification, image Docker, et une CI qui construit et teste les paquets ROS 2 à chaque push.",
         skills: ["quantification", "Jetson / Raspberry Pi", "image Docker", "CI ROS 2"], project: "La politique ou le détecteur tourne sur la carte embarquée, avec la latence mesurée.",
-        lessons: ["dl-16", "dl-17", "dl-20", "dk-06"], links: [["industrial_ci", "https://github.com/ros-industrial/industrial_ci"]] },
+        lessons: ["dl-16", "dl-17", "dl-20", "cu-00", "cu-08", "dk-06"], links: [["industrial_ci", "https://github.com/ros-industrial/industrial_ci"]] },
       { id: "rb-portfolio", title: "Portfolio et candidatures", desc: "Six projets présentés avec vidéo, mesures et échecs, un schéma de câblage propre, un jeu de données public, puis dix candidatures envoyées.",
         skills: ["page portfolio", "vidéos courtes", "journal d'échecs", "méthode STAR"], project: "La page portfolio publiée et dix candidatures envoyées.",
         lessons: ["ro-14", "it-02", "it-04", "it-05"], links: [["Hugging Face : jeux de données LeRobot", "https://huggingface.co/datasets?other=LeRobot"]] }
