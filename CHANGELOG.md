@@ -4,6 +4,22 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Ver
 
 ## [Non publié]
 
+## [0.58.0] — 2026-12-13
+
+Sprint 18.12 : cours Robotique et ROS 2. Fin du milestone « Cours Robotique interactif ».
+
+### Ajouté
+- **ROS 2 simulé** (#225) :
+  - CLI `ros2` (Jazzy) dans le terminal : nœuds, topics (`echo`, `hz`, `pub`), services, paramètres typés, interfaces, paquets, `run` avec `--ros-args`, `launch` de fichiers YAML (arguments, espaces de noms, remappages), `bag record/info/play` ;
+  - turtlesim (déplacements, murs, crayon, services), mimic, talker et listener, tf2_ros (`static_transform_publisher`, `tf2_echo` avec composition des repères), `view_frames` ;
+  - `ros2: command not found` tant que l'environnement n'est pas chargé ; critère `ros2` ;
+  - minirclpy : `rclpy` à temps simulé dans le navigateur (nœuds, minuteurs, topics, services, paramètres), avec un capteur de température et un robot à roues muni d'un lidar.
+- **Cours Robotique et ROS 2** (#227) : 15 leçons, de ROS 2 dans le terminal aux nœuds Python, odométrie, PID, filtre complémentaire, cinématique d'un bras et mission « s'arrêter avant le mur » ; 11 défis dont 6 avec graphiques, 11 exercices, pièges, mini-projet et entretien.
+
+### Modifié
+- Le groupe « Hardware et embarqué » devient « Hardware et robotique ».
+- Roadmap Robotique : les étapes ROS 2, contrôle, capteurs, cinématique et navigation renvoient aux nouvelles leçons.
+
 ## [0.57.0] — 2026-12-13
 
 Sprint 18.11 : onglet Robotique. Fin du milestone « Onglet Robotique ».
