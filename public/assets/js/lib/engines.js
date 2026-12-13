@@ -137,6 +137,9 @@ export const runSql = (db, code, onStatus) => runPy(sqlRunProgram(db, code), "",
 /** C : le programme est interprété par minic dans le worker Python (même chemin qu'en CI : scripts/validate.mjs). */
 export const cProgram = (code) => "import pycparser\nimport minic\nminic.executer(" + JSON.stringify(code) + ")\n";
 export const runC = (code, onStatus) => runPy(cProgram(code), "", onStatus);
+/** CUDA C : émulé sur le processeur par minicuda (extension de minic), faute de GPU dans le navigateur et en CI. */
+export const cudaProgram = (code) => "import pycparser\nimport minicuda\nminicuda.executer(" + JSON.stringify(code) + ")\n";
+export const runCuda = (code, onStatus) => runPy(cudaProgram(code), "", onStatus);
 /* Pour SQL, le troisième argument est le script de création de la base. */
-export const run = (lang, code, stdin, onStatus) => (lang === "py" ? runPy(code, stdin, onStatus) : lang === "sql" ? runSql(stdin, code, onStatus) : lang === "c" ? runC(code, onStatus) : runCpp(code, stdin, onStatus));
+export const run = (lang, code, stdin, onStatus) => (lang === "py" ? runPy(code, stdin, onStatus) : lang === "sql" ? runSql(stdin, code, onStatus) : lang === "c" ? runC(code, onStatus) : lang === "cuda" ? runCuda(code, onStatus) : runCpp(code, stdin, onStatus));
 export const isPyReady = () => pyReady;
