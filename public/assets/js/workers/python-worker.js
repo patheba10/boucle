@@ -23,7 +23,7 @@ async function init() {
   // rclpy simulé (ROS 2 absent de Pyodide), utilisé à la place de rclpy : voir harness._prepare_rclpy
   pyodide.FS.writeFile(HOME + "/minirclpy.py", await (await fetch(new URL("../../py/minirclpy.py", self.location))).text());
   // Interpréteur C du cours d'embarqué, et l'en-tête du microcontrôleur simulé
-  for (const f of ["minic.py", "mcu.h"]) pyodide.FS.writeFile(HOME + "/" + f, await (await fetch(new URL("../../py/" + f, self.location))).text());
+  for (const f of ["minic.py", "minicuda.py", "mcu.h"]) pyodide.FS.writeFile(HOME + "/" + f, await (await fetch(new URL("../../py/" + f, self.location))).text());
   pyodide.runPython(
     "import os, sys, json\n" +
     "sys.path.insert(0, '" + HOME + "')\n" +

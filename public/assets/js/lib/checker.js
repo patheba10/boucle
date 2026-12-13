@@ -1,6 +1,6 @@
 /* Vérification des défis et affichage des résultats. */
 import { esc, norm } from "./util.js";
-import { runPy, runCpp, runC } from "./engines.js";
+import { runPy, runCpp, runC, runCuda } from "./engines.js";
 import { sqlCheckProgram, parseSqlCheck, sqlTip } from "./sql.js";
 
 export const MARK = "<<<BOUCLE-TESTS>>>";
@@ -14,9 +14,9 @@ export async function check(lang, ch, code, onStatus, db = "") {
     if (r.err || !verdict) return { ok: false, cases: [{ expected: "", got: "" }], err: r.err || "Vérification impossible", pre };
     return { ok: verdict.ok, cases: [{ expected: verdict.expected, got: verdict.got }], note: verdict.note, pre };
   }
-  if (lang === "c") {
-    // Le code de l'élève (des fonctions) puis celui des tests (avec main) forment un seul programme C.
-    const r = await runC(code + "\n" + ch.tests, onStatus);
+  if (lang === "c" || lang === "cuda") {
+    // Le code de l'élève (des fonctions) puis celui des tests (avec main) forment un seul programme C (ou CUDA C).
+    const r = await (lang === "c" ? runC : runCuda)(code + "\n" + (ch.tests || ""), onStatus);
     return { ok: !r.err && norm(r.out) === norm(ch.expected), cases: [{ expected: ch.expected, got: r.out }], err: r.err, pre: r.out, userLines: code.split("\n").length };
   }
   if (lang === "py") {
@@ -47,7 +47,7 @@ export function explainErr(lang, err, line, userLines) {
     return { msg: "Arrêt après " + (lang === "py" ? "20" : "6") + " secondes.", tip: "Boucle infinie ? Vérifie que la condition de ta boucle finit par devenir fausse." };
   }
   if (lang === "sql") return { msg: String(err).replace(/^ErreurSQL: /, "Erreur SQL, "), tip: sqlTip(String(err)) };
-  if (lang === "c") return cErr(String(err), userLines);
+  if (lang === "c" || lang === "cuda") return cErr(String(err), userLines);
   if (lang === "py") {
     let where = "";
     if (line && userLines && line > userLines) where = " (pendant les tests : ta fonction a planté)";
@@ -109,5 +109,5 @@ export function consoleHTML(r, lang, userLines) {
 
 export const statusHTML = (text) => '<span class="dim">' + esc(text) + "</span>";
 export const loadFailHTML = (lang, e) =>
-  '<span class="err">Impossible de charger l\'interpréteur ' + (lang === "py" ? "Python" : lang === "sql" ? "SQL (SQLite dans Python)" : lang === "c" ? "C (minic dans Python)" : "C++") + ".</span>\n" +
+  '<span class="err">Impossible de charger l\'interpréteur ' + (lang === "py" ? "Python" : lang === "sql" ? "SQL (SQLite dans Python)" : lang === "c" ? "C (minic dans Python)" : lang === "cuda" ? "CUDA (minicuda dans Python)" : "C++") + ".</span>\n" +
   '<span class="dim">→ Vérifie ta connexion puis réessaie.' + (e && e.message ? " (" + esc(e.message) + ")" : "") + "</span>";

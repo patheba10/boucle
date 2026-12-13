@@ -96,7 +96,7 @@ function highlightSql(code) {
 }
 
 export function highlight(code, lang) {
-  if (lang === "c") lang = "cpp"; // même coloration que le C++
+  if (lang === "c" || lang === "cuda") lang = "cpp"; // même coloration que le C++
   if (lang === "sql") return highlightSql(code);
   if (lang === "json") return highlightJson(code);
   if (lang === "yaml") return highlightYaml(code);

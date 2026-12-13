@@ -18,7 +18,7 @@ import vm from "node:vm";
 import { COURSES, ROADMAPS, INSTALL, INSTALL_DEVOPS, CERTS, PROJETS, GROUPES, EXERCICES_IDS } from "../public/content/index.js";
 import { lintCert, buildExam, grade } from "../public/assets/js/lib/exam.js";
 import { sqlRunProgram, sqlCheckProgram, parseSqlCheck } from "../public/assets/js/lib/sql.js";
-import { cProgram } from "../public/assets/js/lib/engines.js";
+import { cProgram, cudaProgram } from "../public/assets/js/lib/engines.js";
 import { trous, codeComplet, codeOrdre, codeCorrige, verifierOrdre, melange } from "../public/assets/js/lib/exercices.js";
 import { loadAll as chargerYaml } from "../public/assets/js/vendor/js-yaml.mjs";
 import { parseDockerfile } from "../public/assets/js/lib/docker/dockerfile.js";
@@ -75,8 +75,10 @@ function runGcc(code, strict = true) {
   return { out: r.stdout || "", err: r.status === 0 ? null : "exit " + r.status + (r.signal ? " " + r.signal : "") };
 }
 const runMinic = (code) => runPy(cProgram(code));
+// CUDA C : aucun GPU ni nvcc en CI ; minicuda (l'émulateur du navigateur) est la référence.
+const runMinicuda = (code) => runPy(cudaProgram(code));
 function cCheck(ch, code, runner) {
-  const r = runner(code + "\n" + ch.tests);
+  const r = runner(code + "\n" + (ch.tests || ""));
   return { pass: !r.err && norm(r.out) === norm(ch.expected), got: r.out, err: r.err };
 }
 
@@ -122,6 +124,7 @@ function cppCheck(ch, code, runner) {
 // Chaque code est exécuté : en Python, et en C avec gcc et l'interpréteur du navigateur (sorties identiques exigées).
 function executer(lang, code) {
   if (lang === "py") return runPy(code);
+  if (lang === "cuda") return runMinicuda(code);
   const g = runGcc(code), m = runMinic(code);
   if (g.err) return { out: "", err: "gcc : " + g.err };
   if (m.err) return { out: "", err: "navigateur : " + m.err };
@@ -147,7 +150,7 @@ function verifierExercices(c, l) {
     if (!ex.explain) return fail(ou, "explication manquante");
     if (ex.indices !== undefined && (!Array.isArray(ex.indices) || !ex.indices.length || ex.indices.some((t) => typeof t !== "string" || !t.trim()))) return fail(ou, "indices : liste de textes non vides attendue");
     const statique = !!ANALYSEURS[lang];
-    if (lang !== "py" && lang !== "c" && !statique) return fail(ou, "langage inconnu des exercices : " + lang);
+    if (lang !== "py" && lang !== "c" && lang !== "cuda" && !statique) return fail(ou, "langage inconnu des exercices : " + lang);
     if (statique && ex.type === "sortie") return fail(ou, "exercice « sortie » impossible en " + lang + " (rien à exécuter)");
     let code;
     if (ex.type === "ligne") {
@@ -156,7 +159,7 @@ function verifierExercices(c, l) {
       if (n < 3) return fail(ou, "il faut au moins 3 lignes");
       if (typeof ex.correction !== "string" || ex.correction === ex.code.split("\n")[ex.ligne - 1]) return fail(ou, "correction manquante ou identique à la ligne fautive");
       code = codeCorrige(ex);
-      if (lang === "py" || lang === "c") { const r = executer(lang, code); if (r.err) return fail(ou, "le code corrigé ne s'exécute pas : " + r.err); return ok(); }
+      if (lang === "py" || lang === "c" || lang === "cuda") { const r = executer(lang, code); if (r.err) return fail(ou, "le code corrigé ne s'exécute pas : " + r.err); return ok(); }
       const err = analyser(lang, code); return err ? fail(ou, "le code corrigé ne s'analyse pas : " + err) : ok();
     }
     if (ex.type === "sortie") {
@@ -319,6 +322,12 @@ for (const c of COURSES) for (const l of c.lessons) {
       voulu ? (r.err ? ok() : fail(l.id, "extrait SQL marqué « erreur » mais accepté")) : r.err ? fail(l.id, "extrait SQL : " + r.err) : ok();
       continue;
     }
+    if (lang === "cuda") {
+      if (/norun/.test(opts)) continue;
+      const m = runMinicuda(code); const voulu = /erreur/.test(opts);
+      voulu ? (m.err || /\(Boucle : /.test(m.out) ? ok() : fail(l.id, "extrait CUDA marqué « erreur » mais sans erreur")) : m.err ? fail(l.id, "extrait CUDA : " + m.err) : /\(Boucle : /.test(m.out) ? fail(l.id, "extrait CUDA : note de l'émulateur inattendue : " + m.out.slice(m.out.indexOf("(Boucle")).slice(0, 300)) : ok();
+      continue;
+    }
     if (lang === "c") {
       if (/norun/.test(opts)) continue;
       // option avertissement : extrait qui montre volontairement un piège signalé par gcc -Wall -Wextra
@@ -401,6 +410,13 @@ for (const c of COURSES) for (const l of c.lessons) {
     sol.err || !vs ? fail(l.id, "la solution SQL échoue : " + (sol.err || sol.out.slice(-200))) : vs.ok ? ok() : fail(l.id, "la solution SQL ne donne pas le résultat attendu : " + vs.note);
     const st = runPy(sqlCheckProgram(ch, db, ch.starter)); const vt = parseSqlCheck(st.out).verdict;
     !st.err && vt && vt.ok ? fail(l.id, "le code de départ SQL passe déjà") : ok();
+    process.stdout.write(".");
+    continue;
+  }
+  if (clang === "cuda") {
+    const s = cCheck(ch, ch.solution, runMinicuda);
+    s.pass ? ok() : fail(l.id, "solution (minicuda) échoue : " + (s.err || JSON.stringify(s.got)));
+    cCheck(ch, ch.starter, runMinicuda).pass ? fail(l.id, "le code de départ passe déjà les tests") : ok();
     process.stdout.write(".");
     continue;
   }
