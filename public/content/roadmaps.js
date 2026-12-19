@@ -173,9 +173,9 @@ export default [
       { id: "ml-python", title: "Python pour la data", desc: "Python solide, puis NumPy (calcul vectorisé), pandas (tableaux), matplotlib (graphiques), notebooks Jupyter.",
         skills: ["NumPy", "pandas", "matplotlib", "Jupyter"], project: "Explorer un jeu de données public : nettoyage, statistiques descriptives et 3 graphiques commentés.",
         lessons: ["py-07", "py-08", "py-10"], links: [["NumPy : apprendre", "https://numpy.org/learn/"], ["pandas : démarrer", "https://pandas.pydata.org/docs/getting_started/index.html"]] },
-      { id: "ml-maths", title: "Les maths utiles", desc: "Algèbre linéaire (vecteurs, matrices, produit), probabilités et statistiques, dérivées et gradient.",
-        skills: ["algèbre linéaire", "probabilités", "statistiques", "gradient"], project: "Coder une régression linéaire par descente de gradient avec NumPy seulement.",
-        links: [["3Blue1Brown : algèbre linéaire", "https://www.3blue1brown.com/topics/linear-algebra"]] }
+      { id: "ml-maths", title: "Les maths utiles", desc: "Algèbre linéaire (vecteurs, matrices, valeurs propres, SVD), dérivées partielles, gradient et règle de la chaîne, probabilités, Bayes et maximum de vraisemblance.",
+        skills: ["algèbre linéaire", "SVD", "gradient", "probabilités", "maximum de vraisemblance"], project: "Résoudre une régression linéaire de trois façons avec NumPy seulement : équation normale, SVD, descente de gradient.",
+        lessons: ["ma-01", "ma-02", "ma-03", "ma-04", "ma-05", "ma-06", "ma-07", "ma-08", "ma-09"], links: [["3Blue1Brown : algèbre linéaire", "https://www.3blue1brown.com/topics/linear-algebra"], ["Mathematics for Machine Learning (livre gratuit)", "https://mml-book.github.io/"]] }
     ]},
     { title: "ML classique", nodes: [
       { id: "ml-supervised", title: "Apprentissage supervisé", desc: "Régression et classification : régression linéaire et logistique, arbres, forêts aléatoires, gradient boosting.",
