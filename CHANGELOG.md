@@ -4,6 +4,23 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Ver
 
 ## [Non publié]
 
+## [0.62.0] — 2026-12-19
+
+Sprint 19.2 : première livraison du module 1 de la section IA (milestone « IA · Module 1 : Machine Learning », qui reste ouvert pour les trois livraisons suivantes).
+
+### Ajouté
+- **Cours « Machine Learning »** (#243) dans le groupe « Données et IA » :
+  - Cadre : types d'apprentissage, pertes et risque empirique ; biais, variance et courbes d'apprentissage ;
+  - Préparer les données : nettoyage et valeurs aberrantes, encodage (one-hot, ordinal, target encoding), mise à l'échelle et création de variables, sélection de variables, classes déséquilibrées (pondération, SMOTE, seuil).
+- Jeu de données `prets.csv` : 2 006 demandes de prêt fictives et reproductibles, avec les défauts des vraies données.
+- 15 exercices, dont 11 « ligne fautive ».
+
+### Modifié
+- Les 7 leçons scikit-learn passent du cours Python data au cours Machine Learning, avec leurs identifiants (progression conservée).
+- sk-07 démontre la fuite par sélection de variables au lieu d'affirmer un gain chiffré ; sk-01 et sk-04 complétées.
+- Les tableaux de la théorie ont un style commun, avec défilement horizontal sur mobile.
+- Roadmap ML : les étapes « Apprentissage supervisé », « Évaluation et validation » et « Préparation des données » sont reliées aux leçons.
+
 ## [0.61.0] — 2026-12-19
 
 Sprint 19.1 : premier module de la refonte de la section IA (milestone « IA · Module 0 : Maths pour le ML »).
