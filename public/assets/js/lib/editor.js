@@ -35,7 +35,7 @@ export function mountEditor(root, onChange, onRun) {
       const line = before.slice(before.lastIndexOf("\n") + 1);
       let indent = (/^[ \t]*/.exec(line) || [""])[0];
       const trimmed = line.replace(/\s+$/, "");
-      if ((lang === "py" && trimmed.endsWith(":")) || ((lang === "cpp" || lang === "c" || lang === "cuda") && trimmed.endsWith("{"))) indent += "    ";
+      if ((lang === "py" && trimmed.endsWith(":")) || ((lang === "cpp" || lang === "c" || lang === "cuda" || lang === "rust") && trimmed.endsWith("{"))) indent += "    ";
       // YAML : on rentre de 2 après « clé: », et on s'aligne sur les clés d'un élément « - ».
       if (lang === "sh" && /(\bthen|\bdo|\{|\belse|\)\s*$)$/.test(trimmed) && !/^\s*#/.test(line)) indent += "  ";
       if (lang === "yaml") { if (/^\s*-\s/.test(line)) indent += "  "; if (/:$/.test(trimmed) || /:\s*[|>][-+]?$/.test(trimmed)) indent += "  "; }

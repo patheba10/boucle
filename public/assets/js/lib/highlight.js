@@ -1,20 +1,23 @@
-/* Coloration syntaxique légère : Python, C++, YAML, Dockerfile, shell, SQL, JSON, Jenkinsfile (sortie HTML échappée). */
+/* Coloration syntaxique légère : Python, C++, Rust, YAML, Dockerfile, shell, SQL, JSON, Jenkinsfile (sortie HTML échappée). */
 import { esc } from "./util.js";
 
 const KW = {
   py: "False None True and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield",
-  cpp: "auto break case catch class const continue default delete do else enum extern false for friend if inline namespace new nullptr operator private protected public return sizeof static struct switch template this throw true try typedef typename union using virtual void volatile while"
+  cpp: "auto break case catch class const continue default delete do else enum extern false for friend if inline namespace new nullptr operator private protected public return sizeof static struct switch template this throw true try typedef typename union using virtual void volatile while",
+  rust: "as break const continue crate dyn else enum extern false fn for if impl in let loop match mod move mut pub ref return self Self static struct super trait true type unsafe use where while async await"
 };
 const BUILTIN = {
   py: "print len range int float str bool list dict set tuple sum min max sorted abs round input type enumerate zip map filter isinstance open self np pd plt",
-  cpp: "int double float char bool long short unsigned signed string vector cout cin endl std main printf size_t int8_t uint8_t int16_t uint16_t int32_t uint32_t int64_t uint64_t NULL"
+  cpp: "int double float char bool long short unsigned signed string vector cout cin endl std main printf size_t int8_t uint8_t int16_t uint16_t int32_t uint32_t int64_t uint64_t NULL",
+  rust: "i8 i16 i32 i64 i128 isize u8 u16 u32 u64 u128 usize f32 f64 bool char str String Vec Option Some None Result Ok Err Box HashMap HashSet BTreeMap main"
 };
 const kw = {}, bi = {};
-for (const l of ["py", "cpp"]) { kw[l] = new Set(KW[l].split(" ")); bi[l] = new Set(BUILTIN[l].split(" ")); }
+for (const l of ["py", "cpp", "rust"]) { kw[l] = new Set(KW[l].split(" ")); bi[l] = new Set(BUILTIN[l].split(" ")); }
 
 const RX = {
   py: /(#[^\n]*)|([rRbBfF]{0,2}"""[\s\S]*?(?:"""|$)|[rRbBfF]{0,2}'''[\s\S]*?(?:'''|$)|[rRbBfF]{0,2}"(?:\\.|[^"\\\n])*"?|[rRbBfF]{0,2}'(?:\\.|[^'\\\n])*'?)|(\b\d+(?:\.\d+)?(?:e[+-]?\d+)?\b)|([A-Za-z_]\w*)/g,
-  cpp: /(\/\/[^\n]*|\/\*[\s\S]*?(?:\*\/|$))|(^[ \t]*#[^\n]*)|("(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?)|(\b\d+(?:\.\d+)?[fFlLuU]?\b)|([A-Za-z_]\w*)/gm
+  cpp: /(\/\/[^\n]*|\/\*[\s\S]*?(?:\*\/|$))|(^[ \t]*#[^\n]*)|("(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?)|(\b\d+(?:\.\d+)?[fFlLuU]?\b)|([A-Za-z_]\w*)/gm,
+  rust: /(\/\/[^\n]*|\/\*[\s\S]*?(?:\*\/|$))|(#!?\[[^\]\n]*\]?|\b[a-z_]\w*!(?=[(\[{]))|(b?"(?:\\.|[^"\\])*"?|b?'(?:\\.|[^'\\\n])')|(\b\d[\d_]*(?:\.\d+)?(?:e[+-]?\d+)?(?:[iu](?:8|16|32|64|128|size)|f32|f64)?\b)|([A-Za-z_]\w*)/gm
 };
 
 /* YAML : commentaires, expressions ${{ }}, chaînes, clés, booléens et nombres. */
@@ -118,9 +121,9 @@ export function highlight(code, lang) {
     if (m[1]) cls = "com";
     else if (lang === "py" && m[2]) cls = "str";
     else if (lang === "py" && m[3]) cls = "num";
-    else if (lang === "cpp" && m[2]) cls = "pre";
-    else if (lang === "cpp" && m[3]) cls = "str";
-    else if (lang === "cpp" && m[4]) cls = "num";
+    else if (lang !== "py" && m[2]) cls = "pre";
+    else if (lang !== "py" && m[3]) cls = "str";
+    else if (lang !== "py" && m[4]) cls = "num";
     else if (ident) {
       if (kw[lang].has(t)) cls = "kw";
       else if (bi[lang].has(t) || code[rx.lastIndex] === "(") cls = "fn";
