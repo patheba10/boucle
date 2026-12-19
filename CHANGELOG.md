@@ -4,6 +4,22 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Ver
 
 ## [Non publié]
 
+## [0.61.0] — 2026-12-19
+
+Sprint 19.1 : premier module de la refonte de la section IA (milestone « IA · Module 0 : Maths pour le ML »).
+
+### Ajouté
+- **Cours « Maths pour le ML »** (#240), 9 leçons dans le groupe « Données et IA » :
+  - algèbre linéaire : vecteurs et similarité cosinus, matrices et systèmes, valeurs et vecteurs propres, SVD et rang faible ;
+  - calcul différentiel : dérivées partielles, gradient, règle de la chaîne, différentiation automatique miniature ;
+  - probabilités : variables aléatoires et lois usuelles, théorème de Bayes, maximum de vraisemblance ;
+  - mini-projet : une régression linéaire résolue par l'équation normale, la SVD et la descente de gradient, avec les questions d'entretien du module.
+- 17 exercices, dont 10 « ligne fautive » sur des bogues qui calculent faux sans lever d'erreur.
+
+### Modifié
+- Validation : un exercice « ligne fautive » peut fixer la sortie attendue du code corrigé, et la version fautive doit alors donner autre chose.
+- Roadmap ML : l'étape « Les maths utiles » est reliée aux leçons du nouveau cours.
+
 ## [0.60.0] — 2026-12-19
 
 Sprint 18.14 : cours Rust. Fin du milestone « Cours Rust ».
