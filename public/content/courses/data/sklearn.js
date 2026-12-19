@@ -12,7 +12,7 @@ pip install scikit-learn
 export default [
   {
     id: "sk-01", section: "scikit-learn", title: "Premier modèle : fit, predict, évaluer", xp: 50, setup: SETUP_SKLEARN,
-    theory: R`<p>Tous les modèles scikit-learn partagent la même interface : on crée l'objet, on l'entraîne avec @@fit(X, y)@@ et on prédit avec @@predict(X)@@. @@X@@ est une matrice (une ligne par exemple, une colonne par variable), @@y@@ la cible.</p><p>Règle d'or : on évalue un modèle sur des données qu'il <strong>n'a pas vues</strong> pendant l'entraînement. Sinon, on mesure sa mémoire, pas sa capacité à généraliser.</p>
+    theory: R`<p>Tous les modèles scikit-learn partagent la même interface : on crée l'objet, on l'entraîne (fit) avec @@fit(X, y)@@ et on prédit avec @@predict(X)@@ : c'est l'interface « estimateur » (estimator). @@X@@ est une matrice (une ligne par exemple, une colonne par variable), @@y@@ la cible.</p><p>Règle d'or : on évalue un modèle sur des données qu'il <strong>n'a pas vues</strong> pendant l'entraînement. Sinon, on mesure sa mémoire, pas sa capacité à généraliser.</p>
 ~~~py
 import pandas as pd
 from sklearn.model_selection import train_test_split
@@ -158,6 +158,7 @@ print(cross_val_score(pipeline, X, y, cv=5).mean().round(3))
 ~~~
 <ul><li>@@StandardScaler@@ centre et réduit chaque variable : indispensable pour les modèles sensibles aux échelles (régression logistique, KNN, SVM, réseaux de neurones).</li><li>@@OneHotEncoder@@ transforme une catégorie en colonnes 0/1. @@handle_unknown="ignore"@@ évite une erreur si une catégorie inconnue apparaît en production.</li></ul>`,
     quiz: [
+      { q: "Pourquoi mettre l'imputation et la normalisation dans le Pipeline plutôt que de les appliquer avant ?", options: ["C'est plus court à écrire", "Elles sont alors apprises sur l'entraînement de chaque pli seulement, et le même objet s'applique tel quel en production", "Le Pipeline est plus rapide", "scikit-learn refuse sinon"], answer: 1, explain: "Le Pipeline évite la fuite en validation croisée, et garantit qu'en production les données passent exactement par les mêmes étapes, avec les mêmes paramètres appris." },
       { q: "Pourquoi ne pas encoder les îles Biscoe, Dream, Torgersen en 0, 1, 2 ?", options: ["C'est trop lent", "Le modèle croirait à un ordre et à des distances (Torgersen = 2 × Dream), ce qui n'a pas de sens", "scikit-learn refuse les entiers", "On perdrait des lignes"], answer: 1, explain: "Pour des catégories sans ordre, le one-hot évite d'inventer une relation numérique." }
     ],
     challenge: {
@@ -293,8 +294,27 @@ print(cross_val_score(LogisticRegression(max_iter=1000), X_fuite, y, cv=5).mean(
 propre = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000))
 print(cross_val_score(propre, X, y, cv=5).mean().round(3))
 ~~~
-<p>Ici l'écart est faible, mais avec une sélection de variables ou une imputation sur peu de données, la fuite peut faire gagner artificiellement 10 à 20 points. Autres fuites classiques : une variable qui n'existe qu'après l'événement prédit (le « motif de résiliation » pour prédire une résiliation), et un découpage aléatoire sur des séries temporelles (le futur prédit le passé : utilise @@TimeSeriesSplit@@).</p>`,
+<p>Ici l'écart est faible : la normalisation n'apprend que deux nombres par variable. Avec une étape qui regarde la cible, comme la sélection de variables, la fuite devient spectaculaire. Sur des données de <strong>pur hasard</strong> (2 000 variables aléatoires, une cible tirée à pile ou face), choisir les 20 « meilleures » variables avant la validation croisée fait croire à un modèle performant :</p>
+~~~py
+import numpy as np
+from sklearn.feature_selection import SelectKBest, f_classif
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import cross_val_score
+from sklearn.pipeline import make_pipeline
+
+rng = np.random.default_rng(4)
+X = rng.normal(size=(100, 2000))          # aucune variable n'a de lien avec y
+y = rng.integers(0, 2, 100)
+
+X_choisi = SelectKBest(f_classif, k=20).fit_transform(X, y)                   # fuite : la sélection a vu tout y
+print(cross_val_score(LogisticRegression(max_iter=1000), X_choisi, y, cv=5).mean().round(2))
+
+propre = make_pipeline(SelectKBest(f_classif, k=20), LogisticRegression(max_iter=1000))
+print(cross_val_score(propre, X, y, cv=5).mean().round(2))                   # le hasard, comme il se doit
+~~~
+<p>Environ 0,83 d'exactitude avec la fuite, 0,50 sans : 33 points gagnés sur du bruit. Autres fuites classiques : une variable qui n'existe qu'après l'événement prédit (le « motif de résiliation » pour prédire une résiliation), et un découpage aléatoire sur des séries temporelles (le futur prédit le passé : utilise @@TimeSeriesSplit@@).</p>`,
     quiz: [
+      { q: "Sur des données aléatoires, une sélection de variables faite avant la validation croisée donne 0,83 d'exactitude. Pourquoi ?", options: ["Les données ne sont pas vraiment aléatoires", "La sélection a choisi les variables qui, par hasard, collent à toute la cible, plis de validation compris", "La régression logistique surapprend toujours", "Le nombre de plis est trop petit"], answer: 1, explain: "Parmi 2 000 variables, quelques-unes collent par hasard à y ; les choisir en voyant tout y revient à regarder les réponses du test. Dans le Pipeline, la sélection est refaite sur chaque entraînement et le score retombe au hasard." },
       { q: "Pour prédire si un client va résilier, quelle variable est une fuite ?", options: ["Son ancienneté", "Le nombre d'appels au service client le mois dernier", "La date de résiliation", "Son forfait"], answer: 2, explain: "La date de résiliation n'existe que si l'événement a déjà eu lieu : le modèle « triche » et sera inutilisable en production." }
     ],
     challenge: {
