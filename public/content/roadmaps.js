@@ -135,7 +135,10 @@ export default [
         lessons: ["em-02", "em-03", "em-04", "em-05"], links: [["Wokwi", "https://wokwi.com/"], ["Raspberry Pi Pico : documentation", "https://www.raspberrypi.com/documentation/microcontrollers/"]] },
       { id: "ei-periph", title: "Périphériques et interruptions", desc: "GPIO et anti-rebond, timers et routines d'interruption, PWM, convertisseur analogique-numérique, sans jamais bloquer.",
         skills: ["GPIO", "timers", "ISR", "PWM", "ADC"], project: "Un variateur : un potentiomètre lu par l'ADC règle la luminosité d'une LED en PWM, un bouton change de mode.",
-        lessons: ["em-06", "em-07", "em-08", "em-09"], links: [["ESP-IDF", "https://docs.espressif.com/projects/esp-idf/"]] }
+        lessons: ["em-06", "em-07", "em-08", "em-09"], links: [["ESP-IDF", "https://docs.espressif.com/projects/esp-idf/"]] },
+      { id: "ei-rust", title: "Rust embarqué", desc: "La même sûreté mémoire que sur un PC, sans système d'exploitation : possession et emprunts appliqués aux périphériques, no_std, puis Embassy pour l'asynchrone sur microcontrôleur. De plus en plus demandé pour le firmware critique.",
+        skills: ["possession et emprunts", "Result plutôt que codes d'erreur", "no_std", "embedded-hal", "Embassy", "probe-rs"], project: "Réécrire en Rust le clignotant et le variateur PWM sur un Raspberry Pi Pico avec Embassy, flashés avec probe-rs.",
+        lessons: ["rs-04", "rs-05", "rs-08", "rs-10", "rs-14"], links: [["The Embedded Rust Book", "https://docs.rust-embedded.org/book/"], ["Embassy", "https://embassy.dev/"]] }
     ]},
     { title: "Communiquer", nodes: [
       { id: "ei-bus", title: "Bus et capteurs", desc: "UART et tampon circulaire, I2C, SPI ; lire une datasheet ; déboguer à l'analyseur logique.",
