@@ -4,6 +4,22 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Ver
 
 ## [Non publié]
 
+## [0.60.0] — 2026-12-19
+
+Sprint 18.14 : cours Rust. Fin du milestone « Cours Rust ».
+
+### Ajouté
+- **minirust** (#235) : un interpréteur Rust exécuté dans le navigateur, sans rien installer.
+  - vérifications du compilateur enseignées dans le cours : possession (E0382, E0505, E0507), emprunts (E0499, E0502, E0506, E0597), mutabilité (E0384, E0596, E0594), durées de vie (E0106, E0515), types (E0308, E0277), match exhaustif (E0004), noms inconnus (E0425) ;
+  - erreurs au format de rustc, avec une piste en français pour chaque code ;
+  - paniques comme en mode debug (indice, dépassement d'entier, unwrap, chaîne coupée au milieu d'un caractère) ;
+  - structures, énumérations, traits et objets trait, génériques, closures, itérateurs, Vec, String, HashMap, BTreeMap, VecDeque, formatage complet.
+- **Cours Rust** (#236) : 18 leçons en quatre sections (les bases ; possession et emprunts ; modéliser avec les types ; en pratique), 14 défis, 13 exercices, un mini-projet et les questions d'entretien.
+
+### Modifié
+- La validation du contenu compare chaque solution et chaque extrait Rust à rustc : même sortie et même verdict (refus du compilateur, panique ou succès). Filtre par préfixe : `node scripts/validate.mjs 'rs-*'`.
+- Roadmap Embarqué et IoT : nouveau nœud « Rust embarqué ».
+
 ## [0.59.0] — 2026-12-13
 
 Sprint 18.13 : CUDA dans le cours C++. Fin du milestone « Section CUDA du cours C++ ».
