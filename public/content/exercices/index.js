@@ -6,5 +6,6 @@ import algo from "./algo.js";
 import robotique from "./robotique.js";
 import cuda from "./cuda.js";
 import rust from "./rust.js";
+import maths from "./maths.js";
 
-export const EXERCICES = { ...py, ...algo, ...embarque, ...devops, ...robotique, ...cuda, ...rust };
+export const EXERCICES = { ...py, ...algo, ...embarque, ...devops, ...robotique, ...cuda, ...rust, ...maths };

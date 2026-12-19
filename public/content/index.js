@@ -2,6 +2,7 @@
 import python from "./courses/python.js";
 import cpp from "./courses/cpp.js";
 import rust from "./courses/rust.js";
+import maths from "./courses/maths.js";
 import data from "./courses/data.js";
 import git from "./courses/git.js";
 import cicd from "./courses/cicd.js";
@@ -33,7 +34,7 @@ import { PROJETS as projets } from "./projets/index.js";
 import { EXERCICES } from "./exercices/index.js";
 import { DEFIS } from "./defis/index.js";
 
-export const COURSES = [python, data, git, cicd, jenkins, linux, docker, kubernetes, helm, argocd, ansible, observabilite, terraform, aws, sql, api, dl, elec, logique, embarque, ros, algo, sysdesign, entretiens, cpp, rust];
+export const COURSES = [python, data, git, cicd, jenkins, linux, docker, kubernetes, helm, argocd, ansible, observabilite, terraform, aws, sql, api, dl, elec, logique, embarque, ros, algo, sysdesign, entretiens, cpp, rust, maths];
 for (const c of COURSES) for (const l of c.lessons) {
   if (EXERCICES[l.id]) l.exercices = [...(l.exercices || []), ...EXERCICES[l.id]];
   if (DEFIS[l.id]) l.defis = [...(l.defis || []), ...DEFIS[l.id]];
@@ -44,7 +45,7 @@ export const ROADMAPS = roadmaps;
 /* Regroupement des cours par domaine, pour la page Cours et l'accueil (chaque cours dans un seul groupe). */
 export const GROUPES = [
   { titre: "Programmer", desc: "Les langages et les bases de l'informatique.", cours: ["py", "cpp", "rust", "algo", "api"] },
-  { titre: "Données et IA", desc: "Analyser des données, les interroger, entraîner et déployer des modèles.", cours: ["data", "sql", "dl"] },
+  { titre: "Données et IA", desc: "Analyser des données, les interroger, entraîner et déployer des modèles.", cours: ["data", "maths", "sql", "dl"] },
   { titre: "DevOps et SRE", desc: "Livrer et exploiter : Git, Linux, conteneurs, pipelines, configuration, observabilité.", cours: ["git", "linux", "docker", "kubernetes", "helm", "argocd", "cicd", "jenkins", "ansible", "observabilite"] },
   { titre: "Cloud et architecture", desc: "L'infrastructure par le code, AWS et la conception de systèmes.", cours: ["terraform", "aws", "sysdesign"] },
   { titre: "Hardware et robotique", desc: "Du transistor au microcontrôleur, puis au robot qui se déplace.", cours: ["elec", "logique", "embarque", "ros"] },

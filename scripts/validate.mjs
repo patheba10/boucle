@@ -190,7 +190,17 @@ function verifierExercices(c, l) {
       if (n < 3) return fail(ou, "il faut au moins 3 lignes");
       if (typeof ex.correction !== "string" || ex.correction === ex.code.split("\n")[ex.ligne - 1]) return fail(ou, "correction manquante ou identique à la ligne fautive");
       code = codeCorrige(ex);
-      if (lang === "py" || lang === "c" || lang === "cuda" || lang === "rust") { const r = executer(lang, code); if (r.err) return fail(ou, "le code corrigé ne s'exécute pas : " + r.err); return ok(); }
+      if (lang === "py" || lang === "c" || lang === "cuda" || lang === "rust") {
+        const r = executer(lang, code);
+        if (r.err) return fail(ou, "le code corrigé ne s'exécute pas : " + r.err);
+        // attendu (facultatif) : la sortie du code corrigé ; le code d'origine, lui, doit planter ou afficher autre chose
+        if (ex.attendu != null) {
+          if (norm(r.out) !== norm(ex.attendu)) return fail(ou, "code corrigé : sortie " + JSON.stringify(r.out.slice(0, 200)) + " au lieu de " + JSON.stringify(ex.attendu));
+          const o = executer(lang, ex.code);
+          if (!o.err && norm(o.out) === norm(ex.attendu)) return fail(ou, "la ligne « fautive » ne change pas la sortie");
+        }
+        return ok();
+      }
       const err = analyser(lang, code); return err ? fail(ou, "le code corrigé ne s'analyse pas : " + err) : ok();
     }
     if (ex.type === "sortie") {
