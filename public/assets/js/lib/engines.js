@@ -140,6 +140,9 @@ export const runC = (code, onStatus) => runPy(cProgram(code), "", onStatus);
 /** CUDA C : émulé sur le processeur par minicuda (extension de minic), faute de GPU dans le navigateur et en CI. */
 export const cudaProgram = (code) => "import pycparser\nimport minicuda\nminicuda.executer(" + JSON.stringify(code) + ")\n";
 export const runCuda = (code, onStatus) => runPy(cudaProgram(code), "", onStatus);
+/** Rust : interprété par minirust (vérifications du compilateur, puis exécution) dans le worker Python, comme en CI. */
+export const rustProgram = (code) => "import sys\nimport minirust\nminirust.executer(" + JSON.stringify(code) + ", sys.stdin.read())\n";
+export const runRust = (code, stdin, onStatus) => runPy(rustProgram(code), stdin || "", onStatus);
 /* Pour SQL, le troisième argument est le script de création de la base. */
-export const run = (lang, code, stdin, onStatus) => (lang === "py" ? runPy(code, stdin, onStatus) : lang === "sql" ? runSql(stdin, code, onStatus) : lang === "c" ? runC(code, onStatus) : lang === "cuda" ? runCuda(code, onStatus) : runCpp(code, stdin, onStatus));
+export const run = (lang, code, stdin, onStatus) => (lang === "py" ? runPy(code, stdin, onStatus) : lang === "sql" ? runSql(stdin, code, onStatus) : lang === "c" ? runC(code, onStatus) : lang === "cuda" ? runCuda(code, onStatus) : lang === "rust" ? runRust(code, stdin, onStatus) : runCpp(code, stdin, onStatus));
 export const isPyReady = () => pyReady;
