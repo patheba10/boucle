@@ -179,17 +179,20 @@ export default [
     ]},
     { title: "ML classique", nodes: [
       { id: "ml-supervised", title: "Apprentissage supervisé", desc: "Régression et classification : régression linéaire et logistique, arbres, forêts aléatoires, gradient boosting.",
-        skills: ["scikit-learn", "régression / classification", "forêts aléatoires", "XGBoost / LightGBM"], project: "Prédire le défaut de paiement sur un jeu de données de crédit public, comparer 3 modèles.",
-        lessons: ["mc-01", "sk-01", "mc-02", "mc-08", "mc-09", "mc-10", "mc-11", "sk-02", "mc-12", "mc-13", "mc-14", "sk-06", "mc-15", "mc-16", "mc-17"], links: [["Guide scikit-learn", "https://scikit-learn.org/stable/user_guide.html"], ["Google ML Crash Course", "https://developers.google.com/machine-learning/crash-course"]] },
-      { id: "ml-eval", title: "Évaluation et validation", desc: "Séparation train / test, validation croisée, surapprentissage, métriques adaptées (précision, rappel, F1, AUC), fuite de données.",
-        skills: ["validation croisée", "précision / rappel / F1", "ROC AUC", "fuites de données"], project: "Montrer sur un jeu déséquilibré pourquoi l'exactitude seule est trompeuse.",
-        lessons: ["sk-03", "sk-05", "sk-07", "mc-07"], links: [["Kaggle Learn", "https://www.kaggle.com/learn"]] },
+        skills: ["scikit-learn", "régression / classification", "forêts aléatoires", "XGBoost / LightGBM"], project: "Le jalon J1 du fil rouge (page Projets) : un modèle de scoring sur German Credit, comparé à une référence, avec un seuil fixé par les coûts.",
+        lessons: ["mc-01", "sk-01", "mc-02", "mc-08", "mc-09", "mc-10", "mc-11", "sk-02", "mc-12", "mc-13", "mc-14", "sk-06", "mc-15", "mc-16", "mc-17", "mc-32"], links: [["Guide scikit-learn", "https://scikit-learn.org/stable/user_guide.html"], ["Google ML Crash Course", "https://developers.google.com/machine-learning/crash-course"]] },
+      { id: "ml-eval", title: "Évaluation et validation", desc: "Métriques de régression et de classification (ROC, précision-rappel, log-loss), seuil selon les coûts, calibration, stratégies de validation croisée (groupes, temps, imbriquée), recherche d'hyperparamètres, interprétabilité (permutation, dépendance partielle, SHAP), fuites de données.",
+        skills: ["validation croisée", "ROC / précision-rappel", "calibration", "recherche d'hyperparamètres", "SHAP", "fuites de données"], project: "Montrer sur un jeu déséquilibré pourquoi l'exactitude seule est trompeuse.",
+        lessons: ["mc-23", "sk-03", "mc-24", "mc-25", "sk-05", "mc-26", "mc-27", "mc-28", "sk-07", "mc-07", "mc-33"], links: [["Kaggle Learn", "https://www.kaggle.com/learn"]] },
       { id: "ml-features", title: "Préparation des données", desc: "Valeurs manquantes et aberrantes, encodage (one-hot, ordinal, target encoding), mise à l'échelle et création de variables, sélection de variables, classes déséquilibrées, pipelines scikit-learn sans fuite.",
         skills: ["pipelines", "encodage", "feature engineering", "valeurs manquantes", "classes déséquilibrées"], project: "Un Pipeline scikit-learn qui va des données brutes à la prédiction, sans fuite.",
         lessons: ["mc-03", "mc-04", "mc-05", "sk-04", "mc-06", "mc-07", "sk-07"], links: [["Prétraitement scikit-learn", "https://scikit-learn.org/stable/modules/preprocessing.html"]] },
       { id: "ml-unsupervised", title: "Apprentissage non supervisé", desc: "Grouper sans étiquettes (k-means, clustering hiérarchique, DBSCAN, mélanges gaussiens), réduire la dimension (PCA, t-SNE, UMAP) et détecter les anomalies (Isolation Forest).",
         skills: ["k-means", "DBSCAN", "PCA", "t-SNE / UMAP", "détection d'anomalies"], project: "Segmenter les clients d'un jeu de prêts, nommer les segments, puis repérer les demandes anormales et les faire vérifier.",
-        lessons: ["mc-18", "mc-19", "mc-20", "mc-21", "mc-22"], links: [["Clustering avec scikit-learn", "https://scikit-learn.org/stable/modules/clustering.html"]] }
+        lessons: ["mc-18", "mc-19", "mc-20", "mc-21", "mc-22"], links: [["Clustering avec scikit-learn", "https://scikit-learn.org/stable/modules/clustering.html"]] },
+      { id: "ml-timeseries", title: "Séries temporelles", desc: "Stationnarité, autocorrélation et décomposition ; ARIMA et SARIMA contre les prévisions naïves ; variables de retard et validation walk-forward avec scikit-learn.",
+        skills: ["ACF / PACF", "ARIMA / SARIMA", "statsmodels", "walk-forward"], project: "Prévoir une série mensuelle publique sur un an, contre la naïve saisonnière, avec des intervalles de prévision.",
+        lessons: ["mc-29", "mc-30", "mc-31"], links: [["statsmodels : séries temporelles", "https://www.statsmodels.org/stable/tsa.html"], ["Forecasting: Principles and Practice (livre gratuit)", "https://otexts.com/fpp3/"]] }
     ]},
     { title: "Deep learning", nodes: [
       { id: "ml-nn", title: "Réseaux de neurones", desc: "Neurones, couches, fonctions d'activation, rétropropagation, optimiseurs, régularisation.",
@@ -204,7 +207,7 @@ export default [
     ]},
     { title: "MLOps et LLM", nodes: [
       { id: "ml-ops", title: "MLOps", desc: "Suivi d'expériences, versionnage des données et des modèles, déploiement en API, surveillance de la dérive.",
-        skills: ["MLflow", "FastAPI", "Docker", "dérive des données"], project: "Servir ton modèle de crédit derrière une API FastAPI conteneurisée, suivie dans MLflow.",
+        skills: ["MLflow", "FastAPI", "Docker", "dérive des données"], project: "Le jalon J4 du fil rouge (page Projets) : servir le modèle de crédit derrière une API FastAPI conteneurisée, suivie dans MLflow et surveillée contre la dérive.",
         links: [["MLflow", "https://mlflow.org/docs/latest/index.html"], ["FastAPI (fr)", "https://fastapi.tiangolo.com/fr/"]] },
       { id: "ml-llm", title: "Applications LLM", desc: "Appels d'API de modèles, RAG (recherche + génération), embeddings, évaluation, agents et outils.",
         skills: ["embeddings", "RAG", "bases vectorielles", "évaluation"], project: "Un assistant RAG qui répond sur une base de documents, avec un jeu de questions d'évaluation.",

@@ -364,6 +364,175 @@ top = np.argsort(-score)[:3]
 print(sorted(top.tolist()))`, ligne: 7, correction: R`top = np.argsort(score)[:3]`, attendu: "[200, 201, 202]",
       explain: R`Dans scikit-learn, score_samples est plus <em>bas</em> pour les points anormaux : on trie par ordre croissant.` }
   ],
+  "mc-23": [
+    { type: "ligne", consigne: "Ce R² paraît excellent. Quelle ligne est fausse ?", code: R`import numpy as np
+
+y = np.array([3.0, 5.0, 7.0, 9.0])
+p = np.array([2.5, 5.5, 6.5, 9.5])
+sse = np.sum((y - p) ** 2)
+sst = np.sum(y ** 2)
+print(round(1 - sse / sst, 3))`, ligne: 6, correction: R`sst = np.sum((y - y.mean()) ** 2)`, attendu: "0.95",
+      explain: R`Le R² compare l'erreur du modèle à celle de la <em>moyenne</em> : la somme des carrés totale se calcule sur y − ȳ, pas sur y. Sans centrage, presque tout modèle paraît excellent.` },
+    { type: "sortie", consigne: "Qu'affiche ce programme ?", code: R`import numpy as np
+
+y = np.array([1.0, 2.0, 3.0, 100.0])
+print(np.median(y), np.mean(np.abs(y - np.median(y))))`, reponse: "2.5 25.0",
+      explain: R`La médiane de 4 valeurs est la moyenne des deux du milieu, 2,5. Écarts absolus : 1,5 + 0,5 + 0,5 + 97,5 = 100, divisé par 4. La médiane minimise la MAE, mais la valeur 100 pèse quand même sur l'erreur.` }
+  ],
+  "mc-24": [
+    { type: "ligne", consigne: "L'AUC annoncée sous-estime le modèle. Quelle ligne corriger ?", code: R`from sklearn.datasets import load_breast_cancer
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import roc_auc_score
+from sklearn.model_selection import train_test_split
+
+X, y = load_breast_cancer(return_X_y=True)
+X_tr, X_te, y_tr, y_te = train_test_split(X, y, random_state=0)
+m = LogisticRegression(max_iter=5000).fit(X_tr, y_tr)
+print(roc_auc_score(y_te, m.predict(X_te)) > 0.99)`, ligne: 9, correction: R`print(roc_auc_score(y_te, m.predict_proba(X_te)[:, 1]) > 0.99)`, attendu: "True",
+      explain: R`@@predict@@ renvoie des 0 et des 1 : l'AUC n'évalue alors qu'un seul seuil. Elle se calcule sur les scores, @@predict_proba(...)[:, 1]@@.` },
+    { type: "sortie", consigne: "Qu'affiche ce programme ?", code: R`from sklearn.metrics import roc_auc_score
+
+print(roc_auc_score([0, 0, 1, 1], [0.1, 0.4, 0.35, 0.8]))`, reponse: "0.75",
+      explain: R`4 paires (positif, négatif) : 0,35 > 0,1 oui, 0,35 > 0,4 non, 0,8 > 0,1 oui, 0,8 > 0,4 oui. 3 sur 4 bien ordonnées.` }
+  ],
+  "mc-25": [
+    { type: "ligne", consigne: "On trace la courbe de fiabilité de probabilités parfaitement calibrées. Le code plante : quelle ligne corriger ?", code: R`import numpy as np
+from sklearn.calibration import calibration_curve
+
+rng = np.random.default_rng(0)
+p = rng.uniform(0, 1, 2000)
+y = (rng.uniform(size=2000) < p).astype(int)
+frequence, moyenne = calibration_curve(p, y, n_bins=4)
+print(np.round(frequence, 1).tolist())`, ligne: 7, correction: R`frequence, moyenne = calibration_curve(y, p, n_bins=4)`, attendu: "[0.1, 0.4, 0.6, 0.9]",
+      explain: R`Comme toutes les métriques de scikit-learn, @@calibration_curve@@ prend d'abord les vraies valeurs, puis les probabilités. Sur des probabilités calibrées, la fréquence observée suit le centre de chaque intervalle.` },
+    { type: "sortie", consigne: "Qu'affiche ce programme ?", code: R`from sklearn.metrics import brier_score_loss
+
+print(brier_score_loss([0, 1, 1, 0], [0.5, 0.5, 0.5, 0.5]))`, reponse: "0.25",
+      explain: R`Chaque écart vaut 0,5, son carré 0,25. Un modèle qui répond toujours 50 % a un Brier de 0,25 sur des classes équilibrées : c'est la référence à battre.` }
+  ],
+  "mc-26": [
+    { type: "ligne", consigne: "Chaque patient a 5 lignes ; on veut évaluer sur des patients jamais vus. Le code plante : quelle ligne corriger ?", code: R`import numpy as np
+from sklearn.model_selection import GroupKFold, cross_val_score
+from sklearn.tree import DecisionTreeClassifier
+
+rng = np.random.default_rng(0)
+groupes = np.repeat(np.arange(20), 5)
+X = rng.normal(size=(20, 3))[groupes] + 0.1 * rng.normal(size=(100, 3))
+y = rng.integers(0, 2, 20)[groupes]
+score = cross_val_score(DecisionTreeClassifier(random_state=0), X, y, cv=GroupKFold(5)).mean()
+print(score < 0.75)`, ligne: 9, correction: R`score = cross_val_score(DecisionTreeClassifier(random_state=0), X, y, cv=GroupKFold(5), groups=groupes).mean()`, attendu: "True",
+      explain: R`@@GroupKFold@@ a besoin de savoir à quel groupe appartient chaque ligne : on le lui passe par @@groups=@@. Sans patient commun entre entraînement et test, le score retombe près du hasard.` },
+    { type: "sortie", consigne: "Qu'affiche ce programme ?", code: R`from sklearn.model_selection import TimeSeriesSplit
+
+print([len(tr) for tr, te in TimeSeriesSplit(n_splits=3, test_size=1).split(range(6))])`, reponse: "[3, 4, 5]",
+      explain: R`Les tests sont les 3 dernières lignes, une par pli ; l'entraînement contient tout ce qui précède : 3, puis 4, puis 5 lignes.` }
+  ],
+  "mc-27": [
+    { type: "ligne", consigne: "La recherche refuse le paramètre. Quelle ligne corriger ?", code: R`from sklearn.datasets import load_iris
+from sklearn.model_selection import GridSearchCV
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.svm import SVC
+
+X, y = load_iris(return_X_y=True)
+pipe = make_pipeline(StandardScaler(), SVC())
+recherche = GridSearchCV(pipe, {"C": [0.1, 1, 10]}, cv=5).fit(X, y)
+print(sorted(recherche.best_params_))`, ligne: 9, correction: R`recherche = GridSearchCV(pipe, {"svc__C": [0.1, 1, 10]}, cv=5).fit(X, y)`, attendu: "['svc__C']",
+      explain: R`Dans un Pipeline, un paramètre se désigne par le nom de l'étape, deux tirets bas, puis le paramètre. @@make_pipeline@@ nomme les étapes d'après leur classe en minuscules : @@svc@@.` },
+    { type: "ligne", consigne: "On veut tirer C entre 10⁻³ et 10³ en donnant sa chance à chaque ordre de grandeur. Quelle ligne corriger ?", code: R`import numpy as np
+from scipy.stats import uniform, loguniform
+
+tirages = uniform(1e-3, 1e3).rvs(1000, random_state=0)
+print(np.mean(tirages < 1) > 0.3)`, ligne: 4, correction: R`tirages = loguniform(1e-3, 1e3).rvs(1000, random_state=0)`, attendu: "True",
+      explain: R`En uniforme, 0,1 % des tirages seulement tombent sous 1. En log-uniforme, la moitié : 3 ordres de grandeur sur 6.` }
+  ],
+  "mc-28": [
+    { type: "ligne", consigne: "Seule la colonne 0 compte, mais une colonne de bruit paraît importante. Quelle ligne corriger ?", code: R`import numpy as np
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.inspection import permutation_importance
+from sklearn.model_selection import train_test_split
+
+rng = np.random.default_rng(0)
+X = rng.normal(size=(600, 3))
+y = ((X[:, 0] > 0) ^ (rng.uniform(size=600) < 0.2)).astype(int)     # colonne 0 + 20 % d'étiquettes inversées
+X_tr, X_te, y_tr, y_te = train_test_split(X, y, random_state=0)
+m = RandomForestClassifier(n_estimators=100, random_state=0).fit(X_tr, y_tr)
+imp = permutation_importance(m, X_tr, y_tr, n_repeats=10, random_state=0)
+print(imp.importances_mean[1:].max() < 0.05)`, ligne: 11, correction: R`imp = permutation_importance(m, X_te, y_te, n_repeats=10, random_state=0)`, attendu: "True",
+      explain: R`Sur l'entraînement, la forêt a mémorisé le bruit avec les colonnes inutiles : les mélanger lui fait perdre des points. Sur le test, elles n'apportent rien : leur importance retombe près de zéro (0,18 sur l'entraînement, moins de 0,03 sur le test).` },
+    { type: "sortie", consigne: "Valeur moyenne du modèle 0,2 (en logit), valeurs SHAP d'un dossier 0,3 et −0,1. Qu'affiche ce programme ?", code: R`base, contributions = 0.2, [0.3, -0.1]
+print(round(base + sum(contributions), 2))`, reponse: "0.4",
+      explain: R`Additivité de SHAP : la prédiction du dossier est la valeur moyenne plus la somme de ses contributions.` }
+  ],
+  "mc-29": [
+    { type: "ligne", consigne: "On veut retirer la saison annuelle d'une série mensuelle. Quelle ligne corriger ?", code: R`import pandas as pd
+from statsmodels.tsa.stattools import adfuller
+
+df = pd.read_csv("data/meteo-seattle.csv", parse_dates=["date"])
+mois = df.set_index("date")["temp_max"].resample("MS").mean()
+sans_saison = mois.diff(1).dropna()
+print(len(sans_saison), adfuller(sans_saison)[1] < 0.05)`, ligne: 6, correction: R`sans_saison = mois.diff(12).dropna()`, attendu: "36 True",
+      explain: R`@@diff(1)@@ retire une tendance ; une saison de 12 mois se retire par @@diff(12)@@, y_t − y_{t−12}. On perd les 12 premiers mois.` },
+    { type: "sortie", consigne: "Qu'affiche ce programme ?", code: R`from statsmodels.tsa.stattools import acf
+
+print(round(float(acf([1, -1, 1, -1], nlags=1)[1]), 2))`, reponse: "-0.75",
+      explain: R`Moyenne 0 ; Σ y_t y_{t+1} = −1 − 1 − 1 = −3 sur 3 paires, divisé par Σ y² = 4 : −0,75. Le dénominateur porte sur toute la série.` }
+  ],
+  "mc-30": [
+    { type: "ligne", consigne: "La prévision naïve saisonnière doit répéter la dernière année connue. Quelle ligne corriger ?", code: R`import numpy as np
+import pandas as pd
+
+df = pd.read_csv("data/meteo-seattle.csv", parse_dates=["date"])
+mois = df.set_index("date")["temp_max"].resample("MS").mean()
+train, test = mois[:36], mois[36:]
+prevision = train.iloc[:12].values
+print(round(np.abs(test.values - prevision).mean(), 2))`, ligne: 7, correction: R`prevision = train.iloc[-12:].values`, attendu: "1.58",
+      explain: R`@@iloc[:12]@@ prend la première année (2012) ; la naïve saisonnière utilise la plus récente, @@iloc[-12:]@@.` },
+    { type: "trous", consigne: "Complète pour que SARIMA soit exactement la prévision naïve saisonnière.", code: R`import numpy as np
+import pandas as pd
+import warnings
+from statsmodels.tsa.arima.model import ARIMA
+
+warnings.filterwarnings("ignore")
+df = pd.read_csv("data/meteo-seattle.csv", parse_dates=["date"])
+mois = df.set_index("date")["temp_max"].resample("MS").mean()
+train = mois[:36]
+m = ARIMA(train, order=(0, 0, 0), seasonal_order=(0, ⟦1⟧, 0, ⟦12⟧)).fit()
+print(np.allclose(m.forecast(12).values, train.iloc[-12:].values))`, attendu: "True",
+      explain: R`Une différence saisonnière (D = 1) de période m = 12 et aucun autre terme : y_t − y_{t−12} est un bruit, et la meilleure prévision est la valeur de l'an passé.` }
+  ],
+  "mc-31": [
+    { type: "ligne", consigne: "Cette erreur de prévision est trop belle pour être vraie. Quelle ligne contient la fuite ?", code: R`import pandas as pd
+from sklearn.linear_model import Ridge
+from sklearn.model_selection import TimeSeriesSplit, cross_val_score
+
+t = pd.read_csv("data/meteo-seattle.csv", parse_dates=["date"]).set_index("date")["temp_max"]
+X = pd.DataFrame({"veille": t.shift(1), "avant_veille": t.shift(2), "moy_3j": t.rolling(3).mean()})
+d = X.assign(cible=t).dropna()
+mae = -cross_val_score(Ridge(1e-6), d.drop(columns="cible"), d["cible"], cv=TimeSeriesSplit(5, test_size=180), scoring="neg_mean_absolute_error").mean()
+print(mae > 1)`, ligne: 6, correction: R`X = pd.DataFrame({"veille": t.shift(1), "avant_veille": t.shift(2), "moy_3j": t.shift(1).rolling(3).mean()})`, attendu: "True",
+      explain: R`Une moyenne glissante non décalée contient la valeur du jour : avec la veille et l'avant-veille, la régression retrouve la cible exactement. Il faut décaler avant de moyenner.` },
+    { type: "sortie", consigne: "Qu'affiche ce programme ?", code: R`import pandas as pd
+
+s = pd.Series([1.0, 2.0, 3.0, 4.0])
+print(s.shift(1).rolling(2).mean().tolist())`, reponse: "[nan, nan, 1.5, 2.5]",
+      explain: R`Après le décalage : [nan, 1, 2, 3]. La moyenne sur 2 demande deux valeurs : nan, nan, (1 + 2) / 2, (2 + 3) / 2. La ligne 3 ne voit que les valeurs 1 et 2, jamais la sienne.` }
+  ],
+  "mc-32": [
+    { type: "ligne", consigne: "Accepter un mauvais payeur coûte 5, refuser un bon client coûte 1. Quelle ligne corriger ?", code: R`import numpy as np
+
+def cout_moyen(y, p, seuil):
+    refuse = p >= seuil
+    return (np.sum(~refuse & (y == 1)) + 5 * np.sum(refuse & (y == 0))) / len(y)
+
+y = np.array([1, 0, 0, 1, 1])
+p = np.array([0.9, 0.2, 0.6, 0.3, 0.1])
+print(cout_moyen(y, p, 0.5))`, ligne: 5, correction: R`    return (5 * np.sum(~refuse & (y == 1)) + np.sum(refuse & (y == 0))) / len(y)`, attendu: "2.2",
+      explain: R`Le coefficient 5 porte sur les mauvais payeurs <em>acceptés</em> (non refusés et y = 1) : 2 × 5 + 1 bon client refusé = 11, sur 5 dossiers.` },
+    { type: "sortie", consigne: "Probabilités calibrées, coût 5 pour un mauvais payeur accepté, 1 pour un bon client refusé. Quel seuil de refus ?", code: R`c_fn, c_fp = 5, 1
+print(round(c_fp / (c_fp + c_fn), 3))`, reponse: "0.167",
+      explain: R`On refuse dès que p · C_FN ≥ (1 − p) · C_FP, soit p ≥ C_FP / (C_FP + C_FN) = 1/6.` }
+  ],
   "sk-01": [
     { type: "ligne", consigne: "On mesure l'erreur du modèle sur le jeu de test. Le code plante : quelle ligne corriger ?", code: R`import pandas as pd
 from sklearn.model_selection import train_test_split
