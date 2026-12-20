@@ -4,6 +4,24 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Ver
 
 ## [Non publié]
 
+## [0.65.0] — 2026-12-20
+
+Sprint 19.5 : dernière livraison du module 1 de la section IA ; le milestone « IA · Module 1 : Machine Learning » est clos.
+
+### Ajouté
+- **Cours Machine Learning, section Évaluation et validation** (#252) : métriques de régression ; courbes ROC et précision-rappel, log-loss et seuil selon les coûts ; calibration ; stratégies de validation croisée (groupes, temps, imbriquée) ; recherche d'hyperparamètres (grille, aléatoire, halving, Optuna) ; interprétabilité (permutation, dépendance partielle, SHAP).
+- **Section Séries temporelles** (statsmodels 0.14.4) : stationnarité, autocorrélation et décomposition ; ARIMA et SARIMA contre les prévisions naïves ; variables de retard et validation walk-forward.
+- **Section Projet et entretien** : mini-projet de scoring de crédit sur German Credit, avec sa matrice de coûts ; questions d'entretien sur tout le module.
+- Jeu de données `german_credit.csv` (UCI, CC BY 4.0), construit à partir du fichier original par un script documenté.
+- Roadmap ML : nouvelle étape « Séries temporelles ».
+- 21 exercices, dont 11 « ligne fautive ».
+- Dépendances de la CI : statsmodels 0.14.4 et patsy 1.0.1, aux versions de Pyodide 0.29.5.
+
+### Modifié
+- sk-03 et sk-05 rejoignent la section Évaluation et validation.
+- Le projet « Du jeu de données à l'API de prédiction surveillée » devient le fil rouge de la section IA, « Plateforme de scoring de crédit assistée par IA », en 4 jalons (ML, deep learning, LLM, MLOps). Les jalons cochés de l'ancienne version ne sont pas repris.
+- Roadmap ML : l'étape « Évaluation et validation » est reliée à 11 leçons.
+
 ## [0.64.0] — 2026-12-20
 
 Sprint 19.4 : troisième livraison du module 1 de la section IA (milestone « IA · Module 1 : Machine Learning »).
