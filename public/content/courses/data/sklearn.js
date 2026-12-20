@@ -56,8 +56,16 @@ print(250 < r["mae"] < 320)`,
     }
   },
   {
-    id: "sk-02", section: "scikit-learn", title: "Classification", xp: 50,
-    theory: R`<p>En classification, la cible est une catégorie. Les fleurs <strong>iris</strong> (3 espèces, 4 mesures) sont le « hello world » du domaine. Les k plus proches voisins (<strong>KNN</strong>) prédisent la classe majoritaire parmi les k exemples d'entraînement les plus proches.</p>
+    id: "sk-02", section: "scikit-learn", title: "Les k plus proches voisins (k-NN)", xp: 80,
+    theory: R`<p><strong>Intuition.</strong> Pour classer un nouvel exemple, on regarde les k exemples d'entraînement les plus proches et on vote. Les k plus proches voisins (<strong>k-NN</strong>, k-nearest neighbors) n'apprennent rien à l'entraînement : ils mémorisent les données, et tout le travail se fait à la prédiction. Les fleurs <strong>iris</strong> (3 espèces, 4 mesures) sont le « hello world » de la classification.</p>
+~~~text
+distance        d(x, x') = ‖x − x'‖₂ (euclidienne, par défaut) ou ‖x − x'‖₁ (Manhattan)
+classification  ŷ = classe majoritaire parmi les k voisins ; P(classe c) = part des voisins de classe c
+régression      ŷ = moyenne des y des k voisins (KNeighborsRegressor)
+weights="distance"  chaque voisin vote avec un poids 1 / distance
+k petit (1)     frontière très irrégulière : variance élevée ; k grand : frontière lisse, biais élevé (mc-02)
+coût            entraînement O(1) ; prédiction O(n · p) par exemple (moins avec un arbre KD ou une boule, en petite dimension)
+~~~
 ~~~py
 from sklearn.datasets import load_iris
 from sklearn.model_selection import train_test_split
@@ -71,11 +79,32 @@ knn = KNeighborsClassifier(n_neighbors=5).fit(X_train, y_train)
 pred = knn.predict(X_test)
 print(accuracy_score(y_test, pred))
 print(confusion_matrix(y_test, pred))   # lignes = vraie classe, colonnes = prédite
-print(knn.predict_proba(X_test[:2]))    # probabilité de chaque classe
+print(knn.predict_proba(X_test[:2]))    # part des 5 voisins de chaque classe
 ~~~
-<p>La <strong>matrice de confusion</strong> montre quelles classes le modèle confond entre elles. C'est souvent plus utile qu'un score unique.</p>`,
+<p>La <strong>matrice de confusion</strong> montre quelles classes le modèle confond entre elles. C'est souvent plus utile qu'un score unique.</p>
+<p><strong>La malédiction de la dimension</strong> (curse of dimensionality). En grande dimension, tous les points sont presque à la même distance les uns des autres : « le plus proche voisin » ne veut plus rien dire, et le k-NN s'effondre.</p>
+~~~py
+import numpy as np
+
+rng = np.random.default_rng(0)
+for d in [2, 10, 100, 1000]:
+    X = rng.uniform(size=(500, d))
+    dist = np.linalg.norm(X[1:] - X[0], axis=1)        # distances du premier point à tous les autres
+    print(d, round(dist.min() / dist.max(), 3))        # proche de 1 : le plus proche est presque aussi loin que le plus lointain
+~~~
+<p><strong>Pièges courants.</strong></p>
+<ul><li>Variables non standardisées : un revenu en dollars écrase un âge en années dans la distance. @@StandardScaler@@ dans le Pipeline, obligatoire.</li>
+<li>Variables inutiles : elles ajoutent du bruit à chaque distance. Le k-NN a besoin d'une bonne sélection de variables (mc-06) ou d'une réduction de dimension (PCA).</li>
+<li>Prédiction lente sur de gros jeux : elle parcourt les données d'entraînement. Au-delà de quelques centaines de milliers de points, on passe à une recherche approchée (HNSW, les index des bases vectorielles du module 3).</li>
+<li>k pair en classification binaire : égalités possibles ; on prend k impair.</li></ul>
+<table><tr><th>Modèle</th><th>Entraînement</th><th>Prédiction</th><th>Quand le préférer</th></tr>
+<tr><td>k-NN</td><td>instantané</td><td>lente</td><td>peu de variables, frontière irrégulière, référence simple, recherche par similarité</td></tr>
+<tr><td>Régression logistique</td><td>rapide</td><td>instantanée</td><td>frontière à peu près linéaire, besoin de probabilités et d'explications</td></tr>
+<tr><td>Arbres et boosting</td><td>moyen</td><td>rapide</td><td>données tabulaires, variables d'échelles et de types variés</td></tr></table>`,
     quiz: [
-      { q: R`À quoi sert @@stratify=y@@ dans @@train_test_split@@ ?`, options: ["À trier les données", "À garder les mêmes proportions de chaque classe dans train et test", "À supprimer les doublons", "À normaliser X"], answer: 1, explain: "Sans stratification, une classe rare peut être absente du test par malchance." }
+      { q: R`À quoi sert @@stratify=y@@ dans @@train_test_split@@ ?`, options: ["À trier les données", "À garder les mêmes proportions de chaque classe dans train et test", "À supprimer les doublons", "À normaliser X"], answer: 1, explain: "Sans stratification, une classe rare peut être absente du test par malchance." },
+      { q: "Avec k = 1, l'exactitude d'entraînement d'un k-NN vaut…", options: ["Environ 50 %", "100 % (sauf points identiques de classes différentes) : chaque point est son propre voisin", "Celle du test", "0 %"], answer: 1, explain: "C'est le cas extrême de variance : le modèle mémorise tout, et le score d'entraînement ne dit rien de la généralisation." },
+      { q: "Pourquoi le k-NN marche-t-il mal avec 1 000 variables ?", options: ["Il est trop lent à entraîner", "En grande dimension, toutes les distances se ressemblent : les voisins ne sont plus vraiment proches", "Il ne gère pas plus de 100 variables", "Il faut un k supérieur à 1 000"], answer: 1, explain: "C'est la malédiction de la dimension : le rapport entre la plus petite et la plus grande distance tend vers 1." }
     ],
     challenge: {
       prompt: R`<p>Écris @@classifier_iris()@@ qui charge les iris, sépare 30 % pour le test (@@random_state=0@@, stratifié), entraîne un KNN à 5 voisins et renvoie le tuple @@(exactitude, matrice_de_confusion)@@ sur le test.</p>`,
