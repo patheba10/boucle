@@ -4,6 +4,19 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Ver
 
 ## [Non publié]
 
+## [0.63.0] — 2026-12-20
+
+Sprint 19.3 : deuxième livraison du module 1 de la section IA (milestone « IA · Module 1 : Machine Learning »).
+
+### Ajouté
+- **Cours Machine Learning, section Modèles linéaires** (#246) : régression linéaire (moindres carrés, R², RMSE, coefficients) ; descente de gradient batch, stochastique et par mini-lots ; régularisation Ridge, Lasso, ElasticNet ; régression logistique et softmax.
+- **Section Autres modèles** : Naive Bayes ; SVM (marge, perte charnière, noyaux) ; arbres de décision (Gini, entropie, élagage).
+- 15 exercices, dont 9 « ligne fautive ».
+
+### Modifié
+- sk-02 devient « Les k plus proches voisins (k-NN) » : théorie, choix de k, malédiction de la dimension, deux quiz de plus.
+- Roadmap ML : l'étape « Apprentissage supervisé » est reliée à 12 leçons.
+
 ## [0.62.0] — 2026-12-19
 
 Sprint 19.2 : première livraison du module 1 de la section IA (milestone « IA · Module 1 : Machine Learning », qui reste ouvert pour les trois livraisons suivantes).
