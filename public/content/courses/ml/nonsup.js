@@ -81,7 +81,9 @@ def kmeans(X, centres, n_iter=100):
     inertie = float(((X - centres[etiquettes]) ** 2).sum())
     return etiquettes, centres, inertie
 `,
-      tests: R`from sklearn.cluster import KMeans
+      tests: R`import warnings
+warnings.filterwarnings("ignore")      # dans le navigateur, KMeans peut avertir sur le parallélisme (threadpoolctl)
+from sklearn.cluster import KMeans
 from sklearn.datasets import make_blobs
 X, _ = make_blobs(n_samples=300, centers=3, random_state=4)
 depart = X[[0, 1, 2]]
