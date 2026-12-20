@@ -4,6 +4,20 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Ver
 
 ## [Non publié]
 
+## [0.64.0] — 2026-12-20
+
+Sprint 19.4 : troisième livraison du module 1 de la section IA (milestone « IA · Module 1 : Machine Learning »).
+
+### Ajouté
+- **Cours Machine Learning, section Méthodes d'ensemble** (#249) : boosting (AdaBoost, gradient boosting codé à la main) ; XGBoost, LightGBM, CatBoost et HistGradientBoosting avec arrêt précoce ; stacking et comparaison récapitulative des modèles sur les prêts.
+- **Section Apprentissage non supervisé** : k-means ; clustering hiérarchique et DBSCAN ; mélanges gaussiens et EM ; PCA, t-SNE et UMAP ; détection d'anomalies (Isolation Forest, Mahalanobis, LOF).
+- 13 exercices, dont 10 « ligne fautive ».
+- Dépendances de la CI : xgboost 2.1.4 et lightgbm 4.6.0, aux versions de Pyodide 0.29.5.
+
+### Modifié
+- sk-06 devient « Bagging et forêt aléatoire » : bootstrap, score hors sac, décorrélation par `max_features`, importance par impureté contre importance par permutation ; nouveau défi.
+- Roadmap ML : nouvelle étape « Apprentissage non supervisé » ; l'étape « Apprentissage supervisé » reçoit les trois leçons d'ensembles.
+
 ## [0.63.0] — 2026-12-20
 
 Sprint 19.3 : deuxième livraison du module 1 de la section IA (milestone « IA · Module 1 : Machine Learning »).
