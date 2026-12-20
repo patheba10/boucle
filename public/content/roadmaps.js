@@ -180,7 +180,7 @@ export default [
     { title: "ML classique", nodes: [
       { id: "ml-supervised", title: "Apprentissage supervisé", desc: "Régression et classification : régression linéaire et logistique, arbres, forêts aléatoires, gradient boosting.",
         skills: ["scikit-learn", "régression / classification", "forêts aléatoires", "XGBoost / LightGBM"], project: "Prédire le défaut de paiement sur un jeu de données de crédit public, comparer 3 modèles.",
-        lessons: ["mc-01", "sk-01", "mc-02", "sk-02", "sk-06"], links: [["Guide scikit-learn", "https://scikit-learn.org/stable/user_guide.html"], ["Google ML Crash Course", "https://developers.google.com/machine-learning/crash-course"]] },
+        lessons: ["mc-01", "sk-01", "mc-02", "mc-08", "mc-09", "mc-10", "mc-11", "sk-02", "mc-12", "mc-13", "mc-14", "sk-06"], links: [["Guide scikit-learn", "https://scikit-learn.org/stable/user_guide.html"], ["Google ML Crash Course", "https://developers.google.com/machine-learning/crash-course"]] },
       { id: "ml-eval", title: "Évaluation et validation", desc: "Séparation train / test, validation croisée, surapprentissage, métriques adaptées (précision, rappel, F1, AUC), fuite de données.",
         skills: ["validation croisée", "précision / rappel / F1", "ROC AUC", "fuites de données"], project: "Montrer sur un jeu déséquilibré pourquoi l'exactitude seule est trompeuse.",
         lessons: ["sk-03", "sk-05", "sk-07", "mc-07"], links: [["Kaggle Learn", "https://www.kaggle.com/learn"]] },

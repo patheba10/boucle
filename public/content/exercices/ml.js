@@ -101,6 +101,140 @@ X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, ⟦stratify⟧=y,
 print(int(y_te.⟦sum⟧()))`, attendu: "1",
       explain: R`Avec @@stratify=y@@, 5 % des 20 exemples de test sont positifs : 1 défaut. Sans stratification, le test peut n'en contenir aucun.` }
   ],
+  "mc-08": [
+    { type: "ligne", consigne: "Ce calcul du R² donne un résultat faux sans lever d'erreur. Quelle ligne corriger ?", code: R`import numpy as np
+
+y = np.array([3.0, 5.0, 7.0, 9.0])
+pred = np.array([2.5, 5.5, 7.0, 10.0])
+sce = ((y - pred) ** 2).sum()
+sct = ((y - pred.mean()) ** 2).sum()
+print(round(1 - sce / sct, 3))`, ligne: 6, correction: R`sct = ((y - y.mean()) ** 2).sum()`, attendu: "0.925",
+      explain: R`La somme totale des carrés mesure la dispersion de y autour de <em>sa</em> moyenne : c'est la référence « prédire la moyenne ». Avec la moyenne des prédictions, le R² ne compare plus rien de sensé.` },
+    { type: "sortie", consigne: "Qu'affiche ce programme ?", code: R`import numpy as np
+
+y = np.array([10.0, 20.0, 30.0])
+pred = np.full(3, y.mean())
+print(1 - ((y - pred) ** 2).sum() / ((y - y.mean()) ** 2).sum())`, reponse: "0.0",
+      explain: R`Prédire partout la moyenne donne exactement un R² de 0 : c'est la référence que tout modèle doit battre.` }
+  ],
+  "mc-09": [
+    { type: "ligne", consigne: "Cette descente de gradient par mini-lots diverge (les poids deviennent nan), alors que le taux 0,5 convient à la MSE moyenne. Quelle ligne corriger ?", code: R`import numpy as np
+
+x = np.linspace(0, 1, 200)
+y = 3 * x + 1
+A = np.column_stack([np.ones(200), x])
+theta = np.zeros(2)
+rng = np.random.default_rng(0)
+for epoque in range(200):
+    ordre = rng.permutation(200)
+    for debut in range(0, 200, 20):
+        i = ordre[debut:debut + 20]
+        theta -= 0.5 * 2 * A[i].T @ (A[i] @ theta - y[i])
+print(theta.round(1).tolist())`, ligne: 12, correction: R`        theta -= 0.5 * 2 / len(i) * A[i].T @ (A[i] @ theta - y[i])`, attendu: "[1.0, 3.0]",
+      explain: R`Le gradient de la MSE est une <em>moyenne</em> : (2 / b) Aᵀ(Aθ − y). Sans diviser par la taille du lot, il est 20 fois trop grand, et le pas fait exploser les poids.` },
+    { type: "trous", consigne: "Complète le nombre de pas de gradient effectués par époque.", code: R`import math
+
+n, taille_lot = 1000, 64
+pas_par_epoque = math.⟦ceil⟧(n / ⟦taille_lot⟧)
+print(pas_par_epoque)`, attendu: "16",
+      explain: R`15 lots complets de 64 et un dernier lot de 40 : 16 pas par époque.` }
+  ],
+  "mc-10": [
+    { type: "ligne", consigne: "On compare la force de régularisation de deux modèles. Le code affirme que C = 0,01 régularise moins : quelle ligne est fausse ?", code: R`import numpy as np
+from sklearn.linear_model import LogisticRegression
+
+rng = np.random.default_rng(0)
+X = rng.normal(size=(200, 3))
+y = (X[:, 0] + rng.normal(0, 0.5, 200) > 0).astype(int)
+fort = LogisticRegression(C=100).fit(X, y)
+faible = LogisticRegression(C=0.01).fit(X, y)
+print(np.abs(fort.coef_).sum() < np.abs(faible.coef_).sum())`, ligne: 9, correction: R`print(np.abs(fort.coef_).sum() > np.abs(faible.coef_).sum())`, attendu: "True",
+      explain: R`C est l'inverse de la force de régularisation : C = 0,01 pénalise fortement et rétrécit les poids ; C = 100 laisse des poids plus grands.` },
+    { type: "sortie", consigne: "Qu'affiche ce programme ?", code: R`import numpy as np
+from sklearn.linear_model import Lasso
+
+X = np.array([[1.0, 0.0], [2.0, 0.0], [3.0, 0.0], [4.0, 0.0]])
+y = 2 * X[:, 0]
+print(Lasso(alpha=0.1).fit(X, y).coef_[1])`, reponse: "0.0",
+      explain: R`La deuxième variable est toujours nulle : elle n'apporte rien, et Lasso met son coefficient exactement à 0.` }
+  ],
+  "mc-11": [
+    { type: "ligne", consigne: "Cette softmax renvoie des nan sur de grands scores. Quelle ligne corriger pour la rendre stable ?", code: R`import numpy as np
+
+def softmax(z):
+    e = np.exp(z)
+    return e / e.sum()
+
+print(softmax(np.array([1000.0, 1001.0])).round(3).tolist())`, ligne: 4, correction: R`    e = np.exp(z - z.max())`, attendu: "[0.269, 0.731]",
+      explain: R`exp(1000) dépasse la capacité d'un float : inf / inf = nan. Soustraire le maximum ne change pas la softmax (le facteur se simplifie) et garde les exponentielles entre 0 et 1.` },
+    { type: "sortie", consigne: "Qu'affiche ce programme ?", code: R`import numpy as np
+
+z = np.array([0.0, np.log(3)])
+p = 1 / (1 + np.exp(-z))
+print(p.round(2).tolist())`, reponse: "[0.5, 0.75]",
+      explain: R`σ(0) = 0,5 ; un score log(3) correspond à une cote de 3 contre 1, soit p = 3 / 4.` }
+  ],
+  "sk-02": [
+    { type: "ligne", consigne: "Le k-NN donne de mauvais résultats : le revenu, en dollars, écrase l'âge dans les distances. Quelle ligne corriger ?", code: R`import numpy as np
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+X = np.array([[25, 40000], [30, 41000], [60, 40500], [65, 41500]], dtype=float)
+y = np.array([0, 0, 1, 1])
+knn = make_pipeline(KNeighborsClassifier(n_neighbors=1))
+knn.fit(X, y)
+print(knn.predict([[62, 40100]]).tolist())`, ligne: 8, correction: R`knn = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=1))`, attendu: "[1]",
+      explain: R`Sans mise à l'échelle, une différence de 400 $ pèse plus que 30 ans d'écart : le plus proche voisin est la personne de 25 ans. Standardisé, l'âge compte enfin.` }
+  ],
+  "mc-12": [
+    { type: "ligne", consigne: "Un mot jamais vu dans les messages normaux annule leur probabilité. Quelle ligne corriger ?", code: R`from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.naive_bayes import MultinomialNB
+from sklearn.pipeline import make_pipeline
+
+textes = ["gratuit cliquez", "gratuit prime", "projet demain", "rapport projet demain"]
+classes = ["spam", "spam", "normal", "normal"]
+nb = make_pipeline(CountVectorizer(), MultinomialNB(alpha=1e-10, force_alpha=True))
+nb.fit(textes, classes)
+print(nb.predict_proba(["projet gratuit demain"]).round(2).tolist())`, ligne: 7, correction: R`nb = make_pipeline(CountVectorizer(), MultinomialNB(alpha=1.0))`, attendu: "[[0.69, 0.31]]",
+      explain: R`Avec un lissage quasi nul, « gratuit », absent des messages normaux, rend leur probabilité presque nulle, malgré « projet » et « demain ». Le lissage de Laplace (alpha = 1) garde une probabilité raisonnable.` }
+  ],
+  "mc-13": [
+    { type: "ligne", consigne: "La perte charnière doit être nulle pour un point bien classé hors de la marge. Quelle ligne est fausse ?", code: R`import numpy as np
+
+w, b = np.array([1.0, 1.0]), -3.0
+X = np.array([[3.0, 3.0], [1.0, 1.2]])
+y = np.array([1, -1])
+pertes = 1 - y * (X @ w + b)
+print(pertes.round(2).tolist())`, ligne: 6, correction: R`pertes = np.maximum(0, 1 - y * (X @ w + b))`, attendu: "[0.0, 0.2]",
+      explain: R`La perte charnière est max(0, 1 − y·f(x)) : sans le max, un point bien classé loin de la marge reçoit une perte négative et « récompense » le modèle.` },
+    { type: "trous", consigne: "Complète pour une SVM à noyau gaussien, après mise à l'échelle.", code: R`from sklearn.datasets import make_circles
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.svm import SVC
+
+X, y = make_circles(n_samples=200, noise=0.05, factor=0.4, random_state=0)
+m = make_pipeline(⟦StandardScaler⟧(), SVC(kernel="⟦rbf⟧")).fit(X, y)
+print(m.score(X, y) > 0.95)`, attendu: "True",
+      explain: R`Le noyau RBF (gaussien) trace une frontière circulaire ; la standardisation met les deux axes à la même échelle.` }
+  ],
+  "mc-14": [
+    { type: "ligne", consigne: "L'indice de Gini d'un nœud avec 8 défauts et 2 non-défauts vaut 0,32. Quelle ligne est fausse ?", code: R`import numpy as np
+
+y = np.array([1] * 8 + [0] * 2)
+_, comptes = np.unique(y, return_counts=True)
+p = comptes / comptes.sum()
+gini = 1 - np.sum(p)
+print(round(float(gini), 2))`, ligne: 6, correction: R`gini = 1 - np.sum(p ** 2)`, attendu: "0.32",
+      explain: R`Gini = 1 − Σ pₖ². Sans le carré, la somme des parts vaut toujours 1 et l'indice est toujours 0.` },
+    { type: "sortie", consigne: "Qu'affiche ce programme ?", code: R`from sklearn.tree import DecisionTreeClassifier
+
+X = [[1], [2], [3], [10], [11], [12]]
+y = [0, 0, 0, 1, 1, 1]
+a = DecisionTreeClassifier(random_state=0).fit(X, y)
+print(a.get_depth(), a.tree_.threshold[0])`, reponse: "1 6.5",
+      explain: R`Une seule coupure suffit à séparer parfaitement les deux groupes ; le seuil est au milieu de 3 et 10.` }
+  ],
   "sk-01": [
     { type: "ligne", consigne: "On mesure l'erreur du modèle sur le jeu de test. Le code plante : quelle ligne corriger ?", code: R`import pandas as pd
 from sklearn.model_selection import train_test_split
