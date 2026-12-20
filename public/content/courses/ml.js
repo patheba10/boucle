@@ -1,11 +1,12 @@
 /* Cours « Machine Learning » (module 1 de la section IA). Il reprend les leçons scikit-learn du cours Python data
    (identifiants sk-* conservés : la progression des apprenants est intacte) et les complète, section par section.
-   Les leçons sk-03, sk-05 et sk-06 rejoindront leurs sections définitives (ensembles, évaluation) dans les
-   livraisons suivantes du module. */
+   Les leçons sk-03 et sk-05 rejoindront la section Évaluation dans la dernière livraison du module. */
 import cadre from "./ml/cadre.js";
 import donnees from "./ml/donnees.js";
 import lineaires from "./ml/lineaires.js";
 import autres from "./ml/autres.js";
+import ensembles from "./ml/ensembles.js";
+import nonsup from "./ml/nonsup.js";
 import sklearn from "./data/sklearn.js";
 
 const sk = (id, section) => ({ ...sklearn.find((l) => l.id === id), section });
@@ -21,6 +22,8 @@ export default {
     parId(donnees, "mc-06"), parId(donnees, "mc-07"), sk("sk-07", "Préparer les données"),
     ...lineaires,
     sk("sk-02", "Autres modèles"), ...autres,
-    ...["sk-03", "sk-05", "sk-06"].map((id) => sk(id, "Évaluation et forêts : premières leçons"))
+    sk("sk-06", "Méthodes d'ensemble"), ...ensembles,
+    ...nonsup,
+    ...["sk-03", "sk-05"].map((id) => sk(id, "Évaluation : premières leçons"))
   ]
 };

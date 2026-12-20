@@ -235,6 +235,135 @@ a = DecisionTreeClassifier(random_state=0).fit(X, y)
 print(a.get_depth(), a.tree_.threshold[0])`, reponse: "1 6.5",
       explain: R`Une seule coupure suffit à séparer parfaitement les deux groupes ; le seuil est au milieu de 3 et 10.` }
   ],
+  "sk-06": [
+    { type: "ligne", consigne: "Les variables 2 à 4 sont du bruit pur, mais le code leur trouve de l'importance : elle est mesurée sur les mauvaises données. Quelle ligne corriger ?", code: R`import numpy as np
+from sklearn.datasets import make_classification
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.inspection import permutation_importance
+from sklearn.model_selection import train_test_split
+
+X, y = make_classification(n_samples=600, n_features=5, n_informative=2, n_redundant=0, shuffle=False, random_state=0)
+X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.3, random_state=0)
+foret = RandomForestClassifier(n_estimators=100, random_state=0).fit(X_tr, y_tr)
+perm = permutation_importance(foret, X_tr, y_tr, n_repeats=10, random_state=0)
+print(perm.importances_mean[2:].max() < 0.01)`, ligne: 10, correction: R`perm = permutation_importance(foret, X_te, y_te, n_repeats=10, random_state=0)`, attendu: "True",
+      explain: R`Sur l'entraînement, la forêt a mémorisé les données : mélanger une variable semble la faire beaucoup souffrir. L'importance par permutation se mesure sur des données de validation ou de test.` },
+    { type: "sortie", consigne: "Qu'affiche ce programme (arrondi au centième) ?", code: R`n = 1000
+print(round((1 - 1 / n) ** n, 2))`, reponse: "0.37",
+      explain: R`Probabilité qu'une ligne ne soit jamais tirée en n tirages avec remise : (1 − 1/n)ⁿ → e⁻¹ ≈ 0,368. C'est la part « hors du sac » qui sert au score OOB.` }
+  ],
+  "mc-15": [
+    { type: "ligne", consigne: "Ce gradient boosting n'apprend rien au-delà du premier arbre. Quelle ligne corriger ?", code: R`import numpy as np
+from sklearn.tree import DecisionTreeRegressor
+
+rng = np.random.default_rng(0)
+x = rng.uniform(0, 1, (200, 1))
+y = np.sin(6 * x[:, 0])
+F = np.full(200, y.mean())
+for _ in range(100):
+    arbre = DecisionTreeRegressor(max_depth=2).fit(x, y)
+    F += 0.1 * arbre.predict(x)
+print(round(float(np.mean((y - F) ** 2)), 2) < 0.01)`, ligne: 9, correction: R`    arbre = DecisionTreeRegressor(max_depth=2).fit(x, y - F)`, attendu: "True",
+      explain: R`Chaque arbre doit apprendre les résidus du modèle courant, y − F. En apprenant y à chaque tour, on ajoute cent fois la même correction, et F dépasse sa cible.` },
+    { type: "trous", consigne: "Complète la mise à jour du gradient boosting.", code: R`import numpy as np
+
+y = np.array([3.0, 5.0])
+F = np.full(2, y.⟦mean⟧())
+correction = np.array([-1.0, 1.0])
+eta = 0.5
+F = F ⟦+⟧ eta * correction
+print(F.tolist())`, attendu: "[3.5, 4.5]",
+      explain: R`F₀ est la moyenne (4) ; on ajoute la correction de l'arbre, multipliée par le taux d'apprentissage.` }
+  ],
+  "mc-16": [
+    { type: "ligne", consigne: "Le nombre d'arbres est choisi par arrêt précoce… en regardant le jeu de test. Quelle ligne corriger ?", code: R`import xgboost as xgb
+from sklearn.datasets import make_classification
+from sklearn.model_selection import train_test_split
+
+X, y = make_classification(n_samples=1500, random_state=0)
+X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.3, random_state=0)
+X_fit, X_val, y_fit, y_val = train_test_split(X_tr, y_tr, test_size=0.25, random_state=0)
+m = xgb.XGBClassifier(n_estimators=500, learning_rate=0.1, early_stopping_rounds=20, eval_metric="logloss", random_state=0)
+m.fit(X_fit, y_fit, eval_set=[(X_te, y_te)], verbose=False)
+print(m.best_iteration)`, ligne: 9, correction: R`m.fit(X_fit, y_fit, eval_set=[(X_val, y_val)], verbose=False)`, attendu: "37",
+      explain: R`L'arrêt précoce est une sélection d'hyperparamètre : il se fait sur la validation. Le test, intact, ne sert qu'à la mesure finale. Le nombre d'arbres retenu change (41 avec le test, 37 avec la validation) : le score sur le test aurait été optimiste.` }
+  ],
+  "mc-17": [
+    { type: "ligne", consigne: "On construit les variables du méta-modèle d'un stacking. Quelle ligne introduit une fuite ?", code: R`import numpy as np
+from sklearn.datasets import load_breast_cancer
+from sklearn.model_selection import cross_val_predict
+from sklearn.tree import DecisionTreeClassifier
+
+X, y = load_breast_cancer(return_X_y=True)
+arbre = DecisionTreeClassifier(random_state=0)
+meta_x = arbre.fit(X, y).predict_proba(X)[:, 1]
+print(np.mean((meta_x > 0.5) == y) < 1.0)`, ligne: 8, correction: R`meta_x = cross_val_predict(arbre, X, y, cv=5, method="predict_proba")[:, 1]`, attendu: "True",
+      explain: R`Prédit sur ses propres données d'entraînement, l'arbre est parfait (exactitude 1,0) : le méta-modèle lui ferait une confiance aveugle. Les prédictions hors pli montrent ses vraies erreurs.` }
+  ],
+  "mc-18": [
+    { type: "ligne", consigne: "La mise à jour des centres de k-means est fausse : quelle ligne ?", code: R`import numpy as np
+
+X = np.array([[0.0, 0.0], [0.0, 2.0], [10.0, 0.0], [10.0, 2.0]])
+centres = np.array([[1.0, 1.0], [9.0, 1.0]])
+etiquettes = np.linalg.norm(X[:, None] - centres[None], axis=2).argmin(axis=1)
+centres = np.array([X[etiquettes == k].sum(axis=0) for k in range(2)])
+print(centres.tolist())`, ligne: 6, correction: R`centres = np.array([X[etiquettes == k].mean(axis=0) for k in range(2)])`, attendu: "[[0.0, 1.0], [10.0, 1.0]]",
+      explain: R`Chaque centre devient la <em>moyenne</em> de ses points, ce qui minimise l'inertie du groupe. La somme dépend du nombre de points.` },
+    { type: "sortie", consigne: "Silhouette d'un point : distance moyenne à son groupe a = 1, au groupe voisin b = 4. Qu'affiche ce programme ?", code: R`a, b = 1.0, 4.0
+print((b - a) / max(a, b))`, reponse: "0.75",
+      explain: R`s = (b − a) / max(a, b) = 3 / 4 : le point est nettement plus proche de son groupe que du voisin.` }
+  ],
+  "mc-19": [
+    { type: "ligne", consigne: "DBSCAN met tout dans un seul groupe : eps a été choisi sur des variables d'échelles très différentes. Quelle ligne corriger ?", code: R`import numpy as np
+from sklearn.cluster import DBSCAN
+from sklearn.preprocessing import StandardScaler
+
+rng = np.random.default_rng(0)
+X = np.r_[rng.normal([0, 0], [1, 1000], (50, 2)), rng.normal([10, 0], [1, 1000], (50, 2))]
+Z = X
+etiquettes = DBSCAN(eps=0.5, min_samples=5).fit_predict(Z)
+print(len(set(etiquettes) - {-1}))`, ligne: 7, correction: R`Z = StandardScaler().fit_transform(X)`, attendu: "2",
+      explain: R`eps est une distance : sans mise à l'échelle, la seconde variable (en milliers) écrase la première, celle qui sépare les groupes. Standardisées, les deux comptent.` }
+  ],
+  "mc-20": [
+    { type: "ligne", consigne: "L'étape E calcule les responsabilités de deux composantes. Elles ne somment pas à 1 : quelle ligne corriger ?", code: R`import numpy as np
+from scipy.stats import norm
+
+x = np.array([0.0, 1.0, 5.0])
+poids, mu, sigma = np.array([0.5, 0.5]), np.array([0.0, 5.0]), np.array([1.0, 1.0])
+dens = poids * norm.pdf(x[:, None], mu, sigma)
+r = dens / dens.sum(axis=0, keepdims=True)
+print(r.sum(axis=1).round(3).tolist())`, ligne: 7, correction: R`r = dens / dens.sum(axis=1, keepdims=True)`, attendu: "[1.0, 1.0, 1.0]",
+      explain: R`Pour chaque point (ligne), les responsabilités se partagent entre les composantes (colonnes) : on normalise par la somme de la ligne, axis=1.` }
+  ],
+  "mc-21": [
+    { type: "ligne", consigne: "Cette PCA « à la main » donne une première composante qui pointe vers la moyenne des données. Quelle ligne corriger ?", code: R`import numpy as np
+
+rng = np.random.default_rng(0)
+X = rng.normal([100, 50], [1, 5], (300, 2))
+Xc = X
+U, s, Vt = np.linalg.svd(Xc, full_matrices=False)
+print(abs(Vt[0, 1]) > 0.99)`, ligne: 5, correction: R`Xc = X - X.mean(axis=0)`, attendu: "True",
+      explain: R`Sans centrage, la SVD capte d'abord la position moyenne du nuage (dominée par 100) au lieu de la direction de plus grande variance (la seconde variable, d'écart-type 5).` },
+    { type: "trous", consigne: "Complète pour garder 95 % de la variance avec une PCA.", code: R`import numpy as np
+from sklearn.decomposition import PCA
+
+X = np.random.default_rng(0).normal(size=(200, 10)) @ np.diag([10, 5, 1, 1, 1, 0.1, 0.1, 0.1, 0.1, 0.1])
+pca = PCA(n_components=⟦0.95⟧).fit(X)
+print(pca.⟦n_components_⟧ <= 5)`, attendu: "True",
+      explain: R`Un n_components entre 0 et 1 demande la plus petite PCA qui garde cette part de la variance ; n_components_ donne le nombre de composantes retenues.` }
+  ],
+  "mc-22": [
+    { type: "ligne", consigne: "On veut les 3 demandes les plus anormales selon l'Isolation Forest. Le code renvoie les plus normales : quelle ligne corriger ?", code: R`import numpy as np
+from sklearn.ensemble import IsolationForest
+
+rng = np.random.default_rng(0)
+X = np.r_[rng.normal(0, 1, (200, 2)), [[8.0, 8.0], [-7.0, 9.0], [9.0, -8.0]]]
+score = IsolationForest(random_state=0).fit(X).score_samples(X)
+top = np.argsort(-score)[:3]
+print(sorted(top.tolist()))`, ligne: 7, correction: R`top = np.argsort(score)[:3]`, attendu: "[200, 201, 202]",
+      explain: R`Dans scikit-learn, score_samples est plus <em>bas</em> pour les points anormaux : on trie par ordre croissant.` }
+  ],
   "sk-01": [
     { type: "ligne", consigne: "On mesure l'erreur du modèle sur le jeu de test. Le code plante : quelle ligne corriger ?", code: R`import pandas as pd
 from sklearn.model_selection import train_test_split

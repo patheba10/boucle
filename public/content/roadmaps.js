@@ -180,13 +180,16 @@ export default [
     { title: "ML classique", nodes: [
       { id: "ml-supervised", title: "Apprentissage supervisé", desc: "Régression et classification : régression linéaire et logistique, arbres, forêts aléatoires, gradient boosting.",
         skills: ["scikit-learn", "régression / classification", "forêts aléatoires", "XGBoost / LightGBM"], project: "Prédire le défaut de paiement sur un jeu de données de crédit public, comparer 3 modèles.",
-        lessons: ["mc-01", "sk-01", "mc-02", "mc-08", "mc-09", "mc-10", "mc-11", "sk-02", "mc-12", "mc-13", "mc-14", "sk-06"], links: [["Guide scikit-learn", "https://scikit-learn.org/stable/user_guide.html"], ["Google ML Crash Course", "https://developers.google.com/machine-learning/crash-course"]] },
+        lessons: ["mc-01", "sk-01", "mc-02", "mc-08", "mc-09", "mc-10", "mc-11", "sk-02", "mc-12", "mc-13", "mc-14", "sk-06", "mc-15", "mc-16", "mc-17"], links: [["Guide scikit-learn", "https://scikit-learn.org/stable/user_guide.html"], ["Google ML Crash Course", "https://developers.google.com/machine-learning/crash-course"]] },
       { id: "ml-eval", title: "Évaluation et validation", desc: "Séparation train / test, validation croisée, surapprentissage, métriques adaptées (précision, rappel, F1, AUC), fuite de données.",
         skills: ["validation croisée", "précision / rappel / F1", "ROC AUC", "fuites de données"], project: "Montrer sur un jeu déséquilibré pourquoi l'exactitude seule est trompeuse.",
         lessons: ["sk-03", "sk-05", "sk-07", "mc-07"], links: [["Kaggle Learn", "https://www.kaggle.com/learn"]] },
       { id: "ml-features", title: "Préparation des données", desc: "Valeurs manquantes et aberrantes, encodage (one-hot, ordinal, target encoding), mise à l'échelle et création de variables, sélection de variables, classes déséquilibrées, pipelines scikit-learn sans fuite.",
         skills: ["pipelines", "encodage", "feature engineering", "valeurs manquantes", "classes déséquilibrées"], project: "Un Pipeline scikit-learn qui va des données brutes à la prédiction, sans fuite.",
-        lessons: ["mc-03", "mc-04", "mc-05", "sk-04", "mc-06", "mc-07", "sk-07"], links: [["Prétraitement scikit-learn", "https://scikit-learn.org/stable/modules/preprocessing.html"]] }
+        lessons: ["mc-03", "mc-04", "mc-05", "sk-04", "mc-06", "mc-07", "sk-07"], links: [["Prétraitement scikit-learn", "https://scikit-learn.org/stable/modules/preprocessing.html"]] },
+      { id: "ml-unsupervised", title: "Apprentissage non supervisé", desc: "Grouper sans étiquettes (k-means, clustering hiérarchique, DBSCAN, mélanges gaussiens), réduire la dimension (PCA, t-SNE, UMAP) et détecter les anomalies (Isolation Forest).",
+        skills: ["k-means", "DBSCAN", "PCA", "t-SNE / UMAP", "détection d'anomalies"], project: "Segmenter les clients d'un jeu de prêts, nommer les segments, puis repérer les demandes anormales et les faire vérifier.",
+        lessons: ["mc-18", "mc-19", "mc-20", "mc-21", "mc-22"], links: [["Clustering avec scikit-learn", "https://scikit-learn.org/stable/modules/clustering.html"]] }
     ]},
     { title: "Deep learning", nodes: [
       { id: "ml-nn", title: "Réseaux de neurones", desc: "Neurones, couches, fonctions d'activation, rétropropagation, optimiseurs, régularisation.",
