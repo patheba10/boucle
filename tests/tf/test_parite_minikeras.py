@@ -245,3 +245,114 @@ def test_resnet_minimal():
     k_.fit(IMG, Y_IMG, batch_size=3, epochs=2, shuffle=False, verbose=0)
     m.fit(IMG, Y_IMG, batch_size=3, epochs=2, shuffle=False, verbose=0)
     assert poids_egaux(k_, m)
+
+
+# ---------------------------------------------------------------- fragment 2c : séquences
+SEQ = RNG.normal(size=(6, 7, 3))
+Y_SEQ = RNG.normal(size=(6, 2))
+
+
+def _copier(k_, m):
+    m.set_weights([np.array(w, dtype=float) for w in k_.get_weights()])
+
+
+@pytest.mark.parametrize("nom,kw", [("SimpleRNN", {}), ("SimpleRNN", dict(return_sequences=True)), ("LSTM", {}), ("LSTM", dict(return_sequences=True, go_backwards=True)),
+                                     ("GRU", {}), ("GRU", dict(return_sequences=True)), ("SimpleRNN", dict(activation="relu"))])
+def test_recurrentes(nom, kw):
+    keras.utils.set_random_seed(9)
+    queue_k = [keras.layers.GlobalAveragePooling1D()] if kw.get("return_sequences") else []
+    queue_m = [mk.GlobalAveragePooling1D()] if kw.get("return_sequences") else []
+    k_ = keras.Sequential([keras.Input(shape=(7, 3)), getattr(keras.layers, nom)(4, **kw)] + queue_k + [keras.layers.Dense(2)])
+    m = mk.Sequential([mk.Input(shape=(7, 3)), getattr(mk, nom)(4, **kw)] + queue_m + [mk.Dense(2)])
+    assert [w.shape for w in k_.get_weights()] == [w.shape for w in m.get_weights()]
+    _copier(k_, m)
+    assert np.allclose(k_.predict(SEQ, verbose=0), m.predict(SEQ, verbose=0), **TOL)
+    k_.compile(optimizer=keras.optimizers.Adam(0.01), loss="mse")
+    m.compile(optimizer=mk.Adam(0.01), loss="mse")
+    k_.fit(SEQ, Y_SEQ, batch_size=3, epochs=3, shuffle=False, verbose=0)
+    m.fit(SEQ, Y_SEQ, batch_size=3, epochs=3, shuffle=False, verbose=0)
+    assert poids_egaux(k_, m)
+
+
+def test_initialisation_des_recurrentes():
+    keras.utils.set_random_seed(10)
+    k_ = keras.layers.LSTM(5)
+    k_.build((None, 4, 3))
+    m = mk.LSTM(5)
+    m.build((None, 4, 3))
+    bk, bm = np.asarray(k_.get_weights()[2]), m.get_weights()[2]
+    assert np.allclose(bk, bm)                                  # biais nul sauf la porte d'oubli à 1
+    for r in (np.asarray(k_.get_weights()[1]), m.get_weights()[1]):
+        assert np.allclose(r @ r.T, np.eye(5), atol=1e-5)          # (5, 20) : lignes orthonormées, comme Orthogonal
+    g = mk.GRU(3)
+    g.build((None, 4, 2))
+    assert g.get_weights()[2].shape == (2, 9)
+
+
+def test_embedding_bidirectionnel_attention():
+    def construire(L):
+        jetons = L.Input(shape=(6,))
+        e = L.layers.Embedding(20, 5)(jetons)
+        s = L.layers.Bidirectional(L.layers.GRU(4, return_sequences=True))(e)
+        q = L.layers.Dense(8)(s)
+        a = L.layers.Attention(use_scale=True)([q, s])
+        z = L.layers.Concatenate()([L.layers.GlobalMaxPooling1D()(a), L.layers.GlobalAveragePooling1D()(s)])
+        return L.Model(jetons, L.layers.Dense(2)(z))
+    keras.utils.set_random_seed(11)
+    k_, m = construire(keras), construire(MK)
+    assert [type(l).__name__ for l in k_.layers] == [type(l).__name__ for l in m.layers]
+    assert [w.shape for w in k_.get_weights()] == [w.shape for w in m.get_weights()]
+    _copier(k_, m)
+    x = RNG.integers(0, 20, size=(8, 6))
+    assert np.allclose(k_.predict(x, verbose=0), m.predict(x, verbose=0), **TOL)
+    yv = RNG.normal(size=(8, 2))
+    # SGD et non Adam : avec TensorFlow, le gradient d'Embedding est creux (tf.IndexedSlices) et les opérations d'Adam
+    # sur ce gradient ne mettent à jour les moments que des lignes vues, en comptant chaque occurrence ; minikeras fait
+    # la mise à jour dense, comme Keras avec JAX ou PyTorch. Les trajectoires d'Adam divergent donc légèrement.
+    k_.compile(optimizer=keras.optimizers.SGD(0.1), loss="mse")
+    m.compile(optimizer=mk.SGD(0.1), loss="mse")
+    hk = k_.fit(x, yv, batch_size=4, epochs=3, shuffle=False, verbose=0)
+    hm = m.fit(x, yv, batch_size=4, epochs=3, shuffle=False, verbose=0)
+    assert poids_egaux(k_, m)
+    assert np.allclose(hk.history["loss"], hm.history["loss"], **TOL)
+
+
+def test_bidirectionnel_somme_et_lstm_sortie_finale():
+    keras.utils.set_random_seed(12)
+    k_ = keras.Sequential([keras.Input(shape=(7, 3)), keras.layers.Bidirectional(keras.layers.LSTM(3), merge_mode="sum"), keras.layers.Dense(2)])
+    m = mk.Sequential([mk.Input(shape=(7, 3)), mk.Bidirectional(mk.LSTM(3), merge_mode="sum"), mk.Dense(2)])
+    _copier(k_, m)
+    assert np.allclose(k_.predict(SEQ, verbose=0), m.predict(SEQ, verbose=0), **TOL)
+    k_.compile(optimizer=keras.optimizers.SGD(0.1), loss="mse")
+    m.compile(optimizer=mk.SGD(0.1), loss="mse")
+    k_.fit(SEQ, Y_SEQ, batch_size=2, epochs=2, shuffle=False, verbose=0)
+    m.fit(SEQ, Y_SEQ, batch_size=2, epochs=2, shuffle=False, verbose=0)
+    assert poids_egaux(k_, m)
+
+
+def test_attention_et_bidirectionnel_avec_adam():
+    def construire(L):
+        e = L.Input(shape=(7, 3))
+        s = L.layers.Bidirectional(L.layers.LSTM(4, return_sequences=True))(e)
+        a = L.layers.Attention()([L.layers.Dense(8)(s), s, L.layers.Dense(8)(s)])
+        return L.Model(e, L.layers.Dense(2)(L.layers.GlobalAveragePooling1D()(a)))
+    keras.utils.set_random_seed(13)
+    k_, m = construire(keras), construire(MK)
+    _copier(k_, m)
+    k_.compile(optimizer=keras.optimizers.Adam(0.01), loss="mse")
+    m.compile(optimizer=mk.Adam(0.01), loss="mse")
+    k_.fit(SEQ, Y_SEQ, batch_size=3, epochs=3, shuffle=False, verbose=0)
+    m.fit(SEQ, Y_SEQ, batch_size=3, epochs=3, shuffle=False, verbose=0)
+    assert poids_egaux(k_, m)
+
+
+def test_entree_inutilisee():
+    def construire(L):
+        a, b = L.Input(shape=(4,)), L.Input(shape=(4,))
+        return L.Model([a, b], L.layers.Dense(2)(L.layers.Dense(3)(a)))
+    keras.utils.set_random_seed(14)
+    k_, m = construire(keras), construire(MK)
+    assert [type(l).__name__ for l in k_.layers] == [type(l).__name__ for l in m.layers]
+    _copier(k_, m)
+    xs = [X, RNG.normal(size=(24, 4))]
+    assert np.allclose(k_.predict(xs, verbose=0), m.predict(xs, verbose=0), **TOL)

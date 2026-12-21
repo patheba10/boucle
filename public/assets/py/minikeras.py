@@ -2,7 +2,8 @@
 
 Il reprend l'API de Keras 3 pour les usages du cours : Sequential, Input, Dense, Dropout, Flatten, Conv2D,
 MaxPooling2D, AveragePooling2D, GlobalAveragePooling2D, GlobalMaxPooling2D, UpSampling2D, Activation, Add, Concatenate,
-BatchNormalization, LayerNormalization, RandomFlip, GaussianNoise, l'API fonctionnelle (keras.Model), compile, fit, evaluate, predict,
+BatchNormalization, LayerNormalization, RandomFlip, GaussianNoise, Embedding, SimpleRNN, LSTM, GRU, Bidirectional,
+GlobalAveragePooling1D, GlobalMaxPooling1D, Attention, l'API fonctionnelle (keras.Model), compile, fit, evaluate, predict,
 summary, EarlyStopping, LearningRateScheduler, ReduceLROnPlateau, SGD, Adam, AdamW, RMSprop (avec weight_decay,
 clipnorm, clipvalue, global_clipnorm et des planifications du taux d'apprentissage), initialiseurs, régularisation L2.
 Comme Keras, fit rapporte la moyenne des pertes et métriques des lots, calculées en mode entraînement.
@@ -95,6 +96,12 @@ class _Init:
             return _rng.normal(kw.get("mean", 0.0), kw.get("stddev", 0.05), forme)
         if nom == "random_uniform":
             return _rng.uniform(kw.get("minval", -0.05), kw.get("maxval", 0.05), forme)
+        if nom == "orthogonal":  # comme keras.initializers.Orthogonal : Q de la décomposition QR d'une matrice gaussienne
+            lignes, colonnes = int(np.prod(forme[:-1])), forme[-1]
+            a = _rng.normal(size=(max(lignes, colonnes), min(lignes, colonnes)))
+            q, r = np.linalg.qr(a)
+            q = q * np.sign(np.diag(r))
+            return (q.T if lignes < colonnes else q).reshape(forme) * kw.get("gain", 1.0)
         echelle, mode, loi = {"glorot_uniform": (1, "avg", "u"), "glorot_normal": (1, "avg", "n"), "he_uniform": (2, "in", "u"),
                               "he_normal": (2, "in", "n"), "lecun_uniform": (1, "in", "u"), "lecun_normal": (1, "in", "n")}[nom]
         n = fan_in if mode == "in" else (fan_in + fan_out) / 2
@@ -110,7 +117,7 @@ class _Init:
         return x
 
 
-_NOMS_INIT = ("zeros", "ones", "random_normal", "random_uniform", "glorot_uniform", "glorot_normal", "he_uniform", "he_normal", "lecun_uniform", "lecun_normal")
+_NOMS_INIT = ("zeros", "ones", "orthogonal", "uniform", "random_normal", "random_uniform", "glorot_uniform", "glorot_normal", "he_uniform", "he_normal", "lecun_uniform", "lecun_normal")
 
 
 def _initialiseur(i):
@@ -118,7 +125,7 @@ def _initialiseur(i):
         return i
     if i not in _NOMS_INIT:
         raise ValueError(f"Could not interpret initializer identifier: {i}")
-    return _Init(i)
+    return _Init("random_uniform" if i == "uniform" else i)
 
 
 def _classe_init(nom):
@@ -133,7 +140,8 @@ def _classe_init(nom):
 initializers = types.SimpleNamespace(
     Zeros=_classe_init("zeros"), Ones=_classe_init("ones"), RandomNormal=_classe_init("random_normal"), RandomUniform=_classe_init("random_uniform"),
     GlorotUniform=_classe_init("glorot_uniform"), GlorotNormal=_classe_init("glorot_normal"), HeUniform=_classe_init("he_uniform"),
-    HeNormal=_classe_init("he_normal"), LecunUniform=_classe_init("lecun_uniform"), LecunNormal=_classe_init("lecun_normal"))
+    HeNormal=_classe_init("he_normal"), LecunUniform=_classe_init("lecun_uniform"), LecunNormal=_classe_init("lecun_normal"),
+    Orthogonal=_classe_init("orthogonal"))
 
 
 # ---------------------------------------------------------------- régularisation
@@ -156,7 +164,7 @@ class Layer:
     _compteur = {}
 
     def __init__(self, name=None):
-        base = re.sub(r"(?<!^)(?=[A-Z])", "_", type(self).__name__).lower().replace("2_d", "2d")
+        base = getattr(type(self), "_nom_keras", None) or re.sub(r"(?<!^)(?=[A-Z])", "_", type(self).__name__).lower().replace("2_d", "2d").replace("1_d", "1d")
         n = Layer._compteur.get(base, 0)
         Layer._compteur[base] = n + 1
         self.name = name or (base if n == 0 else f"{base}_{n}")
@@ -538,6 +546,7 @@ class UpSampling2D(Layer):
 
 
 class Add(Layer):
+    _multi_entrees = True
     def compute_output_shape(self, input_shape):
         if any(tuple(f[1:]) != tuple(input_shape[0][1:]) for f in input_shape):
             raise ValueError(f"Inputs have incompatible shapes. Received shapes {' and '.join(str(tuple(f)) for f in input_shape)}")
@@ -552,6 +561,7 @@ class Add(Layer):
 
 
 class Concatenate(Layer):
+    _multi_entrees = True
     def __init__(self, axis=-1, name=None, **_):
         super().__init__(name)
         self.axis = axis
@@ -700,6 +710,306 @@ class GaussianNoise(Layer):
 
     def backward(self, da):
         return da, {}
+
+
+class Embedding(Layer):
+    """Table de plongements : chaque entier de l'entrée devient la ligne correspondante de la matrice (input_dim, output_dim)."""
+
+    def __init__(self, input_dim, output_dim, embeddings_initializer="uniform", mask_zero=False, name=None, **_):
+        super().__init__(name)
+        if mask_zero:
+            raise NotImplementedError("minikeras : mask_zero n'est pas géré ; complète les séquences par 0 et laisse le modèle l'apprendre")
+        self.input_dim, self.output_dim = int(input_dim), int(output_dim)
+        self.e_init = _initialiseur(embeddings_initializer)
+
+    def build(self, input_shape):
+        self.params = {"embeddings": self.e_init((self.input_dim, self.output_dim), self.input_dim, self.output_dim)}
+        super().build(input_shape)
+
+    def compute_output_shape(self, input_shape):
+        return tuple(input_shape) + (self.output_dim,)
+
+    def forward(self, x, training=False):
+        self.idx = np.asarray(x).astype(int)
+        if self.idx.size and (self.idx.min() < 0 or self.idx.max() >= self.input_dim):
+            raise IndexError(f"indices hors de [0, {self.input_dim}) dans l'entrée de {self.name}")
+        return self.params["embeddings"][self.idx]
+
+    def backward(self, da):
+        g = np.zeros_like(self.params["embeddings"])
+        np.add.at(g, self.idx.reshape(-1), da.reshape(-1, self.output_dim))
+        return np.zeros(self.idx.shape), {"embeddings": g}
+
+
+class _Recurrente(Layer):
+    """Base des couches récurrentes : entrée (lot, temps, variables), état initial nul, rétropropagation dans le temps."""
+    _portes = 1
+
+    def __init__(self, units, activation="tanh", recurrent_activation="sigmoid", use_bias=True, kernel_initializer="glorot_uniform",
+                 recurrent_initializer="orthogonal", bias_initializer="zeros", return_sequences=False, go_backwards=False,
+                 dropout=0.0, recurrent_dropout=0.0, name=None, **kw):
+        super().__init__(name)
+        if dropout or recurrent_dropout:
+            raise NotImplementedError("minikeras : dropout et recurrent_dropout ne sont pas gérés dans les couches récurrentes (utilise une couche Dropout)")
+        self.config = dict(units=units, activation=activation, recurrent_activation=recurrent_activation, use_bias=use_bias,
+                           kernel_initializer=kernel_initializer, recurrent_initializer=recurrent_initializer,
+                           bias_initializer=bias_initializer, return_sequences=return_sequences, go_backwards=go_backwards, **kw)
+        self.units, self.activation, self.rec_act = int(units), _act(activation), _act(recurrent_activation)
+        self.use_bias, self.return_sequences, self.go_backwards = use_bias, return_sequences, go_backwards
+        self.k_init, self.r_init, self.b_init = _initialiseur(kernel_initializer), _initialiseur(recurrent_initializer), _initialiseur(bias_initializer)
+
+    def copie(self, **changements):
+        return type(self)(**{**self.config, **changements})
+
+    def build(self, input_shape):
+        if len(input_shape) != 3:
+            raise ValueError(f'Input 0 of layer "{self.name}" is incompatible with the layer: expected ndim=3, found ndim={len(input_shape)}. Full shape received: {tuple(input_shape)}')
+        d, u, g = input_shape[-1], self.units, self._portes
+        self.params = {"kernel": self.k_init((d, g * u), d, g * u), "recurrent_kernel": self.r_init((u, g * u), u, g * u)}
+        if self.use_bias:
+            self.params["bias"] = self._biais()
+        super().build(input_shape)
+
+    def _biais(self):
+        return self.b_init((self._portes * self.units,), self.units, self.units)
+
+    def compute_output_shape(self, input_shape):
+        return (input_shape[0], input_shape[1], self.units) if self.return_sequences else (input_shape[0], self.units)
+
+    def forward(self, x, training=False):
+        x = x[:, ::-1] if self.go_backwards else x
+        self.x = x
+        n, T, _ = x.shape
+        h = np.zeros((n, self.units))
+        self.caches, sorties = [], []
+        for t in range(T):
+            h, cache = self._pas(x[:, t], h)
+            self.caches.append(cache)
+            sorties.append(h)
+        return np.stack(sorties, axis=1) if self.return_sequences else h
+
+    def backward(self, da):
+        n, T, _ = self.x.shape
+        grads = {k: np.zeros_like(v) for k, v in self.params.items()}
+        dx = np.zeros_like(self.x)
+        etat = self._etat_nul(n)
+        for t in reversed(range(T)):
+            dh = da[:, t] if self.return_sequences else (da if t == T - 1 else 0)
+            dx[:, t], etat = self._pas_arriere(self.x[:, t], self.caches[t], dh, etat, grads)
+        return (dx[:, ::-1] if self.go_backwards else dx), grads
+
+    def _etat_nul(self, n):
+        return np.zeros((n, self.units))
+
+
+class SimpleRNN(_Recurrente):
+    _nom_keras = "simple_rnn"
+
+    def _pas(self, x, h_prec):
+        z = x @ self.params["kernel"] + h_prec @ self.params["recurrent_kernel"] + (self.params["bias"] if self.use_bias else 0)
+        h = _forward_act(self.activation, z)
+        return h, (h_prec, z, h)
+
+    def _pas_arriere(self, x, cache, dh, dh_suivant, grads):
+        h_prec, z, h = cache
+        dz = _backward_act(self.activation, z, h, dh + dh_suivant)
+        grads["kernel"] += x.T @ dz
+        grads["recurrent_kernel"] += h_prec.T @ dz
+        if self.use_bias:
+            grads["bias"] += dz.sum(axis=0)
+        return dz @ self.params["kernel"].T, dz @ self.params["recurrent_kernel"].T
+
+
+class LSTM(_Recurrente):
+    """Portes dans l'ordre de Keras : entrée i, oubli f, candidat c, sortie o."""
+    _nom_keras, _portes = "lstm", 4
+
+    def __init__(self, units, unit_forget_bias=True, **kw):
+        super().__init__(units, unit_forget_bias=unit_forget_bias, **kw)
+        self.unit_forget_bias = unit_forget_bias
+
+    def _biais(self):
+        b = self.b_init((4 * self.units,), self.units, self.units)
+        if self.unit_forget_bias:
+            b[self.units:2 * self.units] = 1.0
+        return b
+
+    def forward(self, x, training=False):
+        self._c = np.zeros((x.shape[0], self.units))
+        return super().forward(x, training)
+
+    def _pas(self, x, h_prec):
+        u, c_prec = self.units, self._c
+        z = x @ self.params["kernel"] + h_prec @ self.params["recurrent_kernel"] + (self.params["bias"] if self.use_bias else 0)
+        i, f, o = (_forward_act(self.rec_act, z[:, k * u:(k + 1) * u]) for k in (0, 1, 3))
+        g = _forward_act(self.activation, z[:, 2 * u:3 * u])
+        c = f * c_prec + i * g
+        tc = _forward_act(self.activation, c)
+        self._c = c
+        return o * tc, (h_prec, c_prec, z, i, f, g, o, c, tc)
+
+    def _etat_nul(self, n):
+        return (np.zeros((n, self.units)), np.zeros((n, self.units)))
+
+    def _pas_arriere(self, x, cache, dh, etat, grads):
+        dh_suivant, dc_suivant = etat
+        h_prec, c_prec, z, i, f, g, o, c, tc = cache
+        u = self.units
+        dh = dh + dh_suivant
+        do = dh * tc
+        dc = dc_suivant + _backward_act(self.activation, c, tc, dh * o)
+        dz = np.concatenate([_backward_act(self.rec_act, z[:, :u], i, dc * g), _backward_act(self.rec_act, z[:, u:2 * u], f, dc * c_prec),
+                             _backward_act(self.activation, z[:, 2 * u:3 * u], g, dc * i), _backward_act(self.rec_act, z[:, 3 * u:], o, do)], axis=1)
+        grads["kernel"] += x.T @ dz
+        grads["recurrent_kernel"] += h_prec.T @ dz
+        if self.use_bias:
+            grads["bias"] += dz.sum(axis=0)
+        return dz @ self.params["kernel"].T, (dz @ self.params["recurrent_kernel"].T, dc * f)
+
+
+class GRU(_Recurrente):
+    """Version de Keras 3 (reset_after=True) : portes de mise à jour z, de réinitialisation r, candidat h ; deux biais par porte."""
+    _nom_keras, _portes = "gru", 3
+
+    def __init__(self, units, reset_after=True, **kw):
+        if not reset_after:
+            raise NotImplementedError("minikeras : seul reset_after=True (le défaut de Keras 3) est géré")
+        super().__init__(units, reset_after=reset_after, **kw)
+
+    def _biais(self):
+        return np.stack([self.b_init((3 * self.units,), self.units, self.units) for _ in range(2)])
+
+    def _pas(self, x, h_prec):
+        u, W, U = self.units, self.params["kernel"], self.params["recurrent_kernel"]
+        bx, bh = (self.params["bias"][0], self.params["bias"][1]) if self.use_bias else (0, 0)
+        ax, ah = x @ W + bx, h_prec @ U + bh
+        z = _forward_act(self.rec_act, ax[:, :u] + ah[:, :u])
+        r = _forward_act(self.rec_act, ax[:, u:2 * u] + ah[:, u:2 * u])
+        pre = ax[:, 2 * u:] + r * ah[:, 2 * u:]
+        hh = _forward_act(self.activation, pre)
+        return z * h_prec + (1 - z) * hh, (h_prec, ax, ah, z, r, pre, hh)
+
+    def _pas_arriere(self, x, cache, dh, dh_suivant, grads):
+        h_prec, ax, ah, z, r, pre, hh = cache
+        u = self.units
+        dh = dh + dh_suivant
+        dpre = _backward_act(self.activation, pre, hh, dh * (1 - z))
+        dzp = _backward_act(self.rec_act, ax[:, :u] + ah[:, :u], z, dh * (h_prec - hh))
+        drp = _backward_act(self.rec_act, ax[:, u:2 * u] + ah[:, u:2 * u], r, dpre * ah[:, 2 * u:])
+        dax = np.concatenate([dzp, drp, dpre], axis=1)
+        dah = np.concatenate([dzp, drp, dpre * r], axis=1)
+        grads["kernel"] += x.T @ dax
+        grads["recurrent_kernel"] += h_prec.T @ dah
+        if self.use_bias:
+            grads["bias"] += np.stack([dax.sum(axis=0), dah.sum(axis=0)])
+        return dax @ self.params["kernel"].T, dh * z + dah @ self.params["recurrent_kernel"].T
+
+
+class Bidirectional(Layer):
+    """Deux couches récurrentes, l'une lit la séquence à l'endroit, l'autre à l'envers ; sorties concaténées (ou additionnées)."""
+
+    def __init__(self, layer, merge_mode="concat", name=None, **_):
+        if merge_mode not in ("concat", "sum"):
+            raise NotImplementedError("minikeras : merge_mode « concat » ou « sum »")
+        super().__init__(name)
+        self.avant = layer
+        self.arriere = layer.copie(go_backwards=not layer.go_backwards, name="backward_" + layer.name)  # nom explicite : pas de compteur consommé
+        self.avant.name = "forward_" + layer.name
+        self.merge_mode, self.return_sequences = merge_mode, layer.return_sequences
+
+    def build(self, input_shape):
+        self.avant.build(input_shape)
+        self.arriere.build(input_shape)
+        self.params = {**{"f/" + k: v for k, v in self.avant.params.items()}, **{"b/" + k: v for k, v in self.arriere.params.items()}}
+        super().build(input_shape)
+
+    def compute_output_shape(self, input_shape):
+        forme = list(self.avant.compute_output_shape(input_shape))
+        forme[-1] *= 2 if self.merge_mode == "concat" else 1
+        return tuple(forme)
+
+    def _synchroniser(self):
+        self.avant.params = {k[2:]: v for k, v in self.params.items() if k.startswith("f/")}
+        self.arriere.params = {k[2:]: v for k, v in self.params.items() if k.startswith("b/")}
+
+    def forward(self, x, training=False):
+        self._synchroniser()
+        a, b = self.avant.forward(x, training), self.arriere.forward(x, training)
+        if self.return_sequences:
+            b = b[:, ::-1]
+        return np.concatenate([a, b], axis=-1) if self.merge_mode == "concat" else a + b
+
+    def backward(self, da):
+        u = self.avant.units
+        da_a, da_b = (da[..., :u], da[..., u:]) if self.merge_mode == "concat" else (da, da)
+        if self.return_sequences:
+            da_b = da_b[:, ::-1]
+        dxa, ga = self.avant.backward(da_a)
+        dxb, gb = self.arriere.backward(da_b)
+        return dxa + dxb, {**{"f/" + k: v for k, v in ga.items()}, **{"b/" + k: v for k, v in gb.items()}}
+
+
+class GlobalAveragePooling1D(Layer):
+    def compute_output_shape(self, input_shape):
+        return (input_shape[0], input_shape[2])
+
+    def forward(self, x, training=False):
+        self.forme = x.shape
+        return x.mean(axis=1)
+
+    def backward(self, da):
+        return np.broadcast_to(da[:, None, :] / self.forme[1], self.forme).copy(), {}
+
+
+class GlobalMaxPooling1D(GlobalAveragePooling1D):
+    def forward(self, x, training=False):
+        self.forme = x.shape
+        self.idx = x.argmax(axis=1)
+        return x.max(axis=1)
+
+    def backward(self, da):
+        dx = np.zeros(self.forme)
+        np.put_along_axis(dx, self.idx[:, None, :], da[:, None, :], axis=1)
+        return dx, {}
+
+
+class Attention(Layer):
+    """Attention par produit scalaire (Luong) : softmax(q · kᵀ) · v ; entrées [query, value] ou [query, value, key]."""
+    _multi_entrees = True
+
+    def __init__(self, use_scale=False, score_mode="dot", dropout=0.0, name=None, **_):
+        super().__init__(name)
+        if score_mode != "dot" or dropout:
+            raise NotImplementedError("minikeras : Attention gère score_mode=\"dot\" sans dropout")
+        self.use_scale = use_scale
+
+    def build(self, input_shape):
+        self.params = {"scale": np.ones(())} if self.use_scale else {}
+        super().build(input_shape)
+
+    def compute_output_shape(self, input_shape):
+        q, v = input_shape[0], input_shape[1]
+        return tuple(q[:-1]) + (v[-1],)
+
+    def forward(self, x, training=False):
+        q, v = x[0], x[1]
+        k = x[2] if len(x) > 2 else v
+        self.q, self.v, self.k, self.n = q, v, k, len(x)
+        self.brut = q @ k.transpose(0, 2, 1)
+        s = self.brut * self.params["scale"] if self.use_scale else self.brut
+        self.poids = _forward_act("softmax", s)
+        return self.poids @ v
+
+    def backward(self, da):
+        dp = da @ self.v.transpose(0, 2, 1)
+        dv = self.poids.transpose(0, 2, 1) @ da
+        ds = _backward_act("softmax", None, self.poids, dp)
+        g = {}
+        if self.use_scale:
+            g["scale"] = np.sum(ds * self.brut)
+            ds = ds * self.params["scale"]
+        dq, dk = ds @ self.k, ds.transpose(0, 2, 1) @ self.q
+        return ([dq, dv + dk] if self.n == 2 else [dq, dv, dk]), g
 
 
 # ---------------------------------------------------------------- planifications du taux d'apprentissage
@@ -1238,9 +1548,10 @@ class Model(_Modele):
             d = profondeurs.setdefault(noeud, 0)
             for t in noeud.parents:
                 profondeurs[t.noeud] = max(d + 1, profondeurs.get(t.noeud, 0))
-        for t in self.entrees:
+        for t in self.entrees:  # une entrée inutilisée est gardée, à la profondeur 0, comme dans Keras
             if t.noeud not in profondeurs:
-                raise ValueError("Une entrée du modèle n'est pas reliée à sa sortie.")
+                profondeurs[t.noeud], indices[t.noeud.couche] = 0, -1
+                self.noeuds.insert(0, t.noeud)
         self.layers = [n.couche for n in sorted(self.noeuds, key=lambda n: (-profondeurs[n], indices[n.couche]))]
 
     @property
@@ -1263,7 +1574,7 @@ class Model(_Modele):
             if id(noeud) in valeurs:
                 continue
             args = [valeurs[id(t.noeud)] for t in noeud.parents]
-            valeurs[id(noeud)] = noeud.couche.forward(args if isinstance(noeud.couche, (Add, Concatenate)) else args[0], training)
+            valeurs[id(noeud)] = noeud.couche.forward(args if getattr(noeud.couche, "_multi_entrees", False) else args[0], training)
         return valeurs[id(self.sortie.noeud)]
 
     def _arriere(self, d):
@@ -1276,7 +1587,7 @@ class Model(_Modele):
                 continue
             dx, grads = noeud.couche.backward(g)
             mises_a_jour += [((rang[id(noeud.couche)], nom), noeud.couche, nom, gr) for nom, gr in grads.items()]
-            for t, gx in zip(noeud.parents, dx if isinstance(noeud.couche, (Add, Concatenate)) else [dx]):
+            for t, gx in zip(noeud.parents, dx if getattr(noeud.couche, "_multi_entrees", False) else [dx]):
                 grads_sortie[id(t.noeud)] = grads_sortie.get(id(t.noeud), 0) + gx
         return mises_a_jour
 
@@ -1294,7 +1605,8 @@ def installer():
     keras.Sequential, keras.Model, keras.Input, keras.KerasTensor, keras.regularizers = Sequential, Model, Input, KerasTensor, regularizers
     keras.layers = types.ModuleType("keras.layers")
     for c in (Dense, Activation, Dropout, Flatten, Conv2D, MaxPooling2D, AveragePooling2D, GlobalAveragePooling2D, GlobalMaxPooling2D, UpSampling2D,
-              Add, Concatenate, BatchNormalization, LayerNormalization, RandomFlip, GaussianNoise, InputLayer, Layer):
+              Add, Concatenate, BatchNormalization, LayerNormalization, RandomFlip, GaussianNoise, Embedding, SimpleRNN, LSTM, GRU,
+              Bidirectional, GlobalAveragePooling1D, GlobalMaxPooling1D, Attention, InputLayer, Layer):
         setattr(keras.layers, c.__name__, c)
     keras.layers.Input = Input
     keras.optimizers = types.ModuleType("keras.optimizers")
