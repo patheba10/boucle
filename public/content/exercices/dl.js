@@ -182,5 +182,53 @@ print(poids.shape, np.allclose(poids.sum(axis=1), 1))`, ligne: 7, correction: R`
 
 print(int(np.tril(np.ones((4, 4))).sum()))`, reponse: "10",
       explain: R`La position i voit les positions 0 à i : 1 + 2 + 3 + 4 = 10 paires, soit T(T + 1)/2.` }
+  ],
+  "dl-32": [
+    { type: "ligne", consigne: "Cet autoencodeur devrait apprendre à reconstruire son entrée. Quelle ligne corriger ?", code: R`import numpy as np
+import keras
+from keras import layers
+
+X = np.random.default_rng(0).uniform(size=(200, 16))
+m = keras.Sequential([keras.Input(shape=(16,)), layers.Dense(4, activation="relu"), layers.Dense(16, activation="sigmoid")])
+m.compile(optimizer=keras.optimizers.Adam(0.01), loss="mse")
+m.fit(X, np.zeros_like(X), epochs=30, verbose=0)
+print(m.output_shape, float(np.mean(m.predict(X, verbose=0))) > 0.2)`, ligne: 8, correction: R`m.fit(X, X, epochs=30, verbose=0)`, attendu: "(None, 16) True",
+      explain: R`Un autoencodeur a pour cible son entrée elle-même : @@fit(X, X)@@. Avec des zéros comme cible, il apprend à tout effacer.` },
+    { type: "sortie", consigne: "Divergence KL entre N(0, 1) et N(0, 1) en 3 dimensions ?", code: R`import numpy as np
+
+mu, log_var = np.zeros(3), np.zeros(3)
+print(0.5 * np.sum(np.exp(log_var) + mu ** 2 - 1 - log_var))`, reponse: "0.0",
+      explain: R`Deux lois identiques ont une divergence nulle : σ² = 1, μ = 0, chaque terme vaut 1 + 0 − 1 − 0 = 0.` }
+  ],
+  "dl-33": [
+    { type: "ligne", consigne: "Le bruitage d'un modèle de diffusion doit garder une variance de 1 quand x₀ a une variance de 1. Quelle ligne corriger ?", code: R`import numpy as np
+
+rng = np.random.default_rng(0)
+x0, eps = rng.normal(size=100_000), rng.normal(size=100_000)
+abar = 0.3
+xt = np.sqrt(abar) * x0 + (1 - abar) * eps
+print(round(float(xt.var()), 1))`, ligne: 6, correction: R`xt = np.sqrt(abar) * x0 + np.sqrt(1 - abar) * eps`, attendu: "1.0",
+      explain: R`Var(√ᾱ x₀ + c ε) = ᾱ + c² : il faut c = √(1 − ᾱ) pour que la variance reste 1. Avec 1 − ᾱ, elle vaut 0,3 + 0,49 = 0,79.` },
+    { type: "sortie", consigne: "Qu'affiche ce programme ?", code: R`import numpy as np
+
+betas = np.array([0.1, 0.2, 0.5])
+print(np.round(np.cumprod(1 - betas), 3).tolist())`, reponse: "[0.9, 0.72, 0.36]",
+      explain: R`ᾱ_t est le produit des α_s = 1 − β_s : 0,9 ; 0,9 × 0,8 = 0,72 ; 0,72 × 0,5 = 0,36. Il décroît vers 0 : à la fin, il ne reste que du bruit.` }
+  ],
+  "dl-34": [
+    { type: "ligne", consigne: "Après normalisation, chaque nœud doit garder sa propre information. Quelle ligne corriger ?", code: R`import numpy as np
+
+A = np.array([[0, 1, 1], [1, 0, 0], [1, 0, 0]], dtype=float)
+A_tilde = A
+d = A_tilde.sum(axis=1)
+A_chapeau = A_tilde / np.sqrt(d[:, None] * d[None, :])
+print(np.round(np.diag(A_chapeau), 3).tolist())`, ligne: 4, correction: R`A_tilde = A + np.eye(3)`, attendu: "[0.333, 0.5, 0.5]",
+      explain: R`Sans la boucle A + I, la diagonale est nulle : la nouvelle représentation d'un nœud ne dépend que de ses voisins. Avec elle, les degrés deviennent 3, 2 et 2, et la diagonale 1/3, 1/2, 1/2.` },
+    { type: "sortie", consigne: "Combien de voisins à au plus 2 sauts a le nœud 0 (lui compris) sur ce chemin de 5 nœuds ?", code: R`import numpy as np
+
+A = np.diag(np.ones(4), 1) + np.diag(np.ones(4), -1)      # chemin 0 - 1 - 2 - 3 - 4
+M = np.linalg.matrix_power(A + np.eye(5), 2)
+print(int((M[0] > 0).sum()))`, reponse: "3",
+      explain: R`(A + I)² est non nul en (i, j) dès que j est à au plus 2 sauts de i : pour le nœud 0, les nœuds 0, 1 et 2. Deux couches de GCN voient ce voisinage.` }
   ]
 };

@@ -4,7 +4,7 @@
      node scripts/precache.mjs           réécrit la liste
      node scripts/precache.mjs --check   échoue si la liste est périmée (test unitaire, CI) */
 import { createHash } from "node:crypto";
-import { readFileSync, writeFileSync, readdirSync, statSync } from "node:fs";
+import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -13,9 +13,12 @@ const SW = join(PUBLIC, "sw.js");
 const EXCLUS = new Set(["sw.js", "datasets/README.md"]);
 
 function fichiers(dir) {
-  return readdirSync(dir).flatMap((n) => {
-    const p = join(dir, n);
-    return statSync(p).isDirectory() ? fichiers(p) : [relative(PUBLIC, p).split(sep).join("/")];
+  // On ne descend pas dans les caches ni les dossiers cachés : pendant les tests, Python y écrit des fichiers
+  // temporaires (…pyc.123456) qui peuvent disparaître entre readdirSync et statSync.
+  return readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+    if (e.name === "__pycache__" || e.name.startsWith(".")) return [];
+    const p = join(dir, e.name);
+    return e.isDirectory() ? fichiers(p) : [relative(PUBLIC, p).split(sep).join("/")];
   });
 }
 
