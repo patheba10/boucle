@@ -4,6 +4,19 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Ver
 
 ## [Non publié]
 
+## [0.67.0] — 2026-12-21
+
+Sprint 19.7 : deuxième livraison du module 2 de la section IA.
+
+### Ajouté
+- **Cours Deep learning, chapitre « Architectures convolutives »** (#258) : pas, remplissage, champ récepteur et pooling global ; API fonctionnelle et connexions résiduelles (ResNet) ; détection d'objets (IoU, NMS, YOLO) et segmentation (U-Net).
+- **minikeras** : API fonctionnelle (`keras.Model`, plusieurs entrées) ; couches Add, Concatenate, AveragePooling2D, GlobalAveragePooling2D, GlobalMaxPooling2D, UpSampling2D ; convolutions et pooling avec pas et remplissage généraux.
+- 16 tests de parité minikeras / Keras de plus (48), dont un ResNet minimal ; 6 exercices.
+
+### Modifié
+- Roadmap ML : l'étape « CNN et transformers » est reliée aux nouvelles leçons.
+- CI : délai du job TensorFlow porté à 30 minutes.
+
 ## [0.66.0] — 2026-12-20
 
 Sprint 19.6 : première livraison du module 2 de la section IA (milestone « IA · Module 2 : Deep learning »).
