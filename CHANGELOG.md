@@ -4,6 +4,18 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Ver
 
 ## [Non publié]
 
+## [0.69.0] — 2026-12-21
+
+Sprint 19.9 : quatrième livraison du module 2 de la section IA.
+
+### Ajouté
+- **Cours Deep learning, chapitre « Modèles génératifs et graphes »** (#264) : autoencodeurs et autoencodeurs variationnels ; GAN et modèles de diffusion ; réseaux de neurones sur graphes.
+- 6 exercices ; étape « Modèles génératifs et graphes » de la roadmap ML.
+- networkx 3.4.2 (version de Pyodide 0.29.5) dans les dépendances de la CI.
+
+### Corrigé
+- Le test de la liste de précache échouait parfois en CI : le parcours de `public/` descendait dans `__pycache__`, où Python écrit des fichiers temporaires pendant les tests.
+
 ## [0.68.0] — 2026-12-21
 
 Sprint 19.8 : troisième livraison du module 2 de la section IA.
