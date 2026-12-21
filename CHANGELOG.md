@@ -4,6 +4,21 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Ver
 
 ## [Non publié]
 
+## [0.71.0] — 2026-12-21
+
+Sprint 19.11 : première livraison du module 3 de la section IA (milestone « IA · Module 3 : LLM »).
+
+### Ajouté
+- **Cours « LLM et IA générative », chapitre « Fondations »** (#271) : modèles de langage et perplexité ; tokenisation BPE et ses variantes ; plongements (word2vec) ; attention multi-têtes et masque causal ; encodages de position et RoPE ; bloc transformer (pré-normalisation, RMSNorm, SwiGLU) ; BERT, GPT et T5 ; un mini-GPT entraîné sur les leçons de Boucle ; lois d'échelle et dimensionnement (calcul, mémoire, cache KV).
+- 20 exercices ; étape « LLM : fondations » de la roadmap ML ; le cours rejoint le groupe « Données et IA ».
+- Jeux de données `corpus-boucle.txt` (texte des leçons) et `minigpt-boucle.txt` (poids du mini-GPT), produits par `scripts/extraire_corpus.mjs` et `scripts/entrainer_minigpt.py`.
+- minikeras : couche `MultiHeadAttention` (masque causal, `value_dim`, `use_bias`, `output_shape`, `return_attention_scores`) et pertes par position (sorties `(lot, T, classes)`), vérifiées contre Keras 3.16.
+- Job CI « Vérifier les API citées » (`scripts/verifier_api.py`, `requirements-api.txt`) : les extraits non exécutés du cours LLM sont vérifiés aux versions épinglées de transformers, tokenizers et tiktoken.
+
+### Modifié
+- minikeras : les journaux de `fit` et le dictionnaire de `evaluate(return_dict=True)` sont rangés par ordre alphabétique, comme dans Keras 3 ; GELU est environ trois fois plus rapide (erf vectorisée).
+- Document de conception du module 3 : mesures du fragment 3a et repli sur des poids entraînés hors ligne.
+
 ## [0.70.0] — 2026-12-21
 
 Sprint 19.10 : dernière livraison du module 2 de la section IA ; le milestone « IA · Module 2 : Deep learning » est clos.
