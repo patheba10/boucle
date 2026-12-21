@@ -144,9 +144,36 @@ jobs:
       - name: Parité numérique minikeras / Keras
         run: python -m pytest -q tests/tf
 
+  api-citees:
+    name: Vérifier les API citées
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements-api.txt
+
+      # PyTorch (version CPU) : sans lui, transformers ne donne que des objets factices et rien ne serait vérifiable.
+      - name: Installer les bibliothèques citées (versions épinglées)
+        run: |
+          pip install torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements-api.txt
+
+      # Extraits « non exécutés » du cours LLM : modules, noms, attributs et arguments nommés doivent exister à ces versions.
+      - name: Modules, fonctions et arguments des extraits non exécutés
+        run: python scripts/verifier_api.py
+
   deploy-github-pages:
     name: Publier sur GitHub Pages
-    needs: [validate-content, audit, base-de-donnees, e2e, tensorflow]
+    needs: [validate-content, audit, base-de-donnees, e2e, tensorflow, api-citees]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10

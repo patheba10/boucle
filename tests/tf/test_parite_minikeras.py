@@ -189,7 +189,7 @@ def test_pooling_et_suréchantillonnage(nom, kw):
     assert poids_egaux(k_, m)
 
 
-MK = __import__("types").SimpleNamespace(Input=mk.Input, Model=mk.Model, layers=mk)  # mêmes noms que le module keras
+MK = __import__("types").SimpleNamespace(Input=mk.Input, Model=mk.Model, Sequential=mk.Sequential, layers=mk)  # mêmes noms que le module keras
 
 
 def _graphe(L):
@@ -356,3 +356,83 @@ def test_entree_inutilisee():
     _copier(k_, m)
     xs = [X, RNG.normal(size=(24, 4))]
     assert np.allclose(k_.predict(xs, verbose=0), m.predict(xs, verbose=0), **TOL)
+
+
+# ---------------------------------------------------------------- module 3 (LLM) : attention multi-têtes
+TOK = RNG.integers(0, 11, size=(12, 6))
+POS = np.tile(np.arange(6), (12, 1))
+
+
+def _mini_gpt(L, causal=True, **kw_mha):
+    """Un bloc de décodeur pré-normalisé, comme le mini-GPT de la leçon llm-08."""
+    t, p = L.Input(shape=(6,), dtype="int32"), L.Input(shape=(6,), dtype="int32")
+    x = L.layers.Add()([L.layers.Embedding(11, 8)(t), L.layers.Embedding(6, 8)(p)])
+    h = L.layers.LayerNormalization()(x)
+    x = L.layers.Add()([x, L.layers.MultiHeadAttention(**{"num_heads": 2, "key_dim": 4, **kw_mha})(h, h, use_causal_mask=causal)])
+    h = L.layers.LayerNormalization()(x)
+    x = L.layers.Add()([x, L.layers.Dense(8)(L.layers.Dense(16, activation="gelu")(h))])
+    return L.Model([t, p], L.layers.Dense(11, activation="softmax")(L.layers.LayerNormalization()(x)))
+
+
+@pytest.mark.parametrize("kw", [{}, dict(value_dim=3), dict(use_bias=False), dict(output_shape=5)])
+def test_multi_head_attention_seule(kw):
+    """Mêmes poids, mêmes sorties et mêmes scores d'attention, avec et sans masque causal, requête ≠ valeur ≠ clé."""
+    q, v, k_ = RNG.normal(size=(3, 5, 6)), RNG.normal(size=(3, 7, 4)), RNG.normal(size=(3, 7, 2))
+    ck = keras.layers.MultiHeadAttention(num_heads=2, key_dim=3, **kw)
+    cm = mk.MultiHeadAttention(num_heads=2, key_dim=3, **kw)
+    ck(q, v, key=k_)
+    cm(q, v, key=k_)
+    assert [w.shape for w in ck.get_weights()] == [w.shape for w in cm.weights]
+    for nom, w in zip(cm.params, ck.get_weights()):
+        cm.params[nom] = np.array(w, dtype=float)
+    yk, sk = ck(q, v, key=k_, return_attention_scores=True)
+    ym, sm = cm(q, v, key=k_, return_attention_scores=True)
+    assert np.allclose(np.asarray(yk), ym, **TOL) and np.allclose(np.asarray(sk), sm, **TOL)
+    q2 = RNG.normal(size=(3, 7, 6))                          # masque causal : requête et valeur de même longueur
+    assert np.allclose(np.asarray(ck(q2, v, key=k_, use_causal_mask=True)), cm(q2, v, key=k_, use_causal_mask=True), **TOL)
+
+
+def test_mini_gpt_sorties_et_causalite():
+    keras.utils.set_random_seed(15)
+    k_, m = _mini_gpt(keras), _mini_gpt(MK)
+    assert [type(l).__name__ for l in k_.layers] == [type(l).__name__ for l in m.layers]
+    assert [w.shape for w in k_.get_weights()] == [w.shape for w in m.get_weights()]
+    _copier(k_, m)
+    assert np.allclose(k_.predict([TOK, POS], verbose=0), m.predict([TOK, POS], verbose=0), **TOL)
+    autre = TOK.copy()
+    autre[:, -1] = (autre[:, -1] + 1) % 11                      # changer le dernier jeton ne change pas les positions précédentes
+    assert np.allclose(m.predict([TOK, POS], verbose=0)[:, :-1], m.predict([autre, POS], verbose=0)[:, :-1], atol=1e-12)
+
+
+def test_mini_gpt_entrainement():
+    """Perte par position (sparse_categorical_crossentropy sur (lot, T, V)), exactitude et poids après entraînement.
+    SGD : avec Adam, TensorFlow traite le gradient des plongements comme des IndexedSlices (voir test_embedding_bidirectionnel_attention)."""
+    keras.utils.set_random_seed(16)
+    k_, m = _mini_gpt(keras), _mini_gpt(MK)
+    _copier(k_, m)
+    Ysuiv = np.roll(TOK, -1, axis=1)
+    k_.compile(optimizer=keras.optimizers.SGD(0.2), loss="sparse_categorical_crossentropy", metrics=["accuracy"])
+    m.compile(optimizer=mk.SGD(0.2), loss="sparse_categorical_crossentropy", metrics=["accuracy"])
+    hk = k_.fit([TOK, POS], Ysuiv, batch_size=4, epochs=3, shuffle=False, verbose=0)
+    hm = m.fit([TOK, POS], Ysuiv, batch_size=4, epochs=3, shuffle=False, verbose=0)
+    assert list(hk.history) == list(hm.history) == ["accuracy", "loss"]
+    for cle in hk.history:
+        assert np.allclose(hk.history[cle], hm.history[cle], **TOL)
+    assert poids_egaux(k_, m)
+    ek = k_.evaluate([TOK, POS], Ysuiv, verbose=0, return_dict=True)
+    em = m.evaluate([TOK, POS], Ysuiv, verbose=0, return_dict=True)
+    assert list(ek) == list(em) and np.allclose(list(ek.values()), list(em.values()), **TOL)
+
+
+def test_ordre_de_l_historique():
+    """Keras 3 range les clés des journaux par ordre alphabétique, celles de validation ensuite."""
+    def construire(L):
+        return L.Sequential([L.Input(shape=(4,)), L.layers.Dense(1, activation="sigmoid")])
+    k_, m = construire(keras), construire(MK)
+    _copier(k_, m)
+    yb = (X[:, 0] > 0).astype(float)
+    for mod, opt in ((k_, keras.optimizers.SGD(0.1)), (m, mk.SGD(0.1))):
+        mod.compile(optimizer=opt, loss="binary_crossentropy", metrics=["mse", "accuracy"])
+    hk = k_.fit(X, yb, validation_data=(X[:6], yb[:6]), epochs=1, verbose=0)
+    hm = m.fit(X, yb, validation_data=(X[:6], yb[:6]), epochs=1, verbose=0)
+    assert list(hk.history) == list(hm.history) == ["accuracy", "loss", "mse", "val_accuracy", "val_loss", "val_mse"]

@@ -9,5 +9,6 @@ import rust from "./rust.js";
 import maths from "./maths.js";
 import ml from "./ml.js";
 import dl from "./dl.js";
+import llm from "./llm.js";
 
-export const EXERCICES = { ...py, ...algo, ...embarque, ...devops, ...robotique, ...cuda, ...rust, ...maths, ...ml, ...dl };
+export const EXERCICES = { ...py, ...algo, ...embarque, ...devops, ...robotique, ...cuda, ...rust, ...maths, ...ml, ...dl, ...llm };

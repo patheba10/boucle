@@ -153,3 +153,35 @@ print(verifier(m, rng.integers(0, 7, size=(4, 5)).astype(float), rng.normal(size
   assert.equal(r.err, null);
   assert.equal(r.out, "True True True True True\n");
 });
+
+test("gradients du transformeur : attention multi-têtes (causale, requête ≠ valeur ≠ clé), entropie croisée par position", () => {
+  const r = py(`import numpy as np
+import minikeras as mk
+mk.set_random_seed(10)
+def verifier(m, x, y, perte):
+    m.compile(optimizer="sgd", loss=perte)
+    xs = m._entree(x)
+    f = lambda: mk._perte(perte, y, m._avant(xs, training=True))[0]
+    _, d = mk._perte(perte, y, m._avant(xs, training=True))
+    pire = 0.0
+    for _, l, nom, G in m._arriere(d):
+        W = l.params[nom]
+        for idx in [tuple(np.unravel_index(np.argmax(np.abs(G)), W.shape)), (0,) * W.ndim]:
+            W[idx] += 1e-6; lp = f(); W[idx] -= 2e-6; lm = f(); W[idx] += 1e-6
+            pire = max(pire, abs((lp - lm) / 2e-6 - G[idx]) / (1e-4 * abs(G[idx]) + 1e-7))
+    return bool(pire < 1)
+rng = np.random.default_rng(5)
+t = mk.Input(shape=(6,))
+x = mk.Embedding(9, 8)(t)
+h = mk.LayerNormalization()(x)
+x = mk.Add()([x, mk.MultiHeadAttention(num_heads=2, key_dim=3, value_dim=5)(h, h, use_causal_mask=True)])
+m = mk.Model(t, mk.Dense(9, activation="softmax")(mk.Dense(16, activation="gelu")(x)))
+print(verifier(m, rng.integers(0, 9, size=(4, 6)).astype(float), rng.integers(0, 9, size=(4, 6)), "sparse_categorical_crossentropy"), end=" ")
+q, v, k = mk.Input(shape=(4, 3)), mk.Input(shape=(5, 2)), mk.Input(shape=(5, 6))
+a = mk.MultiHeadAttention(num_heads=3, key_dim=2, use_bias=False, output_shape=4)(q, v, key=k)
+m = mk.Model([q, v, k], mk.Dense(2)(a))
+xs = [rng.normal(size=(3, 4, 3)), rng.normal(size=(3, 5, 2)), rng.normal(size=(3, 5, 6))]
+print(verifier(m, xs, rng.normal(size=(3, 4, 2)), "mse"))`);
+  assert.equal(r.err, null);
+  assert.equal(r.out, "True True\n");
+});
