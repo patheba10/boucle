@@ -123,3 +123,33 @@ print(verifier(mk.Model([a, b], mk.Dense(2)(z)), [rng.normal(size=(5, 4)), rng.n
   assert.equal(r.err, null);
   assert.equal(r.out, "True\nTrue\nTrue\nTrue\n");
 });
+
+test("gradients dans le temps : SimpleRNN, LSTM, GRU, bidirectionnel, plongements, attention", () => {
+  const r = py(`import numpy as np
+import minikeras as mk
+mk.set_random_seed(9)
+def verifier(m, x, y):
+    m.compile(optimizer="sgd", loss="mse")
+    xs = m._entree(x)
+    f = lambda: mk._perte("mse", y, m._avant(xs, training=True))[0]
+    _, d = mk._perte("mse", y, m._avant(xs, training=True))
+    pire = 0.0
+    for _, l, nom, G in m._arriere(d):
+        W = l.params[nom]
+        for idx in [tuple(np.unravel_index(np.argmax(np.abs(G)), W.shape)), (0,) * W.ndim]:
+            W[idx] += 1e-6; lp = f(); W[idx] -= 2e-6; lm = f(); W[idx] += 1e-6
+            pire = max(pire, abs((lp - lm) / 2e-6 - G[idx]) / (1e-4 * abs(G[idx]) + 1e-7))
+    return bool(pire < 1)
+rng = np.random.default_rng(4)
+x, y = rng.normal(size=(3, 5, 2)), rng.normal(size=(3, 2))
+for couche in (mk.SimpleRNN(3), mk.LSTM(3, return_sequences=True), mk.GRU(3, go_backwards=True), mk.Bidirectional(mk.GRU(3, return_sequences=True))):
+    queue = [mk.GlobalAveragePooling1D()] if couche.return_sequences else []
+    print(verifier(mk.Sequential([mk.Input(shape=(5, 2)), couche] + queue + [mk.Dense(2)]), x, y), end=" ")
+e = mk.Input(shape=(5,))
+s = mk.LSTM(4, return_sequences=True)(mk.Embedding(7, 3)(e))
+a = mk.Attention(use_scale=True)([mk.Dense(4)(s), s])
+m = mk.Model(e, mk.Dense(2)(mk.GlobalMaxPooling1D()(a)))
+print(verifier(m, rng.integers(0, 7, size=(4, 5)).astype(float), rng.normal(size=(4, 2))))`);
+  assert.equal(r.err, null);
+  assert.equal(r.out, "True True True True True\n");
+});

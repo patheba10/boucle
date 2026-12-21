@@ -119,5 +119,68 @@ print(round(iou((0, 0, 2, 2), (1, 1, 3, 3)), 3))`, ligne: 6, correction: R`    r
     { type: "sortie", consigne: "Un masque prédit a une IoU de 0,5 avec la vérité. Quel est son coefficient de Dice ?", code: R`iou = 0.5
 print(round(2 * iou / (1 + iou), 3))`, reponse: "0.667",
       explain: R`Dice = 2|A ∩ B| / (|A| + |B|) = 2 IoU / (1 + IoU). Le Dice est toujours au moins égal à l'IoU.` }
+  ],
+  "dl-28": [
+    { type: "ligne", consigne: "Le modèle refuse les fenêtres de la série. Quelle ligne corriger ?", code: R`import numpy as np
+import keras
+from keras import layers
+
+serie = np.sin(np.arange(200) * 0.1)
+X = np.stack([serie[i:i + 10] for i in range(190)])
+m = keras.Sequential([keras.Input(shape=(10, 1)), layers.SimpleRNN(4), layers.Dense(1)])
+print(m.predict(X, verbose=0).shape)`, ligne: 6, correction: R`X = np.stack([serie[i:i + 10] for i in range(190)])[..., None]`, attendu: "(190, 1)",
+      explain: R`Une couche récurrente attend (lot, temps, variables). Une série univariée a donc une dernière dimension de taille 1, ajoutée par @@[..., None]@@.` },
+    { type: "sortie", consigne: "Combien de paramètres ?", code: R`import keras
+from keras import layers
+
+print(keras.Sequential([keras.Input(shape=(5, 3)), layers.SimpleRNN(8)]).count_params())`, reponse: "96",
+      explain: R`3 × 8 (W) + 8 × 8 (U) + 8 (b) = 96, quelle que soit la longueur des séquences.` }
+  ],
+  "dl-29": [
+    { type: "ligne", consigne: "On empile deux LSTM, mais le modèle ne se construit pas. Quelle ligne corriger ?", code: R`import keras
+from keras import layers
+
+m = keras.Sequential([keras.Input(shape=(20, 3)),
+                      layers.LSTM(16),
+                      layers.LSTM(8),
+                      layers.Dense(1)])
+print(m.output_shape)`, ligne: 5, correction: R`                      layers.LSTM(16, return_sequences=True),`, attendu: "(None, 1)",
+      explain: R`La seconde couche récurrente lit une séquence : la première doit renvoyer tous ses états (@@return_sequences=True@@), pas seulement le dernier.` },
+    { type: "sortie", consigne: "Combien de paramètres ?", code: R`import keras
+from keras import layers
+
+print(keras.Sequential([keras.Input(shape=(14, 1)), layers.LSTM(16)]).count_params())`, reponse: "1152",
+      explain: R`Quatre blocs (portes i, f, o et candidat), chacun 1 × 16 + 16 × 16 + 16 = 288 : 4 × 288 = 1 152.` }
+  ],
+  "dl-30": [
+    { type: "ligne", consigne: "Après encodage, on ne distingue plus un mot du remplissage. Quelle ligne corriger ?", code: R`import numpy as np
+
+mots = sorted({"chat", "dort", "le"})
+index = {m: i for i, m in enumerate(mots)}
+X = np.zeros((1, 4), dtype=int)
+ids = [index[m] for m in "le chat dort".split()]
+X[0, 4 - len(ids):] = ids
+print(X.tolist())`, ligne: 4, correction: R`index = {m: i + 1 for i, m in enumerate(mots)}`, attendu: "[[0, 3, 1, 2]]",
+      explain: R`Le numéro 0 est réservé au remplissage : le premier mot du vocabulaire doit recevoir 1. Sinon « chat » et les zéros de remplissage ont le même plongement.` },
+    { type: "sortie", consigne: "Combien de paramètres ?", code: R`import keras
+from keras import layers
+
+print(keras.Sequential([keras.Input(shape=(50,)), layers.Embedding(1000, 32)]).count_params())`, reponse: "32000",
+      explain: R`Une ligne de 32 nombres par jeton du vocabulaire : 1 000 × 32. La longueur des phrases (50) n'intervient pas.` }
+  ],
+  "dl-31": [
+    { type: "ligne", consigne: "Chaque ligne de poids d'attention devrait sommer à 1. Quelle ligne corriger ?", code: R`import numpy as np
+
+rng = np.random.default_rng(0)
+Q, K = rng.normal(size=(3, 4)), rng.normal(size=(5, 4))
+scores = Q @ K.T / np.sqrt(4)
+e = np.exp(scores - scores.max())
+poids = e / e.sum(axis=0, keepdims=True)
+print(poids.shape, np.allclose(poids.sum(axis=1), 1))`, ligne: 7, correction: R`poids = e / e.sum(axis=1, keepdims=True)`, attendu: "(3, 5) True",
+      explain: R`Chaque requête (une ligne) répartit son attention sur les clés (les colonnes) : le softmax se normalise sur l'axe des clés, axis=1 (ou -1).` },
+    { type: "sortie", consigne: "Avec un masque causal sur 4 positions, combien de paires (requête, clé) restent autorisées ?", code: R`import numpy as np
+
+print(int(np.tril(np.ones((4, 4))).sum()))`, reponse: "10",
+      explain: R`La position i voit les positions 0 à i : 1 + 2 + 3 + 4 = 10 paires, soit T(T + 1)/2.` }
   ]
 };
