@@ -150,3 +150,98 @@ def test_dense_sans_biais_et_initialiseurs():
     k, m = paire([keras.layers.Dense(5, use_bias=False, kernel_initializer="he_normal")], [mk.Dense(5, use_bias=False, kernel_initializer="he_normal")])
     assert k.count_params() == m.count_params() == 20
     assert np.allclose(k.predict(X, verbose=0), m.predict(X, verbose=0), **TOL)
+
+
+# ---------------------------------------------------------------- fragment 2b : convolutions, pooling, API fonctionnelle
+IMG = RNG.normal(size=(6, 9, 9, 2))
+Y_IMG = RNG.normal(size=(6, 3))
+
+
+@pytest.mark.parametrize("k,s,pad", [(3, 1, "same"), (3, 2, "same"), (3, 2, "valid"), (2, 2, "valid"), (5, 3, "same"), (4, 2, "same")])
+def test_conv2d_pas_et_remplissage(k, s, pad):
+    keras.utils.set_random_seed(4)
+    k_, m = paire([keras.layers.Conv2D(4, k, strides=s, padding=pad, activation="relu"), keras.layers.Flatten(), keras.layers.Dense(3)],
+                  [mk.Conv2D(4, k, strides=s, padding=pad, activation="relu"), mk.Flatten(), mk.Dense(3)], forme=(9, 9, 2))
+    assert k_.layers[0].output.shape == m.layers[0].output_shape
+    assert np.allclose(k_.predict(IMG, verbose=0), m.predict(IMG, verbose=0), **TOL)
+    k_.compile(optimizer=keras.optimizers.SGD(0.05), loss="mse")
+    m.compile(optimizer=mk.SGD(0.05), loss="mse")
+    k_.fit(IMG, Y_IMG, batch_size=3, epochs=3, shuffle=False, verbose=0)
+    m.fit(IMG, Y_IMG, batch_size=3, epochs=3, shuffle=False, verbose=0)
+    assert poids_egaux(k_, m)
+
+
+@pytest.mark.parametrize("nom,kw", [("MaxPooling2D", dict(pool_size=2)), ("MaxPooling2D", dict(pool_size=3, strides=2, padding="same")),
+                                     ("MaxPooling2D", dict(pool_size=3, strides=1, padding="same")), ("AveragePooling2D", dict(pool_size=2)),
+                                     ("AveragePooling2D", dict(pool_size=3, strides=2, padding="same")), ("GlobalAveragePooling2D", {}),
+                                     ("GlobalMaxPooling2D", {}), ("UpSampling2D", dict(size=2))])
+def test_pooling_et_suréchantillonnage(nom, kw):
+    keras.utils.set_random_seed(5)
+    aplatir = [] if nom.startswith("Global") else [getattr(keras.layers, "Flatten")()]
+    k_, m = paire([keras.layers.Conv2D(3, 3, padding="same"), getattr(keras.layers, nom)(**kw)] + aplatir + [keras.layers.Dense(3)],
+                  [mk.Conv2D(3, 3, padding="same"), getattr(mk, nom)(**kw)] + ([mk.Flatten()] if aplatir else []) + [mk.Dense(3)], forme=(9, 9, 2))
+    assert k_.layers[1].output.shape == m.layers[1].output_shape
+    assert np.allclose(k_.predict(IMG, verbose=0), m.predict(IMG, verbose=0), **TOL)
+    k_.compile(optimizer=keras.optimizers.Adam(0.01), loss="mse")
+    m.compile(optimizer=mk.Adam(0.01), loss="mse")
+    k_.fit(IMG, Y_IMG, batch_size=3, epochs=3, shuffle=False, verbose=0)
+    m.fit(IMG, Y_IMG, batch_size=3, epochs=3, shuffle=False, verbose=0)
+    assert poids_egaux(k_, m)
+
+
+MK = __import__("types").SimpleNamespace(Input=mk.Input, Model=mk.Model, layers=mk)  # mêmes noms que le module keras
+
+
+def _graphe(L):
+    """Le même graphe avec les deux bibliothèques : branche résiduelle, deux branches concaténées, deux entrées."""
+    a = L.Input(shape=(4,))
+    b = L.Input(shape=(3,))
+    h = L.layers.Dense(5, activation="relu")(a)
+    r = L.layers.Dense(5)(L.layers.Dense(5, activation="tanh")(h))
+    h2 = L.layers.Activation("relu")(L.layers.Add()([h, r]))
+    autre = L.layers.Dense(6, activation="gelu")(b)
+    branche = L.layers.Dense(2)(L.layers.Dense(4, activation="relu")(a))
+    z = L.layers.Concatenate()([h2, L.layers.LayerNormalization()(autre), branche])
+    return L.Model(inputs=[a, b], outputs=L.layers.Dense(2)(z))
+
+
+def test_api_fonctionnelle():
+    keras.utils.set_random_seed(6)
+    k_ = _graphe(keras)
+    m = _graphe(MK)
+    assert [type(l).__name__ for l in k_.layers] == [type(l).__name__ for l in m.layers]
+    assert [w.shape for w in k_.get_weights()] == [w.shape for w in m.get_weights()]
+    m.set_weights([np.array(w, dtype=float) for w in k_.get_weights()])
+    xs = [X, RNG.normal(size=(24, 3))]
+    assert np.allclose(k_.predict(xs, verbose=0), m.predict(xs, verbose=0), **TOL)
+    k_.compile(optimizer=keras.optimizers.Adam(0.01), loss="mse")
+    m.compile(optimizer=mk.Adam(0.01), loss="mse")
+    hk = k_.fit(xs, Y, batch_size=8, epochs=3, shuffle=False, verbose=0)
+    hm = m.fit(xs, Y, batch_size=8, epochs=3, shuffle=False, verbose=0)
+    assert poids_egaux(k_, m)
+    assert np.allclose(hk.history["loss"], hm.history["loss"], **TOL)
+    assert k_.count_params() == m.count_params()
+
+
+def test_resnet_minimal():
+    def bloc(L, x, filtres, pas):
+        h = L.layers.Conv2D(filtres, 3, strides=pas, padding="same", use_bias=False)(x)
+        h = L.layers.Activation("relu")(L.layers.BatchNormalization()(h))
+        h = L.layers.BatchNormalization()(L.layers.Conv2D(filtres, 3, padding="same", use_bias=False)(h))
+        raccourci = x if pas == 1 else L.layers.Conv2D(filtres, 1, strides=pas, use_bias=False)(x)
+        return L.layers.Activation("relu")(L.layers.Add()([h, raccourci]))
+
+    def resnet(L):
+        e = L.Input(shape=(9, 9, 2))
+        x = L.layers.Conv2D(4, 3, padding="same", activation="relu")(e)
+        x = bloc(L, bloc(L, x, 4, 1), 6, 2)
+        return L.Model(e, L.layers.Dense(3)(L.layers.GlobalAveragePooling2D()(x)))
+    keras.utils.set_random_seed(7)
+    k_, m = resnet(keras), resnet(MK)
+    m.set_weights([np.array(w, dtype=float) for w in k_.get_weights()])
+    assert np.allclose(k_.predict(IMG, verbose=0), m.predict(IMG, verbose=0), **TOL)
+    k_.compile(optimizer=keras.optimizers.SGD(0.05), loss="mse")
+    m.compile(optimizer=mk.SGD(0.05), loss="mse")
+    k_.fit(IMG, Y_IMG, batch_size=3, epochs=2, shuffle=False, verbose=0)
+    m.fit(IMG, Y_IMG, batch_size=3, epochs=2, shuffle=False, verbose=0)
+    assert poids_egaux(k_, m)

@@ -1,7 +1,8 @@
 """Un petit Keras écrit en NumPy, pour le navigateur (TensorFlow n'existe pas dans Pyodide).
 
 Il reprend l'API de Keras 3 pour les usages du cours : Sequential, Input, Dense, Dropout, Flatten, Conv2D,
-MaxPooling2D, Activation, BatchNormalization, LayerNormalization, RandomFlip, GaussianNoise, compile, fit, evaluate, predict,
+MaxPooling2D, AveragePooling2D, GlobalAveragePooling2D, GlobalMaxPooling2D, UpSampling2D, Activation, Add, Concatenate,
+BatchNormalization, LayerNormalization, RandomFlip, GaussianNoise, l'API fonctionnelle (keras.Model), compile, fit, evaluate, predict,
 summary, EarlyStopping, LearningRateScheduler, ReduceLROnPlateau, SGD, Adam, AdamW, RMSprop (avec weight_decay,
 clipnorm, clipvalue, global_clipnorm et des planifications du taux d'apprentissage), initialiseurs, régularisation L2.
 Comme Keras, fit rapporte la moyenne des pertes et métriques des lots, calculées en mode entraînement.
@@ -165,6 +166,21 @@ class Layer:
         self.output_shape = None
 
     def __call__(self, x, training=False):
+        symbolique = isinstance(x, KerasTensor) or (isinstance(x, (list, tuple)) and x and all(isinstance(t, KerasTensor) for t in x))
+        if symbolique:  # API fonctionnelle : on construit le graphe, sans calcul
+            if getattr(self, "_appelee", False):
+                raise NotImplementedError("minikeras : une couche ne peut être appelée qu'une fois dans un modèle fonctionnel (couches partagées non gérées)")
+            self._appelee = True
+            parents = list(x) if isinstance(x, (list, tuple)) else [x]
+            formes = [t.shape for t in parents]
+            if not self.built:
+                self.build(formes if isinstance(x, (list, tuple)) else formes[0])
+            return KerasTensor(self.output_shape, _Noeud(self, parents))
+        if isinstance(x, (list, tuple)):
+            x = [np.asarray(t, dtype=float) for t in x]
+            if not self.built:
+                self.build([(None,) + t.shape[1:] for t in x])
+            return self.forward(x, training)
         x = np.asarray(x, dtype=float)
         if not self.built:
             self.build((None,) + x.shape[1:])
@@ -198,13 +214,42 @@ class Layer:
         return 0.0
 
 
-class InputLayer:
-    def __init__(self, shape):
+class _Noeud:
+    """Un appel de couche dans le graphe d'un modèle fonctionnel."""
+    _compte = 0
+
+    def __init__(self, couche, parents):
+        self.couche, self.parents = couche, parents
+        _Noeud._compte += 1
+        self.ordre = _Noeud._compte
+
+
+class KerasTensor:
+    """Tenseur symbolique : une forme et le nœud qui le produit (comme keras.KerasTensor)."""
+
+    def __init__(self, shape, noeud):
+        self.shape, self.noeud = tuple(shape), noeud
+
+    def __repr__(self):
+        return f"<KerasTensor shape={self.shape}, name={self.noeud.couche.name}>"
+
+
+class InputLayer(Layer):
+    def __init__(self, shape=None, name=None, **_):
+        super().__init__(name)
         self.shape = tuple(shape)
+        self.built, self.output_shape = True, (None,) + self.shape
+
+    def forward(self, x, training=False):
+        return x
+
+    def backward(self, da):
+        return da, {}
 
 
-def Input(shape=None, **_):
-    return InputLayer(shape)
+def Input(shape=None, name=None, **_):
+    couche = InputLayer(shape, name=name)
+    return KerasTensor((None,) + tuple(shape), _Noeud(couche, []))
 
 
 class Dense(Layer):
@@ -290,93 +335,241 @@ class Flatten(Layer):
         return da.reshape(self.forme), {}
 
 
-class Conv2D(Layer):
-    """Convolution 2D, données (lot, hauteur, largeur, canaux), pas de 1, remplissage « valid » ou « same »."""
+def _paire(v):
+    return (v, v) if isinstance(v, int) else tuple(v)
 
-    def __init__(self, filters, kernel_size, activation=None, padding="valid", kernel_initializer="glorot_uniform", name=None, input_shape=None, **_):
+
+def _remplissage(n, k, st, padding):
+    """Taille de sortie et remplissage (avant, après) d'un axe, avec les conventions de TensorFlow."""
+    if padding == "valid":
+        return (n - k) // st + 1, (0, 0)
+    if padding != "same":
+        raise ValueError(f"The `padding` argument must be one of 'valid', 'same'. Received: {padding}")
+    sortie = -(-n // st)
+    total = max((sortie - 1) * st + k - n, 0)
+    return sortie, (total // 2, total - total // 2)
+
+
+class Conv2D(Layer):
+    """Convolution 2D, données (lot, hauteur, largeur, canaux), pas (strides) et remplissage « valid » ou « same »."""
+
+    def __init__(self, filters, kernel_size, strides=(1, 1), padding="valid", activation=None, use_bias=True, kernel_initializer="glorot_uniform",
+                 bias_initializer="zeros", kernel_regularizer=None, name=None, input_shape=None, **_):
         super().__init__(name)
-        self.k_init = _initialiseur(kernel_initializer)
         self.filters = int(filters)
-        self.k = (kernel_size, kernel_size) if isinstance(kernel_size, int) else tuple(kernel_size)
-        self.activation = _act(activation)
-        self.padding = padding
+        self.k, self.st = _paire(kernel_size), _paire(strides)
+        self.activation, self.padding, self.use_bias = _act(activation), padding, use_bias
+        self.k_init, self.b_init = _initialiseur(kernel_initializer), _initialiseur(bias_initializer)
+        self.reg = kernel_regularizer
         self.input_shape = input_shape
 
     def build(self, input_shape):
         c = input_shape[-1]
         kh, kw = self.k
         fan_in, fan_out = kh * kw * c, kh * kw * self.filters
-        self.params = {"kernel": self.k_init((kh, kw, c, self.filters), fan_in, fan_out), "bias": np.zeros(self.filters)}
+        self.params = {"kernel": self.k_init((kh, kw, c, self.filters), fan_in, fan_out)}
+        if self.use_bias:
+            self.params["bias"] = self.b_init((self.filters,), fan_in, fan_out)
         super().build(input_shape)
 
     def compute_output_shape(self, input_shape):
         n, h, w, _ = input_shape
-        if self.padding == "same":
-            return (n, h, w, self.filters)
-        return (n, h - self.k[0] + 1, w - self.k[1] + 1, self.filters)
-
-    def _pad(self, x):
-        if self.padding != "same":
-            return x
-        kh, kw = self.k
-        return np.pad(x, ((0, 0), ((kh - 1) // 2, kh // 2), ((kw - 1) // 2, kw // 2), (0, 0)))
+        return (n, _remplissage(h, self.k[0], self.st[0], self.padding)[0], _remplissage(w, self.k[1], self.st[1], self.padding)[0], self.filters)
 
     def forward(self, x, training=False):
-        kh, kw = self.k
-        xp = self._pad(x)
+        (kh, kw), (sh, sw) = self.k, self.st
+        oh, ph = _remplissage(x.shape[1], kh, sh, self.padding)
+        ow, pw = _remplissage(x.shape[2], kw, sw, self.padding)
+        self.forme, self.pads = x.shape, (ph, pw)
+        xp = np.pad(x, ((0, 0), ph, pw, (0, 0)))
         self.xp_shape = xp.shape
-        n, h, w, c = xp.shape
-        oh, ow = h - kh + 1, w - kw + 1
+        n, c = x.shape[0], x.shape[3]
         # im2col : chaque fenêtre devient une ligne
-        cols = np.lib.stride_tricks.sliding_window_view(xp, (kh, kw), axis=(1, 2))  # n, oh, ow, c, kh, kw
-        self.cols = cols.transpose(0, 1, 2, 4, 5, 3).reshape(n * oh * ow, kh * kw * c)
-        self.z = (self.cols @ self.params["kernel"].reshape(-1, self.filters) + self.params["bias"]).reshape(n, oh, ow, self.filters)
+        fen = np.lib.stride_tricks.sliding_window_view(xp, (kh, kw), axis=(1, 2))[:, ::sh, ::sw][:, :oh, :ow]  # n, oh, ow, c, kh, kw
+        self.cols = fen.transpose(0, 1, 2, 4, 5, 3).reshape(n * oh * ow, kh * kw * c)
+        self.z = (self.cols @ self.params["kernel"].reshape(-1, self.filters) + (self.params["bias"] if self.use_bias else 0)).reshape(n, oh, ow, self.filters)
         self.a = _forward_act(self.activation, self.z)
         return self.a
 
     def backward(self, da):
-        kh, kw = self.k
-        n, h, w, c = self.xp_shape
+        (kh, kw), (sh, sw) = self.k, self.st
+        n, hp, wp, c = self.xp_shape
+        _, oh, ow, _ = da.shape
         dz = _backward_act(self.activation, self.z, self.a, da)
         dz2 = dz.reshape(-1, self.filters)
-        g = {"kernel": (self.cols.T @ dz2).reshape(self.params["kernel"].shape), "bias": dz2.sum(axis=0)}
-        dcols = (dz2 @ self.params["kernel"].reshape(-1, self.filters).T).reshape(n, h - kh + 1, w - kw + 1, kh, kw, c)
+        g = {"kernel": (self.cols.T @ dz2).reshape(self.params["kernel"].shape)}
+        if self.use_bias:
+            g["bias"] = dz2.sum(axis=0)
+        if self.reg is not None:
+            g["kernel"] = g["kernel"] + self.reg.gradient(self.params["kernel"])
+        dcols = (dz2 @ self.params["kernel"].reshape(-1, self.filters).T).reshape(n, oh, ow, kh, kw, c)
         dxp = np.zeros(self.xp_shape)
         for i in range(kh):
             for j in range(kw):
-                dxp[:, i:i + h - kh + 1, j:j + w - kw + 1, :] += dcols[:, :, :, i, j, :]
-        if self.padding == "same":
-            dxp = dxp[:, (kh - 1) // 2: h - kh // 2, (kw - 1) // 2: w - kw // 2, :]
-        return dxp, g
+                dxp[:, i:i + sh * (oh - 1) + 1:sh, j:j + sw * (ow - 1) + 1:sw, :] += dcols[:, :, :, i, j, :]
+        (h0, _), (w0, _) = self.pads
+        return dxp[:, h0:h0 + self.forme[1], w0:w0 + self.forme[2], :], g
+
+    def penalite(self):
+        return self.reg.penalite(self.params["kernel"]) if self.reg is not None else 0.0
 
 
-class MaxPooling2D(Layer):
-    def __init__(self, pool_size=(2, 2), name=None, **_):
+class _Pooling2D(Layer):
+    def __init__(self, pool_size=(2, 2), strides=None, padding="valid", name=None, **_):
         super().__init__(name)
-        self.p = (pool_size, pool_size) if isinstance(pool_size, int) else tuple(pool_size)
+        self.p = _paire(pool_size)
+        self.st = _paire(strides) if strides is not None else self.p
+        self.padding = padding
 
     def compute_output_shape(self, input_shape):
         n, h, w, c = input_shape
-        return (n, h // self.p[0], w // self.p[1], c)
+        return (n, _remplissage(h, self.p[0], self.st[0], self.padding)[0], _remplissage(w, self.p[1], self.st[1], self.padding)[0], c)
 
+    def _fenetres(self, x, remplir):
+        (ph, pw), (sh, sw) = self.p, self.st
+        oh, rh = _remplissage(x.shape[1], ph, sh, self.padding)
+        ow, rw = _remplissage(x.shape[2], pw, sw, self.padding)
+        self.forme, self.pads, self.o = x.shape, (rh, rw), (oh, ow)
+        xp = np.pad(x, ((0, 0), rh, rw, (0, 0)), constant_values=remplir)
+        return [((i, j), xp[:, i:i + sh * (oh - 1) + 1:sh, j:j + sw * (ow - 1) + 1:sw, :]) for i in range(ph) for j in range(pw)], xp.shape
+
+    def _recadrer(self, dxp):
+        (h0, _), (w0, _) = self.pads
+        return dxp[:, h0:h0 + self.forme[1], w0:w0 + self.forme[2], :]
+
+    def _ajouter(self, dxp, i, j, valeur):
+        (sh, sw), (oh, ow) = self.st, self.o
+        dxp[:, i:i + sh * (oh - 1) + 1:sh, j:j + sw * (ow - 1) + 1:sw, :] += valeur
+
+
+class MaxPooling2D(_Pooling2D):
     def forward(self, x, training=False):
-        ph, pw = self.p
-        n, h, w, c = x.shape
-        oh, ow = h // ph, w // pw
-        xr = x[:, :oh * ph, :ow * pw, :].reshape(n, oh, ph, ow, pw, c)
-        out = xr.max(axis=(2, 4))
-        self.masque = xr == out[:, :, None, :, None, :]
-        self.forme = x.shape
+        fen, self.xp_shape = self._fenetres(x, -np.inf)
+        out = np.max([f for _, f in fen], axis=0)
+        self.choix, deja = [], np.zeros(out.shape, dtype=bool)
+        for (i, j), f in fen:  # le gradient va au premier maximum rencontré
+            m = (f == out) & ~deja
+            deja |= m
+            self.choix.append(((i, j), m))
         return out
 
     def backward(self, da):
-        ph, pw = self.p
+        dxp = np.zeros(self.xp_shape)
+        for (i, j), m in self.choix:
+            self._ajouter(dxp, i, j, m * da)
+        return self._recadrer(dxp), {}
+
+
+class AveragePooling2D(_Pooling2D):
+    """Moyenne des fenêtres ; en « same », les cases de remplissage ne sont pas comptées (comme TensorFlow)."""
+
+    def forward(self, x, training=False):
+        fen, self.xp_shape = self._fenetres(x, 0.0)
+        un, _ = self._fenetres(np.ones(x.shape[:3] + (1,)), 0.0)
+        self.compte = np.sum([f for _, f in un], axis=0)
+        self.offsets = [ij for ij, _ in fen]
+        return np.sum([f for _, f in fen], axis=0) / self.compte
+
+    def backward(self, da):
+        dxp = np.zeros(self.xp_shape)
+        for i, j in self.offsets:
+            self._ajouter(dxp, i, j, da / self.compte)
+        return self._recadrer(dxp), {}
+
+
+class GlobalAveragePooling2D(Layer):
+    def __init__(self, keepdims=False, name=None, **_):
+        super().__init__(name)
+        self.keepdims = keepdims
+
+    def compute_output_shape(self, input_shape):
+        return (input_shape[0], 1, 1, input_shape[3]) if self.keepdims else (input_shape[0], input_shape[3])
+
+    def forward(self, x, training=False):
+        self.forme = x.shape
+        return x.mean(axis=(1, 2), keepdims=self.keepdims)
+
+    def backward(self, da):
         n, h, w, c = self.forme
-        oh, ow = h // ph, w // pw
-        d = (self.masque * da[:, :, None, :, None, :]).reshape(n, oh * ph, ow * pw, c)
-        dx = np.zeros(self.forme)
-        dx[:, :oh * ph, :ow * pw, :] = d
-        return dx, {}
+        return np.broadcast_to(da.reshape(n, 1, 1, c) / (h * w), self.forme).copy(), {}
+
+
+class GlobalMaxPooling2D(GlobalAveragePooling2D):
+    def forward(self, x, training=False):
+        self.forme = x.shape
+        out = x.max(axis=(1, 2), keepdims=True)
+        m = x == out
+        self.masque = self._premier(m)  # le gradient va au premier maximum, comme pour MaxPooling2D
+        return out if self.keepdims else out.reshape(x.shape[0], x.shape[3])
+
+    @staticmethod
+    def _premier(m):
+        n, h, w, c = m.shape
+        plat = m.reshape(n, h * w, c)
+        premier = np.zeros_like(plat)
+        idx = plat.argmax(axis=1)
+        np.put_along_axis(premier, idx[:, None, :], True, axis=1)
+        return premier.reshape(m.shape)
+
+    def backward(self, da):
+        n, h, w, c = self.forme
+        return self.masque * da.reshape(n, 1, 1, c), {}
+
+
+class UpSampling2D(Layer):
+    """Agrandit chaque image en répétant les pixels (interpolation « nearest »)."""
+
+    def __init__(self, size=(2, 2), interpolation="nearest", name=None, **_):
+        super().__init__(name)
+        if interpolation != "nearest":
+            raise ValueError("minikeras : UpSampling2D ne gère que interpolation=\"nearest\"")
+        self.size = _paire(size)
+
+    def compute_output_shape(self, input_shape):
+        n, h, w, c = input_shape
+        return (n, None if h is None else h * self.size[0], None if w is None else w * self.size[1], c)
+
+    def forward(self, x, training=False):
+        return x.repeat(self.size[0], axis=1).repeat(self.size[1], axis=2)
+
+    def backward(self, da):
+        (a, b), (n, h, w, c) = self.size, da.shape
+        return da.reshape(n, h // a, a, w // b, b, c).sum(axis=(2, 4)), {}
+
+
+class Add(Layer):
+    def compute_output_shape(self, input_shape):
+        if any(tuple(f[1:]) != tuple(input_shape[0][1:]) for f in input_shape):
+            raise ValueError(f"Inputs have incompatible shapes. Received shapes {' and '.join(str(tuple(f)) for f in input_shape)}")
+        return input_shape[0]
+
+    def forward(self, x, training=False):
+        self.n = len(x)
+        return np.sum(x, axis=0)
+
+    def backward(self, da):
+        return [da] * self.n, {}
+
+
+class Concatenate(Layer):
+    def __init__(self, axis=-1, name=None, **_):
+        super().__init__(name)
+        self.axis = axis
+
+    def compute_output_shape(self, input_shape):
+        forme = list(input_shape[0])
+        axe = self.axis % len(forme)
+        if any(len(f) != len(forme) or any(a != b for i, (a, b) in enumerate(zip(f, forme)) if i not in (0, axe)) for f in input_shape):
+            raise ValueError(f"A `Concatenate` layer requires inputs with matching shapes except for the concatenation axis. Received: input_shape={list(input_shape)}")
+        forme[axe] = sum(f[axe] for f in input_shape)
+        return tuple(forme)
+
+    def forward(self, x, training=False):
+        self.tailles = [t.shape[self.axis] for t in x]
+        return np.concatenate(x, axis=self.axis)
+
+    def backward(self, da):
+        return np.split(da, np.cumsum(self.tailles)[:-1], axis=self.axis), {}
 
 
 class BatchNormalization(Layer):
@@ -808,7 +1001,160 @@ class History(Callback):
 
 
 # ---------------------------------------------------------------- modèle
-class Sequential:
+def _longueur(x):
+    return len(x[0]) if isinstance(x, list) else len(x)
+
+
+def _prendre(x, i):
+    return [t[i] for t in x] if isinstance(x, list) else x[i]
+
+
+def _en_tableaux(x):
+    return [np.asarray(t, dtype=float) for t in x] if isinstance(x, (list, tuple)) else np.asarray(x, dtype=float)
+
+
+class _Modele:
+    """Ce que Sequential et Model ont en commun : compile, fit, evaluate, predict, poids, résumé."""
+
+    def compile(self, optimizer="rmsprop", loss=None, metrics=None, **_):
+        self.optimizer = _optimiseur(optimizer)
+        self.loss = loss
+        self.metrics = list(metrics or [])
+        self.compile_ok = True
+
+    def __call__(self, x, training=False):
+        return self._avant(self._entree(x), training)
+
+    def _entree(self, x):
+        return _en_tableaux(x)
+
+    def count_params(self):
+        return int(sum(l.count_params() for l in self.layers))
+
+    @property
+    def weights(self):
+        return [w for l in self.layers for w in l.weights]
+
+    def get_weights(self):
+        return [w for l in self.layers for w in l.get_weights()]
+
+    def set_weights(self, poids):
+        i = 0
+        for l in self.layers:
+            n = len(l.params)
+            l.set_weights(poids[i:i + n])
+            i += n
+
+    def get_layer(self, name=None, index=None):
+        if index is not None:
+            return self.layers[index]
+        for l in self.layers:
+            if l.name == name:
+                return l
+        raise ValueError(f"No such layer: {name}. Existing layers are: {[l.name for l in self.layers]}.")
+
+    def _verifier(self, x):
+        self._construire_depuis(x)
+        if not self.compile_ok:
+            raise RuntimeError("You must call `compile()` before using the model.")
+
+    def _construire_depuis(self, x):
+        pass
+
+    def _mesures(self, x, y, batch_size=256):
+        n = _longueur(x)
+        p = np.concatenate([self._avant(_prendre(x, slice(i, i + batch_size))) for i in range(0, n, batch_size)])
+        res = {"loss": _perte(self.loss, y, p)[0] + sum(l.penalite() for l in self.layers)}
+        for m in self.metrics:
+            res[m if m != "acc" else "accuracy"] = _metrique(m, self.loss, y, p)
+        return res
+
+    def fit(self, x, y, batch_size=32, epochs=1, verbose="auto", callbacks=None, validation_split=0.0, validation_data=None, shuffle=True, **_):
+        x, y = self._entree(x), np.asarray(y, dtype=float)
+        self._verifier(x)
+        if validation_split and validation_data is None:
+            coupe = int(_longueur(x) * (1 - validation_split))
+            validation_data = (_prendre(x, slice(coupe, None)), y[coupe:])
+            x, y = _prendre(x, slice(0, coupe)), y[:coupe]
+        hist = History()
+        hist.set_model(self)
+        cbs = list(callbacks or [])
+        for cb in cbs:
+            cb.set_model(self)
+            cb.on_train_begin()
+        self.stop_training = False
+        n = _longueur(x)
+        etapes = int(np.ceil(n / batch_size))
+        for epoque in range(epochs):
+            for cb in cbs:
+                cb.on_epoch_begin(epoque)
+            ordre = _rng.permutation(n) if shuffle else np.arange(n)
+            sommes, vus = {}, 0
+            for debut in range(0, n, batch_size):
+                i = ordre[debut:debut + batch_size]
+                p = self._avant(_prendre(x, i), training=True)
+                valeur, d = _perte(self.loss, y[i], p)
+                # comme Keras : pertes et métriques du lot, en mode entraînement, avant la mise à jour
+                lot = {"loss": valeur + sum(l.penalite() for l in self.layers)}
+                for m in self.metrics:
+                    lot[m if m != "acc" else "accuracy"] = _metrique(m, self.loss, y[i], p)
+                for k, v in lot.items():
+                    sommes[k] = sommes.get(k, 0.0) + v * len(i)
+                vus += len(i)
+                self.optimizer.appliquer(self._arriere(d))
+            logs = {k: v / vus for k, v in sommes.items()}
+            if validation_data is not None:
+                vx, vy = self._entree(validation_data[0]), np.asarray(validation_data[1], dtype=float)
+                logs.update({"val_" + k: v for k, v in self._mesures(vx, vy).items()})
+            for cb in cbs:  # avant l'historique, comme Keras : un rappel peut ajouter learning_rate aux logs
+                cb.on_epoch_end(epoque, logs)
+            hist.epoch.append(epoque)
+            for k, v in logs.items():
+                hist.history.setdefault(k, []).append(v)
+            if verbose not in (0, False):
+                print(f"Epoch {epoque + 1}/{epochs}")
+                print(f"{etapes}/{etapes} ━━━━━━━━━━━━━━━━━━━━ " + " - ".join(f"{k}: {v:.4f}" for k, v in sorted(logs.items(), key=lambda kv: (kv[0].startswith("val_"), kv[0]))))
+            if self.stop_training:
+                break
+        for cb in cbs:
+            cb.on_train_end()
+        self.history = hist
+        return hist
+
+    def evaluate(self, x, y, batch_size=32, verbose="auto", return_dict=False, **_):
+        x, y = self._entree(x), np.asarray(y, dtype=float)
+        self._verifier(x)
+        res = self._mesures(x, y)
+        if return_dict:
+            return res
+        return res["loss"] if len(res) == 1 else [res["loss"]] + [v for k, v in res.items() if k != "loss"]
+
+    def predict(self, x, batch_size=32, verbose="auto", **_):
+        x = self._entree(x)
+        self._construire_depuis(x)
+        n = _longueur(x)
+        return np.concatenate([self._avant(_prendre(x, slice(i, i + batch_size))) for i in range(0, n, batch_size)])
+
+    def _lignes_resume(self):
+        return [(f"{l.name} ({type(l).__name__})", str(l.output_shape), str(l.count_params())) for l in self.layers]
+
+    def summary(self):
+        lignes = self._lignes_resume()
+        w = [max(len(a[i]) for a in lignes + [("Layer (type)", "Output Shape", "Param #")]) + 2 for i in range(3)]
+        print(f'Model: "{self.name}"')
+        print("┏" + "┳".join("━" * x for x in w) + "┓")
+        print("┃" + "┃".join(f" {t:<{x - 1}}" for t, x in zip(("Layer (type)", "Output Shape", "Param #"), w)) + "┃")
+        print("┡" + "╇".join("━" * x for x in w) + "┩")
+        for a in lignes:
+            print("│" + "│".join(f" {t:<{x - 1}}" for t, x in zip(a, w)) + "│")
+        print("└" + "┴".join("─" * x for x in w) + "┘")
+        entrainables = sum(l.count_trainable() for l in self.layers)
+        print(f" Total params: {self.count_params()}")
+        print(f" Trainable params: {entrainables}")
+        print(f" Non-trainable params: {self.count_params() - entrainables}")
+
+
+class Sequential(_Modele):
     def __init__(self, layers=None, name="sequential"):
         self.name = name
         self.layers, self.forme_entree, self.compile_ok, self.stop_training = [], None, False, False
@@ -816,6 +1162,9 @@ class Sequential:
             self.add(l)
 
     def add(self, layer):
+        if isinstance(layer, KerasTensor) and isinstance(layer.noeud.couche, InputLayer):
+            self.forme_entree = layer.shape
+            return
         if isinstance(layer, InputLayer):
             self.forme_entree = (None,) + layer.shape
             return
@@ -837,134 +1186,99 @@ class Sequential:
             self.forme_entree = (None,) + tuple(input_shape[1:])
         self._construire()
 
+    def _construire_depuis(self, x):
+        if self.forme_entree is None:
+            self.forme_entree = (None,) + tuple(x.shape[1:])
+            self._construire()
+
     @property
     def output_shape(self):
         return self.layers[-1].output_shape
-
-    def compile(self, optimizer="rmsprop", loss=None, metrics=None, **_):
-        self.optimizer = _optimiseur(optimizer)
-        self.loss = loss
-        self.metrics = list(metrics or [])
-        self.compile_ok = True
 
     def _avant(self, x, training=False):
         for l in self.layers:
             x = l.forward(x, training)
         return x
 
-    def __call__(self, x, training=False):
-        return self._avant(np.asarray(x, dtype=float), training)
+    def _arriere(self, d):
+        mises_a_jour = []
+        for k, l in reversed(list(enumerate(self.layers))):
+            d, grads = l.backward(d)
+            mises_a_jour += [((k, nom), l, nom, g) for nom, g in grads.items()]
+        return mises_a_jour
 
-    def count_params(self):
-        return int(sum(l.count_params() for l in self.layers))
 
-    def get_weights(self):
-        return [w for l in self.layers for w in l.get_weights()]
+class Model(_Modele):
+    """Modèle de l'API fonctionnelle : keras.Model(inputs, outputs). Une sortie ; une ou plusieurs entrées."""
 
-    def set_weights(self, poids):
-        i = 0
-        for l in self.layers:
-            n = len(l.params)
-            l.set_weights(poids[i:i + n])
-            i += n
+    def __init__(self, inputs=None, outputs=None, name="functional", **_):
+        self.name, self.compile_ok, self.stop_training = name, False, False
+        self.entrees = list(inputs) if isinstance(inputs, (list, tuple)) else [inputs]
+        self.plusieurs_entrees = isinstance(inputs, (list, tuple))
+        if isinstance(outputs, (list, tuple)):
+            if len(outputs) != 1:
+                raise NotImplementedError("minikeras : un modèle fonctionnel n'a qu'une sortie")
+            outputs = outputs[0]
+        self.sortie = outputs
+        # comme keras.src.ops.function.map_graph : parcours en profondeur depuis la sortie,
+        # profondeur = plus long chemin jusqu'à la sortie, couches rangées par profondeur décroissante
+        finis, indices, self.noeuds = set(), {}, []
 
-    def _verifier(self, x):
-        if self.forme_entree is None:
-            self.forme_entree = (None,) + tuple(x.shape[1:])
-            self._construire()
-        if not self.compile_ok:
-            raise RuntimeError("You must call `compile()` before using the model.")
+        def visiter(noeud):
+            if noeud in finis:
+                return
+            indices.setdefault(noeud.couche, len(indices))
+            for t in noeud.parents:
+                visiter(t.noeud)
+            finis.add(noeud)
+            self.noeuds.append(noeud)
+        visiter(self.sortie.noeud)
+        profondeurs = {}
+        for noeud in reversed(self.noeuds):
+            d = profondeurs.setdefault(noeud, 0)
+            for t in noeud.parents:
+                profondeurs[t.noeud] = max(d + 1, profondeurs.get(t.noeud, 0))
+        for t in self.entrees:
+            if t.noeud not in profondeurs:
+                raise ValueError("Une entrée du modèle n'est pas reliée à sa sortie.")
+        self.layers = [n.couche for n in sorted(self.noeuds, key=lambda n: (-profondeurs[n], indices[n.couche]))]
 
-    def _mesures(self, x, y, batch_size=256):
-        p = np.concatenate([self._avant(x[i:i + batch_size]) for i in range(0, len(x), batch_size)])
-        res = {"loss": _perte(self.loss, y, p)[0] + sum(l.penalite() for l in self.layers)}
-        for m in self.metrics:
-            res[m if m != "acc" else "accuracy"] = _metrique(m, self.loss, y, p)
-        return res
+    @property
+    def output_shape(self):
+        return self.sortie.shape
 
-    def fit(self, x, y, batch_size=32, epochs=1, verbose="auto", callbacks=None, validation_split=0.0, validation_data=None, shuffle=True, **_):
-        x, y = np.asarray(x, dtype=float), np.asarray(y, dtype=float)
-        self._verifier(x)
-        if validation_split and validation_data is None:
-            coupe = int(len(x) * (1 - validation_split))
-            x, y, validation_data = x[:coupe], y[:coupe], (x[coupe:], y[coupe:])
-        hist = History()
-        hist.set_model(self)
-        cbs = list(callbacks or [])
-        for cb in cbs:
-            cb.set_model(self)
-            cb.on_train_begin()
-        self.stop_training = False
-        etapes = int(np.ceil(len(x) / batch_size))
-        for epoque in range(epochs):
-            for cb in cbs:
-                cb.on_epoch_begin(epoque)
-            ordre = _rng.permutation(len(x)) if shuffle else np.arange(len(x))
-            sommes, vus = {}, 0
-            for debut in range(0, len(x), batch_size):
-                i = ordre[debut:debut + batch_size]
-                p = self._avant(x[i], training=True)
-                valeur, d = _perte(self.loss, y[i], p)
-                # comme Keras : pertes et métriques du lot, en mode entraînement, avant la mise à jour
-                lot = {"loss": valeur + sum(l.penalite() for l in self.layers)}
-                for m in self.metrics:
-                    lot[m if m != "acc" else "accuracy"] = _metrique(m, self.loss, y[i], p)
-                for k, v in lot.items():
-                    sommes[k] = sommes.get(k, 0.0) + v * len(i)
-                vus += len(i)
-                mises_a_jour = []
-                for k, l in reversed(list(enumerate(self.layers))):
-                    d, grads = l.backward(d)
-                    mises_a_jour += [((k, nom), l, nom, g) for nom, g in grads.items()]
-                self.optimizer.appliquer(mises_a_jour)
-            logs = {k: v / vus for k, v in sommes.items()}
-            if validation_data is not None:
-                vx, vy = np.asarray(validation_data[0], dtype=float), np.asarray(validation_data[1], dtype=float)
-                logs.update({"val_" + k: v for k, v in self._mesures(vx, vy).items()})
-            for cb in cbs:  # avant l'historique, comme Keras : un rappel peut ajouter learning_rate aux logs
-                cb.on_epoch_end(epoque, logs)
-            hist.epoch.append(epoque)
-            for k, v in logs.items():
-                hist.history.setdefault(k, []).append(v)
-            if verbose not in (0, False):
-                print(f"Epoch {epoque + 1}/{epochs}")
-                print(f"{etapes}/{etapes} ━━━━━━━━━━━━━━━━━━━━ " + " - ".join(f"{k}: {v:.4f}" for k, v in sorted(logs.items(), key=lambda kv: (kv[0].startswith("val_"), kv[0]))))
-            if self.stop_training:
-                break
-        for cb in cbs:
-            cb.on_train_end()
-        self.history = hist
-        return hist
+    def _entree(self, x):
+        x = _en_tableaux(x)
+        if isinstance(x, list):
+            if len(x) != len(self.entrees):
+                raise ValueError(f"Le modèle attend {len(self.entrees)} entrées, il en a reçu {len(x)}.")
+            return x
+        if len(self.entrees) != 1:
+            raise ValueError(f"Le modèle attend {len(self.entrees)} entrées : passe une liste de tableaux.")
+        return [x]
 
-    def evaluate(self, x, y, batch_size=32, verbose="auto", return_dict=False, **_):
-        x, y = np.asarray(x, dtype=float), np.asarray(y, dtype=float)
-        self._verifier(x)
-        res = self._mesures(x, y)
-        if return_dict:
-            return res
-        return res["loss"] if len(res) == 1 else [res["loss"]] + [v for k, v in res.items() if k != "loss"]
+    def _avant(self, x, training=False):
+        valeurs = {id(t.noeud): v for t, v in zip(self.entrees, x)}
+        for noeud in self.noeuds:
+            if id(noeud) in valeurs:
+                continue
+            args = [valeurs[id(t.noeud)] for t in noeud.parents]
+            valeurs[id(noeud)] = noeud.couche.forward(args if isinstance(noeud.couche, (Add, Concatenate)) else args[0], training)
+        return valeurs[id(self.sortie.noeud)]
 
-    def predict(self, x, batch_size=32, verbose="auto", **_):
-        x = np.asarray(x, dtype=float)
-        if self.forme_entree is None:
-            self.forme_entree = (None,) + tuple(x.shape[1:])
-            self._construire()
-        return np.concatenate([self._avant(x[i:i + batch_size]) for i in range(0, len(x), batch_size)])
-
-    def summary(self):
-        lignes = [(f"{l.name} ({type(l).__name__})", str(l.output_shape), str(l.count_params())) for l in self.layers]
-        w = [max(len(a[i]) for a in lignes + [("Layer (type)", "Output Shape", "Param #")]) + 2 for i in range(3)]
-        print(f'Model: "{self.name}"')
-        print("┏" + "┳".join("━" * x for x in w) + "┓")
-        print("┃" + "┃".join(f" {t:<{x - 1}}" for t, x in zip(("Layer (type)", "Output Shape", "Param #"), w)) + "┃")
-        print("┡" + "╇".join("━" * x for x in w) + "┩")
-        for a in lignes:
-            print("│" + "│".join(f" {t:<{x - 1}}" for t, x in zip(a, w)) + "│")
-        print("└" + "┴".join("─" * x for x in w) + "┘")
-        entrainables = sum(l.count_trainable() for l in self.layers)
-        print(f" Total params: {self.count_params()}")
-        print(f" Trainable params: {entrainables}")
-        print(f" Non-trainable params: {self.count_params() - entrainables}")
+    def _arriere(self, d):
+        grads_sortie = {id(self.sortie.noeud): d}
+        mises_a_jour = []
+        rang = {id(l): k for k, l in enumerate(self.layers)}
+        for noeud in reversed(self.noeuds):
+            g = grads_sortie.pop(id(noeud), None)
+            if g is None or not noeud.parents:
+                continue
+            dx, grads = noeud.couche.backward(g)
+            mises_a_jour += [((rang[id(noeud.couche)], nom), noeud.couche, nom, gr) for nom, gr in grads.items()]
+            for t, gx in zip(noeud.parents, dx if isinstance(noeud.couche, (Add, Concatenate)) else [dx]):
+                grads_sortie[id(t.noeud)] = grads_sortie.get(id(t.noeud), 0) + gx
+        return mises_a_jour
 
 
 def to_categorical(y, num_classes=None):
@@ -977,9 +1291,10 @@ def to_categorical(y, num_classes=None):
 def installer():
     keras = types.ModuleType("keras")
     keras.__version__ = "3 (Boucle, NumPy)"
-    keras.Sequential, keras.Input, keras.regularizers = Sequential, Input, regularizers
+    keras.Sequential, keras.Model, keras.Input, keras.KerasTensor, keras.regularizers = Sequential, Model, Input, KerasTensor, regularizers
     keras.layers = types.ModuleType("keras.layers")
-    for c in (Dense, Activation, Dropout, Flatten, Conv2D, MaxPooling2D, BatchNormalization, LayerNormalization, RandomFlip, GaussianNoise, InputLayer, Layer):
+    for c in (Dense, Activation, Dropout, Flatten, Conv2D, MaxPooling2D, AveragePooling2D, GlobalAveragePooling2D, GlobalMaxPooling2D, UpSampling2D,
+              Add, Concatenate, BatchNormalization, LayerNormalization, RandomFlip, GaussianNoise, InputLayer, Layer):
         setattr(keras.layers, c.__name__, c)
     keras.layers.Input = Input
     keras.optimizers = types.ModuleType("keras.optimizers")
@@ -990,7 +1305,7 @@ def installer():
     keras.callbacks.LearningRateScheduler, keras.callbacks.ReduceLROnPlateau = LearningRateScheduler, ReduceLROnPlateau
     keras.initializers = initializers
     keras.models = types.ModuleType("keras.models")
-    keras.models.Sequential = Sequential
+    keras.models.Sequential, keras.models.Model = Sequential, Model
     keras.utils = types.ModuleType("keras.utils")
     keras.utils.set_random_seed, keras.utils.to_categorical = set_random_seed, to_categorical
     tf = types.ModuleType("tensorflow")
