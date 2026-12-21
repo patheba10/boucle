@@ -4,6 +4,19 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Ver
 
 ## [Non publié]
 
+## [0.68.0] — 2026-12-21
+
+Sprint 19.8 : troisième livraison du module 2 de la section IA.
+
+### Ajouté
+- **Cours Deep learning, chapitre « Séquences »** (#261) : réseaux récurrents ; LSTM et GRU ; plongements et classification de texte ; mécanisme d'attention.
+- **minikeras** : Embedding, SimpleRNN, LSTM, GRU, Bidirectional, GlobalAveragePooling1D, GlobalMaxPooling1D et Attention, avec la rétropropagation dans le temps ; initialiseur orthogonal.
+- 12 tests de parité minikeras / Keras de plus (60) ; 8 exercices ; étape « Séquences » de la roadmap ML.
+
+### Modifié
+- minikeras nomme les couches comme Keras, accepte une entrée inutilisée dans un modèle fonctionnel et refuse, comme Keras, une couche récurrente qui ne reçoit pas de séquence.
+- La vérification TensorFlow de la CI installe aussi pandas.
+
 ## [0.67.0] — 2026-12-21
 
 Sprint 19.7 : deuxième livraison du module 2 de la section IA.
