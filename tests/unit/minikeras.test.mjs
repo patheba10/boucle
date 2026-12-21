@@ -93,3 +93,33 @@ print(verifier([mk.Conv2D(3, 3, padding="same", kernel_initializer="he_normal"),
   assert.equal(r.err, null);
   assert.equal(r.out, "True\nTrue\nTrue\n");
 });
+
+test("gradients : convolution à pas 2, pooling (max, moyenne, global, same), suréchantillonnage, graphe fonctionnel avec Add et Concatenate", () => {
+  const r = py(`import numpy as np
+import minikeras as mk
+mk.set_random_seed(8)
+def verifier(m, x, y, perte):
+    m.compile(optimizer="sgd", loss=perte)
+    xs = m._entree(x)
+    f = lambda: mk._perte(perte, y, m._avant(xs, training=True))[0]
+    _, d = mk._perte(perte, y, m._avant(xs, training=True))
+    pire = 0.0
+    for _, l, nom, G in m._arriere(d):
+        W = l.params[nom]
+        for idx in [tuple(np.unravel_index(np.argmax(np.abs(G)), W.shape)), (0,) * W.ndim]:
+            W[idx] += 1e-6; lp = f(); W[idx] -= 2e-6; lm = f(); W[idx] += 1e-6
+            pire = max(pire, abs((lp - lm) / 2e-6 - G[idx]) / (1e-4 * abs(G[idx]) + 1e-7))
+    return bool(pire < 1)
+rng = np.random.default_rng(2)
+img, y = rng.normal(size=(3, 9, 9, 2)), rng.normal(size=(3, 2))
+seq = lambda couches: mk.Sequential([mk.Input(shape=(9, 9, 2))] + couches)
+print(verifier(seq([mk.Conv2D(3, 3, strides=2, padding="same", activation="tanh"), mk.MaxPooling2D(3, strides=2, padding="same"), mk.Flatten(), mk.Dense(2)]), img, y, "mse"))
+print(verifier(seq([mk.Conv2D(3, 4, strides=2), mk.AveragePooling2D(3, strides=1, padding="same"), mk.GlobalMaxPooling2D(), mk.Dense(2)]), img, y, "mse"))
+print(verifier(seq([mk.Conv2D(2, 3, strides=3), mk.UpSampling2D(3), mk.Conv2D(2, 3, padding="same"), mk.GlobalAveragePooling2D(), mk.Dense(2)]), img, y, "mse"))
+a, b = mk.Input(shape=(4,)), mk.Input(shape=(3,))
+h = mk.Dense(5, activation="relu")(a)
+z = mk.Concatenate()([mk.Add()([h, mk.Dense(5)(h)]), mk.Dense(2, activation="tanh")(b)])
+print(verifier(mk.Model([a, b], mk.Dense(2)(z)), [rng.normal(size=(5, 4)), rng.normal(size=(5, 3))], rng.normal(size=(5, 2)), "mse"))`);
+  assert.equal(r.err, null);
+  assert.equal(r.out, "True\nTrue\nTrue\nTrue\n");
+});

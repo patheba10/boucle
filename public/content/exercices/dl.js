@@ -73,5 +73,51 @@ from keras import layers
 
 print(np.asarray(layers.Dropout(0.5)(np.ones((1, 4)), training=False)).tolist())`, reponse: "[[1.0, 1.0, 1.0, 1.0]]",
       explain: R`En inférence, Dropout ne fait rien : Keras divise déjà par 1 − p pendant l'entraînement (dropout « inversé »), donc aucune correction n'est nécessaire à la prédiction.` }
+  ],
+  "dl-25": [
+    { type: "ligne", consigne: "On veut diviser la résolution par deux exactement : 28×28 doit donner 14×14. Quelle ligne corriger ?", code: R`import keras
+from keras import layers
+
+m = keras.Sequential([keras.Input(shape=(28, 28, 1)),
+                      layers.Conv2D(16, 3, strides=2)])
+print(m.output_shape)`, ligne: 5, correction: R`                      layers.Conv2D(16, 3, strides=2, padding="same")])`, attendu: "(None, 14, 14, 16)",
+      explain: R`Sans remplissage (« valid »), la sortie vaut ⌊(28 − 3)/2⌋ + 1 = 13. En « same », elle vaut ⌈28/2⌉ = 14.` },
+    { type: "sortie", consigne: "Combien de paramètres ?", code: R`import keras
+from keras import layers
+
+m = keras.Sequential([keras.Input(shape=(64, 64, 3)), layers.Conv2D(32, 3)])
+print(m.count_params())`, reponse: "896",
+      explain: R`3 × 3 × 3 × 32 = 864 poids et 32 biais. La taille de l'image (64 × 64) n'intervient pas : le filtre est partagé.` }
+  ],
+  "dl-26": [
+    { type: "ligne", consigne: "Le raccourci du bloc résiduel refuse de s'additionner. Quelle ligne corriger ?", code: R`import keras
+from keras import layers
+
+e = keras.Input(shape=(16,))
+h = layers.Dense(32, activation="relu")(e)
+s = layers.Add()([e, h])
+print(keras.Model(e, s).output_shape)`, ligne: 5, correction: R`h = layers.Dense(16, activation="relu")(e)`, attendu: "(None, 16)",
+      explain: R`Une connexion résiduelle additionne x et F(x) : ils doivent avoir la même forme. Ici F produit 32 composantes pour une entrée de 16 ; soit F garde 16 unités, soit on projette x.` },
+    { type: "sortie", consigne: "Qu'affiche ce programme ?", code: R`import keras
+from keras import layers
+
+e = keras.Input(shape=(4,))
+m = keras.Model(e, layers.Dense(2)(e))
+print(len(m.layers), type(m.layers[0]).__name__)`, reponse: "2 InputLayer",
+      explain: R`Dans un modèle fonctionnel, la liste des couches commence par la couche d'entrée (InputLayer). Dans un Sequential, elle n'y figure pas.` }
+  ],
+  "dl-27": [
+    { type: "ligne", consigne: "Cette IoU est trop faible. Quelle ligne corriger ?", code: R`def iou(a, b):
+    x1, y1 = max(a[0], b[0]), max(a[1], b[1])
+    x2, y2 = min(a[2], b[2]), min(a[3], b[3])
+    inter = max(0, x2 - x1) * max(0, y2 - y1)
+    aire = lambda r: (r[2] - r[0]) * (r[3] - r[1])
+    return inter / (aire(a) + aire(b))
+
+print(round(iou((0, 0, 2, 2), (1, 1, 3, 3)), 3))`, ligne: 6, correction: R`    return inter / (aire(a) + aire(b) - inter)`, attendu: "0.143",
+      explain: R`L'union compte la zone commune une seule fois : aire A + aire B − intersection = 4 + 4 − 1 = 7.` },
+    { type: "sortie", consigne: "Un masque prédit a une IoU de 0,5 avec la vérité. Quel est son coefficient de Dice ?", code: R`iou = 0.5
+print(round(2 * iou / (1 + iou), 3))`, reponse: "0.667",
+      explain: R`Dice = 2|A ∩ B| / (|A| + |B|) = 2 IoU / (1 + IoU). Le Dice est toujours au moins égal à l'IoU.` }
   ]
 };
