@@ -33,7 +33,7 @@ for (const [nom, v] of Object.entries(rapport.vulnerabilities || {})) {
 }
 
 // pip
-for (const f of ["requirements.txt", "requirements-dev.txt", "requirements-tf.txt"]) {
+for (const f of ["requirements.txt", "requirements-dev.txt", "requirements-tf.txt", "requirements-api.txt"]) {
   const r = spawnSync("pip-audit", ["--no-deps", "--disable-pip", "--progress-spinner", "off", "--format", "json", "-r", f], { encoding: "utf8" });
   if (r.error || !r.stdout) { console.error("pip-audit indisponible ou en échec sur " + f + " : " + (r.error || r.stderr)); echec = true; continue; }
   for (const dep of JSON.parse(r.stdout).dependencies || []) {

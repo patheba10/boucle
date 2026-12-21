@@ -3,7 +3,7 @@
 Il reprend l'API de Keras 3 pour les usages du cours : Sequential, Input, Dense, Dropout, Flatten, Conv2D,
 MaxPooling2D, AveragePooling2D, GlobalAveragePooling2D, GlobalMaxPooling2D, UpSampling2D, Activation, Add, Concatenate,
 BatchNormalization, LayerNormalization, RandomFlip, GaussianNoise, Embedding, SimpleRNN, LSTM, GRU, Bidirectional,
-GlobalAveragePooling1D, GlobalMaxPooling1D, Attention, l'API fonctionnelle (keras.Model), compile, fit, evaluate, predict,
+GlobalAveragePooling1D, GlobalMaxPooling1D, Attention, MultiHeadAttention, l'API fonctionnelle (keras.Model), compile, fit, evaluate, predict,
 summary, EarlyStopping, LearningRateScheduler, ReduceLROnPlateau, SGD, Adam, AdamW, RMSprop (avec weight_decay,
 clipnorm, clipvalue, global_clipnorm et des planifications du taux d'apprentissage), initialiseurs, régularisation L2.
 Comme Keras, fit rapporte la moyenne des pertes et métriques des lots, calculées en mode entraînement.
@@ -28,7 +28,14 @@ def set_random_seed(seed):
 
 # ---------------------------------------------------------------- activations
 _ACTIVATIONS = ("linear", "relu", "sigmoid", "softmax", "tanh", "gelu", "silu", "swish", "leaky_relu", "elu")
-_erf = np.vectorize(math.erf, otypes=[float])
+def _erf(x):
+    """erf vectorisée (Numerical Recipes, erfcc : erreur relative < 1,2e-7, sous la précision float32 de Keras).
+    np.vectorize(math.erf) donnait la même chose, mais une boucle Python par valeur : trop lent pour un transformeur."""
+    a = np.abs(x)
+    t = 1 / (1 + 0.5 * a)
+    c = t * np.exp(-a * a - 1.26551223 + t * (1.00002368 + t * (0.37409196 + t * (0.09678418 + t * (-0.18628806 + t * (
+        0.27886807 + t * (-1.13520398 + t * (1.48851587 + t * (-0.82215223 + t * 0.17087277)))))))))
+    return np.where(x >= 0, 1 - c, c - 1)
 
 
 def _act(name):
@@ -70,7 +77,11 @@ def _backward_act(name, z, a, da):
     if name == "softmax":
         return a * (da - np.sum(da * a, axis=-1, keepdims=True))
     if name == "gelu":
-        return da * (0.5 * (1 + _erf(z / np.sqrt(2))) + z * np.exp(-z ** 2 / 2) / np.sqrt(2 * np.pi))
+        # Φ(z) = a / z se lit dans la sortie déjà calculée (évite un second erf) ; près de 0, on le recalcule
+        petit = np.abs(z) < 1e-3
+        phi = a / np.where(petit, 1, z)
+        phi[petit] = 0.5 * (1 + _erf(z[petit] / np.sqrt(2)))
+        return da * (phi + z * np.exp(-z ** 2 / 2) / np.sqrt(2 * np.pi))
     if name == "silu":
         s = 1 / (1 + np.exp(-np.clip(z, -60, 60)))
         return da * (s + z * s * (1 - s))
@@ -1012,6 +1023,107 @@ class Attention(Layer):
         return ([dq, dv + dk] if self.n == 2 else [dq, dv, dk]), g
 
 
+class MultiHeadAttention(Layer):
+    """Attention multi-têtes, comme keras.layers.MultiHeadAttention (attention_axes par défaut, sans dropout) :
+    appel layer(query, value, key=None, use_causal_mask=False). Poids dans l'ordre de Keras : requête, clé, valeur, sortie."""
+    _multi_entrees = True
+
+    def __init__(self, num_heads, key_dim, value_dim=None, dropout=0.0, use_bias=True, output_shape=None, attention_axes=None,
+                 kernel_initializer="glorot_uniform", bias_initializer="zeros", name=None, **_):
+        super().__init__(name)
+        if dropout or attention_axes is not None:
+            raise NotImplementedError("minikeras : MultiHeadAttention sans dropout ni attention_axes")
+        self.h, self.kd, self.vd = int(num_heads), int(key_dim), int(value_dim or key_dim)
+        self.use_bias, self.sortie = use_bias, output_shape
+        self.k_init, self.b_init = _initialiseur(kernel_initializer), _initialiseur(bias_initializer)
+        self.causal = False
+
+    def __call__(self, query, value, key=None, attention_mask=None, use_causal_mask=False, return_attention_scores=False, training=False):
+        if attention_mask is not None:
+            raise NotImplementedError("minikeras : attention_mask n'est pas géré (use_causal_mask l'est)")
+        self.causal = bool(use_causal_mask)
+        x = [query, value] + ([key] if key is not None else [])
+        y = super().__call__(x, training=training)
+        if return_attention_scores and not isinstance(y, KerasTensor):
+            return y, self.poids
+        return y
+
+    @staticmethod
+    def _fans(forme):  # comme keras.src.initializers : champ récepteur = produit des premières dimensions
+        rf = int(np.prod(forme[:-2])) if len(forme) > 2 else 1
+        return forme[-2] * rf, forme[-1] * rf
+
+    def build(self, input_shape):
+        dq, dv = input_shape[0][-1], input_shape[1][-1]
+        dk = input_shape[2][-1] if len(input_shape) > 2 else dv
+        do = self.sortie or dq
+        formes = {"query": (dq, self.h, self.kd), "key": (dk, self.h, self.kd), "value": (dv, self.h, self.vd), "attention_output": (self.h, self.vd, do)}
+        self.params = {}
+        for nom, f in formes.items():
+            self.params[nom + "/kernel"] = self.k_init(f, *self._fans(f))
+            if self.use_bias:
+                fb = f[1:] if nom != "attention_output" else (do,)
+                self.params[nom + "/bias"] = self.b_init(fb, *self._fans(f))
+        super().build(input_shape)
+
+    def compute_output_shape(self, input_shape):
+        return tuple(input_shape[0][:-1]) + (self.sortie or input_shape[0][-1],)
+
+    def _b(self, nom):
+        return self.params[nom + "/bias"] if self.use_bias else 0
+
+    def _proj(self, x, nom, taille):  # (b, t, d) → (b, têtes, t, taille), par produits matriciels (plus rapides qu'einsum)
+        W = self.params[nom + "/kernel"]
+        y = x @ W.reshape(W.shape[0], -1) + (self.params[nom + "/bias"].reshape(-1) if self.use_bias else 0)
+        return y.reshape(x.shape[0], x.shape[1], self.h, taille).transpose(0, 2, 1, 3)
+
+    def forward(self, x, training=False):
+        q_in, v_in = x[0], x[1]
+        k_in = x[2] if len(x) > 2 else v_in
+        self.entrees, self.n = (q_in, k_in, v_in), len(x)
+        echelle = 1 / np.sqrt(self.kd)
+        self.Q = self._proj(q_in, "query", self.kd) * echelle  # Keras met la requête à l'échelle avant le produit
+        self.K = self._proj(k_in, "key", self.kd)
+        self.V = self._proj(v_in, "value", self.vd)
+        scores = self.Q @ self.K.transpose(0, 1, 3, 2)          # (b, h, t, s)
+        if self.causal:
+            T, S = scores.shape[-2:]
+            scores = np.where(np.tril(np.ones((T, S), dtype=bool)), scores, -1e9)
+        self.poids = _forward_act("softmax", scores)
+        b, t = q_in.shape[:2]
+        self.O = (self.poids @ self.V).transpose(0, 2, 1, 3).reshape(b, t, self.h * self.vd)
+        Wo = self.params["attention_output/kernel"]
+        return self.O @ Wo.reshape(self.h * self.vd, -1) + self._b("attention_output")
+
+    def backward(self, da):
+        P, (q_in, k_in, v_in) = self.params, self.entrees
+        Wo = P["attention_output/kernel"]
+        b, t = q_in.shape[:2]
+        da2 = da.reshape(-1, da.shape[-1])
+        g = {"attention_output/kernel": (self.O.reshape(-1, self.O.shape[-1]).T @ da2).reshape(Wo.shape)}
+        dO = (da @ Wo.reshape(self.h * self.vd, -1).T).reshape(b, t, self.h, self.vd).transpose(0, 2, 1, 3)
+        dW = dO @ self.V.transpose(0, 1, 3, 2)
+        dV = self.poids.transpose(0, 1, 3, 2) @ dO
+        ds = _backward_act("softmax", None, self.poids, dW)
+        echelle = 1 / np.sqrt(self.kd)
+        dQ = (ds @ self.K) * echelle
+        dK = ds.transpose(0, 1, 3, 2) @ self.Q
+        sorties = {}
+        for nom, entree, dY in (("query", q_in, dQ), ("key", k_in, dK), ("value", v_in, dV)):
+            W = P[nom + "/kernel"]
+            d2 = dY.transpose(0, 2, 1, 3).reshape(-1, W.shape[1] * W.shape[2])
+            g[nom + "/kernel"] = (entree.reshape(-1, entree.shape[-1]).T @ d2).reshape(W.shape)
+            if self.use_bias:
+                g[nom + "/bias"] = d2.sum(axis=0).reshape(W.shape[1:])
+            sorties[nom] = (d2 @ W.reshape(W.shape[0], -1).T).reshape(entree.shape)
+        if self.use_bias:
+            g["attention_output/bias"] = da2.sum(axis=0)
+        g = {k: g[k] for k in self.params}  # même ordre que les poids
+        if self.n == 2:
+            return [sorties["query"], sorties["value"] + sorties["key"]], g
+        return [sorties["query"], sorties["value"], sorties["key"]], g
+
+
 # ---------------------------------------------------------------- planifications du taux d'apprentissage
 class _Planification:
     pass
@@ -1176,13 +1288,15 @@ def _perte(nom, y, p):
     if nom == "binary_crossentropy":
         y = y.reshape(p.shape)
         return float(np.mean(-(y * np.log(pc) + (1 - y) * np.log(1 - pc)))), (pc - y) / (pc * (1 - pc)) / p.size
+    m = p.size // p.shape[-1]  # nombre de prédictions : lot × positions (Keras moyenne sur toutes)
     if nom == "categorical_crossentropy":
-        return float(np.mean(-np.sum(y * np.log(pc), axis=1))), -y / pc / n
+        y = y.reshape(p.shape)
+        return float(np.mean(-np.sum(y * np.log(pc), axis=-1))), -y / pc / m
     if nom == "sparse_categorical_crossentropy":
         yi = y.astype(int).reshape(-1)
-        Y = np.zeros_like(p)
-        Y[np.arange(n), yi] = 1
-        return float(np.mean(-np.log(pc[np.arange(n), yi]))), -Y / pc / n
+        p2, Y = pc.reshape(m, -1), np.zeros((m, p.shape[-1]))
+        Y[np.arange(m), yi] = 1
+        return float(np.mean(-np.log(p2[np.arange(m), yi]))), (-Y / p2 / m).reshape(p.shape)
     raise ValueError(f"Could not interpret loss identifier: {nom}")
 
 
@@ -1191,8 +1305,8 @@ def _metrique(nom, perte, y, p):
         if perte == "binary_crossentropy" or p.shape[-1] == 1:
             return float(np.mean((p.reshape(-1) > 0.5) == (y.reshape(-1) > 0.5)))
         if perte == "sparse_categorical_crossentropy":
-            return float(np.mean(np.argmax(p, axis=1) == y.reshape(-1).astype(int)))
-        return float(np.mean(np.argmax(p, axis=1) == np.argmax(y, axis=1)))
+            return float(np.mean(np.argmax(p, axis=-1).reshape(-1) == y.reshape(-1).astype(int)))
+        return float(np.mean(np.argmax(p, axis=-1) == np.argmax(y.reshape(p.shape), axis=-1)))
     if nom in ("mae", "mean_absolute_error"):
         return float(np.mean(np.abs(p - y.reshape(p.shape))))
     if nom in ("mse", "mean_squared_error"):
@@ -1412,10 +1526,11 @@ class _Modele:
                     sommes[k] = sommes.get(k, 0.0) + v * len(i)
                 vus += len(i)
                 self.optimizer.appliquer(self._arriere(d))
-            logs = {k: v / vus for k, v in sommes.items()}
+            logs = {k: sommes[k] / vus for k in sorted(sommes)}  # Keras range les clés par ordre alphabétique
             if validation_data is not None:
                 vx, vy = self._entree(validation_data[0]), np.asarray(validation_data[1], dtype=float)
-                logs.update({"val_" + k: v for k, v in self._mesures(vx, vy).items()})
+                mesures = self._mesures(vx, vy)
+                logs.update({"val_" + k: mesures[k] for k in sorted(mesures)})
             for cb in cbs:  # avant l'historique, comme Keras : un rappel peut ajouter learning_rate aux logs
                 cb.on_epoch_end(epoque, logs)
             hist.epoch.append(epoque)
@@ -1436,7 +1551,7 @@ class _Modele:
         self._verifier(x)
         res = self._mesures(x, y)
         if return_dict:
-            return res
+            return {k: res[k] for k in sorted(res)}
         return res["loss"] if len(res) == 1 else [res["loss"]] + [v for k, v in res.items() if k != "loss"]
 
     def predict(self, x, batch_size=32, verbose="auto", **_):
@@ -1607,7 +1722,7 @@ def installer():
     keras.layers = types.ModuleType("keras.layers")
     for c in (Dense, Activation, Dropout, Flatten, Conv2D, MaxPooling2D, AveragePooling2D, GlobalAveragePooling2D, GlobalMaxPooling2D, UpSampling2D,
               Add, Concatenate, BatchNormalization, LayerNormalization, RandomFlip, GaussianNoise, Embedding, SimpleRNN, LSTM, GRU,
-              Bidirectional, GlobalAveragePooling1D, GlobalMaxPooling1D, Attention, InputLayer, Layer):
+              Bidirectional, GlobalAveragePooling1D, GlobalMaxPooling1D, Attention, MultiHeadAttention, InputLayer, Layer):
         setattr(keras.layers, c.__name__, c)
     keras.layers.Input = Input
     keras.optimizers = types.ModuleType("keras.optimizers")
