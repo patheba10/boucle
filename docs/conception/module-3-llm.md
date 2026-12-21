@@ -1,6 +1,6 @@
 # Conception du module 3 : LLM
 
-**Statut** : proposition, à valider avant la première leçon (21 décembre 2026)
+**Statut** : accepté, 21 décembre 2026 (les décisions techniques sont déléguées à l'équipe de développement : voir §7)
 **Milestone prévu** : « IA · Module 3 : LLM », sprints 19.11 à 19.13
 
 Ce document fixe, avant d'écrire la moindre leçon, ce qui s'exécutera dans le navigateur, ce qui sera simulé, ce qui sera seulement montré, et comment chaque catégorie sera vérifiée. Il répond à la rétrospective du sprint 19.10 : contrairement aux modules 1 et 2, le module 3 ne peut pas s'appuyer tel quel sur une bibliothèque existante qui tourne dans Pyodide.
@@ -147,10 +147,12 @@ Les numéros définitifs (`llm-01` à `llm-26`), le nom du cours et sa place dan
 - **Le texte est généré par le LLM factice** dans le navigateur, et par un vrai LLM dans la version à lancer chez soi.
 - **Une vérification automatique, critère du jalon** : tout nombre cité dans l'explication doit figurer dans le dossier ou dans la politique. Une explication qui invente un chiffre est rejetée.
 
-## 7. Décisions à valider
+## 7. Décisions
 
-1. **Mini-GPT entraîné dans le navigateur** (niveau B), avec `MultiHeadAttention` ajoutée à minikeras et vérifiée contre Keras ; repli sur des poids pré-entraînés par un script du dépôt si la mesure du fragment 3a montre un entraînement trop lent.
-2. **Le LLM factice `boucle_llm`** à l'API calquée sur celle d'Anthropic, clairement signalé dans chaque leçon qui l'utilise.
-3. **Le corpus du mini-GPT** : les textes des leçons de Boucle.
-4. **Le nouveau job CI « Vérifier les API citées »**, qui ajouterait 2 à 4 minutes à la CI.
-5. **Pour J3, des contributions exactes de la régression logistique** à la place de SHAP.
+Les cinq points ouverts sont tranchés ainsi :
+
+1. **Mini-GPT entraîné dans le navigateur** (niveau B), avec `MultiHeadAttention` ajoutée à minikeras et vérifiée contre Keras. C'est ce qui rend le module concret : voir un modèle de langage apprendre et générer sur la page. Le repli (des poids pré-entraînés par un script du dépôt) est décidé par la mesure faite au début du fragment 3a, pas avant.
+2. **Le LLM factice `boucle_llm`**, à l'API calquée sur celle d'Anthropic. Sans lui, toute la partie applications serait faite d'extraits non exécutés ; avec lui, le code d'intégration (validation, outils, reprise sur erreur) est réellement exécuté et testé. Il est signalé en tête de chaque leçon qui l'utilise.
+3. **Le corpus du mini-GPT : les textes des leçons de Boucle.** Aucune question de licence, un vocabulaire français, et un corpus qui grandit avec le site.
+4. **Le job CI « Vérifier les API citées ».** Deux à quatre minutes de plus par passage, pour une règle du cahier des charges : ne citer aucune API sans l'avoir vérifiée à la version annoncée.
+5. **Pour J3, les contributions exactes de la régression logistique** (coefficient × valeur centrée), qui sont ce que donnerait SHAP pour ce modèle. Pas de dépendance absente du navigateur, et un calcul que l'apprenant peut refaire à la main.
