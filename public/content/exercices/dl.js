@@ -230,5 +230,61 @@ A = np.diag(np.ones(4), 1) + np.diag(np.ones(4), -1)      # chemin 0 - 1 - 2 - 3
 M = np.linalg.matrix_power(A + np.eye(5), 2)
 print(int((M[0] > 0).sum()))`, reponse: "3",
       explain: R`(A + I)² est non nul en (i, j) dès que j est à au plus 2 sauts de i : pour le nœud 0, les nœuds 0, 1 et 2. Deux couches de GCN voient ce voisinage.` }
+  ],
+  "dl-35": [
+    { type: "ligne", consigne: "Avec des lots de 512 au lieu de 32, ce modèle n'a pas le temps d'apprendre en 10 époques. Quelle ligne corriger pour qu'il fasse 16 fois plus de mises à jour ?", code: R`import numpy as np
+
+n, lot, epoques = 1500, 512, 10
+mises_a_jour = int(np.ceil(n / lot)) * epoques
+print(mises_a_jour >= 470)`, ligne: 3, correction: R`n, lot, epoques = 1500, 512, 160`, attendu: "True",
+      explain: R`Une époque fait ⌈n / lot⌉ mises à jour : 3 avec des lots de 512, 47 avec des lots de 32. Pour garder le même nombre de pas, il faut 16 fois plus d'époques, ou un taux d'apprentissage plus grand.` },
+    { type: "sortie", consigne: "Combien d'octets pour stocker 1 million de poids en float16 ?", code: R`import numpy as np
+
+print(np.zeros(1_000_000, dtype=np.float16).nbytes)`, reponse: "2000000",
+      explain: R`2 octets par nombre en float16, contre 4 en float32 : la précision mixte divise par deux la mémoire des activations et des calculs.` }
+  ],
+  "dl-36": [
+    { type: "ligne", consigne: "Ce calcul de gradient à la main imite l'oubli de zero_grad() en PyTorch. Quelle ligne corriger pour obtenir le gradient du seul dernier lot ?", code: R`import numpy as np
+
+w, grad = 1.0, 0.0
+for x, y in [(1.0, 3.0), (2.0, 4.0)]:
+    grad += 2 * (w * x - y) * x
+print(grad)`, ligne: 5, correction: R`    grad = 2 * (w * x - y) * x`, attendu: "-8.0",
+      explain: R`Comme .grad en PyTorch, une somme qui n'est jamais remise à zéro mélange les gradients des lots successifs (−4 puis −8, soit −12). optimiseur.zero_grad() remet le compteur à zéro avant chaque lot.` },
+    { type: "sortie", consigne: "Qu'affiche ce programme ?", code: R`import numpy as np
+
+logits = np.array([2.0, 0.0])
+p = np.exp(logits) / np.exp(logits).sum()
+print(round(float(-np.log(p[0])), 4))`, reponse: "0.1269",
+      explain: R`C'est ce que calcule nn.CrossEntropyLoss à partir des logits : la softmax (0,881 pour la classe 0), puis −log de la probabilité de la bonne classe.` }
+  ],
+  "dl-37": [
+    { type: "ligne", consigne: "Cet élagage doit retirer les poids de PLUS PETITE valeur absolue. Quelle ligne corriger ?", code: R`import numpy as np
+
+w = np.array([0.5, -0.01, 2.0, 0.03, -1.5, 0.002])
+seuil = np.quantile(np.abs(w), 0.5)
+w[np.abs(w) > seuil] = 0
+print(w.tolist())`, ligne: 5, correction: R`w[np.abs(w) < seuil] = 0`, attendu: "[0.5, 0.0, 2.0, 0.0, -1.5, 0.0]",
+      explain: R`L'élagage par magnitude garde les grands poids, qui portent l'essentiel du calcul, et met à zéro les petits.` },
+    { type: "sortie", consigne: "Probabilités adoucies à la température T = 2 ?", code: R`import numpy as np
+
+z = np.array([2.0, 0.0])
+p = np.exp(z / 2) / np.exp(z / 2).sum()
+print(np.round(p, 3).tolist())`, reponse: "[0.731, 0.269]",
+      explain: R`À T = 1, la softmax donnerait [0,881 ; 0,119] ; diviser les logits par 2 rapproche les probabilités : l'élève apprend aussi la ressemblance avec la seconde classe.` }
+  ],
+  "dl-38": [
+    { type: "ligne", consigne: "La normalisation doit n'apprendre que sur l'entraînement. Quelle ligne contient une fuite ?", code: R`import numpy as np
+
+rng = np.random.default_rng(0)
+entrainement, test = rng.normal(10, 2, 800), rng.normal(14, 2, 200)
+moy = np.concatenate([entrainement, test]).mean()
+print(round(float(moy), 1))`, ligne: 5, correction: R`moy = entrainement.mean()`, attendu: "9.9",
+      explain: R`La moyenne de normalisation fait partie du modèle : calculée avec le test, elle y fait entrer de l'information (ici, des valeurs plus élevées). Comme pour J1, tout ce qui s'apprend s'apprend sur l'entraînement, pli par pli.` },
+    { type: "sortie", consigne: "Combien de paramètres pour un plongement de dimension 3 d'une variable à 10 modalités (plus la modalité inconnue) ?", code: R`import keras
+from keras import layers
+
+print(keras.Sequential([keras.Input(shape=(1,)), layers.Embedding(11, 3)]).count_params())`, reponse: "33",
+      explain: R`11 lignes (10 modalités et la ligne 0 pour l'inconnue) de 3 nombres. Un encodage one-hot aurait créé 11 colonnes, et 11 × 32 poids dans la couche dense suivante.` }
   ]
 };
