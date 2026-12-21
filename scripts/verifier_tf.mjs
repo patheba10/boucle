@@ -1,14 +1,16 @@
-/* Vérifie avec le vrai TensorFlow tout le code Keras du site (défis et extraits de théorie).
+/* Vérifie avec le vrai TensorFlow tout le code Keras du site (défis, extraits de théorie et exercices courts).
    Dans le navigateur, « keras » est minikeras (public/assets/py/minikeras.py) ; ce script garantit que le même code,
    et les mêmes résultats attendus, valent aussi avec Keras 3 sur TensorFlow.
    Usage : PYTHON=/chemin/vers/python-avec-tensorflow node scripts/verifier_tf.mjs */
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { COURSES } from "../public/content/index.js";
+import { EXERCICES } from "../public/content/exercices/index.js";
 
 const PY = process.env.PYTHON || "python3";
 const RUNNER = fileURLToPath(new URL("./run_py.py", import.meta.url));
 const MARK = "<<<BOUCLE-TESTS>>>";
+const norm = (s) => String(s).replace(/\r/g, "").split("\n").map((l) => l.trimEnd()).join("\n").trimEnd();  // comme scripts/validate.mjs
 const usesKeras = (s) => /\b(keras|tensorflow)\b/.test(s || "");
 const run = (code) => JSON.parse(spawnSync(PY, [RUNNER], { input: JSON.stringify({ code, stdin: "" }), encoding: "utf8", maxBuffer: 1 << 26, env: { ...process.env, TF_CPP_MIN_LOG_LEVEL: "3" } }).stdout);
 
@@ -24,12 +26,24 @@ for (const c of COURSES) for (const l of c.lessons) {
     n++; const r = run(code); r.err ? fail(l.id, "extrait de théorie : " + r.err) : process.stdout.write(".");
   }
   const ch = l.challenge;
-  if (!ch || !usesKeras(ch.solution)) continue;
+  if (!ch || !(usesKeras(ch.solution) || usesKeras(ch.tests))) continue;  // une solution NumPy peut être comparée à Keras par ses tests
   n++;
   const r = run(ch.solution + "\nprint(" + JSON.stringify(MARK) + ")\n" + (ch.tests || ""));
   const got = r.out.split(MARK + "\n")[1] ?? "";
   if (r.err) fail(l.id, "la solution échoue : " + r.err);
-  else if (ch.expected !== undefined && got !== ch.expected) fail(l.id, "sortie différente avec TensorFlow :\n" + got);
+  else if (ch.expected !== undefined && norm(got) !== norm(ch.expected)) fail(l.id, "sortie différente avec TensorFlow :\n" + got);
+  else process.stdout.write(".");
+}
+// Exercices courts qui utilisent Keras : la version corrigée doit afficher la même chose qu'avec minikeras.
+for (const [id, liste] of Object.entries(EXERCICES)) for (const [i, e] of liste.entries()) {
+  if (!usesKeras(e.code)) continue;
+  let code = e.code;
+  if (e.type === "ligne") { const L = code.split("\n"); L[e.ligne - 1] = e.correction; code = L.join("\n"); }
+  if (e.type === "trous") code = code.replace(/⟦([^⟧]*)⟧/g, "$1");
+  const attendu = e.type === "sortie" ? e.reponse : e.attendu;
+  n++; const r = run(code);
+  if (r.err) fail(id, "exercice " + (i + 1) + " : " + r.err);
+  else if (attendu !== undefined && norm(r.out) !== norm(attendu)) fail(id, "exercice " + (i + 1) + ", sortie différente avec TensorFlow :\n" + r.out);
   else process.stdout.write(".");
 }
 console.log("\n" + n + " vérifications avec TensorFlow, " + ko + " problème(s).");

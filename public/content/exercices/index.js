@@ -8,5 +8,6 @@ import cuda from "./cuda.js";
 import rust from "./rust.js";
 import maths from "./maths.js";
 import ml from "./ml.js";
+import dl from "./dl.js";
 
-export const EXERCICES = { ...py, ...algo, ...embarque, ...devops, ...robotique, ...cuda, ...rust, ...maths, ...ml };
+export const EXERCICES = { ...py, ...algo, ...embarque, ...devops, ...robotique, ...cuda, ...rust, ...maths, ...ml, ...dl };

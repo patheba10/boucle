@@ -195,12 +195,13 @@ export default [
         lessons: ["mc-29", "mc-30", "mc-31"], links: [["statsmodels : séries temporelles", "https://www.statsmodels.org/stable/tsa.html"], ["Forecasting: Principles and Practice (livre gratuit)", "https://otexts.com/fpp3/"]] }
     ]},
     { title: "Deep learning", nodes: [
-      { id: "ml-nn", title: "Réseaux de neurones", desc: "Neurones, couches, fonctions d'activation, rétropropagation, optimiseurs, régularisation.",
-        skills: ["PyTorch", "rétropropagation", "optimiseurs", "dropout"], project: "Classer des chiffres manuscrits avec un réseau entraîné en PyTorch.",
-        links: [["Tutoriels PyTorch", "https://pytorch.org/tutorials/"]] },
+      { id: "ml-nn", title: "Réseaux de neurones", desc: "Neurones, couches, activations, rétropropagation écrite à la main, puis Keras : initialisation, optimiseurs et planification du taux d'apprentissage, BatchNorm et LayerNorm, décroissance des poids et augmentation de données.",
+        skills: ["rétropropagation", "Keras", "initialisation He / Glorot", "Adam / AdamW", "BatchNorm / LayerNorm", "régularisation"], project: "Classer des chiffres manuscrits avec un réseau Keras réglé : initialisation, optimiseur, normalisation et régularisation justifiés par des expériences.",
+        lessons: ["dl-01", "dl-02", "dl-03", "dl-04", "dl-05", "dl-06", "dl-07", "dl-08", "dl-10", "dl-11", "dl-12", "dl-21", "dl-22", "dl-23", "dl-24"],
+        links: [["Guides Keras", "https://keras.io/guides/"], ["Dive into Deep Learning (livre gratuit)", "https://d2l.ai/"]] },
       { id: "ml-arch", title: "CNN et transformers", desc: "Convolutions pour l'image, attention et transformers pour le texte, transfert d'apprentissage et fine-tuning.",
         skills: ["CNN", "attention", "transformers", "fine-tuning"], project: "Fine-tuner un petit modèle pré-entraîné sur une tâche de classification de texte.",
-        links: [["Hugging Face Learn", "https://huggingface.co/learn"]] },
+        lessons: ["dl-13", "dl-14"], links: [["Hugging Face Learn", "https://huggingface.co/learn"]] },
       { id: "ml-gpu", title: "Calcul sur GPU avec CUDA", desc: "Ce que fait la carte graphique pendant l'entraînement : grille de threads, mémoire du GPU, réduction, coalescence, et les bibliothèques (cuBLAS, cuDNN, CuPy, Triton) sur lesquelles reposent PyTorch et TensorFlow.",
         skills: ["noyaux CUDA", "mémoire hôte / GPU", "mémoire partagée", "profilage nsys et ncu"], project: "Un filtre d'image sur GPU, testé contre une version CPU, avec les temps mesurés sur Colab.",
         lessons: ["cu-00", "cu-01", "cu-02", "cu-05", "cu-07", "cu-08"], links: [["CUDA C++ Programming Guide", "https://docs.nvidia.com/cuda/cuda-c-programming-guide/"]] }

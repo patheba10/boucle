@@ -140,6 +140,10 @@ jobs:
       - name: Défis et extraits Keras avec le vrai TensorFlow
         run: PYTHON=python node scripts/verifier_tf.mjs
 
+      # minikeras doit calculer comme Keras : mêmes sorties, mêmes poids après entraînement, mêmes taux d'apprentissage.
+      - name: Parité numérique minikeras / Keras
+        run: python -m pytest -q tests/tf
+
   deploy-github-pages:
     name: Publier sur GitHub Pages
     needs: [validate-content, audit, base-de-donnees, e2e, tensorflow]

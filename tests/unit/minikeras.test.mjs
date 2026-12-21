@@ -63,3 +63,33 @@ m.fit(X[:3], y[:3], epochs=1, verbose=1)`);
   assert.equal(r.err, null);
   assert.match(r.out, /^True\n\['conv2d', 'max_pooling2d', 'flatten', 'dense'\] \[40, 0, 0, 111\] \(None, 3\)\nYou must call `compile\(\)` before using the model\.\n\['accuracy', 'loss', 'val_accuracy', 'val_loss'\] True\n2\n\[1\.0, 1\.0\]\nEpoch 1\/1\n1\/1 ━+ accuracy: [0-9.]+ - loss: [0-9.]+\n$/);
 });
+
+test("gradients des nouvelles couches et activations (BatchNorm en entraînement, LayerNorm, GELU, SiLU, ELU, leaky ReLU)", () => {
+  const r = py(`import numpy as np
+import minikeras as mk
+mk.set_random_seed(5)
+def verifier(couches, x, y, perte):
+    m = mk.Sequential([mk.Input(shape=x.shape[1:])] + couches)
+    m.compile(optimizer="sgd", loss=perte)
+    f = lambda: mk._perte(perte, y, m._avant(x, training=True))[0]
+    p = m._avant(x, training=True); _, d = mk._perte(perte, y, p)
+    grads = []
+    for l in reversed(m.layers):
+        d, g = l.backward(d); grads.append((l, g))
+    pire = 0.0
+    for l, g in grads:
+        for nom, G in g.items():
+            W = l.params[nom]
+            for idx in [tuple(np.unravel_index(np.argmax(np.abs(G)), W.shape)), (0,) * W.ndim]:
+                W[idx] += 1e-6; lp = f(); W[idx] -= 2e-6; lm = f(); W[idx] += 1e-6
+                pire = max(pire, abs((lp - lm) / 2e-6 - G[idx]) / (1e-4 * abs(G[idx]) + 1e-7))  # relatif, ou absolu près de 0
+    return bool(pire < 1)
+rng = np.random.default_rng(1)
+x, y = rng.normal(size=(7, 4)), rng.normal(size=(7, 2))
+print(verifier([mk.Dense(5, activation="gelu"), mk.BatchNormalization(), mk.Dense(2, activation="silu")], x, y, "mse"))
+print(verifier([mk.Dense(5, activation="elu", use_bias=False), mk.LayerNormalization(), mk.Dense(2, activation="leaky_relu")], x, y, "mse"))
+xi = rng.normal(size=(3, 4, 4, 2))
+print(verifier([mk.Conv2D(3, 3, padding="same", kernel_initializer="he_normal"), mk.BatchNormalization(), mk.Flatten(), mk.Dense(1, activation="sigmoid")], xi, np.array([0, 1, 1]), "binary_crossentropy"))`);
+  assert.equal(r.err, null);
+  assert.equal(r.out, "True\nTrue\nTrue\n");
+});

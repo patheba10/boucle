@@ -1,0 +1,152 @@
+"""Parité numérique entre minikeras (le Keras en NumPy du navigateur) et le vrai Keras 3 sur TensorFlow.
+
+Lancé par le job CI « Vérifier le code Keras avec TensorFlow » : python -m pytest tests/tf
+Chaque test construit le même modèle des deux côtés, avec les mêmes poids, et compare les sorties,
+les poids après entraînement, les taux d'apprentissage et l'historique. TensorFlow calcule en float32,
+minikeras en float64 : les comparaisons tolèrent une erreur relative de l'ordre de 1e-4.
+"""
+import os
+import sys
+
+import numpy as np
+import pytest
+
+os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "3")
+keras = pytest.importorskip("keras")
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "public", "assets", "py"))
+import minikeras as mk  # noqa: E402  (importé directement : on n'appelle pas mk.installer(), qui masquerait le vrai keras)
+
+RNG = np.random.default_rng(0)
+X = RNG.normal(size=(24, 4))
+Y = RNG.normal(size=(24, 2))
+TOL = dict(rtol=2e-4, atol=2e-5)
+
+
+def paire(couches_k, couches_mk, forme=(4,)):
+    k = keras.Sequential([keras.Input(shape=forme)] + couches_k)
+    m = mk.Sequential([mk.Input(shape=forme)] + couches_mk)
+    m.set_weights([np.array(w, dtype=float) for w in k.get_weights()])
+    return k, m
+
+
+def poids_egaux(k, m):
+    return all(np.allclose(a, b, **TOL) for a, b in zip(k.get_weights(), m.get_weights())) and len(k.get_weights()) == len(m.get_weights())
+
+
+@pytest.mark.parametrize("nom", ["relu", "sigmoid", "tanh", "softmax", "gelu", "silu", "leaky_relu", "elu", "linear"])
+def test_activations(nom):
+    z = np.linspace(-4, 4, 41).reshape(1, -1)
+    attendu = np.asarray(keras.activations.get(nom)(z.astype("float32")))
+    assert np.allclose(mk._forward_act(mk._act(nom), z), attendu, rtol=1e-5, atol=1e-6)
+
+
+@pytest.mark.parametrize("nom", ["glorot_uniform", "glorot_normal", "he_uniform", "he_normal", "lecun_normal"])
+def test_initialiseurs_meme_loi(nom):
+    forme = (400, 300)
+    wk = np.asarray(keras.initializers.get(nom)(forme))
+    wm = mk._initialiseur(nom)(forme, 400, 300)
+    assert abs(wk.std() / wm.std() - 1) < 0.03
+    assert abs(np.abs(wk).max() / np.abs(wm).max() - 1) < 0.05
+
+
+OPTIMISEURS = [
+    ("sgd", lambda o: o.SGD(0.05)),
+    ("sgd-momentum", lambda o: o.SGD(0.05, momentum=0.9)),
+    ("sgd-nesterov", lambda o: o.SGD(0.05, momentum=0.9, nesterov=True)),
+    ("rmsprop", lambda o: o.RMSprop(0.01)),
+    ("adam", lambda o: o.Adam(0.01)),
+    ("adamw", lambda o: o.AdamW(0.01, weight_decay=0.1)),
+    ("adam-decay", lambda o: o.Adam(0.01, weight_decay=0.05)),
+    ("sgd-clipnorm", lambda o: o.SGD(0.1, clipnorm=0.05)),
+    ("sgd-global", lambda o: o.SGD(0.1, global_clipnorm=0.05)),
+    ("sgd-clipvalue", lambda o: o.SGD(0.1, clipvalue=0.01)),
+    ("adam-exp", lambda o: o.Adam(o.schedules.ExponentialDecay(0.02, decay_steps=3, decay_rate=0.5))),
+    ("sgd-cos", lambda o: o.SGD(o.schedules.CosineDecay(0.0, decay_steps=10, warmup_target=0.1, warmup_steps=4))),
+]
+
+
+@pytest.mark.parametrize("nom,fabrique", OPTIMISEURS, ids=[n for n, _ in OPTIMISEURS])
+def test_optimiseurs_meme_trajectoire(nom, fabrique):
+    keras.utils.set_random_seed(1)
+    k, m = paire([keras.layers.Dense(3, activation="tanh"), keras.layers.Dense(2)], [mk.Dense(3, activation="tanh"), mk.Dense(2)])
+    k.compile(optimizer=fabrique(keras.optimizers), loss="mse")
+    m.compile(optimizer=fabrique(mk), loss="mse")
+    hk = k.fit(X, Y, batch_size=8, epochs=4, shuffle=False, verbose=0)
+    hm = m.fit(X, Y, batch_size=8, epochs=4, shuffle=False, verbose=0)
+    assert poids_egaux(k, m)
+    assert np.allclose(hk.history["loss"], hm.history["loss"], **TOL)
+    assert sorted(hk.history) == sorted(hm.history)
+    assert np.isclose(float(k.optimizer.learning_rate), float(m.optimizer.learning_rate), rtol=1e-5)
+    assert int(k.optimizer.iterations) == m.optimizer.iterations == 12
+
+
+def test_planifications():
+    s = keras.optimizers.schedules
+    cas = [(s.ExponentialDecay(0.1, 5, 0.5), mk.ExponentialDecay(0.1, 5, 0.5)),
+           (s.ExponentialDecay(0.1, 5, 0.5, staircase=True), mk.ExponentialDecay(0.1, 5, 0.5, staircase=True)),
+           (s.PiecewiseConstantDecay([3, 7], [0.1, 0.05, 0.01]), mk.PiecewiseConstantDecay([3, 7], [0.1, 0.05, 0.01])),
+           (s.CosineDecay(0.1, 10), mk.CosineDecay(0.1, 10)),
+           (s.CosineDecay(0.1, 10, alpha=0.2), mk.CosineDecay(0.1, 10, alpha=0.2)),
+           (s.CosineDecay(0.0, 10, warmup_target=0.1, warmup_steps=5), mk.CosineDecay(0.0, 10, warmup_target=0.1, warmup_steps=5))]
+    for a, b in cas:
+        assert np.allclose([float(a(t)) for t in range(20)], [float(b(t)) for t in range(20)], rtol=1e-5, atol=1e-8)
+
+
+def test_normalisations():
+    xb = RNG.normal(2, 3, size=(16, 5, 5, 3))
+    for ck, cm in [(keras.layers.BatchNormalization(momentum=0.9), mk.BatchNormalization(momentum=0.9)),
+                   (keras.layers.LayerNormalization(), mk.LayerNormalization())]:
+        ck.build((None, 5, 5, 3))
+        poids = [RNG.normal(size=w.shape) if i < 2 else np.abs(RNG.normal(size=w.shape)) for i, w in enumerate(ck.get_weights())]
+        ck.set_weights(poids)
+        cm.build((None, 5, 5, 3))
+        cm.set_weights(poids)
+        assert np.allclose(np.asarray(ck(xb, training=True)), cm(xb, training=True), **TOL)
+        assert np.allclose(np.asarray(ck(xb, training=False)), cm(xb, training=False), **TOL)
+        assert all(np.allclose(a, b, **TOL) for a, b in zip(ck.get_weights(), cm.get_weights()))
+        assert ck.count_params() == cm.count_params()
+
+
+def test_entrainement_avec_batchnorm():
+    keras.utils.set_random_seed(2)
+    # pas de biais avant BatchNorm : son gradient est nul au bruit d'arrondi près, et Adam amplifierait ce bruit
+    k, m = paire([keras.layers.Dense(6, use_bias=False), keras.layers.BatchNormalization(), keras.layers.Dense(2)],
+                 [mk.Dense(6, use_bias=False), mk.BatchNormalization(), mk.Dense(2)])
+    k.compile(optimizer=keras.optimizers.Adam(0.01), loss="mse")
+    m.compile(optimizer=mk.Adam(0.01), loss="mse")
+    hk = k.fit(X, Y, batch_size=8, epochs=3, shuffle=False, verbose=0, validation_data=(X[:6], Y[:6]))
+    hm = m.fit(X, Y, batch_size=8, epochs=3, shuffle=False, verbose=0, validation_data=(X[:6], Y[:6]))
+    assert poids_egaux(k, m)
+    for cle in ("loss", "val_loss"):
+        assert np.allclose(hk.history[cle], hm.history[cle], **TOL)
+    assert np.allclose(k.predict(X, verbose=0), m.predict(X, verbose=0), **TOL)
+
+
+def test_rappels_taux():
+    keras.utils.set_random_seed(3)
+    k, m = paire([keras.layers.Dense(2)], [mk.Dense(2)])
+    k.compile(optimizer=keras.optimizers.SGD(0.1), loss="mse")
+    m.compile(optimizer=mk.SGD(0.1), loss="mse")
+    pas = lambda epoch, lr: lr * 0.5 if epoch >= 2 else lr
+    hk = k.fit(X, Y, batch_size=8, epochs=5, shuffle=False, verbose=0, callbacks=[keras.callbacks.LearningRateScheduler(pas)])
+    hm = m.fit(X, Y, batch_size=8, epochs=5, shuffle=False, verbose=0, callbacks=[mk.LearningRateScheduler(pas)])
+    assert sorted(hk.history) == sorted(hm.history) == ["learning_rate", "loss"]
+    assert np.allclose(hk.history["learning_rate"], hm.history["learning_rate"])
+    assert poids_egaux(k, m)
+    plateau = dict(monitor="loss", factor=0.5, patience=1, min_delta=10)  # jamais d'amélioration de 10 : réduction à chaque époque
+    hk = k.fit(X, Y, epochs=4, shuffle=False, verbose=0, callbacks=[keras.callbacks.ReduceLROnPlateau(**plateau)])
+    hm = m.fit(X, Y, epochs=4, shuffle=False, verbose=0, callbacks=[mk.ReduceLROnPlateau(**plateau)])
+    assert np.allclose(hk.history["learning_rate"], hm.history["learning_rate"])
+
+
+def test_augmentation_inactive_en_inference():
+    images = RNG.normal(size=(4, 6, 6, 1))
+    for ck, cm in [(keras.layers.RandomFlip("horizontal"), mk.RandomFlip("horizontal")), (keras.layers.GaussianNoise(0.5), mk.GaussianNoise(0.5))]:
+        assert np.allclose(np.asarray(ck(images, training=False)), images) and np.allclose(cm(images, training=False), images)
+        assert np.asarray(ck(images, training=True)).shape == cm(images, training=True).shape
+
+
+def test_dense_sans_biais_et_initialiseurs():
+    k, m = paire([keras.layers.Dense(5, use_bias=False, kernel_initializer="he_normal")], [mk.Dense(5, use_bias=False, kernel_initializer="he_normal")])
+    assert k.count_params() == m.count_params() == 20
+    assert np.allclose(k.predict(X, verbose=0), m.predict(X, verbose=0), **TOL)
