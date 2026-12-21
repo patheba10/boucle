@@ -1,10 +1,14 @@
 """Un petit Keras écrit en NumPy, pour le navigateur (TensorFlow n'existe pas dans Pyodide).
 
 Il reprend l'API de Keras 3 pour les usages du cours : Sequential, Input, Dense, Dropout, Flatten, Conv2D,
-MaxPooling2D, compile, fit, evaluate, predict, summary, EarlyStopping, SGD, Adam, régularisation L2.
+MaxPooling2D, Activation, BatchNormalization, LayerNormalization, RandomFlip, GaussianNoise, compile, fit, evaluate, predict,
+summary, EarlyStopping, LearningRateScheduler, ReduceLROnPlateau, SGD, Adam, AdamW, RMSprop (avec weight_decay,
+clipnorm, clipvalue, global_clipnorm et des planifications du taux d'apprentissage), initialiseurs, régularisation L2.
+Comme Keras, fit rapporte la moyenne des pertes et métriques des lots, calculées en mode entraînement.
 Le harnais l'installe sous les noms « keras » et « tensorflow » quand le vrai TensorFlow est absent ;
 la CI vérifie aussi chaque solution avec le vrai TensorFlow, pour que le code appris soit du vrai Keras.
 """
+import math
 import re
 import sys
 import types
@@ -21,12 +25,16 @@ def set_random_seed(seed):
 
 
 # ---------------------------------------------------------------- activations
+_ACTIVATIONS = ("linear", "relu", "sigmoid", "softmax", "tanh", "gelu", "silu", "swish", "leaky_relu", "elu")
+_erf = np.vectorize(math.erf, otypes=[float])
+
+
 def _act(name):
     if name is None or callable(name):
         return name or "linear"
-    if name not in ("linear", "relu", "sigmoid", "softmax", "tanh"):
+    if name not in _ACTIVATIONS:
         raise ValueError(f"Could not interpret activation function identifier: {name}")
-    return name
+    return "silu" if name == "swish" else name
 
 
 def _forward_act(name, z):
@@ -39,6 +47,14 @@ def _forward_act(name, z):
     if name == "softmax":
         e = np.exp(z - z.max(axis=-1, keepdims=True))
         return e / e.sum(axis=-1, keepdims=True)
+    if name == "gelu":  # forme exacte, comme keras.activations.gelu(approximate=False)
+        return 0.5 * z * (1 + _erf(z / np.sqrt(2)))
+    if name == "silu":
+        return z / (1 + np.exp(-np.clip(z, -60, 60)))
+    if name == "leaky_relu":  # pente négative 0,2 par défaut dans Keras 3
+        return np.where(z > 0, z, 0.2 * z)
+    if name == "elu":
+        return np.where(z > 0, z, np.expm1(np.minimum(z, 0)))
     return z
 
 
@@ -51,7 +67,72 @@ def _backward_act(name, z, a, da):
         return da * (1 - a ** 2)
     if name == "softmax":
         return a * (da - np.sum(da * a, axis=-1, keepdims=True))
+    if name == "gelu":
+        return da * (0.5 * (1 + _erf(z / np.sqrt(2))) + z * np.exp(-z ** 2 / 2) / np.sqrt(2 * np.pi))
+    if name == "silu":
+        s = 1 / (1 + np.exp(-np.clip(z, -60, 60)))
+        return da * (s + z * s * (1 - s))
+    if name == "leaky_relu":
+        return da * np.where(z > 0, 1.0, 0.2)
+    if name == "elu":
+        return da * np.where(z > 0, 1.0, np.exp(np.minimum(z, 0)))
     return da
+
+
+# ---------------------------------------------------------------- initialiseurs (comme keras.initializers)
+class _Init:
+    def __init__(self, nom, **kw):
+        self.nom, self.kw = nom, kw
+
+    def __call__(self, forme, fan_in, fan_out):
+        nom, kw = self.nom, self.kw
+        if nom == "zeros":
+            return np.zeros(forme)
+        if nom == "ones":
+            return np.ones(forme)
+        if nom == "random_normal":
+            return _rng.normal(kw.get("mean", 0.0), kw.get("stddev", 0.05), forme)
+        if nom == "random_uniform":
+            return _rng.uniform(kw.get("minval", -0.05), kw.get("maxval", 0.05), forme)
+        echelle, mode, loi = {"glorot_uniform": (1, "avg", "u"), "glorot_normal": (1, "avg", "n"), "he_uniform": (2, "in", "u"),
+                              "he_normal": (2, "in", "n"), "lecun_uniform": (1, "in", "u"), "lecun_normal": (1, "in", "n")}[nom]
+        n = fan_in if mode == "in" else (fan_in + fan_out) / 2
+        if loi == "u":
+            limite = np.sqrt(3 * echelle / n)
+            return _rng.uniform(-limite, limite, forme)
+        sigma = np.sqrt(echelle / n) / 0.87962566103423978  # loi normale tronquée à 2 écarts-types, comme Keras
+        x = _rng.normal(0, sigma, forme)
+        hors = np.abs(x) > 2 * sigma
+        while hors.any():
+            x[hors] = _rng.normal(0, sigma, hors.sum())
+            hors = np.abs(x) > 2 * sigma
+        return x
+
+
+_NOMS_INIT = ("zeros", "ones", "random_normal", "random_uniform", "glorot_uniform", "glorot_normal", "he_uniform", "he_normal", "lecun_uniform", "lecun_normal")
+
+
+def _initialiseur(i):
+    if isinstance(i, _Init):
+        return i
+    if i not in _NOMS_INIT:
+        raise ValueError(f"Could not interpret initializer identifier: {i}")
+    return _Init(i)
+
+
+def _classe_init(nom):
+    positionnels = {"random_normal": ("mean", "stddev"), "random_uniform": ("minval", "maxval")}.get(nom, ())
+
+    def fabrique(*args, seed=None, **kw):
+        kw.update(zip(positionnels, args))
+        return _Init(nom, **kw)
+    return fabrique
+
+
+initializers = types.SimpleNamespace(
+    Zeros=_classe_init("zeros"), Ones=_classe_init("ones"), RandomNormal=_classe_init("random_normal"), RandomUniform=_classe_init("random_uniform"),
+    GlorotUniform=_classe_init("glorot_uniform"), GlorotNormal=_classe_init("glorot_normal"), HeUniform=_classe_init("he_uniform"),
+    HeNormal=_classe_init("he_normal"), LecunUniform=_classe_init("lecun_uniform"), LecunNormal=_classe_init("lecun_normal"))
 
 
 # ---------------------------------------------------------------- régularisation
@@ -79,8 +160,22 @@ class Layer:
         Layer._compteur[base] = n + 1
         self.name = name or (base if n == 0 else f"{base}_{n}")
         self.params = {}
+        self.non_entrainables = set()  # noms des poids qui ne s'apprennent pas par gradient (statistiques de BatchNorm)
         self.built = False
         self.output_shape = None
+
+    def __call__(self, x, training=False):
+        x = np.asarray(x, dtype=float)
+        if not self.built:
+            self.build((None,) + x.shape[1:])
+        return self.forward(x, training)
+
+    @property
+    def weights(self):
+        return list(self.params.values())
+
+    def count_trainable(self):
+        return int(sum(p.size for k, p in self.params.items() if k not in self.non_entrainables))
 
     def build(self, input_shape):
         self.built = True
@@ -113,17 +208,21 @@ def Input(shape=None, **_):
 
 
 class Dense(Layer):
-    def __init__(self, units, activation=None, kernel_regularizer=None, name=None, input_shape=None, **_):
+    def __init__(self, units, activation=None, use_bias=True, kernel_initializer="glorot_uniform", bias_initializer="zeros",
+                 kernel_regularizer=None, name=None, input_shape=None, **_):
         super().__init__(name)
         self.units = int(units)
         self.activation = _act(activation)
+        self.use_bias = use_bias
+        self.k_init, self.b_init = _initialiseur(kernel_initializer), _initialiseur(bias_initializer)
         self.reg = kernel_regularizer
         self.input_shape = input_shape
 
     def build(self, input_shape):
         n_in = input_shape[-1]
-        limite = np.sqrt(6 / (n_in + self.units))  # glorot_uniform, comme Keras
-        self.params = {"kernel": _rng.uniform(-limite, limite, (n_in, self.units)), "bias": np.zeros(self.units)}
+        self.params = {"kernel": self.k_init((n_in, self.units), n_in, self.units)}
+        if self.use_bias:
+            self.params["bias"] = self.b_init((self.units,), n_in, self.units)
         super().build(input_shape)
 
     def compute_output_shape(self, input_shape):
@@ -131,7 +230,7 @@ class Dense(Layer):
 
     def forward(self, x, training=False):
         self.x = x
-        self.z = x @ self.params["kernel"] + self.params["bias"]
+        self.z = x @ self.params["kernel"] + (self.params["bias"] if self.use_bias else 0)
         self.a = _forward_act(self.activation, self.z)
         return self.a
 
@@ -139,7 +238,9 @@ class Dense(Layer):
         dz = _backward_act(self.activation, self.z, self.a, da)
         x2 = self.x.reshape(-1, self.x.shape[-1])
         dz2 = dz.reshape(-1, dz.shape[-1])
-        g = {"kernel": x2.T @ dz2, "bias": dz2.sum(axis=0)}
+        g = {"kernel": x2.T @ dz2}
+        if self.use_bias:
+            g["bias"] = dz2.sum(axis=0)
         if self.reg is not None:
             g["kernel"] = g["kernel"] + self.reg.gradient(self.params["kernel"])
         return dz @ self.params["kernel"].T, g
@@ -164,6 +265,19 @@ class Dropout(Layer):
         return (da if self.masque is None else da * self.masque), {}
 
 
+class Activation(Layer):
+    def __init__(self, activation, name=None, **_):
+        super().__init__(name)
+        self.activation = _act(activation)
+
+    def forward(self, x, training=False):
+        self.z, self.a = x, _forward_act(self.activation, x)
+        return self.a
+
+    def backward(self, da):
+        return _backward_act(self.activation, self.z, self.a, da), {}
+
+
 class Flatten(Layer):
     def compute_output_shape(self, input_shape):
         return (input_shape[0], int(np.prod(input_shape[1:])))
@@ -179,8 +293,9 @@ class Flatten(Layer):
 class Conv2D(Layer):
     """Convolution 2D, données (lot, hauteur, largeur, canaux), pas de 1, remplissage « valid » ou « same »."""
 
-    def __init__(self, filters, kernel_size, activation=None, padding="valid", name=None, input_shape=None, **_):
+    def __init__(self, filters, kernel_size, activation=None, padding="valid", kernel_initializer="glorot_uniform", name=None, input_shape=None, **_):
         super().__init__(name)
+        self.k_init = _initialiseur(kernel_initializer)
         self.filters = int(filters)
         self.k = (kernel_size, kernel_size) if isinstance(kernel_size, int) else tuple(kernel_size)
         self.activation = _act(activation)
@@ -191,8 +306,7 @@ class Conv2D(Layer):
         c = input_shape[-1]
         kh, kw = self.k
         fan_in, fan_out = kh * kw * c, kh * kw * self.filters
-        limite = np.sqrt(6 / (fan_in + fan_out))
-        self.params = {"kernel": _rng.uniform(-limite, limite, (kh, kw, c, self.filters)), "bias": np.zeros(self.filters)}
+        self.params = {"kernel": self.k_init((kh, kw, c, self.filters), fan_in, fan_out), "bias": np.zeros(self.filters)}
         super().build(input_shape)
 
     def compute_output_shape(self, input_shape):
@@ -265,45 +379,277 @@ class MaxPooling2D(Layer):
         return dx, {}
 
 
+class BatchNormalization(Layer):
+    """Normalisation par lot sur le dernier axe : statistiques du lot en entraînement, moyennes mobiles en inférence."""
+
+    def __init__(self, axis=-1, momentum=0.99, epsilon=0.001, center=True, scale=True, name=None, **_):
+        super().__init__(name)
+        if axis != -1:
+            raise ValueError("minikeras : BatchNormalization ne gère que axis=-1")
+        self.momentum, self.epsilon, self.center, self.scale = momentum, epsilon, center, scale
+
+    def build(self, input_shape):
+        c = input_shape[-1]
+        self.params = {}
+        if self.scale:
+            self.params["gamma"] = np.ones(c)
+        if self.center:
+            self.params["beta"] = np.zeros(c)
+        self.params["moving_mean"], self.params["moving_variance"] = np.zeros(c), np.ones(c)
+        self.non_entrainables = {"moving_mean", "moving_variance"}
+        super().build(input_shape)
+
+    def forward(self, x, training=False):
+        axes = tuple(range(x.ndim - 1))
+        if training:
+            moy, var = x.mean(axis=axes), x.var(axis=axes)
+            m = self.momentum
+            self.params["moving_mean"] = self.params["moving_mean"] * m + moy * (1 - m)
+            self.params["moving_variance"] = self.params["moving_variance"] * m + var * (1 - m)
+        else:
+            moy, var = self.params["moving_mean"], self.params["moving_variance"]
+        self.entrainement, self.inv = training, 1 / np.sqrt(var + self.epsilon)
+        self.xh = (x - moy) * self.inv
+        return self.xh * self.params.get("gamma", 1.0) + self.params.get("beta", 0.0)
+
+    def backward(self, da):
+        axes = tuple(range(da.ndim - 1))
+        g = {}
+        if self.scale:
+            g["gamma"] = (da * self.xh).sum(axis=axes)
+        if self.center:
+            g["beta"] = da.sum(axis=axes)
+        dxh = da * self.params.get("gamma", 1.0)
+        if not self.entrainement:
+            return dxh * self.inv, g
+        m = int(np.prod([da.shape[a] for a in axes]))
+        dx = self.inv / m * (m * dxh - dxh.sum(axis=axes) - self.xh * (dxh * self.xh).sum(axis=axes))
+        return dx, g
+
+
+class LayerNormalization(Layer):
+    """Normalisation de chaque exemple sur son dernier axe (même calcul en entraînement et en inférence)."""
+
+    def __init__(self, axis=-1, epsilon=0.001, center=True, scale=True, name=None, **_):
+        super().__init__(name)
+        if axis != -1:
+            raise ValueError("minikeras : LayerNormalization ne gère que axis=-1")
+        self.epsilon, self.center, self.scale = epsilon, center, scale
+
+    def build(self, input_shape):
+        c = input_shape[-1]
+        self.params = {}
+        if self.scale:
+            self.params["gamma"] = np.ones(c)
+        if self.center:
+            self.params["beta"] = np.zeros(c)
+        super().build(input_shape)
+
+    def forward(self, x, training=False):
+        moy, var = x.mean(axis=-1, keepdims=True), x.var(axis=-1, keepdims=True)
+        self.inv = 1 / np.sqrt(var + self.epsilon)
+        self.xh = (x - moy) * self.inv
+        return self.xh * self.params.get("gamma", 1.0) + self.params.get("beta", 0.0)
+
+    def backward(self, da):
+        axes = tuple(range(da.ndim - 1))
+        g = {}
+        if self.scale:
+            g["gamma"] = (da * self.xh).sum(axis=axes)
+        if self.center:
+            g["beta"] = da.sum(axis=axes)
+        dxh = da * self.params.get("gamma", 1.0)
+        n = da.shape[-1]
+        dx = self.inv / n * (n * dxh - dxh.sum(axis=-1, keepdims=True) - self.xh * (dxh * self.xh).sum(axis=-1, keepdims=True))
+        return dx, g
+
+
+class RandomFlip(Layer):
+    """Augmentation : retourne chaque image avec une probabilité ½, en entraînement seulement."""
+
+    def __init__(self, mode="horizontal_and_vertical", seed=None, name=None, **_):
+        super().__init__(name)
+        if mode not in ("horizontal", "vertical", "horizontal_and_vertical"):
+            raise ValueError(f"RandomFlip layer {self.name} received an unknown mode argument {mode}")
+        self.mode = mode
+
+    def forward(self, x, training=False):
+        self.h = self.v = None
+        if not training:
+            return x
+        x = x.copy()
+        if "horizontal" in self.mode:
+            self.h = _rng.random(len(x)) < 0.5
+            x[self.h] = x[self.h][:, :, ::-1]
+        if "vertical" in self.mode:
+            self.v = _rng.random(len(x)) < 0.5
+            x[self.v] = x[self.v][:, ::-1]
+        return x
+
+    def backward(self, da):
+        da = da.copy()
+        if self.v is not None:
+            da[self.v] = da[self.v][:, ::-1]
+        if self.h is not None:
+            da[self.h] = da[self.h][:, :, ::-1]
+        return da, {}
+
+
+class GaussianNoise(Layer):
+    """Ajoute un bruit gaussien d'écart-type stddev, en entraînement seulement."""
+
+    def __init__(self, stddev, seed=None, name=None, **_):
+        super().__init__(name)
+        self.stddev = float(stddev)
+
+    def forward(self, x, training=False):
+        return x + _rng.normal(0, self.stddev, x.shape) if training else x
+
+    def backward(self, da):
+        return da, {}
+
+
+# ---------------------------------------------------------------- planifications du taux d'apprentissage
+class _Planification:
+    pass
+
+
+class ExponentialDecay(_Planification):
+    def __init__(self, initial_learning_rate, decay_steps, decay_rate, staircase=False, **_):
+        self.initial_learning_rate, self.decay_steps, self.decay_rate, self.staircase = initial_learning_rate, decay_steps, decay_rate, staircase
+
+    def __call__(self, step):
+        p = float(step) / self.decay_steps
+        return np.float32(self.initial_learning_rate * self.decay_rate ** (math.floor(p) if self.staircase else p))
+
+
+class PiecewiseConstantDecay(_Planification):
+    def __init__(self, boundaries, values, **_):
+        if len(values) != len(boundaries) + 1:
+            raise ValueError("The length of boundaries should be 1 less than the length of values.")
+        self.boundaries, self.values = list(boundaries), list(values)
+
+    def __call__(self, step):
+        for b, v in zip(self.boundaries, self.values):
+            if step <= b:
+                return np.float32(v)
+        return np.float32(self.values[-1])
+
+
+class CosineDecay(_Planification):
+    def __init__(self, initial_learning_rate, decay_steps, alpha=0.0, name="CosineDecay", warmup_target=None, warmup_steps=0, **_):
+        self.initial_learning_rate, self.decay_steps, self.alpha = initial_learning_rate, decay_steps, alpha
+        self.warmup_target, self.warmup_steps = warmup_target, warmup_steps
+
+    def _cosinus(self, step, depart):
+        step = min(step, self.decay_steps)
+        return depart * ((1 - self.alpha) * 0.5 * (1 + math.cos(math.pi * step / self.decay_steps)) + self.alpha)
+
+    def __call__(self, step):
+        step = float(step)
+        if self.warmup_target is None:
+            return np.float32(self._cosinus(step, self.initial_learning_rate))
+        step = min(step, self.decay_steps + self.warmup_steps)
+        if step < self.warmup_steps:
+            return np.float32(self.initial_learning_rate + (self.warmup_target - self.initial_learning_rate) * step / self.warmup_steps)
+        return np.float32(self._cosinus(step - self.warmup_steps, self.warmup_target))
+
+
+schedules = types.SimpleNamespace(ExponentialDecay=ExponentialDecay, PiecewiseConstantDecay=PiecewiseConstantDecay, CosineDecay=CosineDecay,
+                                  LearningRateSchedule=_Planification)
+
+
 # ---------------------------------------------------------------- optimiseurs
-class SGD:
-    def __init__(self, learning_rate=0.01, momentum=0.0, **_):
-        self.learning_rate, self.momentum, self.v = learning_rate, momentum, {}
+class _Optimiseur:
+    """Base commune, comme keras.optimizers.Optimizer : taux (nombre ou planification), weight_decay, écrêtage."""
 
-    def step(self, cle, p, g):
-        v = self.momentum * self.v.get(cle, 0) - self.learning_rate * g
+    def __init__(self, learning_rate=0.001, weight_decay=None, clipnorm=None, clipvalue=None, global_clipnorm=None, **_):
+        if sum(c is not None for c in (clipnorm, clipvalue, global_clipnorm)) > 1:
+            raise ValueError("Only one of `clipnorm`, `clipvalue` and `global_clipnorm` can be set.")
+        self._lr, self.weight_decay = learning_rate, weight_decay
+        self.clipnorm, self.clipvalue, self.global_clipnorm = clipnorm, clipvalue, global_clipnorm
+        self.iterations = 0
+
+    @property
+    def learning_rate(self):
+        return self._lr(self.iterations) if isinstance(self._lr, _Planification) else np.float32(self._lr)
+
+    @learning_rate.setter
+    def learning_rate(self, v):
+        if isinstance(self._lr, _Planification):
+            raise TypeError("This optimizer was created with a `LearningRateSchedule` object as its `learning_rate` constructor argument, hence its learning rate is not settable.")
+        self._lr = float(v)
+
+    def _ecreter(self, grads):
+        if self.clipnorm:
+            return [g * min(1.0, self.clipnorm / max(np.sqrt(np.sum(g ** 2)), 1e-12)) for g in grads]
+        if self.global_clipnorm:
+            norme = np.sqrt(sum(np.sum(g ** 2) for g in grads))
+            return [g * min(1.0, self.global_clipnorm / max(norme, 1e-12)) for g in grads]
+        if self.clipvalue:
+            return [np.clip(g, -self.clipvalue, self.clipvalue) for g in grads]
+        return grads
+
+    def appliquer(self, mises_a_jour):
+        """mises_a_jour : liste de (clé, couche, nom du poids, gradient)."""
+        lr = float(self.learning_rate)
+        grads = self._ecreter([g for _, _, _, g in mises_a_jour])
+        for (cle, couche, nom, _), g in zip(mises_a_jour, grads):
+            p = couche.params[nom]
+            if self.weight_decay:
+                p = p - p * self.weight_decay * lr
+            couche.params[nom] = self.step(cle, p, g, lr)
+        self.iterations += 1
+
+
+class SGD(_Optimiseur):
+    def __init__(self, learning_rate=0.01, momentum=0.0, nesterov=False, **kw):
+        super().__init__(learning_rate, **kw)
+        self.momentum, self.nesterov, self.v = momentum, nesterov, {}
+
+    def step(self, cle, p, g, lr):
+        if not self.momentum:
+            return p - lr * g
+        v = self.momentum * self.v.get(cle, 0) - lr * g
         self.v[cle] = v
-        return p + v
+        return p + (self.momentum * v - lr * g if self.nesterov else v)
 
 
-class Adam:
-    def __init__(self, learning_rate=0.001, beta_1=0.9, beta_2=0.999, epsilon=1e-7, **_):
-        self.learning_rate, self.b1, self.b2, self.eps = learning_rate, beta_1, beta_2, epsilon
+class Adam(_Optimiseur):
+    def __init__(self, learning_rate=0.001, beta_1=0.9, beta_2=0.999, epsilon=1e-7, **kw):
+        super().__init__(learning_rate, **kw)
+        self.b1, self.b2, self.eps = beta_1, beta_2, epsilon
         self.m, self.v, self.t = {}, {}, {}
 
-    def step(self, cle, p, g):
+    def step(self, cle, p, g, lr):
         t = self.t.get(cle, 0) + 1
         self.t[cle] = t
         m = self.b1 * self.m.get(cle, 0) + (1 - self.b1) * g
         v = self.b2 * self.v.get(cle, 0) + (1 - self.b2) * g ** 2
         self.m[cle], self.v[cle] = m, v
-        lr = self.learning_rate * np.sqrt(1 - self.b2 ** t) / (1 - self.b1 ** t)
-        return p - lr * m / (np.sqrt(v) + self.eps)
+        lr_t = lr * np.sqrt(1 - self.b2 ** t) / (1 - self.b1 ** t)
+        return p - lr_t * m / (np.sqrt(v) + self.eps)
 
 
-class RMSprop:
-    def __init__(self, learning_rate=0.001, rho=0.9, epsilon=1e-7, **_):
-        self.learning_rate, self.rho, self.eps, self.v = learning_rate, rho, epsilon, {}
+class AdamW(Adam):
+    def __init__(self, learning_rate=0.001, weight_decay=0.004, beta_1=0.9, beta_2=0.999, epsilon=1e-7, **kw):
+        super().__init__(learning_rate, beta_1, beta_2, epsilon, weight_decay=weight_decay, **kw)
 
-    def step(self, cle, p, g):
+
+class RMSprop(_Optimiseur):
+    def __init__(self, learning_rate=0.001, rho=0.9, epsilon=1e-7, **kw):
+        super().__init__(learning_rate, **kw)
+        self.rho, self.eps, self.v = rho, epsilon, {}
+
+    def step(self, cle, p, g, lr):
         v = self.rho * self.v.get(cle, 0) + (1 - self.rho) * g ** 2
         self.v[cle] = v
-        return p - self.learning_rate * g / (np.sqrt(v) + self.eps)
+        return p - lr * g / np.sqrt(v + self.eps)  # comme Keras 3 : epsilon sous la racine
 
 
 def _optimiseur(o):
     if isinstance(o, str):
-        noms = {"sgd": SGD, "adam": Adam, "rmsprop": RMSprop}
+        noms = {"sgd": SGD, "adam": Adam, "adamw": AdamW, "rmsprop": RMSprop}
         if o.lower() not in noms:
             raise ValueError(f"Could not interpret optimizer identifier: {o}")
         return noms[o.lower()]()
@@ -359,6 +705,9 @@ class Callback:
     def on_train_begin(self, logs=None):
         pass
 
+    def on_epoch_begin(self, epoch, logs=None):
+        pass
+
     def on_epoch_end(self, epoch, logs=None):
         pass
 
@@ -391,6 +740,66 @@ class EarlyStopping(Callback):
                 self.model.stop_training = True
                 if self.restore and self.poids is not None:
                     self.model.set_weights(self.poids)
+
+
+class LearningRateScheduler(Callback):
+    """Fixe le taux d'apprentissage au début de chaque époque : schedule(epoch, lr) (ou schedule(epoch))."""
+
+    def __init__(self, schedule, verbose=0):
+        self.schedule, self.verbose = schedule, verbose
+
+    def on_epoch_begin(self, epoch, logs=None):
+        lr = float(self.model.optimizer.learning_rate)
+        try:
+            lr = self.schedule(epoch, lr)
+        except TypeError:
+            lr = self.schedule(epoch)
+        if not isinstance(lr, (float, np.float32, np.float64)):
+            raise ValueError(f"The output of the `schedule` function should be a float. Got: {lr}")
+        self.model.optimizer.learning_rate = lr
+        if self.verbose > 0:
+            print(f"\nEpoch {epoch + 1}: LearningRateScheduler setting learning rate to {lr}.")
+
+    def on_epoch_end(self, epoch, logs=None):
+        if logs is not None:
+            logs["learning_rate"] = float(self.model.optimizer.learning_rate)
+
+
+class ReduceLROnPlateau(Callback):
+    """Multiplie le taux par factor quand la quantité suivie ne s'améliore plus depuis patience époques."""
+
+    def __init__(self, monitor="val_loss", factor=0.1, patience=10, verbose=0, mode="auto", min_delta=1e-4, cooldown=0, min_lr=0.0, **_):
+        if factor >= 1.0:
+            raise ValueError(f"ReduceLROnPlateau does not support a factor >= 1.0. Received factor={factor}")
+        self.monitor, self.factor, self.patience, self.verbose = monitor, factor, patience, verbose
+        self.min_delta, self.cooldown, self.min_lr = abs(min_delta), cooldown, min_lr
+        self.plus_grand = mode == "max" or (mode == "auto" and "acc" in monitor)
+
+    def on_train_begin(self, logs=None):
+        self.best, self.wait, self.cooldown_counter = None, 0, 0
+
+    def on_epoch_end(self, epoch, logs=None):
+        logs = logs if logs is not None else {}
+        logs["learning_rate"] = float(self.model.optimizer.learning_rate)
+        v = logs.get(self.monitor)
+        if v is None:
+            return
+        if self.cooldown_counter > 0:
+            self.cooldown_counter -= 1
+            self.wait = 0
+        mieux = self.best is None or (v - self.min_delta > self.best if self.plus_grand else v + self.min_delta < self.best)
+        if mieux:
+            self.best, self.wait = v, 0
+        elif self.cooldown_counter <= 0:
+            self.wait += 1
+            if self.wait >= self.patience:
+                ancien = float(self.model.optimizer.learning_rate)
+                if ancien > np.float32(self.min_lr):
+                    nouveau = max(ancien * self.factor, self.min_lr)
+                    self.model.optimizer.learning_rate = nouveau
+                    if self.verbose > 0:
+                        print(f"\nEpoch {epoch + 1}: ReduceLROnPlateau reducing learning rate to {nouveau}.")
+                    self.cooldown_counter, self.wait = self.cooldown, 0
 
 
 class History(Callback):
@@ -488,27 +897,38 @@ class Sequential:
         self.stop_training = False
         etapes = int(np.ceil(len(x) / batch_size))
         for epoque in range(epochs):
+            for cb in cbs:
+                cb.on_epoch_begin(epoque)
             ordre = _rng.permutation(len(x)) if shuffle else np.arange(len(x))
+            sommes, vus = {}, 0
             for debut in range(0, len(x), batch_size):
                 i = ordre[debut:debut + batch_size]
                 p = self._avant(x[i], training=True)
-                _, d = _perte(self.loss, y[i], p)
+                valeur, d = _perte(self.loss, y[i], p)
+                # comme Keras : pertes et métriques du lot, en mode entraînement, avant la mise à jour
+                lot = {"loss": valeur + sum(l.penalite() for l in self.layers)}
+                for m in self.metrics:
+                    lot[m if m != "acc" else "accuracy"] = _metrique(m, self.loss, y[i], p)
+                for k, v in lot.items():
+                    sommes[k] = sommes.get(k, 0.0) + v * len(i)
+                vus += len(i)
+                mises_a_jour = []
                 for k, l in reversed(list(enumerate(self.layers))):
                     d, grads = l.backward(d)
-                    for nom, g in grads.items():
-                        l.params[nom] = self.optimizer.step((k, nom), l.params[nom], g)
-            logs = self._mesures(x, y)
+                    mises_a_jour += [((k, nom), l, nom, g) for nom, g in grads.items()]
+                self.optimizer.appliquer(mises_a_jour)
+            logs = {k: v / vus for k, v in sommes.items()}
             if validation_data is not None:
                 vx, vy = np.asarray(validation_data[0], dtype=float), np.asarray(validation_data[1], dtype=float)
                 logs.update({"val_" + k: v for k, v in self._mesures(vx, vy).items()})
+            for cb in cbs:  # avant l'historique, comme Keras : un rappel peut ajouter learning_rate aux logs
+                cb.on_epoch_end(epoque, logs)
             hist.epoch.append(epoque)
             for k, v in logs.items():
                 hist.history.setdefault(k, []).append(v)
             if verbose not in (0, False):
                 print(f"Epoch {epoque + 1}/{epochs}")
                 print(f"{etapes}/{etapes} ━━━━━━━━━━━━━━━━━━━━ " + " - ".join(f"{k}: {v:.4f}" for k, v in sorted(logs.items(), key=lambda kv: (kv[0].startswith("val_"), kv[0]))))
-            for cb in cbs:
-                cb.on_epoch_end(epoque, logs)
             if self.stop_training:
                 break
         for cb in cbs:
@@ -541,7 +961,10 @@ class Sequential:
         for a in lignes:
             print("│" + "│".join(f" {t:<{x - 1}}" for t, x in zip(a, w)) + "│")
         print("└" + "┴".join("─" * x for x in w) + "┘")
+        entrainables = sum(l.count_trainable() for l in self.layers)
         print(f" Total params: {self.count_params()}")
+        print(f" Trainable params: {entrainables}")
+        print(f" Non-trainable params: {self.count_params() - entrainables}")
 
 
 def to_categorical(y, num_classes=None):
@@ -556,13 +979,16 @@ def installer():
     keras.__version__ = "3 (Boucle, NumPy)"
     keras.Sequential, keras.Input, keras.regularizers = Sequential, Input, regularizers
     keras.layers = types.ModuleType("keras.layers")
-    for c in (Dense, Dropout, Flatten, Conv2D, MaxPooling2D, InputLayer, Layer):
+    for c in (Dense, Activation, Dropout, Flatten, Conv2D, MaxPooling2D, BatchNormalization, LayerNormalization, RandomFlip, GaussianNoise, InputLayer, Layer):
         setattr(keras.layers, c.__name__, c)
     keras.layers.Input = Input
     keras.optimizers = types.ModuleType("keras.optimizers")
-    keras.optimizers.SGD, keras.optimizers.Adam, keras.optimizers.RMSprop = SGD, Adam, RMSprop
+    keras.optimizers.SGD, keras.optimizers.Adam, keras.optimizers.AdamW, keras.optimizers.RMSprop = SGD, Adam, AdamW, RMSprop
+    keras.optimizers.schedules = schedules
     keras.callbacks = types.ModuleType("keras.callbacks")
     keras.callbacks.EarlyStopping, keras.callbacks.Callback, keras.callbacks.History = EarlyStopping, Callback, History
+    keras.callbacks.LearningRateScheduler, keras.callbacks.ReduceLROnPlateau = LearningRateScheduler, ReduceLROnPlateau
+    keras.initializers = initializers
     keras.models = types.ModuleType("keras.models")
     keras.models.Sequential = Sequential
     keras.utils = types.ModuleType("keras.utils")
@@ -572,8 +998,9 @@ def installer():
     tf.keras = keras
     tf.random = types.SimpleNamespace(set_seed=set_random_seed)
     mods = {"keras": keras, "tensorflow": tf, "tensorflow.keras": keras}
-    for nom in ("layers", "optimizers", "callbacks", "models", "utils", "regularizers"):
-        mods["keras." + nom] = getattr(keras, nom) if nom != "regularizers" else types.SimpleNamespace(**vars(regularizers))
+    for nom in ("layers", "optimizers", "callbacks", "models", "utils", "regularizers", "initializers"):
+        mods["keras." + nom] = getattr(keras, nom) if nom not in ("regularizers", "initializers") else types.SimpleNamespace(**vars(getattr(keras, nom)))
         mods["tensorflow.keras." + nom] = mods["keras." + nom]
-    keras.regularizers = mods["keras.regularizers"]
+    keras.regularizers, keras.initializers = mods["keras.regularizers"], mods["keras.initializers"]
+    mods["keras.optimizers.schedules"] = mods["tensorflow.keras.optimizers.schedules"] = schedules
     sys.modules.update(mods)
