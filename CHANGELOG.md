@@ -10,7 +10,7 @@ Sprint 19.11 : première livraison du module 3 de la section IA (milestone « IA
 
 ### Ajouté
 - **Cours « LLM et IA générative », chapitre « Fondations »** (#271) : modèles de langage et perplexité ; tokenisation BPE et ses variantes ; plongements (word2vec) ; attention multi-têtes et masque causal ; encodages de position et RoPE ; bloc transformer (pré-normalisation, RMSNorm, SwiGLU) ; BERT, GPT et T5 ; un mini-GPT entraîné sur les leçons de Boucle ; lois d'échelle et dimensionnement (calcul, mémoire, cache KV).
-- 19 exercices ; étape « LLM : fondations » de la roadmap ML ; le cours rejoint le groupe « Données et IA ».
+- 20 exercices ; étape « LLM : fondations » de la roadmap ML ; le cours rejoint le groupe « Données et IA ».
 - Jeux de données `corpus-boucle.txt` (texte des leçons) et `minigpt-boucle.txt` (poids du mini-GPT), produits par `scripts/extraire_corpus.mjs` et `scripts/entrainer_minigpt.py`.
 - minikeras : couche `MultiHeadAttention` (masque causal, `value_dim`, `use_bias`, `output_shape`, `return_attention_scores`) et pertes par position (sorties `(lot, T, classes)`), vérifiées contre Keras 3.16.
 - Job CI « Vérifier les API citées » (`scripts/verifier_api.py`, `requirements-api.txt`) : les extraits non exécutés du cours LLM sont vérifiés aux versions épinglées de transformers, tokenizers et tiktoken.

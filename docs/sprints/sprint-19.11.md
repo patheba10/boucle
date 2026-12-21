@@ -19,12 +19,12 @@
 
 - 21 déc. : conception arrêtée (PR #270) ; milestone 35 et issue #271.
 - 21 déc. : `MultiHeadAttention` et pertes par position dans minikeras ; découverte en route : Keras 3 range les clés des journaux par ordre alphabétique, minikeras les rangeait dans l'ordre de calcul. Corrigé et testé.
-- 21 déc. : mesures, entraînement hors ligne (deux essais), 9 leçons, 19 exercices, job CI.
+- 21 déc. : mesures, entraînement hors ligne (deux essais), 9 leçons, 20 exercices, job CI.
 - 21 déc. : PR #272, CI verte au premier passage (12 vérifications) ; fusionnée ; version 0.71.0.
 
 ## Revue de sprint
 
-21 points livrés sur 21. 9 leçons, 9 défis, 27 quiz, 19 exercices, 22 questions d'entretien. Validation 2004 vérifications, 0 problème ; unitaires 220/220 ; parité minikeras / Keras 67/67 ; vérification TensorFlow 68/68 ; API citées 3 extraits, 0 problème.
+21 points livrés sur 21. 9 leçons, 9 défis, 27 quiz, 20 exercices, 23 questions d'entretien. Validation 2004 vérifications, 0 problème ; unitaires 220/220 ; parité minikeras / Keras 67/67 ; vérification TensorFlow 68/68 ; API citées 3 extraits, 0 problème.
 
 ## Rétrospective
 
