@@ -4,6 +4,21 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Ver
 
 ## [Non publié]
 
+## [0.66.0] — 2026-12-20
+
+Sprint 19.6 : première livraison du module 2 de la section IA (milestone « IA · Module 2 : Deep learning »).
+
+### Ajouté
+- **Cours Deep learning, chapitre « Entraîner un réseau profond »** (#255) : initialisation et gradients qui disparaissent ; optimiseurs et planification du taux d'apprentissage ; BatchNorm et LayerNorm ; décroissance des poids et augmentation de données.
+- **minikeras** : activations GELU, SiLU, ELU et leaky ReLU ; initialiseurs ; couches Activation, BatchNormalization, LayerNormalization, RandomFlip et GaussianNoise ; AdamW, Nesterov, décroissance des poids et écrêtage du gradient sur tous les optimiseurs ; planifications du taux d'apprentissage ; rappels LearningRateScheduler et ReduceLROnPlateau.
+- Tests de parité numérique entre minikeras et Keras 3 (`tests/tf`), dans le job TensorFlow de la CI.
+- 8 exercices du cours Deep learning, dont 4 « ligne fautive ».
+
+### Modifié
+- minikeras calcule la perte et les métriques d'entraînement de `fit` comme Keras (moyenne des lots, en mode entraînement), et RMSprop place epsilon sous la racine, comme Keras 3.
+- Le vérificateur TensorFlow couvre aussi les défis dont seuls les tests utilisent Keras, et les exercices courts.
+- Roadmap ML : les étapes « Réseaux de neurones » et « CNN et transformers » sont reliées aux leçons du cours.
+
 ## [0.65.0] — 2026-12-20
 
 Sprint 19.5 : dernière livraison du module 1 de la section IA ; le milestone « IA · Module 1 : Machine Learning » est clos.
