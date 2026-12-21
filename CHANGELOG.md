@@ -4,6 +4,19 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Ver
 
 ## [Non publié]
 
+## [0.70.0] — 2026-12-21
+
+Sprint 19.10 : dernière livraison du module 2 de la section IA ; le milestone « IA · Module 2 : Deep learning » est clos.
+
+### Ajouté
+- **Cours Deep learning, chapitre « Pratique et projet »** (#267) : entraîner efficacement (taille des lots, tf.data, TensorBoard, GPU, précision mixte) ; aperçu de PyTorch ; compression (élagage, distillation) ; mini-projet réseau tabulaire sur German Credit, jalon J2 du fil rouge.
+- 8 exercices ; questions d'entretien du module 2 dans la leçon d'entretien du cours.
+
+### Modifié
+- La leçon d'entretien devient « Questions d'entretien : deep learning » et couvre tout le cours.
+- Le fil rouge « Plateforme de scoring de crédit assistée par IA » et la roadmap ML pointent vers le jalon J2.
+- minikeras : `model.inputs` et `model.outputs` sur les modèles fonctionnels.
+
 ## [0.69.0] — 2026-12-21
 
 Sprint 19.9 : quatrième livraison du module 2 de la section IA.
