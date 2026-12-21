@@ -9,7 +9,7 @@ export default [
     exigences: [
       "J1 (Machine Learning) : un jeu de test mis de côté au début ; une référence et au moins deux modèles comparés par validation croisée (moyenne ± écart-type) ; un Pipeline scikit-learn unique, sans fuite ; un seuil choisi par les coûts sur des prédictions hors pli ; un score de test annoncé une seule fois ; la calibration vérifiée.",
       "J1 : une page de limites (taille et ancienneté des données, erreurs de codage connues, variables sensibles) et une comparaison des taux de refus entre groupes.",
-      "J2 (Deep learning) : un réseau de neurones tabulaire (couches denses, plongements des variables catégorielles) comparé au modèle J1 dans les mêmes conditions, avec arrêt précoce ; conclusion honnête, même s'il ne gagne pas.",
+      "J2 (Deep learning, leçon dl-38) : un réseau de neurones tabulaire (plongements des variables catégorielles, API fonctionnelle à plusieurs entrées) comparé au modèle J1 sur les mêmes plis, avec arrêt précoce ; conclusion honnête, même s'il ne gagne pas.",
       "J3 (LLM) : un assistant qui rédige l'explication d'une décision à partir des contributions SHAP du dossier et d'une politique de crédit (RAG sur un document fourni), sans inventer de chiffres ; un jeu de questions d'évaluation ; aucune clé d'API dans le dépôt.",
       "J4 (MLOps) : le modèle versionné dans MLflow ; une API FastAPI @@POST /predire@@ validée par Pydantic, conteneurisée, testée par pytest dans la CI ; un rapport de dérive par variable avec un seuil d'alerte ; une fiche du modèle (model card)."
     ],
@@ -34,7 +34,7 @@ export default [
       "J4 : l'API répond en moins de 50 ms au 95e centile ; une dérive simulée (une variable décalée) est détectée."
     ],
     extensions: ["Refaire J1 sur le jeu corrigé South German Credit (UCI, 2019) et comparer.", "Réentraînement automatique déclenché par la dérive.", "Optimiser directement le coût en validation croisée (TunedThresholdClassifierCV)."],
-    lecons: ["mc-32", "mc-24", "mc-25", "mc-26", "mc-28", "sql-10", "api-04", "dl-15"],
+    lecons: ["mc-32", "mc-24", "mc-25", "mc-26", "mc-28", "dl-38", "dl-30", "dl-26", "sql-10", "api-04", "dl-15"],
     liens: [["German Credit (UCI)", "https://archive.ics.uci.edu/dataset/144/statlog+german+credit+data"], ["Guide scikit-learn", "https://scikit-learn.org/stable/user_guide.html"], ["MLflow", "https://mlflow.org/docs/latest/index.html"]]
   },
   {

@@ -1530,6 +1530,7 @@ class Model(_Modele):
                 raise NotImplementedError("minikeras : un modèle fonctionnel n'a qu'une sortie")
             outputs = outputs[0]
         self.sortie = outputs
+        self.inputs, self.outputs = list(self.entrees), [self.sortie]
         # comme keras.src.ops.function.map_graph : parcours en profondeur depuis la sortie,
         # profondeur = plus long chemin jusqu'à la sortie, couches rangées par profondeur décroissante
         finis, indices, self.noeuds = set(), {}, []

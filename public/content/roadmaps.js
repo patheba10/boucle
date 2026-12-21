@@ -196,8 +196,8 @@ export default [
     ]},
     { title: "Deep learning", nodes: [
       { id: "ml-nn", title: "Réseaux de neurones", desc: "Neurones, couches, activations, rétropropagation écrite à la main, puis Keras : initialisation, optimiseurs et planification du taux d'apprentissage, BatchNorm et LayerNorm, décroissance des poids et augmentation de données.",
-        skills: ["rétropropagation", "Keras", "initialisation He / Glorot", "Adam / AdamW", "BatchNorm / LayerNorm", "régularisation"], project: "Classer des chiffres manuscrits avec un réseau Keras réglé : initialisation, optimiseur, normalisation et régularisation justifiés par des expériences.",
-        lessons: ["dl-01", "dl-02", "dl-03", "dl-04", "dl-05", "dl-06", "dl-07", "dl-08", "dl-10", "dl-11", "dl-12", "dl-21", "dl-22", "dl-23", "dl-24"],
+        skills: ["rétropropagation", "Keras", "initialisation He / Glorot", "Adam / AdamW", "BatchNorm / LayerNorm", "régularisation"], project: "Le jalon J2 du fil rouge (page Projets) : un réseau tabulaire à plongements sur German Credit, comparé à la régression logistique du jalon J1 sur les mêmes plis.",
+        lessons: ["dl-01", "dl-02", "dl-03", "dl-04", "dl-05", "dl-06", "dl-07", "dl-08", "dl-10", "dl-11", "dl-12", "dl-21", "dl-22", "dl-23", "dl-24", "dl-35", "dl-36", "dl-37", "dl-38", "dl-09"],
         links: [["Guides Keras", "https://keras.io/guides/"], ["Dive into Deep Learning (livre gratuit)", "https://d2l.ai/"]] },
       { id: "ml-seq", title: "Séquences : RNN, LSTM, attention", desc: "Réseaux récurrents et rétropropagation dans le temps, LSTM et GRU, plongements de mots et classification de texte, mécanisme d'attention et information de position.",
         skills: ["RNN / BPTT", "LSTM / GRU", "plongements", "attention"], project: "Classer des avis clients où l'ordre des mots compte, en comparant sac de mots, LSTM et auto-attention avec positions.",
