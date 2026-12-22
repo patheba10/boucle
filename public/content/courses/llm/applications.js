@@ -52,6 +52,22 @@ def calculer_mensualite(montant, taux_annuel, duree_mois):
 
 FONCTIONS = {"taux_du_jour": taux_du_jour, "calculer_mensualite": calculer_mensualite}`;
 
+/* La chaîne RAG de la leçon llm-20, réduite à l'essentiel, pour l'évaluer (llm-24) et la servir (llm-25). */
+const CHAINE = PY`import boucle_llm
+
+CONSIGNE = ("Tu réponds aux questions des analystes sur la politique de crédit, uniquement à partir du contexte, "
+            "en citant la section entre crochets. Si le contexte ne permet pas de répondre, dis-le.")
+
+def repondre(client, question, k=3, hierarchie=True):
+    trouves = chercher(question, k + 1)
+    if hierarchie:                                            # P-1.3 : l'annexe A-1, antérieure, est remplacée
+        trouves = sorted([t for t in trouves if t[0] != "A-1"], key=lambda t: 0 if t[0].startswith("NS") else 1)
+    trouves = trouves[:k]
+    contexte = "\n".join(f"[{i}] {corps[i]}" for i, _ in trouves)
+    rep = client.messages.create(model="boucle-mini", max_tokens=300, system=CONSIGNE, messages=[
+        {"role": "user", "content": f"<contexte>\n{contexte}\n</contexte>\n<question>{question}</question>"}])
+    return rep, [i for i, _ in trouves]`;
+
 export default [
   {
     id: "llm-18", section: "Construire avec un LLM", title: "Prompts et sorties structurées", xp: 140, setup: FACTICE + API,
@@ -413,7 +429,7 @@ for question in ("Quel est le taux d'endettement maximal ?", "Combien de temps p
     print("   hiérarchie →", repondre(question, hierarchie=True)[0])
 ~~~
 <p>Sans précaution, la question la plus simple (« le taux d'endettement maximal ») reçoit la réponse de l'annexe périmée : 33 %, avec une citation parfaitement valide, puisque l'annexe figure bien dans le contexte. Rien, dans le texte de la réponse, ne permet de voir qu'elle est fausse. Écarter les textes remplacés, par du code, sur la base des métadonnées, corrige ce cas sans toucher au modèle (14 citations correctes au lieu de 13). Le seuil d'abstention, lui, montre ses limites : les scores des deux questions sans réponse (0,22 et 0,25) sont au niveau de ceux de questions légitimes, et un seuil qui écarte l'une écarte aussi des questions qui avaient une réponse. Un vrai LLM, avec une consigne d'abstention et une évaluation sur des questions hors périmètre, fait mieux qu'un seuil ; il faut le mesurer, pas le supposer.</p>
-<p>Il reste 9 questions sur 23 mal citées, et leur lecture compte autant que les totaux. La plupart viennent du rédacteur factice, qui compte les mots communs : l'exemple de calcul A-2, qui répète « euros », l'emporte sur la règle P-8.1 pour « un prêt de 45 000 euros ». Un vrai LLM lit mieux. Une autre est une vraie leçon : placer la note de service en tête la fait citer pour une voiture <em>neuve</em>, qu'elle ne concerne pas. Une règle d'autorité doit tenir compte de la portée du texte, pas seulement de sa date. La méthode d'évaluation, elle, ne dépend pas du modèle : des citations vérifiées automatiquement contre le contexte et contre le jeu de référence, questions sans réponse comprises.</p>
+<p>Il reste 9 questions sur 23 mal citées, et leur lecture compte autant que les totaux. Elles viennent du rédacteur factice, qui compte les mots communs : l'exemple de calcul A-2, qui répète « euros », l'emporte sur la règle P-8.1 pour « un prêt de 45 000 euros », et la note de service, qui répète « durée maximale », est citée pour une voiture <em>neuve</em> alors qu'elle ne concerne que les occasions de plus de cinq ans (dans les deux versions). Un vrai LLM lit mieux, mais ce dernier cas rappelle qu'une règle d'autorité doit tenir compte de la portée d'un texte, pas seulement de sa date. La méthode d'évaluation, elle, ne dépend pas du modèle : des citations vérifiées automatiquement contre le contexte et contre le jeu de référence, questions sans réponse comprises.</p>
 <p><strong>Pièges.</strong></p>
 <ul>
 <li>Laisser le modèle arbitrer entre textes contradictoires : il n'a aucune raison de préférer la date la plus récente si on ne lui donne pas les dates, et aucune garantie de le faire même si on les lui donne. Ce qui peut être réglé par du code (version, date, statut d'un texte) doit l'être.</li>
@@ -807,6 +823,360 @@ print(autoriser({"name": "chercher_dossier", "input": {"numero": "D-42"}}, "resu
 print(autoriser({"name": "chercher_dossier", "input": {}}, "inconnue", politique))`,
       expected: "refuser\nrefuser\nconfirmer\nexecuter\nrefuser",
       hint: "Dans l'ordre : l'outil est-il permis pour la tâche (politique[\"outils\"].get(tache, set())) ? le destinataire, s'il existe, a-t-il un domaine autorisé ? l'outil exige-t-il une confirmation ?"
+    }
+  },
+  {
+    id: "llm-24", section: "Construire avec un LLM", title: "Évaluer une application de LLM", xp: 140, setup: FACTICE,
+    theory: PY`<p><strong>Intuition.</strong> On ne juge pas une application de LLM sur trois essais réussis devant un écran. On construit un <strong>jeu d'évaluation</strong> (des entrées réalistes, cas difficiles et questions sans réponse compris, avec ce qu'on attend), on le rejoue à chaque changement de prompt, de modèle ou de recherche, et on compare les versions avec des mesures automatiques. Quand la qualité ne se mesure pas par du code (une explication est-elle claire ?), on peut demander à un LLM de noter, un <strong>LLM juge</strong>, mais seulement après avoir mesuré qu'il est d'accord avec des humains.</p>
+<p><strong>Formalisation.</strong></p>
+~~~text
+jeu d'évaluation   50 à quelques centaines de cas ; types variés (directs, reformulés, pièges, hors périmètre) ;
+                   tirés de vraies demandes quand c'est possible ; versionné avec le code
+mesures par code   exactitude (contient la bonne valeur), format (schéma valide), citations (llm-20),
+                   chiffres non sourcés (llm-23), abstention sur les questions sans réponse, latence, coût
+incertitude        sur n cas, une exactitude p a un écart-type ≈ √(p(1 − p)/n) : sur 25 cas, ± 10 points ;
+                   comparer deux versions par bootstrap sur les mêmes cas (différences appariées)
+LLM juge           une grille explicite (critères, échelle), une sortie structurée ; biais connus : position
+                   (préférer la première réponse), longueur, préférence pour son propre style
+accord             kappa de Cohen κ = (p_o − p_e) / (1 − p_e) entre le juge et des annotations humaines :
+                   p_o accord observé, p_e accord attendu par hasard ; κ < 0,6 : on ne se fie pas au juge
+en production      échantillons relus, retours des utilisateurs, et les échecs rejoignent le jeu d'évaluation
+~~~
+<p>Le RAG de la leçon llm-20 en deux versions (sans puis avec la hiérarchie des textes), évaluées sur les mêmes 25 questions, puis la différence entre versions avec son intervalle de confiance par bootstrap :</p>
+~~~py
+${SECTIONS}
+${RECHERCHE}
+${CHAINE}
+
+def correct(q, texte):
+    cite = re.findall(r"\[([\w.-]+)\]", texte)
+    if not q["sections"]:
+        return not cite                                        # sans réponse : il faut s'abstenir
+    return bool(cite) and cite[0] in q["sections"]
+
+client = boucle_llm.Client()
+v1 = np.array([correct(q, repondre(client, q["question"], hierarchie=False)[0].content[0].text) for q in questions])
+v2 = np.array([correct(q, repondre(client, q["question"], hierarchie=True)[0].content[0].text) for q in questions])
+n = len(questions)
+for nom, v in (("v1 brute", v1), ("v2 hiérarchie", v2)):
+    print(f"{nom:14s} : {v.mean():.2f} ± {np.sqrt(v.mean() * (1 - v.mean()) / n):.2f} (écart-type, n = {n})")
+print("questions qui changent :", [questions[i]["question"][:40] for i in np.flatnonzero(v1 != v2)])
+
+rng = np.random.default_rng(0)
+tirages = rng.integers(0, n, size=(10_000, n))                  # bootstrap apparié : on retire les mêmes questions
+diff = v2[tirages].mean(axis=1) - v1[tirages].mean(axis=1)
+print(f"différence v2 − v1 : {v2.mean() - v1.mean():+.2f}, intervalle à 95 % [{np.quantile(diff, 0.025):+.2f} ; {np.quantile(diff, 0.975):+.2f}]")
+print("jetons consommés pour les deux évaluations :", sum(j["input_tokens"] + j["output_tokens"] for j in client.journal))
+~~~
+<p>Une seule question change (l'annexe périmée), dans le bon sens : l'intervalle de la différence va de 0 à +0,12, il ne descend pas sous 0, mais un gain mesuré sur une seule question ne se chiffre pas. Les deux exactitudes, à ± 0,10, ne se distinguent pas vraiment. L'information utile est ailleurs : la liste des questions qui changent, et le fait qu'un jeu de 25 cas est trop petit pour comparer deux versions proches. On l'agrandit là où il est trop mince (ici, d'autres textes périmés et d'autres contradictions).</p>
+<p>Le LLM juge, maintenant. Avant de s'en servir, on le compare à des humains sur des cas annotés. Ici, des étiquettes inventées pour l'exemple : 20 explications notées « fidèle » (1) ou non (0) par un analyste et par un juge :</p>
+~~~py
+import numpy as np
+
+humain = np.array([1, 1, 0, 1, 1, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1])
+juge   = np.array([1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1])
+
+def kappa(a, b):
+    po = np.mean(a == b)
+    pe = np.mean(a) * np.mean(b) + (1 - np.mean(a)) * (1 - np.mean(b))   # accord attendu par hasard
+    return (po - pe) / (1 - pe)
+
+print(f"accord brut {np.mean(humain == juge):.2f}, kappa {kappa(humain, juge):.2f}")
+print("explications infidèles que le juge laisse passer :", int(((humain == 0) & (juge == 1)).sum()), "sur", int((humain == 0).sum()))
+~~~
+<p>85 % d'accord semble bon, mais le juge dit « fidèle » presque tout le temps : son kappa n'est que de 0,50, et il laisse passer 3 explications infidèles sur 5. C'est le cas typique d'un juge indulgent : utile pour repérer les pires réponses, pas pour certifier. On améliore la grille (des critères précis, des exemples de chaque note), on demande d'abord la justification puis la note, on échange l'ordre des réponses dans les comparaisons par paires, et on remesure.</p>
+<p><strong>Pièges.</strong></p>
+<ul>
+<li>Un jeu d'évaluation qui ne contient que des cas faciles, ou que les cas qui ont servi à écrire le prompt : il mesure le surapprentissage du prompt.</li>
+<li>Annoncer « 92 % » sur 25 cas sans incertitude : c'est ± 5 points au mieux, et deux versions à 88 % et 92 % peuvent être indiscernables.</li>
+<li>Utiliser le même modèle comme assistant et comme juge sans contrôle : il tend à préférer son propre style.</li>
+<li>Évaluer une seule fois avant la mise en production : un changement de modèle par le fournisseur, de documents ou de prompt doit relancer l'évaluation, comme des tests de non-régression.</li>
+</ul>
+<p><strong>En entretien.</strong></p>
+<details><summary>Comment évalues-tu un assistant fondé sur un LLM avant de le mettre en production ?</summary><p>Un jeu de cas versionné (typiques, difficiles, hors périmètre), des mesures automatiques (exactitude, format, citations, chiffres sourcés, abstention, coût, latence), un LLM juge validé par un kappa contre des annotations humaines pour ce qui ne se mesure pas par code, et une comparaison des versions avec leur incertitude. Puis un suivi en production qui ajoute les échecs au jeu.</p></details>
+<details><summary>Quels sont les biais d'un LLM juge ?</summary><p>Préférence pour la première réponse (position), pour la plus longue, pour son propre style, et indulgence générale. On les contrôle en échangeant l'ordre, en imposant une grille précise, en faisant justifier avant de noter, et en mesurant l'accord avec des humains.</p></details>`,
+    quiz: [
+      { q: "Deux versions ont 0,64 et 0,68 d'exactitude sur 25 questions. Que conclure ?", options: ["La seconde est meilleure", "Rien de sûr : l'incertitude est d'environ ± 10 points ; il faut regarder les questions qui changent et agrandir le jeu", "La première est meilleure", "Qu'il faut un autre modèle"], answer: 1, explain: "√(0,66 × 0,34 / 25) ≈ 0,09 : l'écart est bien dans le bruit." },
+      { q: "Un juge est d'accord avec les humains 85 % du temps, avec un kappa de 0,50. Pourquoi ce kappa si bas ?", options: ["Une erreur de calcul", "Il dit presque toujours « fidèle » : une bonne partie de l'accord s'obtiendrait par hasard en répondant toujours oui", "Les humains se trompent", "Le kappa ne s'applique pas"], answer: 1, explain: "Le kappa retire l'accord attendu par hasard, élevé quand une classe domine." },
+      { q: "Pourquoi un bootstrap apparié pour comparer deux versions ?", options: ["Parce qu'il est plus rapide", "Les deux versions sont évaluées sur les mêmes questions : rééchantillonner les questions, pas chaque version séparément, retire la variabilité due aux questions", "Pour avoir plus de questions", "Ce n'est pas utile"], answer: 1, explain: "Les erreurs sont corrélées d'une version à l'autre ; l'appariement en tient compte." }
+    ],
+    challenge: {
+      prompt: PY`<p>Écris @@kappa(a, b)@@, le kappa de Cohen entre deux annotateurs, pour des étiquettes de <strong>plusieurs classes</strong> (des chaînes ou des entiers) : p_o est la part des cas où a et b sont d'accord, p_e = Σ_classes P_a(classe) · P_b(classe), et κ = (p_o − p_e) / (1 − p_e). Si p_e vaut 1 (un seul et même étiquetage constant), renvoie 1.0. Arrondis à 4 décimales.</p>`,
+      starter: "def kappa(a, b):\n    po = sum(x == y for x, y in zip(a, b)) / len(a)\n    return round(po, 4)\n",
+      solution: PY`def kappa(a, b):
+    n = len(a)
+    po = sum(x == y for x, y in zip(a, b)) / n
+    classes = set(a) | set(b)
+    pe = sum((list(a).count(c) / n) * (list(b).count(c) / n) for c in classes)
+    if pe == 1:
+        return 1.0
+    return round((po - pe) / (1 - pe), 4)`,
+      tests: PY`print(kappa([1, 1, 0, 1, 1, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1], [1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1]))
+print(kappa(["bon", "moyen", "mauvais", "bon"], ["bon", "moyen", "mauvais", "bon"]))
+print(kappa(["bon", "moyen", "mauvais", "bon", "moyen", "mauvais"], ["moyen", "mauvais", "bon", "moyen", "mauvais", "bon"]))
+print(kappa(["oui"] * 5, ["oui"] * 5))`,
+      expected: "0.5\n1.0\n-0.5\n1.0",
+      hint: "p_e : pour chaque classe, la proportion de a dans cette classe fois celle de b. Un accord parfait donne 1, un accord égal au hasard 0, un désaccord systématique un nombre négatif."
+    }
+  },
+  {
+    id: "llm-25", section: "Construire avec un LLM", title: "Intégrer un LLM dans un service", xp: 140, setup: FACTICE + PY`<p>Le service est une vraie application FastAPI, appelée avec @@TestClient@@ (comme dans le cours API) dans ton navigateur.</p>`,
+    theory: PY`<p><strong>Intuition.</strong> En production, l'appel au LLM est une dépendance externe comme une autre, mais lente (des secondes), chère (au jeton), faillible (limites de débit, surcharges) et non déterministe. Le service qui l'entoure doit donc faire ce qu'on attend de tout service qui dépend d'un tiers : <strong>valider</strong> les entrées, <strong>borner</strong> le temps et les reprises, prévoir une <strong>réponse dégradée</strong>, mettre en <strong>cache</strong> ce qui peut l'être, <strong>compter</strong> les jetons et le coût, et <strong>journaliser</strong> sans fuite de données personnelles.</p>
+<p><strong>Formalisation.</strong></p>
+~~~text
+entrée        schéma pydantic (longueurs bornées), refus explicite (422) plutôt qu'un appel inutile
+appel         délai maximal (timeout), reprises bornées des erreurs passagères (429, 529, délai), avec attente
+              exponentielle ; jamais de reprise sur 400
+dégradé       au-delà : réponse 503 claire, ou repli (un modèle plus petit, une réponse en cache, un message
+              « réessayez »), jamais une réponse inventée
+cache         clé = empreinte stable de (modèle, consigne, messages) ; utile pour les questions répétées ;
+              le cache de prompt des fournisseurs réduit en plus le coût d'un long préfixe commun
+coût          entrée × prix d'entrée + sortie × prix de sortie, par requête et cumulé ; budget et alertes
+journaux      un enregistrement structuré par appel : identifiant, durée, jetons, statut, reprises ;
+              contenus masqués (llm-23) ou absents
+~~~
+<p>Le RAG de la leçon llm-20, servi par une API, avec un LLM qui tombe en panne par moments :</p>
+~~~py
+import hashlib
+import json
+import time
+from fastapi import FastAPI, HTTPException
+from fastapi.testclient import TestClient
+from pydantic import BaseModel, Field
+
+${SECTIONS}
+${RECHERCHE}
+${CHAINE}
+
+PRIX = {"entree": 1.0, "sortie": 5.0}           # dollars par million de jetons : valeurs d'exemple, pas un tarif réel
+PASSAGERES = (boucle_llm.RateLimitError, boucle_llm.OverloadedError, boucle_llm.APITimeoutError)
+cache, journal = {}, []
+client = boucle_llm.Client(pannes=[None, "surcharge", None, "limite", "limite", "limite"])
+
+class Question(BaseModel):
+    question: str = Field(min_length=5, max_length=300)
+
+class Reponse(BaseModel):
+    reponse: str
+    sources: list[str]
+    depuis_cache: bool
+    cout_usd: float
+
+app = FastAPI()
+
+@app.post("/repondre", response_model=Reponse)
+def route(q: Question):
+    cle = hashlib.sha256(json.dumps({"q": q.question.strip().lower(), "consigne": CONSIGNE}).encode()).hexdigest()
+    if cle in cache:
+        journal.append({"statut": "cache", "reprises": 0, "jetons": 0})
+        return {**cache[cle], "depuis_cache": True, "cout_usd": 0.0}
+    debut = time.perf_counter()
+    for reprise in range(3):
+        try:
+            rep, sources = repondre(client, q.question)
+            break
+        except PASSAGERES as e:
+            erreur = type(e).__name__                     # en vrai : attendre 1 s, 2 s… avant de réessayer
+    else:
+        journal.append({"statut": "échec", "reprises": 3, "erreur": erreur})
+        raise HTTPException(503, "Le service de réponse est momentanément indisponible. Réessayez dans une minute.")
+    u = rep.usage
+    cout = (u.input_tokens * PRIX["entree"] + u.output_tokens * PRIX["sortie"]) / 1e6
+    resultat = {"reponse": rep.content[0].text, "sources": sources}
+    cache[cle] = resultat
+    journal.append({"statut": "ok", "reprises": reprise, "jetons": u.input_tokens + u.output_tokens,
+                    "ms": round(1000 * (time.perf_counter() - debut), 1)})
+    return {**resultat, "depuis_cache": False, "cout_usd": round(cout, 6)}
+
+web = TestClient(app)
+for question in ["Quel est le taux d'endettement maximal ?", "Qui décide pour un prêt de 45 000 euros ?",
+                 "quel est le taux d'endettement maximal ?", "Quelle est la durée d'une LOA ?", "LOA"]:
+    r = web.post("/repondre", json={"question": question})
+    corps_r = r.json()
+    print(r.status_code, corps_r.get("depuis_cache"), corps_r.get("cout_usd"), str(corps_r.get("reponse") or corps_r.get("detail"))[:70])
+print([{k: v for k, v in j.items() if k != "ms"} for j in journal])
+print(f"coût total : {sum(PRIX['entree'] * j['input_tokens'] + PRIX['sortie'] * j.get('output_tokens', 0) for j in client.journal) / 1e6:.6f} $ "
+      f"pour {client.appels} appels envoyés au modèle")
+~~~
+<p>Cinq requêtes : la première passe, la deuxième réussit après une surcharge, la troisième (la même question, sans majuscule) sort du cache sans appel, la quatrième échoue trois fois de suite et reçoit une erreur 503 claire au lieu d'une réponse inventée, la dernière est refusée par la validation (422) avant tout appel. Le journal permet de compter les reprises, les échecs et les jetons. Le coût total compte <em>tous</em> les appels envoyés : selon les fournisseurs, une requête refusée par une limite de débit n'est pas facturée, mais elle compte dans le débit.</p>
+<p><strong>Pièges.</strong></p>
+<ul>
+<li>Un appel synchrone de plusieurs secondes dans une route web, sans délai maximal : un fournisseur lent bloque tous les travailleurs du serveur. On borne le temps, et on passe en asynchrone ou en flux (streaming) pour les longues réponses.</li>
+<li>Un cache qui ignore la consigne ou la version des documents dans sa clé : il sert des réponses périmées après une mise à jour.</li>
+<li>Des journaux qui contiennent les prompts complets : données personnelles et secrets s'y retrouvent. On journalise des mesures, et des contenus masqués quand c'est nécessaire.</li>
+<li>Pas de budget : une boucle d'agent ou un client mal écrit peut consommer en une nuit le budget du mois. On fixe des limites par utilisateur et des alertes.</li>
+</ul>
+<p><strong>En entretien.</strong></p>
+<details><summary>Ton fournisseur de LLM répond lentement ou renvoie des 529. Comment ton service se comporte-t-il ?</summary><p>Délai maximal sur chaque appel, reprises bornées avec attente exponentielle et un peu de hasard, puis une réponse dégradée explicite (503, repli sur un autre modèle ou sur le cache). Les erreurs et les reprises sont journalisées et suivies, avec une alerte au-delà d'un seuil.</p></details>
+<details><summary>Comment maîtrises-tu le coût d'une fonctionnalité fondée sur un LLM ?</summary><p>En mesurant les jetons par requête, en réduisant le contexte (meilleure recherche, moins de passages), en mettant en cache les réponses et les préfixes communs, en choisissant le plus petit modèle qui passe l'évaluation, en bornant max_tokens, et en fixant des budgets et des alertes par utilisateur et par jour.</p></details>`,
+    quiz: [
+      { q: "Le LLM échoue trois fois de suite (429). Que doit renvoyer le service ?", options: ["Une réponse générée par un autre moyen, sans le dire", "Une erreur claire (503) ou une réponse de repli annoncée comme telle", "Une réponse vide avec le code 200", "Rien : attendre indéfiniment"], answer: 1, explain: "Une réponse dégradée explicite, jamais une réponse inventée ni une attente sans fin." },
+      { q: "Pourquoi la consigne fait-elle partie de la clé du cache ?", options: ["Pour faire plus long", "Parce qu'une réponse dépend de la consigne : après un changement de consigne, l'ancienne réponse en cache ne correspond plus", "Parce que l'API l'exige", "Ce n'est pas nécessaire"], answer: 1, explain: "La clé doit contenir tout ce qui change la réponse : modèle, consigne, version des documents, question normalisée." },
+      { q: "Que faut-il éviter d'écrire dans les journaux d'un service de LLM ?", options: ["La durée des appels", "Les prompts complets, qui contiennent des données personnelles et parfois des secrets", "Le nombre de jetons", "Le statut de l'appel"], answer: 1, explain: "On journalise des mesures, et des contenus masqués seulement quand c'est nécessaire." }
+    ],
+    challenge: {
+      prompt: PY`<p>Écris @@cle_cache(model, system, messages, version_docs)@@ : une empreinte SHA-256 (hexadécimale) stable de la requête, qui ne dépend pas de l'ordre des clés des dictionnaires (@@json.dumps(…, sort_keys=True, ensure_ascii=False)@@), et dans laquelle le texte des messages utilisateur est normalisé (espaces en trop retirés, minuscules). Puis @@cout(usage, prix_entree, prix_sortie)@@ : le coût en dollars d'un appel, @@usage@@ ayant @@input_tokens@@ et @@output_tokens@@ et les prix étant en dollars par million de jetons, arrondi à 6 décimales.</p>`,
+      starter: "import hashlib\nimport json\n\ndef cle_cache(model, system, messages, version_docs):\n    return hashlib.sha256(str(messages).encode()).hexdigest()\n\ndef cout(usage, prix_entree, prix_sortie):\n    return (usage.input_tokens + usage.output_tokens) * prix_entree\n",
+      solution: PY`import hashlib
+import json
+
+def cle_cache(model, system, messages, version_docs):
+    norm = [{**m, "content": " ".join(m["content"].lower().split())} if m["role"] == "user" and isinstance(m["content"], str) else m
+            for m in messages]
+    brut = json.dumps({"model": model, "system": system, "messages": norm, "docs": version_docs}, sort_keys=True, ensure_ascii=False)
+    return hashlib.sha256(brut.encode("utf-8")).hexdigest()
+
+def cout(usage, prix_entree, prix_sortie):
+    return round((usage.input_tokens * prix_entree + usage.output_tokens * prix_sortie) / 1e6, 6)`,
+      tests: PY`import boucle_llm
+a = cle_cache("m", "Consigne", [{"role": "user", "content": "Quel  est le taux ?"}], "v3.1")
+b = cle_cache("m", "Consigne", [{"content": "quel est le TAUX ?", "role": "user"}], "v3.1")
+c = cle_cache("m", "Consigne", [{"role": "user", "content": "Quel est le taux ?"}], "v3.2")
+print(len(a), a == b, a == c)
+print(cout(boucle_llm.Usage(1200, 300), 1.0, 5.0), cout(boucle_llm.Usage(0, 1_000_000), 1.0, 5.0))`,
+      expected: "64 True False\n0.0027 5.0",
+      hint: "Normalise d'abord le contenu des messages utilisateur (\" \".join(t.lower().split())), puis sérialise tout (modèle, consigne, messages, version) avec sort_keys=True avant de hacher. Le coût : (entrée × prix_entrée + sortie × prix_sortie) / 10⁶."
+    }
+  },
+  {
+    id: "llm-26", section: "Construire avec un LLM", title: "Mini-projet et jalon J3 : expliquer une décision de crédit", xp: 180, setup: FACTICE,
+    theory: PY`<p><strong>Le jalon J3 du fil rouge.</strong> Le modèle de scoring du jalon J1 décide ; un analyste doit pouvoir expliquer la décision au client (la politique l'exige, section P-5.3) sans qu'aucun chiffre ne soit inventé. L'assistant d'explication assemble trois sources : les <strong>contributions</strong> de chaque variable à la décision, calculées exactement ; les <strong>règles</strong> de la politique qui s'y rapportent, trouvées par le RAG des leçons llm-19 et llm-20 ; et la <strong>rédaction</strong>, qu'un LLM peut prendre en charge. Puis une vérification automatique : chaque chiffre de l'explication doit venir du dossier, du modèle ou de la politique.</p>
+<p><strong>Formalisation.</strong></p>
+~~~text
+modèle            régression logistique : logit p = b + Σ_j w_j z_j      (z : variables standardisées ou indicatrices)
+contributions     φ_j = w_j (z_j − moyenne(z_j))  ;  logit p = [b + Σ w_j moyenne(z_j)] + Σ φ_j   (exact)
+                  pour un modèle linéaire et des variables indépendantes, ce sont les valeurs SHAP du modèle ;
+                  une variable catégorielle = somme de ses indicatrices
+décision          refus si p(défaut) > 1 / (1 + 5) ≈ 0,167 : la matrice de coûts du jalon J1 (5 contre 1)
+variables         celles que la politique autorise (P-5.2) : ni le sexe, ni la nationalité, ni l'âge ici
+explication       décision, probabilité et seuil ; les 3 contributions les plus défavorables avec la valeur du
+                  dossier ; la règle de la politique concernée, citée
+contrôle          chiffres de l'explication ⊂ chiffres du dossier ∪ probabilité, seuil ∪ passages cités
+~~~
+~~~py
+import re
+import numpy as np
+import pandas as pd
+from sklearn.compose import ColumnTransformer
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
+${SECTIONS}
+${RECHERCHE}
+import boucle_llm
+
+df = pd.read_csv("data/german_credit.csv")
+NUM = ["duree_mois", "montant", "taux_effort"]
+CAT = ["statut_compte", "historique", "epargne", "anciennete_emploi", "patrimoine", "autres_credits", "logement"]
+Xa, Xt, ya, yt = train_test_split(df[NUM + CAT], df["defaut"], test_size=0.2, stratify=df["defaut"], random_state=0)
+prep = ColumnTransformer([("num", StandardScaler(), NUM),
+                          ("cat", OneHotEncoder(handle_unknown="ignore", sparse_output=False), CAT)])
+modele = Pipeline([("prep", prep), ("lr", LogisticRegression(max_iter=1000))]).fit(Xa, ya)
+SEUIL = 1 / (1 + 5)
+moyenne = modele["prep"].transform(Xa).mean(axis=0)
+w, b = modele["lr"].coef_[0], modele["lr"].intercept_[0]
+origine = [n.split("__")[1] if n.startswith("num__") else next(c for c in CAT if n.startswith(f"cat__{c}_"))
+           for n in modele["prep"].get_feature_names_out()]
+
+def contributions(dossier):
+    phi = w * (modele["prep"].transform(dossier)[0] - moyenne)
+    return pd.Series(phi, index=origine).groupby(level=0).sum().sort_values(ascending=False), b + w @ moyenne
+
+NOMS = {"duree_mois": "la durée du crédit", "montant": "le montant demandé", "taux_effort": "le taux d'effort (classe de 1 à 4)",
+        "statut_compte": "le solde du compte courant", "historique": "l'historique de crédit", "epargne": "l'épargne",
+        "anciennete_emploi": "l'ancienneté dans l'emploi", "patrimoine": "le patrimoine",
+        "autres_credits": "les autres crédits", "logement": "le logement"}
+REGLE = {"duree_mois": "Quelle est la durée maximale d'un crédit ?", "taux_effort": "Quel est le taux d'endettement maximal ?",
+         "montant": "Quel est le montant maximal financé ?"}
+client = boucle_llm.Client()
+
+def expliquer(dossier):
+    p = float(modele.predict_proba(dossier)[0, 1])
+    phi, base = contributions(dossier)
+    assert np.isclose(base + phi.sum(), np.log(p / (1 - p)))          # les contributions recomposent exactement le logit
+    decision = "refus" if p > SEUIL else "accord"
+    motifs = [v for v in phi.index[:3] if phi[v] > 0]
+    lignes = [f"Décision : {decision} (probabilité de défaut estimée {p:.2f}, seuil {SEUIL:.2f})."]
+    sources = [dossier.to_string(), f"{p:.2f}", f"{SEUIL:.2f}"]
+    for v in motifs:
+        lignes.append(f"- {NOMS[v]} ({dossier.iloc[0][v]}) pèse vers le refus ({phi[v]:+.2f} sur le logit).")
+        sources += [f"{phi[v]:+.2f}", NOMS[v]]                            # le texte fixe du gabarit est une source
+        if v in REGLE:                                                    # la règle de la politique, citée par le RAG
+            trouves = [t for t in chercher(REGLE[v], 4) if t[0] != "A-1"][:3]
+            ctx = "\n".join(f"[{i}] {corps[i]}" for i, _ in trouves)
+            rep = client.messages.create(model="boucle-mini", max_tokens=200, messages=[
+                {"role": "user", "content": f"<contexte>\n{ctx}\n</contexte>\n<question>{REGLE[v]}</question>"}])
+            lignes.append(f"  Règle applicable : {rep.content[0].text}")
+            sources += [f"[{i}] {corps[i]}" for i, _ in trouves]     # identifiants compris (NS-2026-07)
+    return "\n".join(lignes), sources
+
+def nombres(t):
+    return {n.replace(" ", "").replace(",", ".").lstrip("+-") for n in re.findall(r"[+-]?\d+(?:[ ,.]\d+)*", t)}
+
+def non_sources(texte, sources):
+    return sorted(nombres(texte) - set().union(*(nombres(s) for s in sources)))
+
+texte, sources = expliquer(Xt.iloc[[3]])
+print(texte)
+print("chiffres non sourcés :", non_sources(texte, sources))
+
+refus = [i for i in range(len(Xt)) if modele.predict_proba(Xt.iloc[[i]])[0, 1] > SEUIL][:20]
+bilan = [non_sources(*expliquer(Xt.iloc[[i]])) for i in refus]
+print(f"{len(refus)} explications de refus vérifiées, {sum(bool(x) for x in bilan)} avec un chiffre non sourcé")
+faux = texte.replace("Règle applicable :", "Règle applicable : au-delà de 40 mois, le dossier est refusé.")   # une invention, écrite pour l'exemple
+print("explication altérée :", non_sources(faux, sources))
+~~~
+<p>Le dossier est refusé avec une probabilité de défaut de 0,64 pour un seuil de 0,17. Les deux motifs principaux sont le solde du compte courant et la durée (48 mois). La règle de durée retrouvée par le RAG est citée avec sa source (ici la note de service NS-2026-07 : la politique fictive porte sur le crédit automobile et German Credit sur le crédit à la consommation ; on s'en sert pour la méthode, pas pour la décision). Sur les 20 explications de refus vérifiées, aucune ne contient de chiffre absent des sources : c'est le critère d'acceptation du jalon J3. Le contrôle a d'abord signalé une explication, à tort : le « 1 » de « classe de 1 à 4 », écrit par le gabarit lui-même. Le texte fixe du gabarit fait partie des sources ; il faut le déclarer, sinon le contrôle crie au loup et on finit par l'ignorer. Une phrase inventée (« au-delà de 40 mois ») est attrapée par le contrôle.</p>
+<p>Sur ta machine, un vrai LLM rédige l'explication à partir des mêmes éléments ; le contrôle, lui, ne change pas (non exécuté par Boucle ; champs vérifiés contre anthropic 2.23.0) :</p>
+~~~py norun
+import anthropic
+
+client = anthropic.Anthropic()
+elements = texte                       # décision, motifs, contributions et règles, produits par expliquer()
+rep = client.messages.create(
+    model="claude-haiku-5-5", max_tokens=500,
+    system=("Tu rédiges, pour un client, l'explication d'une décision de crédit, en français clair et en 5 phrases au plus. "
+            "N'utilise que les éléments fournis ; n'ajoute aucun chiffre ; cite la section de la politique entre crochets."),
+    messages=[{"role": "user", "content": f"<elements>\n{elements}\n</elements>"}])
+redaction = rep.content[0].text
+probleme = non_sources(redaction, sources)
+print(redaction if not probleme else f"refusée, chiffres non sourcés : {probleme}")
+~~~
+<p><strong>Ce que demande le jalon J3</strong> (voir le projet « Fil rouge » de la roadmap ML) : reprendre le modèle retenu au jalon J1, produire ces explications pour tout le jeu de test, écrire un jeu d'évaluation des explications (exactitude des chiffres, absence d'invention, règles citées et pertinentes, lisibilité notée par un juge validé par un kappa, leçon llm-24), et garder toute clé d'API hors du dépôt. Pour aller plus loin : servir l'assistant derrière l'API de la leçon llm-25, avec cache et journaux.</p>
+<p><strong>Questions d'entretien du fragment « Construire avec un LLM ».</strong></p>
+<div class="qa">
+<details><summary>Quand choisir le RAG, quand l'affinage ?</summary><p>Le RAG pour des connaissances qui changent ou qu'on doit citer (politiques, documentation) : on met à jour les documents, pas le modèle. L'affinage pour un comportement, un format ou un style stables qu'une consigne n'obtient pas. On commence presque toujours par un bon prompt, puis le RAG ; l'affinage vient ensuite, s'il apporte quelque chose de mesuré.</p></details>
+<details><summary>Ton assistant cite une règle qui n'existe pas. Par où commences-tu ?</summary><p>Par l'évaluation : le cas est-il dans le jeu ? Puis la recherche (la vraie règle était-elle dans le contexte ?), la consigne (citer, s'abstenir), et les contrôles automatiques (citation hors contexte, chiffres non sourcés). Le cas rejoint le jeu d'évaluation.</p></details>
+<details><summary>Comment expliquer une décision de modèle à un client sans inventer ?</summary><p>Les contributions exactes des variables (ou les valeurs SHAP), les règles métier qui s'appliquent, et une rédaction contrainte : le LLM ne reformule que les éléments fournis, et un contrôle par programme vérifie chaque chiffre et chaque citation avant envoi. Un humain reste responsable de la décision.</p></details>
+<details><summary>Qu'est-ce qui ne doit jamais dépendre d'une consigne donnée au LLM ?</summary><p>Les droits d'accès, la validation des actions à effet, les limites de coût, le masquage des données personnelles et les vérifications de sortie : tout cela se fait dans le code, parce qu'une consigne peut être ignorée ou détournée.</p></details>
+<details><summary>Décris l'architecture d'un assistant de RAG en production.</summary><p>Ingestion (découpage, métadonnées, droits, index lexical et vectoriel, versions), recherche hybride et reclassement, construction du contexte (hiérarchie des textes, limite de taille), appel au modèle (consigne versionnée, sortie structurée, délais, reprises, repli), contrôles de sortie (citations, chiffres), cache, journaux masqués, mesures de coût et de latence, jeu d'évaluation rejoué à chaque changement.</p></details>
+</div>`,
+    quiz: [
+      { q: "Pourquoi les contributions w_j (z_j − moyenne) sont-elles « exactes » pour une régression logistique ?", options: ["Parce que le modèle est simple", "Parce qu'elles recomposent exactement le logit du dossier : logit = constante + Σ contributions", "Parce qu'elles sont approchées par échantillonnage", "Elles ne le sont pas"], answer: 1, explain: "Le modèle est linéaire dans le logit : chaque terme se sépare, sans approximation. Le code le vérifie avec un assert." },
+      { q: "Le critère d'acceptation de J3 est « aucune explication ne cite un chiffre absent du dossier ou de la politique ». Qui le vérifie ?", options: ["Le LLM lui-même", "Un contrôle par programme qui compare les chiffres de chaque explication à ceux des sources", "Le client", "Personne"], answer: 1, explain: "Une vérification automatique, rejouée sur tout le jeu d'évaluation, et qui rejette une rédaction fautive." },
+      { q: "Pourquoi exclure le sexe et la nationalité des variables du modèle ?", options: ["Pour gagner en vitesse", "La politique de crédit (P-5.2) l'interdit, et ces variables exposeraient à des décisions discriminatoires", "Elles sont manquantes", "Elles n'ont aucun effet statistique"], answer: 1, explain: "Une règle métier et légale, qu'on applique dans le code et qu'on documente dans la fiche du modèle (jalon J4)." }
+    ],
+    challenge: {
+      prompt: PY`<p>Écris @@contributions_lineaires(w, b, z, moyenne, groupes)@@ : pour un modèle logistique de poids @@w@@ et de biais @@b@@, un dossier transformé @@z@@ et la moyenne des variables transformées @@moyenne@@ (trois tableaux NumPy de même longueur), renvoie @@(phi, base)@@ : @@phi@@ un dictionnaire qui associe à chaque nom de @@groupes@@ (la variable d'origine de chaque colonne, liste de même longueur) la somme des w_j (z_j − moyenne_j) de ses colonnes, arrondie à 4 décimales, et @@base@@ = b + Σ w_j moyenne_j, arrondie à 4 décimales. Les clés de @@phi@@ suivent l'ordre de première apparition dans @@groupes@@.</p>`,
+      starter: "import numpy as np\n\ndef contributions_lineaires(w, b, z, moyenne, groupes):\n    phi = {g: round(float(wj * zj), 4) for g, wj, zj in zip(groupes, w, z)}\n    return phi, round(float(b), 4)\n",
+      solution: PY`import numpy as np
+
+def contributions_lineaires(w, b, z, moyenne, groupes):
+    terme = np.asarray(w) * (np.asarray(z) - np.asarray(moyenne))
+    phi = {}
+    for g, t in zip(groupes, terme):
+        phi[g] = phi.get(g, 0.0) + float(t)
+    return {g: round(v, 4) for g, v in phi.items()}, round(float(b + np.dot(w, moyenne)), 4)`,
+      tests: PY`import numpy as np
+w, b = np.array([0.5, -1.0, 2.0, 0.3]), -0.2
+z, m = np.array([1.2, 1.0, 0.0, 0.0]), np.array([0.0, 0.4, 0.3, 0.3])
+phi, base = contributions_lineaires(w, b, z, m, ["duree", "compte", "compte", "compte"])
+print(phi, base)
+logit = b + w @ z
+print(round(base + sum(phi.values()), 4) == round(logit, 4))`,
+      expected: "{'duree': 0.6, 'compte': -1.29} 0.09\nTrue",
+      hint: "Calcule w × (z − moyenne) colonne par colonne, puis additionne les colonnes d'un même groupe dans un dictionnaire. La base est b + w · moyenne : base + Σ φ redonne exactement le logit b + w · z."
     }
   }
 ];
