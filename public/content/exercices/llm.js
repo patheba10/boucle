@@ -236,5 +236,23 @@ print(K.shape)`, ligne: 6, correction: R`    K = np.vstack([K, k])`, attendu: "(
       explain: R`Remplacer le cache au lieu de l'étendre fait oublier tout le passé : chaque jeton ne verrait plus que lui-même.` },
     { type: "sortie", consigne: "Combien de Mio de cache KV pour une séquence de 1 000 jetons (16 couches, 4 têtes KV de 64 dimensions, bf16) ?", code: R`print(2 * 16 * 4 * 64 * 1000 * 2 / 2 ** 20)`, reponse: "15.625",
       explain: R`K et V (× 2), toutes les couches, toutes les têtes KV, chaque dimension sur 2 octets, pour chaque jeton.` }
+  ],
+  "llm-18": [
+    { type: "ligne", consigne: "Ce code doit refuser une réponse coupée par la limite de longueur. Quelle ligne corriger ?", code: R`import boucle_llm
+
+client = boucle_llm.Client(pannes=["coupe"])
+rep = client.messages.create(model="boucle-mini", max_tokens=100, messages=[{"role": "user", "content": "Bonjour"}])
+complete = rep.stop_reason == "end_turn" or rep.stop_reason == "max_tokens"
+print("complète" if complete else "à refaire")`, ligne: 5, correction: R`complete = rep.stop_reason == "end_turn"`, attendu: "à refaire",
+      explain: R`« max_tokens » veut dire que la génération a été interrompue : la réponse est incomplète, même si son début est correct.` },
+    { type: "sortie", consigne: "Quel message d'erreur, et combien d'appels comptés ?", code: R`import boucle_llm
+
+client = boucle_llm.Client()
+try:
+    client.messages.create(model="boucle-mini", max_tokens=100,
+                           messages=[{"role": "assistant", "content": "Bonjour"}])
+except boucle_llm.BadRequestError as e:
+    print(e.status_code, client.appels)`, reponse: "400 0",
+      explain: R`La conversation doit commencer par un message de l'utilisateur : la requête est refusée avant d'être traitée (erreur 400, inutile de réessayer).` }
   ]
 };

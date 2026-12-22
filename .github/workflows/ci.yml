@@ -171,6 +171,10 @@ jobs:
       - name: Modules, fonctions et arguments des extraits non exécutés
         run: python scripts/verifier_api.py
 
+      # Le LLM factice boucle_llm a la forme du SDK anthropic épinglé (champs, arguments, erreurs).
+      - name: Contrat de boucle_llm avec le SDK anthropic
+        run: python -m pytest -q tests/api
+
   deploy-github-pages:
     name: Publier sur GitHub Pages
     needs: [validate-content, audit, base-de-donnees, e2e, tensorflow, api-citees]
