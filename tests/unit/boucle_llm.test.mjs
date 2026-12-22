@@ -94,7 +94,7 @@ print(rep.content[0].type)
 rep = c.messages.create(model="m", max_tokens=200, messages=[{"role": "user", "content": "Bonjour !"}], tools=outils, tool_choice={"type": "tool", "name": "meteo"})
 print(rep.content[0].name)`);
   assert.deepEqual(lignes(r), ["tool_use tool_use taux_du_jour {'duree_mois': 60} toolu_boucle_0001",
-    "end_turn D'après l'outil : 4,9 %", "text", "meteo"]);
+    "end_turn D'après les outils : 4,9 %", "text", "meteo"]);
 });
 
 test("contexte (RAG), étiquettes, max_tokens, stop_sequences, comptes de jetons", () => {

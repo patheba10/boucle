@@ -253,21 +253,29 @@ class _Messages:
         dernier = messages[-1]
         texte = _contenu_texte(dernier["content"])
         consigne = (system if isinstance(system, str) else _contenu_texte(system or [])) + "\n" + texte
-        # 1. un résultat d'outil vient d'arriver : on rédige la réponse finale avec
-        if dernier["role"] == "user" and not isinstance(dernier["content"], str) and any(
-                isinstance(b, dict) and b.get("type") == "tool_result" for b in dernier["content"]):
-            resultats = [b for b in dernier["content"] if isinstance(b, dict) and b.get("type") == "tool_result"]
-            if any(b.get("is_error") for b in resultats):
-                return [TextBlock("L'outil a renvoyé une erreur : je ne peux pas répondre de façon fiable. "
-                                  + _contenu_texte([{"type": "tool_result", "content": b.get("content", "")} for b in resultats]))]
-            return [TextBlock("D'après l'outil : " + " ; ".join(_contenu_texte([b]) for b in resultats))]
-        # 2. des outils : en appeler un si la demande correspond à sa description
+        # 1 et 2. les outils, comme un petit agent : on appelle l'outil le plus proche de la demande initiale parmi
+        # ceux qu'on n'a pas encore appelés et dont on sait remplir les arguments obligatoires avec ce que contient la
+        # conversation (demande et résultats d'outils déjà reçus) ; quand il n'y en a plus, on rédige la réponse finale.
+        resultats = [b for m in messages if m["role"] == "user" and not isinstance(m["content"], str)
+                     for b in m["content"] if isinstance(b, dict) and b.get("type") == "tool_result"]
+        dernier_resultat = dernier["role"] == "user" and not isinstance(dernier["content"], str) and any(
+            isinstance(b, dict) and b.get("type") == "tool_result" for b in dernier["content"])
+        if dernier_resultat and any(b.get("is_error") for b in dernier["content"] if isinstance(b, dict)):
+            return [TextBlock("L'outil a renvoyé une erreur : je ne peux pas répondre de façon fiable. "
+                              + _contenu_texte([b for b in dernier["content"] if isinstance(b, dict)]))]
         if tools and (tool_choice or {}).get("type") != "none":
-            choix = self._choisir_outil(texte, tools, tool_choice)
+            demande = _contenu_texte(messages[0]["content"]) if messages[0]["role"] == "user" else texte
+            deja = {b.name if hasattr(b, "name") else b.get("name") for m in messages if m["role"] == "assistant"
+                    and not isinstance(m["content"], str) for b in m["content"]
+                    if (getattr(b, "type", None) or (b.get("type") if isinstance(b, dict) else None)) == "tool_use"}
+            connu = demande + "\n" + "\n".join(_contenu_texte([b]) for b in resultats)
+            choix = self._choisir_outil(demande, [t for t in tools if t["name"] not in deja], tool_choice, connu, self)
             if choix is not None:
                 c.outils_appeles += 1
-                arguments = self._remplir(choix.get("input_schema", {}), texte)
+                arguments = self._remplir(choix.get("input_schema", {}), connu)
                 return [ToolUseBlock(f"toolu_boucle_{c.outils_appeles:04d}", choix["name"], arguments)]
+        if dernier_resultat:
+            return [TextBlock("D'après les outils : " + " ; ".join(_contenu_texte([b]) for b in resultats))]
         # 3. un schéma JSON imposé : on le remplit à partir du texte
         fmt = (output_config or {}).get("format") or {}
         if fmt.get("type") == "json_schema":
@@ -287,7 +295,7 @@ class _Messages:
                           "étiquette, appeler un outil ou répondre à partir d'un contexte, mais pas improviser.")]
 
     @staticmethod
-    def _choisir_outil(texte, tools, tool_choice):
+    def _choisir_outil(texte, tools, tool_choice, connu=None, moteur=None):
         tc = tool_choice or {"type": "auto"}
         if tc.get("type") == "tool":
             return next((t for t in tools if t["name"] == tc.get("name")), None)
@@ -296,6 +304,11 @@ class _Messages:
         for t in tools:
             cles = {_racine(m) for m in _mots(t["name"].replace("_", " ") + " " + t.get("description", ""))}
             s = len(demande & cles)
+            schema = t.get("input_schema", {})
+            if moteur is not None and schema.get("required"):         # arguments obligatoires remplissables ?
+                valeurs = moteur._remplir(schema, connu or texte)
+                if any(valeurs.get(r) is None for r in schema["required"]):
+                    continue
             if s > score:
                 meilleur, score = t, s
         if tc.get("type") == "any" and meilleur is None:
@@ -348,7 +361,8 @@ class _Messages:
         if t == "boolean":
             return not re.search(r"\b(pas|aucun|aucune|jamais|sans|non)\b", _sans_accents(clause))
         if t == "string":
-            return clause.strip(" .")
+            courriel = re.search(r"[\w.+-]+@[\w-]+\.[\w.]+\w", clause)
+            return courriel.group(0) if courriel else clause.strip(" .")
         return None
 
     @staticmethod
