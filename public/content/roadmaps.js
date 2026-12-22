@@ -229,8 +229,8 @@ export default [
         lessons: ["llm-14", "llm-15", "llm-16", "llm-17"],
         links: [["Documentation vLLM", "https://docs.vllm.ai/"], ["Hugging Face : stratégies de génération", "https://huggingface.co/docs/transformers/generation_strategies"]] },
       { id: "ml-llm", title: "Applications LLM", desc: "Appels d'API de modèles, RAG (recherche + génération), embeddings, évaluation, agents et outils.",
-        skills: ["sorties structurées", "embeddings", "RAG", "bases vectorielles", "évaluation"], project: "Un assistant RAG qui répond sur une base de documents, avec un jeu de questions d'évaluation.",
-        lessons: ["llm-18", "llm-19", "llm-20"],
+        skills: ["sorties structurées", "RAG", "agents", "MCP", "sécurité", "évaluation"], project: "Un assistant RAG qui répond sur une base de documents, avec un jeu de questions d'évaluation.",
+        lessons: ["llm-18", "llm-19", "llm-20", "llm-21", "llm-22", "llm-23"],
         links: [["Hugging Face Learn", "https://huggingface.co/learn"], ["Documentation de l'API Claude", "https://docs.claude.com"]] }
     ]}
   ],

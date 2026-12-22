@@ -278,5 +278,49 @@ print(hors)`, ligne: 6, correction: R`hors = [c for c in cites if c not in conte
 garde = sorted([t for t in trouves if t[0] != "A-1"], key=lambda t: 0 if t[0].startswith("NS") else 1)[:2]
 print([i for i, _ in garde])`, reponse: "['NS-2026-07', 'P-3.2']",
       explain: R`L'annexe remplacée est écartée, la note de service passe en tête (le tri est stable : P-3.2 garde son rang parmi les autres), puis on garde les deux premiers.` }
+  ],
+  "llm-21": [
+    { type: "ligne", consigne: "La boucle d'agent doit s'arrêter dès que le modèle ne demande plus d'outil. Quelle ligne corriger ?", code: R`import boucle_llm
+
+client = boucle_llm.Client()
+messages = [{"role": "user", "content": "Bonjour !"}]
+for tour in range(1, 4):
+    rep = client.messages.create(model="boucle-mini", max_tokens=100, messages=messages)
+    messages.append({"role": "assistant", "content": rep.content})
+    if rep.stop_reason == "tool_use":
+        break
+    messages.append({"role": "user", "content": "Continue."})
+print(tour, client.appels)`, ligne: 8, correction: R`    if rep.stop_reason != "tool_use":`, attendu: "1 1",
+      explain: R`On sort de la boucle quand stop_reason n'est plus « tool_use » : le modèle a fini. Avec la condition inversée, on le relance pour rien, et chaque appel est payé.` },
+    { type: "sortie", consigne: "Quel contenu de tool_result renvoyer au modèle ?", code: R`def taux(duree_mois):
+    if duree_mois > 84:
+        raise ValueError("durée hors grille")
+    return "4,9 %"
+try:
+    contenu, erreur = taux(120), False
+except ValueError as e:
+    contenu, erreur = f"erreur : {e}", True
+print({"type": "tool_result", "tool_use_id": "t1", "content": contenu, "is_error": erreur})`, reponse: "{'type': 'tool_result', 'tool_use_id': 't1', 'content': 'erreur : durée hors grille', 'is_error': True}",
+      explain: R`Une erreur d'outil revient au modèle, signalée par is_error, pour qu'il ne présente pas un résultat qui n'existe pas.` }
+  ],
+  "llm-22": [
+    { type: "ligne", consigne: "Ce client doit convertir la liste d'outils MCP au format de l'API du modèle. Quelle ligne corriger ?", code: R`liste = {"tools": [{"name": "taux_du_jour", "description": "Taux du jour.", "inputSchema": {"type": "object"}}]}
+outils = [{"name": o["name"], "description": o["description"], "inputSchema": o["inputSchema"]} for o in liste["tools"]]
+print(sorted(outils[0]))`, ligne: 2, correction: R`outils = [{"name": o["name"], "description": o["description"], "input_schema": o["inputSchema"]} for o in liste["tools"]]`, attendu: "['description', 'input_schema', 'name']",
+      explain: R`Le protocole MCP écrit inputSchema (camelCase, JSON-RPC) ; l'API Messages attend input_schema. C'est le client qui traduit.` },
+    { type: "sortie", consigne: "Quel champ de la réponse JSON-RPC lire ?", code: R`reponse = {"jsonrpc": "2.0", "id": 2, "result": {"content": [{"type": "text", "text": "4,2 %"}], "isError": False}}
+print(reponse["result"]["content"][0]["text"], reponse["result"]["isError"])`, reponse: "4,2 % False",
+      explain: R`Le résultat de tools/call contient une liste de contenus (ici un texte) et isError, qui dit si l'outil a échoué.` }
+  ],
+  "llm-23": [
+    { type: "ligne", consigne: "Ce garde-fou doit bloquer tout destinataire hors du domaine de l'entreprise. Quelle ligne corriger ?", code: R`AUTORISES = {"credit-boucle.example"}
+def permis(destinataire):
+    return "credit-boucle.example" in destinataire
+print(permis("chef@credit-boucle.example.attaquant.net"))`, ligne: 3, correction: R`    return destinataire.rsplit("@", 1)[-1] in AUTORISES`, attendu: "False",
+      explain: R`Chercher une sous-chaîne laisse passer credit-boucle.example.attaquant.net. On compare le domaine exact, après le dernier @, à une liste blanche.` },
+    { type: "sortie", consigne: "Que reste-t-il après masquage ?", code: R`import re
+t = "Écrire à a.ba@exemple.fr avant vendredi."
+print(re.sub(r"[\w.+-]+@[\w-]+\.[\w.]+\w", "[COURRIEL]", t))`, reponse: "Écrire à [COURRIEL] avant vendredi.",
+      explain: R`L'adresse est remplacée avant l'envoi au modèle et l'écriture dans les journaux : on ne transmet que ce qui sert à la tâche.` }
   ]
 };
