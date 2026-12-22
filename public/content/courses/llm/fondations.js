@@ -11,7 +11,7 @@ const LAB = `<p><strong>Sur ta machine</strong> : @@pip install tensorflow@@ (Te
 const HF = `<p><strong>Sur ta machine</strong>, pour les extraits marqués « non exécuté » : @@pip install transformers==5.27.1 tokenizers==0.23.3 tiktoken==0.14.0@@ (versions vérifiées par la CI de Boucle ; transformers 5.27 impose tokenizers 0.23, pas 1.0). Les modèles se téléchargent depuis le Hub de Hugging Face au premier appel ; il faut PyTorch pour les exécuter (@@pip install torch@@).</p>`;
 
 /* Le mini-GPT de la leçon llm-08 : le même code que scripts/entrainer_minigpt.py (sans dropout, qui n'a pas de poids). */
-const MINI_GPT = PY`import numpy as np
+export const MINI_GPT = PY`import numpy as np
 import keras
 from keras import layers
 
@@ -29,7 +29,7 @@ def mini_gpt(V, T, d, tetes, blocs):
     return keras.Model([jetons, positions], sortie)`;
 
 /* Charge les poids entraînés hors ligne (en-tête JSON, puis float16 en base64 dans l'ordre de get_weights()). */
-const CHARGER = PY`import base64
+export const CHARGER = PY`import base64
 import json
 
 with open("data/minigpt-boucle.txt", encoding="utf-8") as f:

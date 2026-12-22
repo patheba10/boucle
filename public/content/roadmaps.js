@@ -220,6 +220,10 @@ export default [
         skills: ["perplexité", "BPE", "attention", "RoPE", "transformer", "lois d'échelle"], project: "Entraîner un mini-GPT au niveau des caractères, le comparer à des n-grammes par la perplexité sur un texte jamais vu, et dimensionner la mémoire nécessaire pour servir un vrai LLM.",
         lessons: ["llm-01", "llm-02", "llm-03", "llm-04", "llm-05", "llm-06", "llm-07", "llm-08", "llm-09"],
         links: [["The Illustrated Transformer (J. Alammar)", "https://jalammar.github.io/illustrated-transformer/"], ["Hugging Face LLM Course", "https://huggingface.co/learn/llm-course"]] },
+      { id: "ml-llm-train", title: "LLM : entraînement", desc: "Pré-entraînement (données, déduplication, empaquetage, taux d'apprentissage), affinage sur des instructions, alignement sur des préférences (RLHF, DPO), affinage efficace (LoRA, QLoRA).",
+        skills: ["déduplication", "SFT", "DPO", "LoRA", "QLoRA"], project: "Comparer affinage complet et LoRA de plusieurs rangs sur une tâche à peu d'exemples, et retrouver l'optimum du RLHF avec DPO sur un exemple où il se calcule.",
+        lessons: ["llm-10", "llm-11", "llm-12", "llm-13"],
+        links: [["Documentation TRL", "https://huggingface.co/docs/trl"], ["Documentation PEFT", "https://huggingface.co/docs/peft"]] },
       { id: "ml-llm", title: "Applications LLM", desc: "Appels d'API de modèles, RAG (recherche + génération), embeddings, évaluation, agents et outils.",
         skills: ["embeddings", "RAG", "bases vectorielles", "évaluation"], project: "Un assistant RAG qui répond sur une base de documents, avec un jeu de questions d'évaluation.",
         links: [["Hugging Face Learn", "https://huggingface.co/learn"]] }

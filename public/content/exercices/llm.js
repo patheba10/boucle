@@ -143,5 +143,58 @@ print(f"{C:.1e}")`, ligne: 2, correction: R`C = 6 * N * D`, attendu: "8.4e+22",
       explain: R`2 N D ne compte que la passe avant. L'entraînement ajoute la passe arrière (environ deux fois la passe avant) : 6 N D.` },
     { type: "sortie", consigne: "Combien de Gio pour les poids d'un modèle de 70 milliards de paramètres en int4 ?", code: R`print(round(70e9 * 0.5 / 2 ** 30, 1))`, reponse: "32.6",
       explain: R`Un demi-octet par paramètre : 35 milliards d'octets, soit 32,6 Gio (sans le cache KV ni les échelles de quantification).` }
+  ],
+  "llm-10": [
+    { type: "ligne", consigne: "Ces deux pages ne diffèrent que par les espaces et la casse : la déduplication doit les reconnaître. Quelle ligne corriger ?", code: R`import hashlib
+import re
+
+def empreinte(t):
+    return hashlib.sha256(t.encode()).hexdigest()
+
+a, b = "Le  Modèle apprend.", "le modèle   apprend."
+print(empreinte(a) == empreinte(b))`, ligne: 5, correction: R`    return hashlib.sha256(re.sub(r"\s+", " ", t.lower()).strip().encode()).hexdigest()`, attendu: "True",
+      explain: R`Une empreinte exacte ne pardonne rien : on normalise d'abord (minuscules, espaces), sinon des copies triviales échappent à la déduplication.` },
+    { type: "sortie", consigne: "Quel indice de Jaccard entre les trigrammes de caractères de ces deux mots ?", code: R`b = lambda t: {t[i:i + 3] for i in range(len(t) - 2)}
+A, B = b("modèle"), b("modèles")
+print(len(A & B), len(A | B), round(len(A & B) / len(A | B), 2))`, reponse: "4 5 0.8",
+      explain: R`« modèle » a 4 trigrammes (mod, odè, dèl, èle), tous dans « modèles », qui en ajoute un (les) : 4 / 5.` }
+  ],
+  "llm-11": [
+    { type: "ligne", consigne: "La perte du SFT doit ne compter que la réponse. Quelle ligne corriger ?", code: R`import numpy as np
+
+perte = np.array([2.0, 2.0, 2.0, 0.5, 0.5])        # par position : 3 de consigne, 2 de réponse
+masque = np.array([0, 0, 0, 1, 1])
+moyenne = (perte * masque).sum() / len(perte)
+print(moyenne)`, ligne: 5, correction: R`moyenne = (perte * masque).sum() / masque.sum()`, attendu: "0.5",
+      explain: R`On divise par le nombre de positions comptées, pas par la longueur totale : sinon la perte dépend de la longueur de la consigne, et les exemples à longue consigne pèsent moins.` },
+    { type: "sortie", consigne: "Quelle part des positions la perte masquée garde-t-elle ?", code: R`consigne, reponse = 300, 60
+print(round(reponse / (consigne + reponse), 3))`, reponse: "0.167",
+      explain: R`Un sixième seulement : sans masque, cinq sixièmes du signal apprendraient au modèle à écrire des consignes.` }
+  ],
+  "llm-12": [
+    { type: "ligne", consigne: "La perte de Bradley-Terry doit être faible quand la réponse préférée a le plus grand score. Quelle ligne corriger ?", code: R`import numpy as np
+
+r_c, r_r = 3.0, 1.0                                   # scores des réponses préférée et rejetée
+perte = -np.log(1 / (1 + np.exp(-(r_r - r_c))))
+print(round(float(perte), 4))`, ligne: 4, correction: R`perte = -np.log(1 / (1 + np.exp(-(r_c - r_r))))`, attendu: "0.1269",
+      explain: R`P(préférée ≻ rejetée) = σ(r_c − r_r). Inverser l'ordre apprend au modèle de récompense à préférer les réponses rejetées.` },
+    { type: "sortie", consigne: "Que vaut la perte DPO d'une paire quand le modèle entraîné est identique à la référence ?", code: R`import numpy as np
+
+z = 0.1 * ((-12.0 - -12.0) - (-20.0 - -20.0))
+print(round(float(np.logaddexp(0, -z)), 4))`, reponse: "0.6931",
+      explain: R`z = 0, donc −log σ(0) = ln 2 : c'est la perte de départ de tout entraînement DPO, puisque π part de π_ref.` }
+  ],
+  "llm-13": [
+    { type: "ligne", consigne: "Au départ, la couche adaptée doit donner exactement la sortie du modèle d'origine. Quelle ligne corriger ?", code: R`import numpy as np
+
+rng = np.random.default_rng(0)
+W0, x = rng.normal(size=(4, 4)), rng.normal(size=(1, 4))
+A = rng.normal(size=(2, 4))
+B = rng.normal(size=(4, 2))
+print(np.allclose(x @ (W0 + B @ A).T, x @ W0.T))`, ligne: 6, correction: R`B = np.zeros((4, 2))`, attendu: "True",
+      explain: R`LoRA initialise B à zéro (et A au hasard) : B A = 0, le modèle part exactement du modèle pré-entraîné.` },
+    { type: "sortie", consigne: "Combien de paramètres LoRA de rang 16 sur une matrice 1 024 × 4 096 ?", code: R`r, d_out, d_in = 16, 1024, 4096
+print(r * (d_in + d_out), d_in * d_out // (r * (d_in + d_out)))`, reponse: "81920 51",
+      explain: R`A : 16 × 4 096, B : 1 024 × 16 ; environ 51 fois moins que la matrice complète.` }
   ]
 };
