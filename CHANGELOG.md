@@ -4,6 +4,17 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Ver
 
 ## [Non publié]
 
+## [0.76.0] — 2026-12-22
+
+Sprint 19.16 : troisième livraison du fragment 3c du module 3.
+
+### Ajouté
+- **Leçons du cours LLM sur les agents et la sécurité** (#286) : llm-21 (appels d'outils et boucle d'agent), llm-22 (MCP : les messages JSON-RPC du protocole, le SDK officiel), llm-23 (hallucinations, garde-fous et injection de prompt, avec une injection indirecte démontrée puis bloquée dans le code).
+- 6 exercices ; test de contrat des messages MCP contre le SDK mcp 2.4.0, épinglé dans `requirements-api.txt`.
+
+### Modifié
+- boucle_llm : enchaîne plusieurs outils (il appelle celui dont il sait remplir les arguments obligatoires avec ce que contient la conversation), et extrait une adresse électronique pour un argument texte.
+
 ## [0.75.0] — 2026-12-22
 
 Sprint 19.15 : deuxième livraison du fragment 3c du module 3.
