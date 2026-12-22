@@ -322,5 +322,44 @@ print(permis("chef@credit-boucle.example.attaquant.net"))`, ligne: 3, correction
 t = "Écrire à a.ba@exemple.fr avant vendredi."
 print(re.sub(r"[\w.+-]+@[\w-]+\.[\w.]+\w", "[COURRIEL]", t))`, reponse: "Écrire à [COURRIEL] avant vendredi.",
       explain: R`L'adresse est remplacée avant l'envoi au modèle et l'écriture dans les journaux : on ne transmet que ce qui sert à la tâche.` }
+  ],
+  "llm-24": [
+    { type: "ligne", consigne: "Le kappa doit retirer l'accord attendu par hasard. Quelle ligne corriger ?", code: R`import numpy as np
+
+a = np.array([1, 1, 1, 1, 0])
+b = np.array([1, 1, 1, 1, 1])
+po = np.mean(a == b)
+pe = 0.5
+print(round((po - pe) / (1 - pe), 2))`, ligne: 6, correction: R`pe = np.mean(a) * np.mean(b) + (1 - np.mean(a)) * (1 - np.mean(b))`, attendu: "0.0",
+      explain: R`L'accord attendu par hasard dépend des proportions de chaque annotateur : un juge qui dit toujours 1 face à 80 % de 1 obtient 80 % d'accord… et un kappa nul.` },
+    { type: "sortie", consigne: "Quel écart-type pour une exactitude de 0,8 mesurée sur 100 cas ?", code: R`p, n = 0.8, 100
+print(round((p * (1 - p) / n) ** 0.5, 3))`, reponse: "0.04",
+      explain: R`√(0,8 × 0,2 / 100) = 0,04 : deux versions à 0,78 et 0,82 ne se distinguent pas sur 100 cas.` }
+  ],
+  "llm-25": [
+    { type: "ligne", consigne: "Deux questions identiques à la casse près doivent partager la même entrée de cache. Quelle ligne corriger ?", code: R`import hashlib
+
+def cle(question):
+    return hashlib.sha256(question.strip().encode()).hexdigest()
+
+print(cle("Quel est le taux ?") == cle("quel est le taux ?  "))`, ligne: 4, correction: R`    return hashlib.sha256(question.strip().lower().encode()).hexdigest()`, attendu: "True",
+      explain: R`La clé doit normaliser ce qui ne change pas la réponse (espaces, casse), et inclure tout ce qui la change (consigne, modèle, version des documents).` },
+    { type: "sortie", consigne: "Combien coûte cet appel ?", code: R`entree, sortie = 4000, 600                 # jetons
+prix_entree, prix_sortie = 1.0, 5.0         # dollars par million de jetons (valeurs d'exemple)
+print(round((entree * prix_entree + sortie * prix_sortie) / 1e6, 4))`, reponse: "0.007",
+      explain: R`4 000 × 1 + 600 × 5 = 7 000 millionièmes de dollar : la sortie coûte souvent plus cher au jeton, mais le contexte d'entrée d'un RAG pèse lourd.` }
+  ],
+  "llm-26": [
+    { type: "ligne", consigne: "Le refus doit suivre la matrice de coûts du jalon J1 (accorder un mauvais payeur coûte 5, refuser un bon client coûte 1). Quelle ligne corriger ?", code: R`p_defaut = 0.30
+seuil = 0.5
+print("refus" if p_defaut > seuil else "accord")`, ligne: 2, correction: R`seuil = 1 / (1 + 5)`, attendu: "refus",
+      explain: R`On refuse dès que le coût attendu d'un accord (5 p) dépasse celui d'un refus (1 − p), soit p > 1/6 ≈ 0,17. Le seuil de 0,5 ignore les coûts.` },
+    { type: "sortie", consigne: "Les contributions recomposent-elles le logit ?", code: R`import numpy as np
+
+w, b = np.array([0.8, -0.5]), 0.1
+z, m = np.array([1.0, 2.0]), np.array([0.5, 1.0])
+phi = w * (z - m)
+print(np.round(phi, 2).tolist(), round(b + w @ m + phi.sum(), 2), round(b + w @ z, 2))`, reponse: "[0.4, -0.5] -0.1 -0.1",
+      explain: R`Base (b + w · m = 0,1 + 0,4 − 0,5 = 0) plus contributions (0,4 − 0,5 = −0,1) = −0,1, le logit du dossier : la décomposition est exacte pour un modèle linéaire.` }
   ]
 };
