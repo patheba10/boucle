@@ -1,0 +1,6 @@
+# Produits par entrainer.py et par la CI
+modele.joblib
+modele.json
+metriques.json
+reponse.json
+__pycache__/

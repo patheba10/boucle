@@ -1,0 +1,20 @@
+{
+ "duree_mois": 6,
+ "montant": 1169.0,
+ "taux_effort": 4,
+ "anciennete_residence": 4,
+ "nb_credits": 2,
+ "personnes_a_charge": 1,
+ "categories": {
+  "statut_compte": "< 0 DM",
+  "historique": "compte critique",
+  "objet": "radio ou télévision",
+  "epargne": "inconnue ou aucune",
+  "anciennete_emploi": ">= 7 ans",
+  "autres_debiteurs": "aucun",
+  "patrimoine": "immobilier",
+  "autres_credits": "aucun",
+  "logement": "propriétaire",
+  "emploi": "employé qualifié"
+ }
+}
