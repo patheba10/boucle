@@ -4,6 +4,18 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Ver
 
 ## [Non publié]
 
+## [0.75.0] — 2026-12-22
+
+Sprint 19.15 : deuxième livraison du fragment 3c du module 3.
+
+### Ajouté
+- **Leçons RAG du cours LLM** (#283) : llm-19 (découpage ; recherche par TF-IDF, BM25, n-grammes de caractères, LSA et fusion de classements, mesurée en succès@k et MRR ; encodeur de phrases et cross-encoder) et llm-20 (contexte et citations vérifiées, hiérarchie des textes par les métadonnées, abstention, évaluation de bout en bout).
+- Jeux de données `politique-credit.txt` (politique de crédit automobile fictive, 33 sections, avec une annexe périmée et une note de service) et `politique-qr.json` (25 questions de référence).
+- 4 exercices ; sentence-transformers 6.3.0 dans `requirements-api.txt`.
+
+### Modifié
+- boucle_llm : pour répondre à partir d'un contexte, recopie le passage entier où les mots de la question reviennent le plus souvent, avec sa source (et non plus une seule phrase).
+
 ## [0.74.0] — 2026-12-22
 
 Sprint 19.14 : première livraison du fragment 3c du module 3 (« Construire avec un LLM »).
