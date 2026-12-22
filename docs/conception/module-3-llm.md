@@ -164,3 +164,9 @@ Les cinq points ouverts sont tranchés ainsi :
 - **Corpus** : le plan prévoyait un corpus qui grandit avec le site. Les poids pré-entraînés dépendent de son vocabulaire et de son découpage ; le fichier `corpus-boucle.txt` est donc un **instantané**, régénéré seulement avec les poids.
 - **Résultat** : perplexité de 5,10 par caractère sur les 10 % de test, contre 6,89 pour le meilleur modèle de n-grammes (n = 4) de la leçon llm-01. Avec les mêmes poids, minikeras et TensorFlow génèrent le même texte, caractère pour caractère.
 - **Versions** : transformers 5.27.1 impose tokenizers < 1 ; la version épinglée est donc tokenizers 0.23.3, pas la 1.0.0 relevée au §3. La tâche de pipeline `text2text-generation` n'existe plus dans transformers 5 ; le job « Vérifier les API citées » la détecte. Sans PyTorch, transformers ne fournit que des objets factices : le job installe PyTorch 2.16 (CPU).
+
+## 9. Ce que le fragment 3c-1 a établi (22 décembre 2026)
+
+- **Le fragment 3c est livré en quatre parties** : 3c-1 (boucle_llm et llm-18), 3c-2 (politique de crédit fictive et RAG, llm-19 et llm-20), 3c-3 (agents, MCP et sécurité, llm-21 à llm-23), 3c-4 (évaluation, intégration, J3 et entretien, llm-24 à llm-26).
+- **boucle_llm** suit l'API du SDK anthropic 2.23.0, vérifiée champ par champ par `tests/api/test_contrat_boucle_llm.py`. Ses règles sont décrites en tête de module et dans chaque leçon qui s'en sert.
+- **Sans temperature.** Le SDK 2.x a retiré `temperature`, `top_p` et `top_k` de la signature de `messages.create`. Le faux client ne les accepte donc pas, et son texte libre se règle par un paramètre du client, propre au modèle factice.
