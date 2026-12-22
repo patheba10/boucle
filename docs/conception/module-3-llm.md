@@ -170,3 +170,5 @@ Les cinq points ouverts sont tranchés ainsi :
 - **Le fragment 3c est livré en quatre parties** : 3c-1 (boucle_llm et llm-18), 3c-2 (politique de crédit fictive et RAG, llm-19 et llm-20), 3c-3 (agents, MCP et sécurité, llm-21 à llm-23), 3c-4 (évaluation, intégration, J3 et entretien, llm-24 à llm-26).
 - **boucle_llm** suit l'API du SDK anthropic 2.23.0, vérifiée champ par champ par `tests/api/test_contrat_boucle_llm.py`. Ses règles sont décrites en tête de module et dans chaque leçon qui s'en sert.
 - **Sans temperature.** Le SDK 2.x a retiré `temperature`, `top_p` et `top_k` de la signature de `messages.create`. Le faux client ne les accepte donc pas, et son texte libre se règle par un paramètre du client, propre au modèle factice.
+- **Module terminé le 22 décembre 2026** (version 0.77.0) : 26 leçons, de llm-01 à llm-26, comme prévu au §6. Les écarts avec le plan sont consignés dans les documents des sprints 19.11 à 19.17 : poids pré-entraînés, corpus figé, politique plus courte que prévu, pas de SFT hors ligne du mini-GPT.
+

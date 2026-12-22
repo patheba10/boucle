@@ -4,6 +4,17 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Ver
 
 ## [Non publié]
 
+## [0.77.0] — 2026-12-22
+
+Sprint 19.17 : dernière livraison du module 3 de la section IA. Le cours « LLM et IA générative » est complet (26 leçons).
+
+### Ajouté
+- **Leçons llm-24 à llm-26** (#289) : évaluer une application de LLM (jeu d'évaluation, incertitude et bootstrap apparié, LLM juge et kappa de Cohen) ; intégrer un LLM dans un service (FastAPI, reprises bornées, réponse dégradée, cache, coût, journaux) ; mini-projet et jalon J3 du fil rouge (contributions exactes d'une régression logistique sur German Credit, règle citée par le RAG, contrôle des chiffres non sourcés) avec les questions d'entretien du fragment.
+- 6 exercices ; le jalon J3 du projet fil rouge et l'étape « Applications LLM » de la roadmap ML renvoient aux nouvelles leçons.
+
+### Corrigé
+- llm-20 : la note de service citée pour une voiture neuve l'est avec ou sans mise en tête des notes de service (un effet du rédacteur factice) ; la leçon disait que la mise en tête en était la cause.
+
 ## [0.76.0] — 2026-12-22
 
 Sprint 19.16 : troisième livraison du fragment 3c du module 3.
