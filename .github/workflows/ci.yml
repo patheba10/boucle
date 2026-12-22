@@ -144,6 +144,37 @@ jobs:
       - name: Parité numérique minikeras / Keras
         run: python -m pytest -q tests/tf
 
+
+  mlflow:
+    name: Vérifier le code MLflow
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements-mlflow.txt
+
+      - name: Installer MLflow et scikit-learn
+        run: pip install -r requirements-mlflow.txt
+
+      # Le navigateur exécute le code MLflow avec miniflow ; ici, le même code doit donner les mêmes résultats avec MLflow 3.19.
+      - name: Défis, extraits et exercices MLflow avec le vrai MLflow
+        env:
+          MLFLOW_DISABLE_TELEMETRY: "true"
+        run: PYTHON=python node scripts/verifier_mlflow.mjs
+
+      # miniflow ne doit utiliser que des fonctions, méthodes et arguments qui existent dans MLflow.
+      - name: Contrat de miniflow
+        run: python -m pytest -q tests/mlflow
+
   api-citees:
     name: Vérifier les API citées
     runs-on: ubuntu-latest
@@ -177,7 +208,7 @@ jobs:
 
   deploy-github-pages:
     name: Publier sur GitHub Pages
-    needs: [validate-content, audit, base-de-donnees, e2e, tensorflow, api-citees]
+    needs: [validate-content, audit, base-de-donnees, e2e, tensorflow, api-citees, mlflow]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
