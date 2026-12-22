@@ -4,6 +4,14 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Ver
 
 ## [Non publié]
 
+## [0.73.0] — 2026-12-21
+
+Sprint 19.13 : troisième livraison du module 3 de la section IA ; le fragment 3b est complet.
+
+### Ajouté
+- **Cours LLM, chapitre « Faire tourner un LLM »** (#277) : quantification (par tenseur, par canal, par groupes) et distillation, mesurées sur le mini-GPT ; stratégies de décodage (glouton, température, top-k, top-p, faisceau, décodage spéculatif) ; service d'un LLM (cache KV, préremplissage et décodage, lots continus, PagedAttention, débit, mémoire et coût) ; questions d'entretien des fragments 3a et 3b.
+- 6 exercices ; étape « LLM : inférence et service » de la roadmap ML.
+
 ## [0.72.0] — 2026-12-21
 
 Sprint 19.12 : deuxième livraison du module 3 de la section IA.
