@@ -22,7 +22,7 @@
 
 13 points livrés sur 13. 3 leçons, 3 défis, 9 quiz, 6 exercices, 9 questions d'entretien. Validation 2088 vérifications, 0 problème ; unitaires 226/226 ; API citées 11 extraits ; vérification TensorFlow 72/72 en local.
 
-**Bilan du module 3** (sprints 19.11 à 19.17, versions 0.71.0 à 0.77.0) : 26 leçons, 64 exercices, un LLM factice testé contre le SDK qu'il imite, deux tests de contrat, un job CI de vérification des API et le jalon J3.
+**Bilan du module 3** (sprints 19.11 à 19.17, versions 0.71.0 à 0.77.0) : 26 leçons, 52 exercices, un LLM factice testé contre le SDK qu'il imite, deux tests de contrat, un job CI de vérification des API et le jalon J3.
 
 ## Rétrospective
 
