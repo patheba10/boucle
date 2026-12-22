@@ -22,6 +22,8 @@ async function init() {
   pyodide.FS.writeFile(HOME + "/minikeras.py", await (await fetch(new URL("../../py/minikeras.py", self.location))).text());
   // rclpy simulé (ROS 2 absent de Pyodide), utilisé à la place de rclpy : voir harness._prepare_rclpy
   pyodide.FS.writeFile(HOME + "/minirclpy.py", await (await fetch(new URL("../../py/minirclpy.py", self.location))).text());
+  // LLM factice du cours LLM (API calquée sur celle d'Anthropic, sans réseau) : voir boucle_llm.py
+  pyodide.FS.writeFile(HOME + "/boucle_llm.py", await (await fetch(new URL("../../py/boucle_llm.py", self.location))).text());
   // Interpréteur C du cours d'embarqué, et l'en-tête du microcontrôleur simulé
   // Interpréteur Rust du cours de Rust (analyse, vérifications du compilateur, exécution)
   for (const f of ["minic.py", "minicuda.py", "mcu.h", "minirust.py", "minirust_vm.py", "minirust_lib.py", "minirust_verif.py"]) pyodide.FS.writeFile(HOME + "/" + f, await (await fetch(new URL("../../py/" + f, self.location))).text());
