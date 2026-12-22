@@ -224,6 +224,10 @@ export default [
         skills: ["déduplication", "SFT", "DPO", "LoRA", "QLoRA"], project: "Comparer affinage complet et LoRA de plusieurs rangs sur une tâche à peu d'exemples, et retrouver l'optimum du RLHF avec DPO sur un exemple où il se calcule.",
         lessons: ["llm-10", "llm-11", "llm-12", "llm-13"],
         links: [["Documentation TRL", "https://huggingface.co/docs/trl"], ["Documentation PEFT", "https://huggingface.co/docs/peft"]] },
+      { id: "ml-llm-infer", title: "LLM : inférence et service", desc: "Quantification (par tenseur, par canal, par groupes) et distillation, stratégies de décodage, cache KV, traitement par lots, débit, mémoire et coût d'un service de LLM.",
+        skills: ["quantification", "décodage", "cache KV", "batching", "vLLM"], project: "Quantifier le mini-GPT en 8, 4 et 3 bits et mesurer sa perplexité, puis dimensionner un service de LLM : requêtes simultanées, débit et coût par million de jetons.",
+        lessons: ["llm-14", "llm-15", "llm-16", "llm-17"],
+        links: [["Documentation vLLM", "https://docs.vllm.ai/"], ["Hugging Face : stratégies de génération", "https://huggingface.co/docs/transformers/generation_strategies"]] },
       { id: "ml-llm", title: "Applications LLM", desc: "Appels d'API de modèles, RAG (recherche + génération), embeddings, évaluation, agents et outils.",
         skills: ["embeddings", "RAG", "bases vectorielles", "évaluation"], project: "Un assistant RAG qui répond sur une base de documents, avec un jeu de questions d'évaluation.",
         links: [["Hugging Face Learn", "https://huggingface.co/learn"]] }

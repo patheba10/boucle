@@ -196,5 +196,45 @@ print(np.allclose(x @ (W0 + B @ A).T, x @ W0.T))`, ligne: 6, correction: R`B = n
     { type: "sortie", consigne: "Combien de paramètres LoRA de rang 16 sur une matrice 1 024 × 4 096 ?", code: R`r, d_out, d_in = 16, 1024, 4096
 print(r * (d_in + d_out), d_in * d_out // (r * (d_in + d_out)))`, reponse: "81920 51",
       explain: R`A : 16 × 4 096, B : 1 024 × 16 ; environ 51 fois moins que la matrice complète.` }
+  ],
+  "llm-14": [
+    { type: "ligne", consigne: "En int8 symétrique, les valeurs quantifiées doivent rester dans [−127, 127]. Quelle ligne corriger ?", code: R`import numpy as np
+
+w = np.array([0.5, -1.0, 2.0])
+s = np.abs(w).max() / 255
+q = np.round(w / s)
+print(q.tolist())`, ligne: 4, correction: R`s = np.abs(w).max() / 127`, attendu: "[32.0, -64.0, 127.0]",
+      explain: R`Sur 8 bits signés, la grille symétrique va de −127 à 127 : qmax = 2⁷ − 1. Avec 255, les valeurs débordent du type int8.` },
+    { type: "sortie", consigne: "Combien de bits par poids, en comptant les échelles ?", code: R`bits, groupe, bits_echelle = 4, 64, 16
+print(bits + bits_echelle / groupe)`, reponse: "4.25",
+      explain: R`Chaque groupe de 64 poids stocke une échelle de 16 bits : 0,25 bit de plus par poids. Des groupes plus petits sont plus précis mais plus coûteux.` }
+  ],
+  "llm-15": [
+    { type: "ligne", consigne: "Une température de 0,5 doit durcir la distribution (le plus probable devient plus probable). Quelle ligne corriger ?", code: R`import numpy as np
+
+p = np.array([0.6, 0.3, 0.1])
+tau = 0.5
+q = p ** tau
+q /= q.sum()
+print(round(float(q[0]), 3))`, ligne: 5, correction: R`q = p ** (1 / tau)`, attendu: "0.783",
+      explain: R`p_τ ∝ exp(log p / τ) = p^(1/τ). Élever à τ = 0,5 (une racine) aplatit au lieu de durcir.` },
+    { type: "sortie", consigne: "Combien de jetons garde top-p 0,8 ?", code: R`import numpy as np
+
+p = np.array([0.05, 0.5, 0.2, 0.15, 0.1])
+cumul = np.cumsum(np.sort(p)[::-1])
+print(int(np.searchsorted(cumul, 0.8)) + 1)`, reponse: "3",
+      explain: R`Triées : 0,5, 0,2, 0,15… Le cumul atteint 0,7 puis 0,85 ≥ 0,8 au troisième jeton.` }
+  ],
+  "llm-16": [
+    { type: "ligne", consigne: "Le cache KV doit garder les clés de tous les jetons passés. Quelle ligne corriger ?", code: R`import numpy as np
+
+K = np.zeros((0, 2))
+for x in np.eye(2).tolist() * 3:
+    k = np.array([x])
+    K = k
+print(K.shape)`, ligne: 6, correction: R`    K = np.vstack([K, k])`, attendu: "(6, 2)",
+      explain: R`Remplacer le cache au lieu de l'étendre fait oublier tout le passé : chaque jeton ne verrait plus que lui-même.` },
+    { type: "sortie", consigne: "Combien de Mio de cache KV pour une séquence de 1 000 jetons (16 couches, 4 têtes KV de 64 dimensions, bf16) ?", code: R`print(2 * 16 * 4 * 64 * 1000 * 2 / 2 ** 20)`, reponse: "15.625",
+      explain: R`K et V (× 2), toutes les couches, toutes les têtes KV, chaque dimension sur 2 octets, pour chaque jeton.` }
   ]
 };
