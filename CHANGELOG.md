@@ -4,6 +4,18 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Ver
 
 ## [Non publié]
 
+## [0.72.0] — 2026-12-21
+
+Sprint 19.12 : deuxième livraison du module 3 de la section IA.
+
+### Ajouté
+- **Cours LLM, chapitre « Entraîner un LLM »** (#274) : pré-entraînement (chaîne de données, déduplication exacte et MinHash, empaquetage, échauffement et cosinus) ; affinage sur des instructions et perte masquée ; alignement sur des préférences (modèle de récompense, RLHF, DPO) ; affinage efficace (LoRA, QLoRA, PEFT).
+- 8 exercices ; étape « LLM : entraînement » de la roadmap ML.
+- trl 1.20.0, peft 0.22.0, accelerate 1.16.0 et datasets 5.2.0 dans `requirements-api.txt`, pour le job « Vérifier les API citées ».
+
+### Sécurité
+- CVE-2026-92786 (lightgbm jusqu'à 4.7.0, sans correctif publié), signalée pendant le sprint : exception justifiée dans l'audit et dans SECURITY.md. La faille demande de charger un fichier de modèle forgé, ce que Boucle ne fait jamais.
+
 ## [0.71.0] — 2026-12-21
 
 Sprint 19.11 : première livraison du module 3 de la section IA (milestone « IA · Module 3 : LLM »).
