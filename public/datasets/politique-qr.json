@@ -1,0 +1,203 @@
+[
+ {
+  "question": "Quel est le taux d'endettement maximal ?",
+  "sections": [
+   "P-3.2"
+  ],
+  "reponse": "35 %, et jusqu'à 40 % par dérogation.",
+  "type": "directe"
+ },
+ {
+  "question": "Jusqu'où peut aller le taux d'effort avec une dérogation ?",
+  "sections": [
+   "P-3.3"
+  ],
+  "reponse": "40 %, si le reste à vivre dépasse 2 000 € (seul) ou 3 000 € (couple).",
+  "type": "directe"
+ },
+ {
+  "question": "Quel reste à vivre minimal pour une personne seule ?",
+  "sections": [
+   "P-3.4"
+  ],
+  "reponse": "800 euros par mois.",
+  "type": "directe"
+ },
+ {
+  "question": "Quelle est la durée maximale pour financer une voiture neuve ?",
+  "sections": [
+   "P-4.1"
+  ],
+  "reponse": "84 mois.",
+  "type": "directe"
+ },
+ {
+  "question": "Combien de temps peut durer le crédit d'une voiture d'occasion de sept ans ?",
+  "sections": [
+   "NS-2026-07",
+   "P-4.1"
+  ],
+  "reponse": "48 mois depuis la note de service NS-2026-07 (plus de cinq ans).",
+  "type": "contradiction"
+ },
+ {
+  "question": "Quel apport pour une occasion de quatre ans ?",
+  "sections": [
+   "P-4.2"
+  ],
+  "reponse": "10 % du prix (occasion de plus de trois ans, cinq ans ou moins).",
+  "type": "directe"
+ },
+ {
+  "question": "Quel apport pour un véhicule d'occasion de six ans ?",
+  "sections": [
+   "NS-2026-07",
+   "P-4.2"
+  ],
+  "reponse": "20 % depuis la note de service NS-2026-07.",
+  "type": "contradiction"
+ },
+ {
+  "question": "Faut-il un apport pour une voiture neuve à 60 000 euros ?",
+  "sections": [
+   "P-4.2"
+  ],
+  "reponse": "Oui, 15 % au-delà de 50 000 € financés.",
+  "type": "directe"
+ },
+ {
+  "question": "Quel est le montant minimal d'un financement ?",
+  "sections": [
+   "P-4.3"
+  ],
+  "reponse": "3 000 euros.",
+  "type": "directe"
+ },
+ {
+  "question": "Qui décide pour un prêt de 45 000 euros ?",
+  "sections": [
+   "P-8.1"
+  ],
+  "reponse": "Le responsable d'agence (entre 30 000 et 75 000 €).",
+  "type": "directe"
+ },
+ {
+  "question": "Un client inscrit au fichier des incidents peut-il être financé ?",
+  "sections": [
+   "P-2.3"
+  ],
+  "reponse": "Non si l'inscription est active ; un incident régularisé depuis plus de douze mois n'est pas bloquant.",
+  "type": "directe"
+ },
+ {
+  "question": "Un salarié en CDD peut-il emprunter ?",
+  "sections": [
+   "P-2.2"
+  ],
+  "reponse": "Oui si le contrat court au moins jusqu'à la sixième mensualité, ou avec un co-emprunteur en CDI.",
+  "type": "directe"
+ },
+ {
+  "question": "Comment sont pris en compte les loyers perçus d'un appartement en location ?",
+  "sections": [
+   "P-3.1"
+  ],
+  "reponse": "À 70 % de leur montant brut.",
+  "type": "paraphrase"
+ },
+ {
+  "question": "Le loyer de mon logement compte-t-il dans le taux d'endettement ?",
+  "sections": [
+   "P-3.2"
+  ],
+  "reponse": "Non, mais il entre dans le reste à vivre.",
+  "type": "paraphrase"
+ },
+ {
+  "question": "Quel score entraîne un refus automatique ?",
+  "sections": [
+   "P-5.1"
+  ],
+  "reponse": "Un score inférieur à 450.",
+  "type": "directe"
+ },
+ {
+  "question": "Le sexe ou la nationalité entrent-ils dans la notation ?",
+  "sections": [
+   "P-5.2"
+  ],
+  "reponse": "Non.",
+  "type": "paraphrase"
+ },
+ {
+  "question": "Un assistant IA peut-il accepter un dossier ?",
+  "sections": [
+   "P-5.4"
+  ],
+  "reponse": "Non, il ne prend aucune décision d'octroi.",
+  "type": "paraphrase"
+ },
+ {
+  "question": "Combien de temps garde-t-on les justificatifs ?",
+  "sections": [
+   "P-7.1"
+  ],
+  "reponse": "Cinq ans après la fin du contrat.",
+  "type": "directe"
+ },
+ {
+  "question": "Sous quel délai le client reçoit-il une réponse ?",
+  "sections": [
+   "P-7.3"
+  ],
+  "reponse": "48 heures ouvrées à compter du dossier complet.",
+  "type": "paraphrase"
+ },
+ {
+  "question": "Quelle est la durée d'une LOA ?",
+  "sections": [
+   "P-6.1"
+  ],
+  "reponse": "Entre 24 et 60 mois.",
+  "type": "directe"
+ },
+ {
+  "question": "Un loyer de location longue durée en cours compte-t-il comme une charge ?",
+  "sections": [
+   "P-6.3",
+   "P-3.5"
+  ],
+  "reponse": "Oui, comme une mensualité de crédit.",
+  "type": "directe"
+ },
+ {
+  "question": "Peut-on financer une voiture de neuf ans ?",
+  "sections": [
+   "P-4.4"
+  ],
+  "reponse": "Non, les occasions financées ont moins de huit ans.",
+  "type": "directe"
+ },
+ {
+  "question": "Le taux d'endettement est-il plafonné à 33 % ?",
+  "sections": [
+   "P-3.2",
+   "A-1",
+   "P-1.3"
+  ],
+  "reponse": "Non : 33 % est l'ancienne annexe de 2024, remplacée ; le plafond est de 35 %.",
+  "type": "contradiction"
+ },
+ {
+  "question": "Quel est le taux d'intérêt d'un crédit de 48 mois ?",
+  "sections": [],
+  "reponse": "La politique renvoie à la grille tarifaire trimestrielle, qui n'est pas dans ce document.",
+  "type": "sans_reponse"
+ },
+ {
+  "question": "Peut-on financer un bateau ?",
+  "sections": [],
+  "reponse": "La politique ne couvre que les véhicules particuliers.",
+  "type": "sans_reponse"
+ }
+]

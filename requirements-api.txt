@@ -11,3 +11,4 @@ trl==1.20.0
 peft==0.22.0
 accelerate==1.16.0
 datasets==5.2.0
+sentence-transformers==6.3.0

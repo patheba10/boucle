@@ -254,5 +254,29 @@ try:
 except boucle_llm.BadRequestError as e:
     print(e.status_code, client.appels)`, reponse: "400 0",
       explain: R`La conversation doit commencer par un message de l'utilisateur : la requête est refusée avant d'être traitée (erreur 400, inutile de réessayer).` }
+  ],
+  "llm-19": [
+    { type: "ligne", consigne: "Le rang du premier passage pertinent doit compter à partir de 1 dans la MRR. Quelle ligne corriger ?", code: R`classement = ["P-1.1", "P-3.2", "P-3.3"]
+pertinents = {"P-3.2"}
+rang = next(i for i, x in enumerate(classement) if x in pertinents)
+print(round(1 / rang, 2))`, ligne: 4, correction: R`print(round(1 / (rang + 1), 2))`, attendu: "0.5",
+      explain: R`enumerate compte à partir de 0 : le deuxième passage a l'indice 1, donc un rang de 2 et une contribution de 1/2 à la MRR.` },
+    { type: "sortie", consigne: "Combien de bardeaux de 3 caractères ont en commun « financer » et « financement » ?", code: R`b = lambda t: {t[i:i + 3] for i in range(len(t) - 2)}
+print(len(b("financer") & b("financement")))`, reponse: "5",
+      explain: R`fin, ina, nan, anc, nce : les n-grammes de caractères rapprochent deux mots que TF-IDF par mots tient pour différents.` }
+  ],
+  "llm-20": [
+    { type: "ligne", consigne: "Une citation doit renvoyer à un passage fourni au modèle. Quelle ligne corriger ?", code: R`import re
+
+contexte = ["P-3.2", "P-3.3"]
+reponse = "Le plafond est de 35 % [P-3.2], et de 33 % selon [A-1]."
+cites = re.findall(r"\[([\w.-]+)\]", reponse)
+hors = [c for c in cites if c in contexte]
+print(hors)`, ligne: 6, correction: R`hors = [c for c in cites if c not in contexte]`, attendu: "['A-1']",
+      explain: R`Une citation hors contexte signale une affirmation qui ne vient pas des passages fournis : c'est le premier contrôle automatique d'un RAG.` },
+    { type: "sortie", consigne: "Quels passages restent dans le contexte, et dans quel ordre ?", code: R`trouves = [("A-1", 0.44), ("P-3.2", 0.43), ("NS-2026-07", 0.30), ("P-6.3", 0.29)]
+garde = sorted([t for t in trouves if t[0] != "A-1"], key=lambda t: 0 if t[0].startswith("NS") else 1)[:2]
+print([i for i, _ in garde])`, reponse: "['NS-2026-07', 'P-3.2']",
+      explain: R`L'annexe remplacée est écartée, la note de service passe en tête (le tri est stable : P-3.2 garde son rang parmi les autres), puis on garde les deux premiers.` }
   ]
 };
