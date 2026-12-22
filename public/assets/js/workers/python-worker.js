@@ -22,6 +22,8 @@ async function init() {
   pyodide.FS.writeFile(HOME + "/minikeras.py", await (await fetch(new URL("../../py/minikeras.py", self.location))).text());
   // rclpy simulé (ROS 2 absent de Pyodide), utilisé à la place de rclpy : voir harness._prepare_rclpy
   pyodide.FS.writeFile(HOME + "/minirclpy.py", await (await fetch(new URL("../../py/minirclpy.py", self.location))).text());
+  // MLflow en Python pur pour le cours MLOps (MLflow absent de Pyodide) : voir harness._prepare_mlflow
+  pyodide.FS.writeFile(HOME + "/miniflow.py", await (await fetch(new URL("../../py/miniflow.py", self.location))).text());
   // LLM factice du cours LLM (API calquée sur celle d'Anthropic, sans réseau) : voir boucle_llm.py
   pyodide.FS.writeFile(HOME + "/boucle_llm.py", await (await fetch(new URL("../../py/boucle_llm.py", self.location))).text());
   // Interpréteur C du cours d'embarqué, et l'en-tête du microcontrôleur simulé

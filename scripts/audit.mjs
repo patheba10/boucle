@@ -16,7 +16,10 @@ const EXCEPTIONS_PIP = {
   "PYSEC-2026-1845": "pytest",
   // lightgbm ≤ 4.7.0 : écriture hors limites en lisant un fichier de modèle texte forgé (aucune version corrigée à ce
   // jour). Boucle ne charge jamais de modèle LightGBM venu d'ailleurs : les leçons entraînent leurs propres modèles.
-  "CVE-2026-92786": "lightgbm (modèle forgé)"
+  "CVE-2026-92786": "lightgbm (modèle forgé)",
+  // Pillow 13.0.0, installé par MLflow (requirements-mlflow.txt, job de vérification seulement) : ImageMath plante sur
+  // INT32_MIN / -1 avec une image TIFF forgée (aucune version corrigée à ce jour). La vérification n'ouvre aucune image.
+  "CVE-2026-137940": "pillow (ImageMath, TIFF forgé)"
 };
 
 let echec = false;
@@ -36,7 +39,7 @@ for (const [nom, v] of Object.entries(rapport.vulnerabilities || {})) {
 }
 
 // pip
-for (const f of ["requirements.txt", "requirements-dev.txt", "requirements-tf.txt", "requirements-api.txt"]) {
+for (const f of ["requirements.txt", "requirements-dev.txt", "requirements-tf.txt", "requirements-api.txt", "requirements-mlflow.txt"]) {
   const r = spawnSync("pip-audit", ["--no-deps", "--disable-pip", "--progress-spinner", "off", "--format", "json", "-r", f], { encoding: "utf8" });
   if (r.error || !r.stdout) { console.error("pip-audit indisponible ou en échec sur " + f + " : " + (r.error || r.stderr)); echec = true; continue; }
   for (const dep of JSON.parse(r.stdout).dependencies || []) {
