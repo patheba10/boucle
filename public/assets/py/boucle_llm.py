@@ -272,7 +272,7 @@ class _Messages:
         fmt = (output_config or {}).get("format") or {}
         if fmt.get("type") == "json_schema":
             return [TextBlock(json.dumps(self._remplir(fmt.get("schema", {}), texte), ensure_ascii=False))]
-        # 4. un contexte fourni (RAG) : la phrase du contexte la plus proche de la question, avec sa source
+        # 4. un contexte fourni (RAG) : le passage du contexte le plus proche de la question, avec sa source
         if "<contexte>" in consigne or "Contexte :" in consigne:
             return [TextBlock(self._depuis_contexte(consigne, texte))]
         # 5. une liste d'étiquettes proposée : on choisit celle dont les mots-clés recouvrent le plus la demande
@@ -359,23 +359,23 @@ class _Messages:
 
     @staticmethod
     def _depuis_contexte(consigne, question):
+        """Le passage du contexte où les mots (racines) de la question reviennent le plus souvent, recopié avec sa
+        source ; à égalité, le premier dans l'ordre du contexte. Moins de deux occurrences : il dit ne pas pouvoir
+        répondre."""
         bloc = re.search(r"<contexte>(.*?)</contexte>", consigne, re.S)
         contexte = bloc.group(1) if bloc else consigne.split("Contexte :", 1)[1]
         q = re.search(r"<question>(.*?)</question>", consigne, re.S)
         demande = {_racine(m) for m in _mots(q.group(1) if q else question)}
-        meilleure, score, source = None, 0, None
-        doc = None
+        meilleur, score, source = None, 0, None
         for ligne in contexte.splitlines():
             entete = re.match(r"\s*\[([^\]]+)\]\s*(.*)", ligne)
-            if entete:
-                doc, ligne = entete.group(1), entete.group(2)
-            for p in _phrases(ligne):
-                s = len(demande & {_racine(m) for m in _mots(p)})
-                if s > score:
-                    meilleure, score, source = p, s, doc
-        if meilleure is None or score < 2:
+            doc, passage = (entete.group(1), entete.group(2)) if entete else (None, ligne.strip())
+            s = sum(_racine(m) in demande for m in _mots(passage))      # occurrences des mots de la question
+            if passage and s > score:
+                meilleur, score, source = passage, s, doc
+        if meilleur is None or score < 2:
             return "Le contexte fourni ne permet pas de répondre."
-        return meilleure + (f" [{source}]" if source else "")
+        return meilleur + (f" [{source}]" if source else "")
 
 
 class Client:
