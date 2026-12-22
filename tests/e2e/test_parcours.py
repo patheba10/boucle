@@ -381,7 +381,7 @@ def test_miniflow_dans_le_navigateur(page):
     """miniflow remplace mlflow dans le worker : l'extrait des courbes de la leçon mlops-02 tourne."""
     page.goto(page.base + "#mlops-02")
     page.locator(".snippet .run").nth(1).click()
-    res = page.locator(".snippet .res").nth(1)
+    res = page.locator(".snippet .res").first
     expect(res).to_contain_text("refusé : Changing param values is not allowed", timeout=PY_TIMEOUT)
     expect(res).to_contain_text("(4, 0.2)")
     assert page.errors == []

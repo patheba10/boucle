@@ -51,7 +51,9 @@ const installed = new Set();
 
 async function loadPackages(id, code) {
   try {
-    await pyodide.loadPackagesFromImports(code, {
+    // miniflow importe pandas et NumPy lui-même : le code de l'élève ne les nomme pas toujours.
+    const scan = /\bmlflow\b/.test(code) ? "import numpy, pandas\n" + code : code;
+    await pyodide.loadPackagesFromImports(scan, {
       messageCallback: (msg) => self.postMessage({ id, status: msg }),
       errorCallback: () => {}
     });
