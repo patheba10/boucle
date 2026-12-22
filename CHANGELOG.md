@@ -4,6 +4,18 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Ver
 
 ## [Non publié]
 
+## [0.74.0] — 2026-12-22
+
+Sprint 19.14 : première livraison du fragment 3c du module 3 (« Construire avec un LLM »).
+
+### Ajouté
+- **boucle_llm** (#280) : un LLM factice, déterministe et sans réseau, dont l'interface est celle du SDK Python d'Anthropic 2.23.0 (`messages.create`, blocs de contenu, `stop_reason`, `usage`, erreurs 400, 429 et 529, délais). Ses réponses viennent de règles simples (remplir un schéma JSON, choisir une étiquette, appeler un outil, répondre à partir d'un contexte), avec des pannes simulées et le mini-GPT du cours pour le texte libre. Chargé par le worker Python.
+- Test de contrat avec le SDK anthropic dans le job « Vérifier les API citées » ; anthropic 2.23.0 et pytest dans `requirements-api.txt`.
+- **Leçon llm-18 « Prompts et sorties structurées »** : consigne et délimiteurs, schéma pydantic imposé puis validé, refus des sorties incomplètes, reprises bornées sur les erreurs passagères ; 2 exercices.
+
+### Modifié
+- llm-15 et llm-17 : dans le SDK Python d'Anthropic 2.x, `temperature`, `top_p` et `top_k` ne font plus partie de `messages.create`, et les modèles Claude récents refusent les valeurs autres que celles par défaut ; les leçons le disent.
+
 ## [0.73.0] — 2026-12-21
 
 Sprint 19.13 : troisième livraison du module 3 de la section IA ; le fragment 3b est complet.
