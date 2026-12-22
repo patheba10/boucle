@@ -1,4 +1,4 @@
-/* Audit des dépendances (job « Audit des dépendances » de la CI) : npm audit et pip-audit sur les trois fichiers
+/* Audit des dépendances (job « Audit des dépendances » de la CI) : npm audit et pip-audit sur les fichiers
    requirements. Échoue sur toute faille connue, sauf les exceptions ci-dessous, chacune justifiée (voir SECURITY.md).
    Une exception devenue inutile est signalée, pour être retirée. */
 import { spawnSync } from "node:child_process";
@@ -13,7 +13,10 @@ const EXCEPTIONS_PIP = {
   // jetable : failles de serveur web (starlette, anyio) ou de machine partagée (pytest). À lever avec Pyodide.
   "PYSEC-2026-1942": "starlette", "PYSEC-2026-161": "starlette", "PYSEC-2026-2281": "starlette", "PYSEC-2026-2280": "starlette",
   "PYSEC-2026-249": "starlette", "PYSEC-2026-248": "starlette", "PYSEC-2026-4025": "anyio", "PYSEC-2026-4024": "anyio",
-  "PYSEC-2026-1845": "pytest"
+  "PYSEC-2026-1845": "pytest",
+  // lightgbm ≤ 4.7.0 : écriture hors limites en lisant un fichier de modèle texte forgé (aucune version corrigée à ce
+  // jour). Boucle ne charge jamais de modèle LightGBM venu d'ailleurs : les leçons entraînent leurs propres modèles.
+  "CVE-2026-92786": "lightgbm (modèle forgé)"
 };
 
 let echec = false;
