@@ -4,6 +4,18 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Ver
 
 ## [Non publié]
 
+## [0.79.0] — 2026-12-22
+
+Sprint 19.19 : deuxième partie du module MLOps, « servir et tester ».
+
+### Ajouté
+- **Leçons mlops-04 à mlops-06** (#295) : servir le modèle de crédit derrière une API FastAPI (validation pydantic, catégories contrôlées contre la fiche du modèle, décision au seuil de coût, version, point de santé) ; tester un modèle (contrat de l'API, tests directionnels et d'invariance, performance minimale, reproductibilité) ; conteneuriser (Dockerfile, utilisateur non root, point de santé) et intégrer en continu avec une porte de qualité. 6 exercices.
+- **`exemples/service-credit`** : le service réel des leçons (entraînement, API, tests pytest, Dockerfile, porte de qualité), avec des dépendances épinglées et auditées.
+- **Job CI « Construire et tester le service de crédit »** : entraîne le modèle, passe la porte de qualité et les tests, construit l'image Docker, la démarre et l'interroge. Un test unitaire vérifie que le code des leçons est identique aux fichiers du service.
+
+### Modifié
+- Le modèle du service exclut la variable « téléphone » : le test d'invariance de mlops-05 montre qu'elle changeait 10 % des décisions (coût de validation 0,510 → 0,535).
+
 ## [0.78.0] — 2026-12-22
 
 Sprint 19.18 : première partie du module MLOps de la section IA, « suivre et versionner ».
