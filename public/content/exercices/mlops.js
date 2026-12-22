@@ -68,5 +68,60 @@ for _ in range(3):
 client.set_registered_model_alias("exo-versions", "champion", 2)
 print(sorted(v.version for v in client.search_model_versions("name='exo-versions'")), client.get_model_version("exo-versions", 2).aliases)`, reponse: "[1, 2, 3] ['champion']",
       explain: R`Chaque enregistrement sous le même nom crée une nouvelle version, numérotée par un entier ; l'alias désigne l'une d'elles.` }
+  ],
+  "mlops-04": [
+    { type: "ligne", consigne: "Une durée de 0 mois doit être refusée (422) avant d'atteindre le modèle. Quelle ligne corriger ?", code: R`from fastapi import FastAPI
+from fastapi.testclient import TestClient
+from pydantic import BaseModel, Field
+
+class Dossier(BaseModel):
+    duree_mois: int = Field(le=120)
+
+app = FastAPI()
+
+@app.post("/predire")
+def predire(d: Dossier):
+    return {"duree": d.duree_mois}
+
+print(TestClient(app).post("/predire", json={"duree_mois": 0}).status_code)`, ligne: 6, correction: R`    duree_mois: int = Field(ge=1, le=120)`, attendu: "422",
+      explain: R`Sans borne basse, 0 est un entier valide : le dossier passe au modèle. Field(ge=1, le=120) fait refuser la requête par FastAPI, avec le détail de l'erreur.` },
+    { type: "sortie", consigne: "Quelle décision le service renvoie-t-il ?", code: R`SEUIL = 1 / 6
+for p in (0.15, 0.17, 0.5):
+    print("refus" if p > SEUIL else "accord", end=" ")`, reponse: "accord refus refus",
+      explain: R`Le seuil de coût vaut 1/6 ≈ 0,167 : à 0,15 on accorde, au-dessus on refuse. predict() aurait utilisé 0,5 et accordé les deux premiers.` }
+  ],
+  "mlops-05": [
+    { type: "ligne", consigne: "Ce test directionnel doit vérifier qu'un montant doublé n'est jamais jugé moins risqué. Quelle ligne corriger ?", code: R`import numpy as np
+
+def proba(montant):
+    return 0.05 + montant / 40000
+
+montants = np.array([1000, 4000, 12000])
+avant, apres = proba(montants), proba(montants * 2)
+ok = bool((apres <= avant).all())
+print("test directionnel :", "réussi" if ok else "échoué")`, ligne: 8, correction: R`ok = bool((apres >= avant - 1e-9).all())`, attendu: "test directionnel : réussi",
+      explain: R`Le sens attendu : le risque ne baisse pas quand le montant augmente, donc après ≥ avant (avec une petite tolérance pour les arrondis). Le test inversé échoue sur un modèle correct.` },
+    { type: "sortie", consigne: "Quelle part des décisions change ?", code: R`avant = [True, False, False, True, False, False, False, True, False, False]
+apres = [True, True, False, True, False, False, False, False, False, False]
+print(sum(a != b for a, b in zip(avant, apres)) / len(avant))`, reponse: "0.2",
+      explain: R`Deux décisions sur dix changent (la 2e et la 8e) : 20 %. Un test d'invariance exige 0 pour une variable que la politique exclut.` }
+  ],
+  "mlops-06": [
+    { type: "ligne", consigne: "La porte doit refuser un candidat qui coûte plus que la production plus la marge. Quelle ligne corriger ?", code: R`def regression(candidat, production, marge=0.03):
+    return candidat < production + marge
+
+for c in (0.52, 0.535, 0.60):
+    print(c, "refusé" if regression(c, 0.51) else "accepté")`, ligne: 2, correction: R`    return candidat > production + marge`, attendu: "0.52 accepté\n0.535 accepté\n0.6 refusé",
+      explain: R`Il y a régression quand le coût du candidat dépasse celui de la production de plus que la marge : candidat > production + marge.` },
+    { type: "sortie", consigne: "Quel code de sortie la CI reçoit-elle ?", code: R`import sys
+
+def porte(echecs):
+    sys.exit(1 if echecs else 0)
+
+try:
+    porte(["régression : 0.620 > 0.540"])
+except SystemExit as e:
+    print("code de sortie :", e.code)`, reponse: "code de sortie : 1",
+      explain: R`Un code de sortie non nul arrête le job de CI : c'est ainsi qu'une porte de qualité bloque la suite (tests, image, déploiement).` }
   ]
 };

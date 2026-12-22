@@ -175,6 +175,49 @@ jobs:
       - name: Contrat de miniflow
         run: python -m pytest -q tests/mlflow
 
+
+  service-credit:
+    name: Construire et tester le service de crédit (MLOps)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: exemples/service-credit
+    env:
+      DONNEES: ../../public/datasets/german_credit.csv
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: exemples/service-credit/requirements-test.txt
+
+      - name: Installer les dépendances du service et des tests
+        run: pip install -r requirements-test.txt
+
+      # Le service montré dans les leçons mlops-04 à mlops-06, de l'entraînement au conteneur qui répond.
+      - name: Entraîner le modèle
+        run: python entrainer.py
+
+      - name: Porte de qualité
+        run: python porte_qualite.py
+
+      - name: Tests du service et du modèle
+        run: python -m pytest -q tests
+
+      - name: Construire l'image
+        run: docker build -t service-credit:ci .
+
+      - name: Démarrer le conteneur et l'interroger
+        run: |
+          docker run -d --name credit -p 8000:8000 service-credit:ci
+          for i in $(seq 1 30); do curl -fsS localhost:8000/sante && break; sleep 1; done
+          curl -fsS -X POST localhost:8000/predire -H "Content-Type: application/json" -d @exemple_dossier.json | tee reponse.json
+          python -c "import json; r = json.load(open('reponse.json')); assert r['decision'] in ('accord', 'refus'), r"
+          docker inspect --format "utilisateur : {{.Config.User}}" credit
+
   api-citees:
     name: Vérifier les API citées
     runs-on: ubuntu-latest
@@ -208,7 +251,7 @@ jobs:
 
   deploy-github-pages:
     name: Publier sur GitHub Pages
-    needs: [validate-content, audit, base-de-donnees, e2e, tensorflow, api-citees, mlflow]
+    needs: [validate-content, audit, base-de-donnees, e2e, tensorflow, api-citees, mlflow, service-credit]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
