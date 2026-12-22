@@ -4,6 +4,18 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Ver
 
 ## [Non publié]
 
+## [0.78.0] — 2026-12-22
+
+Sprint 19.18 : première partie du module MLOps de la section IA, « suivre et versionner ».
+
+### Ajouté
+- **Cours « MLOps : du modèle à la production », leçons mlops-01 à mlops-03** (#292) : reproductibilité (graines, environnement, empreinte des données identique à celle de DVC) ; suivi d'expériences avec MLflow sur le fil rouge German Credit (runs, paramètres, métriques, étiquettes, recherche) ; registre de modèles (versions, alias champion et challenger, promotion avec marge, retour arrière). 6 exercices, nœud « MLOps » de la roadmap IA relié aux leçons.
+- **miniflow** : le sous-ensemble de MLflow dont le cours a besoin, en Python pur, chargé dans le navigateur à la place de MLflow.
+- **Job CI « Vérifier le code MLflow »** : défis, extraits et exercices rejoués avec MLflow 3.19 (mêmes sorties attendues), et test de contrat : miniflow n'utilise que des fonctions, méthodes et arguments qui existent dans MLflow.
+
+### Sécurité
+- `requirements-mlflow.txt` ajouté à l'audit des dépendances ; exception justifiée pour Pillow 13.0.0 (CVE-2026-137940, sans correctif), installé avec MLflow pour le seul job de vérification.
+
 ## [0.77.0] — 2026-12-22
 
 Sprint 19.17 : dernière livraison du module 3 de la section IA. Le cours « LLM et IA générative » est complet (26 leçons).

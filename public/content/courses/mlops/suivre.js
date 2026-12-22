@@ -308,7 +308,7 @@ print("après retour arrière : version", client.get_model_version_by_alias(NOM,
 service = mlflow.pyfunc.load_model(f"models:/{NOM}@champion")
 print("décisions du service sur 5 dossiers de test :", service.predict(X_test.head(5)).tolist())
 ~~~
-<p>Le challenger fait un peu moins bien sur le test (0,505 contre 0,475) : il reste challenger. Sur 200 dossiers de test, un écart de quelques centièmes peut d'ailleurs n'être que du bruit (leçon llm-24), d'où la marge exigée avant toute promotion. Le service, lui, ne connaît que l'alias. Promouvoir et revenir en arrière ne demandent ni nouveau code ni nouveau déploiement, et chaque version reste reliée au run, donc aux paramètres et aux données, qui l'ont produite.</p>
+<p>Le challenger, plus régularisé, fait moins bien sur le test (coût moyen 0,540 contre 0,510) : il reste challenger, comme le laissait prévoir la validation croisée de la leçon mlops-02 (0,521 contre 0,510). Sur 200 dossiers de test, un écart de quelques centièmes peut d'ailleurs n'être que du bruit (leçon llm-24), d'où la marge exigée avant toute promotion. Le service, lui, ne connaît que l'alias. Promouvoir et revenir en arrière ne demandent ni nouveau code ni nouveau déploiement, et chaque version reste reliée au run, donc aux paramètres et aux données, qui l'ont produite.</p>
 <p><strong>Attention</strong> : @@predict@@ d'un modèle chargé par @@pyfunc@@ renvoie la classe prédite avec le seuil de 0,5 de scikit-learn, pas la décision au seuil de coût. Le seuil fait partie du modèle métier : on l'enregistre avec lui (un modèle pyfunc personnalisé, ou un paramètre noté dans le run), sinon le service ne décide pas comme on l'a validé. La partie 2 (l'API) en tient compte.</p>
 <p><strong>Pièges.</strong></p>
 <ul>
