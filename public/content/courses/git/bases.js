@@ -98,7 +98,7 @@ git status
     ],
     challenge: {
       prompt: R`<p>Le dossier contient un secret (@@.env@@), des logs et un environnement virtuel. Et tu as abîmé @@app.py@@ par erreur.</p><ol><li>Crée un @@.gitignore@@ qui ignore @@.env@@, tous les fichiers @@*.log@@ et le dossier @@.venv/@@ ;</li><li>committe-le avec le message @@chore: ignorer les fichiers locaux@@ ;</li><li>restaure @@app.py@@ dans son état du dernier commit.</li></ol>`,
-      setup: ["git init", 'echo "print(42)" > app.py', "git add .", 'git commit -m "feat: réponse"', 'echo "SECRET=abc" > .env', 'echo "erreur" > debug.log', 'echo "trace" > serveur.log', 'echo "lib" > .venv/site.py', 'echo "oups" > app.py'],
+      setup: ["git init", 'echo "print(42)" > app.py', "git add .", 'git commit -m "feat: réponse"', 'echo "SECRET=abc" > .env', 'echo "erreur" > debug.log', 'echo "trace" > serveur.log', 'mkdir .venv', 'echo "lib" > .venv/site.py', 'echo "oups" > app.py'],
       checks: { headMessage: "chore: ignorer les fichiers locaux", untracked: [], clean: true, files: { "app.py": "print(42)" }, committed: { ".env": null, "debug.log": null } },
       solution: ['echo ".env" > .gitignore', 'echo "*.log" >> .gitignore', 'echo ".venv/" >> .gitignore', "git add .gitignore", 'git commit -m "chore: ignorer les fichiers locaux"', "git restore app.py"],
       hint: "Crée .gitignore avec echo \"...\" > .gitignore, puis ajoute les autres motifs avec >> (ajout en fin de fichier). git status ne doit plus montrer que .gitignore et app.py."

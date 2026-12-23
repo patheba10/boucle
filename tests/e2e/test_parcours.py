@@ -438,6 +438,11 @@ def test_terminal_git(page):
     expect(page.locator(".verdict.ok")).to_be_visible()
     page.reload()  # l'historique tapé est rejoué au rechargement
     expect(page.locator(".g-node")).to_have_count(2)
+    for cmd in ["git log --oneline | wc -l", "mkdir notes && cd notes"]:  # le shell est celui du terminal Linux
+        term.fill(cmd)
+        term.press("Enter")
+    expect(out).to_contain_text("| wc -l\n2")
+    expect(page.locator(".gterm-ps1")).to_have_text("eleve@boucle:~/projet/notes$")
     assert page.errors == []
 
 
