@@ -25,7 +25,11 @@ z = X @ w + b
 print(z.round(3))
 print((z > 0).astype(int))    # un perceptron : 1 si z > 0, sinon 0
 ~~~
-<p>Le <strong>perceptron</strong> (Rosenblatt, 1958) utilise une marche : 0 ou 1. Il sépare l'espace par une droite (un hyperplan), donc il ne résout que les problèmes <em>linéairement séparables</em> : il apprend ET et OU, pas OU exclusif (XOR). Il faudra des couches cachées et des activations dérivables pour aller plus loin, et c'est le sujet de ce chapitre.</p>`,
+<p>Le <strong>perceptron</strong> (Rosenblatt, 1958) utilise une marche : 0 ou 1. Il sépare l'espace par une droite (un hyperplan), donc il ne résout que les problèmes <em>linéairement séparables</em> : il apprend ET et OU, pas OU exclusif (XOR). Il faudra des couches cachées et des activations dérivables pour aller plus loin, et c'est le sujet de ce chapitre.</p>
+~~~schema
+neurone
+~~~
+`,
     setup: LAB,
     quiz: [
       { q: "À quoi sert le biais b ?", options: ["À accélérer le calcul", "À déplacer le seuil de décision : sans lui, la frontière passe forcément par l'origine", "À normaliser les entrées", "À éviter le surapprentissage"], answer: 1, explain: "Un neurone sans biais ne peut pas répondre 1 quand toutes les entrées valent 0." },
@@ -260,6 +264,9 @@ db = moyenne de dZ sur les exemples
 dX = dZ · Wᵀ                  l'erreur transmise à la couche précédente
 ~~~
 <p>Bonne nouvelle : avec une sortie sigmoïde et l'entropie croisée binaire (ou softmax et l'entropie croisée catégorielle), la dérivée de la perte par rapport à @@Z@@ de la sortie se simplifie en @@P − Y@@.</p>
+~~~schema
+retropropagation
+~~~
 <p>Pour vérifier un gradient écrit à la main, on le compare à une <strong>dérivée numérique</strong> : @@(L(w + h) − L(w − h)) / 2h@@ avec @@h@@ très petit. Si les deux diffèrent, le calcul analytique est faux. Les frameworks (TensorFlow, PyTorch) font cette dérivation automatiquement (<em>autodiff</em>) ; l'écrire une fois à la main est ce qui permet de comprendre l'évanouissement du gradient, l'initialisation des poids ou la normalisation par lots.</p>
 ~~~py
 import numpy as np

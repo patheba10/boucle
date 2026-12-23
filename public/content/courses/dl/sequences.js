@@ -337,6 +337,9 @@ p = [2, 0, 3, 1]
 print("insensible à l'ordre :", np.allclose(attention(Q, K[p], V[p])[0], sortie))
 ~~~
 <p>La première requête récupère presque exactement la valeur 30 ; la seconde, à mi-chemin entre deux clés, fait la moyenne de 10 et 20. Et permuter les positions ne change rien : sans information de position, l'attention est un sac de mots.</p>
+~~~schema
+attention
+~~~
 <p><strong>Avec Keras</strong>, sur les avis de la leçon précédente : une auto-attention, sans puis avec plongement de position. La position est une seconde entrée du modèle (0, 1, … L−1), qui a son propre plongement, additionné à celui du mot.</p>
 ~~~py
 ${AVIS}

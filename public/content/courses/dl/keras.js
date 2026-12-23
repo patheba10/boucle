@@ -235,6 +235,9 @@ print("meilleurs poids restaurés :", abs(model.evaluate(X_test, y_test, verbose
   {
     id: "dl-13", section: "Keras", title: "Réseaux convolutifs (CNN)", xp: 130,
     theory: `<p>Une couche dense relie chaque pixel à chaque neurone : elle ignore que deux pixels voisins sont liés, et son nombre de poids explose avec la taille de l'image. Une couche <strong>convolutive</strong> fait glisser de petits <strong>filtres</strong> (3 × 3 par exemple) sur toute l'image ; chaque filtre détecte un motif (un bord, un coin, puis des formes plus complexes dans les couches suivantes), où qu'il se trouve. Les mêmes 9 poids servent à toutes les positions.</p>
+~~~schema
+convolution
+~~~
 ~~~py
 import numpy as np
 import keras

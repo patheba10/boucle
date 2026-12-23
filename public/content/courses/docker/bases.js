@@ -59,6 +59,9 @@ docker rm cache
   {
     id: "dk-03", section: "Premiers pas", title: "Images, tags et couches", xp: 70,
     theory: R`<p>Une image est une pile de <strong>couches</strong> : chaque instruction du Dockerfile qui modifie des fichiers en ajoute une. Les couches sont partagées : dix images construites sur @@python:3.12-slim@@ ne stockent cette base qu'une fois. @@docker history image@@ montre les couches et leur taille.</p>
+~~~schema
+docker-couches
+~~~
 <ul><li><strong>Tags</strong> : un tag est une étiquette mobile. @@latest@@ change sans prévenir : en production, on fixe une version (@@python:3.12-slim@@), voire un <strong>digest</strong> (@@python:3.12-slim@sha256:…@@), seul identifiant immuable ;</li><li><strong>Variantes</strong> : @@python:3.12@@ (Debian complet, environ 1 Go, avec compilateurs), @@-slim@@ (environ 130 Mo), @@-alpine@@ (environ 57 Mo, mais musl au lieu de glibc : certaines bibliothèques Python doivent y être compilées) ;</li><li><strong>Ménage</strong> : les images s'accumulent vite. @@docker system df@@ fait le bilan, @@docker image prune@@ supprime les images sans tag, @@docker container prune@@ les conteneurs arrêtés, @@docker rmi@@ une image précise.</li></ul>
 ~~~sh
 docker pull python:3.12-slim

@@ -181,7 +181,7 @@ La CI GitHub Actions lance cette validation à chaque push, puis publie `public/
 
 ## Schémas (sprint 19.22)
 
-- Un bloc `~~~schema` contenant un identifiant insère un schéma de `public/content/schemas.js` dans la théorie. `lib/schema.js` fournit les briques (boîtes, flèches, symboles électriques) ; les couleurs suivent le thème.
+- Un bloc `~~~schema` contenant un identifiant insère un schéma de `public/content/schemas.js` (et `public/content/schemas/`, par domaine) dans la théorie. `lib/schema.js` fournit les briques (boîtes, flèches, symboles électriques) ; les couleurs suivent le thème.
 - Les graphes Git sont produits par le simulateur à partir de vraies commandes : ils ne peuvent pas contredire la leçon.
 - Chaque schéma a une légende et une description complète pour les lecteurs d'écran. La validation refuse un schéma inconnu, inutilisé ou sans description.
 

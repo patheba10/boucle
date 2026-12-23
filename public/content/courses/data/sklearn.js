@@ -237,7 +237,11 @@ for profondeur in [1, 2, 3, 5, None]:
     validation = cross_val_score(arbre, X, y, cv=5).mean()
     print(profondeur, round(entrainement, 3), round(validation, 3))
 ~~~
-<p>Sans limite de profondeur, l'arbre atteint 100 % sur l'entraînement mais pas en validation. La <strong>validation croisée</strong> à 5 plis découpe les données en 5, entraîne 5 fois sur 4/5 et teste sur le 1/5 restant. Le score obtenu est plus fiable qu'un seul découpage train/test.</p>`,
+<p>Sans limite de profondeur, l'arbre atteint 100 % sur l'entraînement mais pas en validation. La <strong>validation croisée</strong> à 5 plis découpe les données en 5, entraîne 5 fois sur 4/5 et teste sur le 1/5 restant. Le score obtenu est plus fiable qu'un seul découpage train/test.</p>
+~~~schema
+validation-croisee
+~~~
+`,
     quiz: [
       { q: "Score d'entraînement 1,00, validation croisée 0,82. Diagnostic ?", options: ["Sous-apprentissage", "Surapprentissage : le modèle est trop complexe ou les données insuffisantes", "Fuite de données", "Le modèle est parfait"], answer: 1, explain: "Un grand écart entre entraînement et validation est la signature du surapprentissage. Remèdes : simplifier le modèle, régulariser, ajouter des données." }
     ],

@@ -254,11 +254,8 @@ jobs:
     theory: Y`<p>Ce projet rassemble tout le cours. L'API Python (FastAPI) d'une petite équipe a besoin d'un pipeline de production :</p>
 <ul><li><strong>Qualité</strong> : lint et tests en parallèle, tests sur deux versions de Python avec cache ;</li><li><strong>Artefact</strong> : une image Docker construite une fois, poussée sur @@ghcr.io@@ seulement depuis @@main@@ ;</li><li><strong>Livraison</strong> : préproduction automatique, production derrière un environnement protégé, jamais deux déploiements en même temps ;</li><li><strong>Sécurité</strong> : @@contents: read@@ par défaut, chaque droit supplémentaire dans le seul job qui en a besoin ;</li><li><strong>Efficacité</strong> : sur une PR, un nouveau push annule l'exécution précédente.</li></ul>
 <p>Le schéma attendu :</p>
-~~~text
-           ┌─ lint ──┐
-PR, push ──┤         ├─► image ─► deploy-staging ─► deploy-production
-           └─ tests ─┘            (push sur main)    (environnement protégé)
-             ×2 Python
+~~~schema
+pipeline-ci
 ~~~
 <p>Prends le temps : écris d'abord la structure (jobs et @@needs@@), regarde le graphe, puis ajoute les détails un par un en vérifiant à chaque étape. Quand tu as fini, mets-le en vrai dans ton dépôt d'entraînement, avec une petite API FastAPI et son Dockerfile : c'est un projet à montrer en entretien.</p>`,
     setup: Y`<p><strong>Pour le faire tourner pour de vrai</strong> dans ton dépôt d'entraînement :</p>

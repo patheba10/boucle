@@ -311,6 +311,9 @@ print(lo <= 0.08 <= hi, wilson(42, 200)[0] > 0.08)`,
   {
     id: "mlops-10", section: "Surveiller", title: "Alertes et réentraînement", xp: 140, setup: NAV,
     theory: PY`<p><strong>Intuition.</strong> Mesurer ne suffit pas : il faut décider quand réveiller quelqu'un, et quoi faire ensuite. Une alerte qui sonne pour du bruit est vite ignorée, et l'alerte suivante, la vraie, avec elle. Une bonne règle d'alerte demande un écart <strong>net</strong> et <strong>durable</strong>, et dit quoi faire. Et réagir à une dérive n'est pas toujours réentraîner : parfois il suffit de <strong>recalibrer</strong>, parfois il faut d'abord réparer une source de données.</p>
+~~~schema
+cycle-mlops
+~~~
 <p><strong>Formalisation.</strong></p>
 ~~~text
 règle d'alerte   seuil + persistance : « PSI > 0,25 trois jours de suite », « écart de calibration hors
