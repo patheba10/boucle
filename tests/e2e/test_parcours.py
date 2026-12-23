@@ -387,6 +387,34 @@ def test_tests_du_service_de_credit_dans_le_navigateur(page):
     assert page.errors == []
 
 
+# Leçons dont un extrait de théorie dépasse 2 s de calcul avec CPython : les plus proches de la limite de 20 s.
+LECONS_LOURDES = ["mc-15", "mc-17", "mc-26", "mc-27", "mc-32", "sk-06", "dl-25", "dl-26", "dl-27", "dl-30"]
+
+
+@pytest.mark.skipif(OFFLINE, reason="numpy et scikit-learn, paquets Pyodide servis par le CDN")
+def test_extraits_lourds_sous_la_limite_du_navigateur(page, capsys):
+    """La validation tourne avec CPython ; Pyodide calcule plusieurs fois moins vite et le site arrête un programme à
+    20 s. Chaque extrait des leçons les plus lourdes doit finir à temps, avec une marge pour les machines lentes."""
+    page.goto(page.base)
+    durees = page.evaluate("""async (ids) => {
+        const { COURSES } = await import('./content/index.js'), { runPy } = await import('./assets/js/lib/engines.js');
+        const res = [];
+        for (const l of COURSES.flatMap(c => c.lessons).filter(l => ids.includes(l.id))) {
+            const extraits = [...l.theory.matchAll(/~~~py([^\\n]*)\\n([\\s\\S]*?)\\n~~~/g)].filter(m => !/norun|\\btf\\b/.test(m[1]));
+            for (const [i, m] of extraits.entries()) {
+                let debut = performance.now();
+                const r = await runPy(m[2], "", (t) => { if (t === "Exécution…") debut = performance.now(); });
+                res.push([l.id + " extrait " + (i + 1), Math.round((performance.now() - debut) / 100) / 10, r.err]);
+            }
+        }
+        return res;
+    }""", LECONS_LOURDES)
+    with capsys.disabled():
+        print("\nextraits les plus lents dans le navigateur (s) :", sorted(((d, n) for n, d, _ in durees), reverse=True)[:8])
+    assert len(durees) >= len(LECONS_LOURDES)
+    assert [d for d in durees if d[2] or d[1] > 15] == []
+
+
 def test_jalon_j4_dans_le_navigateur(page):
     """mlops-13 : entraînement, miniflow, API FastAPI, dérive simulée et fiche du modèle, dans le temps imparti."""
     page.goto(page.base + "#mlops-13")

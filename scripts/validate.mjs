@@ -9,10 +9,11 @@
    Rust   : rustc (vrai compilateur, s'il est installé) ET minirust (l'interpréteur du navigateur) : même sortie,
             et le même verdict (le programme compile ou non, panique ou non).
    Git    : simulateur du navigateur (lib/gitsim.js).
-   YAML   : moteur des workflows du navigateur (lib/workflow.js). */
-import { spawnSync } from "node:child_process";
+   YAML   : moteur des workflows du navigateur (lib/workflow.js).
+   Le travail est réparti entre plusieurs processus, un par cœur : BOUCLE_PROCESSUS=1 pour n'en garder qu'un. */
+import { spawn, spawnSync } from "node:child_process";
 import { mkdtempSync, writeFileSync, readFileSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { tmpdir, availableParallelism } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
@@ -31,6 +32,7 @@ import { lint as lintWorkflow, evaluate as evaluateWorkflow } from "../public/as
 import { parse as parseJenkins, evaluate as evaluateJenkins } from "../public/assets/js/lib/jenkins/jenkinsfile.js";
 import { createShell, evaluate as evaluateShell } from "../public/assets/js/lib/shell/shell.js";
 import { splitCommands, runScriptTests } from "../public/assets/js/lib/shterm.js";
+import { creerExecuteur } from "./executeur.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const require = createRequire(import.meta.url);
@@ -38,16 +40,36 @@ const MARK = "<<<BOUCLE-TESTS>>>";
 const norm = (s) => String(s).replace(/\r/g, "").split("\n").map((l) => l.replace(/\s+$/, "")).join("\n").replace(/\n+$/, "");
 const only = process.argv[2] || null; // ex. : node scripts/validate.mjs py-04, ou rs-* pour toutes les leçons rs-
 
+/* ---------- Répartition ---------- */
+// Sans leçon précise, ce processus en lance N et additionne leurs totaux ; chacun reçoit sa part (BOUCLE_PART=i/N) et
+// ne vérifie que les leçons de rang i modulo N. La structure du contenu n'est vérifiée que par la part 0.
+const N = Math.max(1, Number(process.env.BOUCLE_PROCESSUS) || availableParallelism());
+const [part, parts] = (process.env.BOUCLE_PART || "0/1").split("/").map(Number);
+if (!only && !process.env.BOUCLE_PART && N > 1) {
+  const bilans = await Promise.all(Array.from({ length: N }, (_, i) => new Promise((fini) => {
+    const p = spawn(process.execPath, [fileURLToPath(import.meta.url)], { env: { ...process.env, BOUCLE_PART: i + "/" + N }, stdio: ["ignore", "pipe", "inherit"] });
+    let sortie = "", bilan = null;
+    p.stdout.setEncoding("utf8").on("data", (d) => {
+      sortie += d;
+      const m = /(\d+) vérifications, (\d+) problème/.exec(sortie);
+      if (m) bilan = m.slice(1).map(Number); else process.stdout.write(d);
+    });
+    p.on("close", (code) => { if (!bilan) console.error("✗ part " + i + "/" + N + " interrompue (code " + code + ")"); fini(bilan || [0, 1]); });
+  })));
+  const [total, ratés] = bilans.reduce((a, b) => [a[0] + b[0], a[1] + b[1]]);
+  console.log("\n" + total + " vérifications, " + ratés + " problème(s).");
+  process.exit(ratés ? 1 : 0);
+}
+
 let problems = 0, checks = 0;
 const fail = (where, msg) => { problems++; console.error("✗ " + where + " — " + msg); };
 const ok = () => { checks++; };
 
 /* ---------- Python ---------- */
-function runPy(code, stdin = "") {
-  const r = spawnSync("python3", [join(ROOT, "scripts/run_py.py")], { input: JSON.stringify({ code, stdin }), encoding: "utf8", timeout: 60000 });
-  if (r.status !== 0) return { out: "", err: "runner: " + (r.stderr || r.error) };
-  return JSON.parse(r.stdout);
-}
+// Un interpréteur gardé ouvert, un processus neuf par exécution (scripts/executeur.mjs).
+const runPy = creerExecuteur();
+// Le navigateur arrête un programme au bout de 20 s, et y calcule plusieurs fois moins vite que CPython.
+const CPU_MAX = 8;
 function pyCheck(ch, code) {
   if (ch.tests) {
     const r = runPy(code + "\nprint(" + JSON.stringify(MARK) + ")\n" + ch.tests);
@@ -258,6 +280,7 @@ function verifierDefisGradues(c, l) {
 }
 
 /* ---------- Structure ---------- */
+if (part === 0) {
 const ids = new Set();
 const routes = new Set(["home", "roadmaps", "atelier", "installer", "installer-devops", "projets", "certifs", "cours", "revision"]);
 for (const c of COURSES) {
@@ -320,8 +343,12 @@ for (const c of CERTS) {
   const all = Object.fromEntries(c.bank.map((q) => [q.id, q.answer])); grade(c, ex, all).score === 1000 ? ok() : fail("cert-" + c.id, "un examen parfait ne donne pas 1000");
 }
 
+}
+
 /* ---------- Exécution ---------- */
+let rang = 0;
 for (const c of COURSES) for (const l of c.lessons) {
+  if (rang++ % parts !== part) continue;
   if (only && l.id !== only && !(only.endsWith("*") && l.id.startsWith(only.slice(0, -1)))) continue;
   for (const b of l.theory.matchAll(/~~~(\w+)([^\n]*)\n([\s\S]*?)\n~~~/g)) {
     const [, lang, opts, code] = b;
@@ -395,7 +422,9 @@ for (const c of COURSES) for (const l of c.lessons) {
     const stdin = ((/stdin:(.*)$/.exec(opts) || [])[1] || "").trim();
     if (lang === "py") {
       const r = runPy(code, stdin);
-      r.err ? fail(l.id, "extrait de théorie Python : " + r.err) : ok();
+      if (r.err) fail(l.id, "extrait de théorie Python : " + r.err);
+      else if (r.cpu > CPU_MAX) fail(l.id, "extrait de théorie Python : " + r.cpu + " s de calcul ici, trop long pour le navigateur (arrêt à 20 s) ; l'alléger");
+      else ok();
     } else {
       const g = runGpp(code, stdin);
       g.err ? fail(l.id, "extrait C++ (g++) : " + g.err) : ok();
