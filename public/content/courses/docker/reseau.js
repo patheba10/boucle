@@ -8,6 +8,9 @@ export default [
     id: "dk-07", section: "Réseaux et données", title: "Réseaux : relier des conteneurs", xp: 95,
     theory: R`<p>Chaque conteneur a sa propre interface réseau et sa propre boucle locale. Dans le conteneur de l'API, @@localhost@@ désigne <strong>l'API elle-même</strong>, pas la base de données ni la machine hôte : l'erreur de débutant la plus fréquente.</p>
 <ul><li>le réseau par défaut, @@bridge@@, relie les conteneurs mais <strong>sans résolution de noms</strong> ;</li><li>sur un <strong>réseau défini par l'utilisateur</strong> (@@docker network create boutique@@), Docker fournit un DNS : chaque conteneur joint les autres par leur <strong>nom</strong>, comme @@db:5432@@ ;</li><li>@@--network boutique@@ au lancement, ou @@docker network connect boutique db@@ pour un conteneur existant ;</li><li>seuls les ports <strong>publiés</strong> (@@-p@@) sont accessibles depuis la machine hôte. La base n'a pas à être publiée : seule l'API lui parle, à l'intérieur du réseau.</li></ul>
+~~~schema
+docker-reseau
+~~~
 ~~~sh
 docker network create boutique
 docker run -d --name cache --network boutique redis:7-alpine

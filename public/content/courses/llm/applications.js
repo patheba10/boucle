@@ -237,6 +237,9 @@ for pannes, t in ([["json_invalide"] * 3, texte], [[], "Merci pour votre command
   {
     id: "llm-19", section: "Construire avec un LLM", title: "RAG (1) : découper, chercher, mesurer la recherche", xp: 140, setup: PY`<p><strong>Dans cette leçon</strong>, la recherche est réelle (NumPy et scikit-learn, dans ton navigateur) ; le LLM qui rédige la réponse est boucle_llm, le modèle factice de la leçon llm-18, qui se contente de recopier le passage du contexte le plus proche de la question, avec sa source. La politique de crédit (@@data/politique-credit.txt@@, 33 sections) et le jeu de 25 questions de référence (@@data/politique-qr.json@@) sont fictifs, écrits pour Boucle.</p>`,
     theory: PY`<p><strong>Intuition.</strong> Un LLM ne connaît ni la politique de crédit de ton entreprise, ni sa dernière note de service, et il invente volontiers une règle plausible. La génération augmentée par la recherche (retrieval-augmented generation, RAG) lui donne, à chaque question, les passages pertinents d'une base documentaire, et lui demande de répondre à partir d'eux, en les citant. Sa qualité dépend d'abord de la <strong>recherche</strong> : si le bon passage n'est pas dans le contexte, le meilleur modèle ne peut que se taire, ou inventer. On mesure donc la recherche à part, avant de juger les réponses.</p>
+~~~schema
+rag
+~~~
 <p><strong>Formalisation.</strong></p>
 ~~~text
 indexation     documents → morceaux (chunks) : par section (la structure du document), ou par fenêtres de

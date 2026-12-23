@@ -21,7 +21,7 @@ Priorités : **P0** bloquant pour l'objectif, **P1** fort impact, **P2** confort
 | 5 | Rien pour préparer les entretiens : structures de données, patterns d'algorithmes, system design, questions comportementales. | P1 | **Fait** (étape 8) : Algorithmique, System design, Entretiens, examens blancs d'entretien |
 | 6 | Un seul format d'exercice (QCM). Ajouter « prédire la sortie », « compléter le code », « remettre les lignes dans l'ordre ». | P2 | Fait (0.37.0, 0.38.0) : trois formats, 94 exercices en Python, Algorithmique et C embarqué, vérifiés par exécution |
 | 7 | Un seul indice, révélé d'un coup. Passer à des indices progressifs. | P2 | **Fait** (A-3) : l'indice se révèle phrase par phrase (ou depuis une liste `hints`), sans jamais couper un extrait de code |
-| 8 | Théorie parfois courte, sans schéma. Ajouter des diagrammes (mémoire, pointeurs, Git, circuits). | P2 | En continu ; première série de 20 schémas (0.82.0) : mémoire et pointeurs, Git, circuits. À suivre : réseaux, Kubernetes, deep learning |
+| 8 | Théorie parfois courte, sans schéma. Ajouter des diagrammes (mémoire, pointeurs, Git, circuits). | P2 | **Fait** (0.82.0, 0.83.0) : 39 schémas (mémoire et pointeurs, Git, circuits ; réseaux, conteneurs, Kubernetes, CI/CD, cloud, IA), avec une description pour les lecteurs d'écran |
 | 9 | Les roadmaps ne reflètent pas la progression réelle dans les cours. | P2 | **Fait** (sprint 10.3) : une étape affiche ses leçons terminées et se coche d'elle-même quand toutes le sont |
 
 ## Technique
@@ -33,10 +33,10 @@ Priorités : **P0** bloquant pour l'objectif, **P1** fort impact, **P2** confort
 | 12 | Aucun test : une solution fausse ou un énoncé incohérent passe inaperçu. | P0 | **Fait** : `npm run validate` (CPython, g++, interpréteur navigateur) + CI GitHub Actions |
 | 13 | Hébergement en artifact : interdit les téléchargements à l'exécution, donc pas de paquets Python. | P0 | **Fait** : dépôt GitHub privé + Vercel |
 | 14 | Boucle infinie Python : impossible à arrêter. | P1 | **Fait** : arrêt à 20 s, redémarrage du worker |
-| 15 | C++ limité à un sous-ensemble (pas de `string`, `vector`, classes). Brancher un vrai compilateur (API de compilation ou clang en WebAssembly). | P1 | En partie : le C est couvert par minic, vérifié contre gcc (sprint 8.3, ADR 0002) ; le C++ reste sur JSCPP |
+| 15 | C++ limité à un sous-ensemble (pas de `string`, `vector`, classes). Brancher un vrai compilateur (API de compilation ou clang en WebAssembly). | P1 | En partie : le C est couvert par minic, vérifié contre gcc (sprint 8.3, ADR 0002) ; le C++ reste sur JSCPP. **Écarté** (déc. 2026) : le C et le C++ se pratiquent dans VS Code |
 | 16 | Progression uniquement dans le navigateur : perdue si les données du site sont effacées, pas de multi-appareil. Ajouter export/import, puis synchronisation de compte. | P1 | **Fait** (A-4, 0.45.0) : export et import ; comptes Supabase (GitHub, Google, e-mail), progression synchronisée entre appareils, RLS testée en CI |
 | 17 | Premier lancement de Python lent (environ 10 Mo). Précharger en arrière-plan dès l'ouverture d'une leçon Python. | P2 | **Fait** (sprint 2.1) |
-| 18 | Éditeur minimal : pas d'autocomplétion, pas de touche Tab sur mobile. Évaluer CodeMirror 6, ou ajouter une barre de symboles sur mobile. | P2 | À faire |
+| 18 | Éditeur minimal : pas d'autocomplétion, pas de touche Tab sur mobile. Évaluer CodeMirror 6, ou ajouter une barre de symboles sur mobile. | P2 | **Écarté** (déc. 2026) : la pratique se fait dans VS Code ; à rouvrir si les défis sur téléphone deviennent pénibles |
 | 19 | Pas de mode hors-ligne. En faire une PWA (manifest + service worker). | P2 | **Fait** (0.41.0) : site installable, mis en cache à l'installation ; Python et C++ hors ligne après une première utilisation |
 | 20 | Pas de tests de l'interface. Ajouter des tests Playwright en CI. | P2 | **Fait** (sprint 2.1) : 10 tests e2e |
 | 21 | En-têtes de sécurité de base seulement. Ajouter une Content-Security-Policy. | P2 | **Fait** (0.42.0) : script-src 'self' sans inline ni eval, en balise meta et en en-tête Vercel avec frame-ancestors et HSTS ; e2e en échec sur toute violation |

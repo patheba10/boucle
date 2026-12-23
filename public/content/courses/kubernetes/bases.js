@@ -6,6 +6,9 @@ export default [
     id: "k8s-01", section: "Les bases", title: "Architecture et premiers Pods", xp: 70,
     theory: R`<p>Docker lance des conteneurs sur <em>une</em> machine. <strong>Kubernetes</strong> les orchestre sur un <em>cluster</em> : il choisit où les placer, les relance quand ils tombent, les met à jour sans coupure et répartit le trafic.</p>
 <ul><li>le <strong>plan de contrôle</strong> : l'<em>API server</em> (tout passe par lui, @@kubectl@@ compris), <em>etcd</em> (la base qui stocke l'état voulu), le <em>scheduler</em> (place les Pods sur les nœuds), le <em>controller manager</em> (les boucles qui corrigent l'écart entre l'état voulu et l'état réel) ;</li><li>les <strong>nœuds</strong> : le <em>kubelet</em> (lance les conteneurs demandés et les surveille), le runtime (containerd), <em>kube-proxy</em> (le réseau des Services).</li></ul>
+~~~schema
+k8s-architecture
+~~~
 <p>Le principe central est <strong>déclaratif</strong> : on ne dit pas « lance trois conteneurs », on décrit « je veux trois répliques », et les contrôleurs <strong>réconcilient</strong> sans fin la réalité avec cette description. Un Pod meurt ? Il est remplacé.</p>
 <p>Le <strong>Pod</strong> est la plus petite unité : un ou plusieurs conteneurs qui partagent une adresse IP et des volumes. On le crée rarement à la main, mais c'est ce qui tourne.</p>
 ~~~sh

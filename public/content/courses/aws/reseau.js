@@ -17,9 +17,15 @@ export default [
   {
     id: "aws-04", section: "Réseau et calcul", title: "VPC : sous-réseaux, routes et passerelles", xp: 120,
     theory: R`<p>Un <strong>VPC</strong> est ton réseau privé dans une région, avec un bloc d'adresses (@@10.0.0.0/16@@, soit 65 536 adresses). On le découpe en <strong>sous-réseaux</strong>, chacun dans une seule zone de disponibilité (@@10.0.1.0/24@@ en @@ca-central-1a@@, @@10.0.2.0/24@@ en @@ca-central-1b@@). AWS réserve cinq adresses par sous-réseau.</p>
+~~~schema
+sous-reseaux
+~~~
 <p>Ce qui rend un sous-réseau <strong>public</strong>, ce n'est pas son nom : c'est sa <strong>table de routage</strong>. Pour qu'une instance soit joignable depuis Internet, il faut tout ce chemin :</p>
 <ol><li>une <strong>passerelle Internet</strong> (IGW) attachée au VPC ;</li><li>dans la table de routage associée au sous-réseau, une route @@0.0.0.0/0@@ vers cette passerelle (un sous-réseau sans association utilise la table principale du VPC, qui n'a que la route @@local@@) ;</li><li>une adresse IP publique sur l'instance ;</li><li>un security group qui autorise le port, depuis l'adresse de l'appelant.</li></ol>
 <p>Un sous-réseau <strong>privé</strong> n'a pas de route vers l'IGW. Ses instances (bases, serveurs internes) sortent vers Internet, pour leurs mises à jour, par une <strong>passerelle NAT</strong> placée dans un sous-réseau public : elles peuvent appeler, personne ne peut les appeler. Le VPC par défaut de chaque région a déjà tout cela, en public : pratique pour essayer, à éviter en production.</p>
+~~~schema
+vpc-aws
+~~~
 ~~~sh
 aws ec2 describe-vpcs --query 'Vpcs[].[VpcId, CidrBlock, IsDefault]' --output table
 aws ec2 describe-subnets --query 'Subnets[].{Id: SubnetId, Zone: AvailabilityZone, Bloc: CidrBlock, IpPublique: MapPublicIpOnLaunch}' --output table

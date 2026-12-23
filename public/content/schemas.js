@@ -4,6 +4,8 @@
 import { boite, condV, dessin, diodeV, fil, fleche, masse, nmos, npn, point, resH, resV, source, txt } from "../assets/js/lib/schema.js";
 import { runScript, snapshot } from "../assets/js/lib/gitsim.js";
 import { graphSVG } from "../assets/js/lib/gitterm.js";
+import { INFRA } from "./schemas/infra.js";
+import { IA } from "./schemas/ia.js";
 
 const C = { c: "s-c" }, M = { c: "s-m" }, F = { c: "s-f" }, A = { c: "s-a" }, X = { c: "s-x" }; // texte : code, discret, fort, accent, erreur
 
@@ -11,6 +13,8 @@ const graphe = (titre, commandes) => `<p class="sch-titre">${titre}</p>` + graph
 const commit = (f, m) => [`echo "${m}" > ${f}`, "git add .", `git commit -m "${m}"`];
 
 export const SCHEMAS = {
+  ...INFRA,  // réseaux, conteneurs, Kubernetes, CI/CD, cloud
+  ...IA,     // machine learning, deep learning, LLM, MLOps
   /* ---------- Mémoire ---------- */
   "liste-indices": {
     legende: "Les indices partent de 0 depuis le début, et de −1 depuis la fin.",

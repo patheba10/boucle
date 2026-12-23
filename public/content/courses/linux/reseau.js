@@ -7,6 +7,17 @@ export default [
     theory: R`<p>Quand « le site ne répond pas », on remonte les couches une par une :</p>
 <ol><li><strong>Le nom se résout-il ?</strong> @@dig +short api.exemple.ca@@ (ou @@nslookup@@) ; @@/etc/hosts@@ peut forcer une adresse en local ;</li><li><strong>La machine est-elle joignable ?</strong> @@ping -c 3 hôte@@ (beaucoup de serveurs bloquent le ping : un échec n'est pas une preuve) ;</li><li><strong>Le service écoute-t-il ?</strong> @@ss -tlnp@@ liste les ports TCP en écoute (@@t@@ TCP, @@l@@ en écoute, @@n@@ numérique, @@p@@ processus, avec @@sudo@@) ;</li><li><strong>Répond-il correctement ?</strong> @@curl -i http://localhost:8000/health@@ affiche le code HTTP et les en-têtes ; @@curl -I@@ les en-têtes seulement.</li></ol>
 <p>Les ports à connaître : 22 (SSH), 80 (HTTP), 443 (HTTPS), 5432 (PostgreSQL), 3306 (MySQL), 6379 (Redis). Un service qui écoute sur @@127.0.0.1@@ n'est joignable que depuis la machine elle-même ; sur @@0.0.0.0@@, depuis le réseau (si le pare-feu, @@ufw@@ sur Ubuntu, le permet).</p>
+<p><strong>Ce qui se passe avant la première ligne de HTTP.</strong> Le nom devient d'abord une adresse, puis TCP ouvre une connexion :</p>
+~~~schema
+dns-resolution
+~~~
+~~~schema
+tcp-connexion
+~~~
+<p>Chaque commande interroge une couche : @@dig@@ le nom, @@ping@@ la couche Internet, @@ss@@ le transport, @@curl@@ toutes à la fois.</p>
+~~~schema
+couches-tcpip
+~~~
 ~~~sh
 ip a
 dig +short exemple.ca

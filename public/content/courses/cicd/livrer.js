@@ -260,6 +260,9 @@ jobs:
     id: "ci-16", section: "Déployer", title: "Stratégies de déploiement et rollback", xp: 80,
     theory: Y`<p>Déployer, c'est remplacer une version qui marche par une autre, sans couper le service. Les stratégies classiques :</p>
 <ul><li><strong>Recreate</strong> : on arrête tout, on redémarre en nouvelle version. Simple, mais avec une coupure ;</li><li><strong>Rolling</strong> : on remplace les instances une par une (le défaut de Kubernetes). Pas de coupure, mais deux versions cohabitent un moment ;</li><li><strong>Blue/green</strong> : la nouvelle version (verte) tourne à côté de l'ancienne (bleue), on la teste, puis on bascule le trafic d'un coup. Le retour arrière est une simple rebascule, mais l'infrastructure est doublée pendant la bascule ;</li><li><strong>Canary</strong> : 5 % du trafic va d'abord sur la nouvelle version ; on surveille les erreurs et la latence, puis on monte à 25 %, 50 %, 100 %. Un problème ne touche qu'une petite partie des utilisateurs ;</li><li><strong>Feature flags</strong> : le code est déployé mais la fonctionnalité reste éteinte, et on l'active sans redéployer (pour une équipe, un pays, un pourcentage).</li></ul>
+~~~schema
+blue-green-canary
+~~~
 <p><strong>Revenir en arrière.</strong> Un <em>rollback</em> redéploie la version précédente, d'où l'intérêt des images taguées par version. L'alternative est le <em>roll forward</em> : corriger vite et redéployer. Le piège classique est la base de données : une migration qui supprime une colonne empêche l'ancienne version de redémarrer. On procède en deux temps (<em>expand / contract</em>) : ajouter d'abord, supprimer seulement quand plus aucune version ne s'en sert.</p>
 <p>Un workflow de rollback se lance à la main, avec des paramètres :</p>
 ~~~yaml

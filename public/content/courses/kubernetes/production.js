@@ -170,6 +170,9 @@ spec:
                 port:
                   number: 80
 ~~~
+~~~schema
+k8s-requete
+~~~
 <p>Le chemin est transmis tel quel : une requête sur @@/api/health@@ arrive à l'API avec ce chemin complet. Ses routes doivent donc commencer par @@/api@@ (ou on ajoute une règle de réécriture au contrôleur).</p>
 <p>Le cluster de ce cours a ingress-nginx publié sur le port 80 de la machine, comme un cluster kind configuré pour (et @@*.localhost@@ pointe vers ta machine). Le successeur d'Ingress, la <em>Gateway API</em>, suit les mêmes idées avec plus de souplesse.</p>`,
     quiz: [
