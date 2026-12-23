@@ -20,6 +20,8 @@ import { check, consoleHTML, statusHTML, loadFailHTML } from "./lib/checker.js";
 import { gitTermHTML, mountGitTerm, runSnippetHTML } from "./lib/gitterm.js";
 import { evaluate as evaluateGit } from "./lib/gitsim.js";
 import { demarrerMesure } from "./lib/mesure.js";
+import { figureHTML } from "./lib/schema.js";
+import { SCHEMAS } from "../../content/schemas.js";
 import { evaluate as evaluateWf } from "./lib/workflow.js";
 import { reportHTML } from "./lib/wfview.js";
 import { evaluate as evaluateJenkins } from "./lib/jenkins/jenkinsfile.js";
@@ -68,6 +70,7 @@ function theoryHTML(src, lang, canRun) {
     if (parts[i].trim()) h += inl(parts[i]);
     if (i + 3 < parts.length) {
       const l = parts[i + 1], opts = parts[i + 2], code = parts[i + 3];
+      if (l === "schema") { h += figureHTML(code.trim(), SCHEMAS); continue; }
       const runnable = canRun && (l === "py" || l === "cpp" || l === "c" || l === "cuda" || l === "rust" || l === "git" || l === "yaml" || l === "groovy" || l === "sh" || l === "sql") && !/norun|\btf\b/.test(opts);
       const stdin = (/stdin:(.*)$/.exec(opts) || [])[1];
       const tfOnly = /\btf\b/.test(opts); // code TensorFlow : vérifié en CI avec le vrai TensorFlow, à exécuter sur sa machine ou dans Colab

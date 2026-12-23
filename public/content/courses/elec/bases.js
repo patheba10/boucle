@@ -36,6 +36,9 @@ export default [
     theory: `<p>Trois grandeurs décrivent un circuit :</p>
 <ul><li>la <strong>tension</strong> @@U@@, en volts (V) : la « pression » électrique entre deux points, toujours mesurée <em>entre</em> deux points (souvent par rapport à la masse, 0 V) ;</li><li>le <strong>courant</strong> @@I@@, en ampères (A) : le débit de charges qui traverse un fil ; dans l'embarqué on parle surtout en milliampères (mA) et microampères (µA) ;</li><li>la <strong>résistance</strong> @@R@@, en ohms (Ω) : l'opposition au passage du courant.</li></ul>
 <p>La <strong>loi d'Ohm</strong> les relie : @@U = R × I@@, donc @@I = U / R@@ et @@R = U / I@@. Une résistance de 1 kΩ sous 5 V laisse passer 5 mA. Une broche de microcontrôleur fournit typiquement 10 à 20 mA au maximum : la loi d'Ohm dit tout de suite si un montage la détruira.</p>
+~~~schema
+circuit-ohm
+~~~
 ~~~py
 u, r = 5.0, 1000.0          # 5 V aux bornes d'une résistance de 1 kΩ
 i = u / r
@@ -146,6 +149,9 @@ print(puissance_nominale(5, 100), puissance_nominale(24, 10))
   {
     id: "el-03", section: "Les bases", title: "Résistances en série, en parallèle, valeurs normalisées", xp: 90,
     theory: `<p>En <strong>série</strong>, le même courant traverse toutes les résistances : elles s'additionnent, @@R = R₁ + R₂ + …@@. En <strong>parallèle</strong>, elles partagent la même tension : ce sont les inverses qui s'additionnent, @@1/R = 1/R₁ + 1/R₂ + …@@ ; le résultat est toujours plus petit que la plus petite. Deux résistances égales en parallèle valent la moitié de l'une.</p>
+~~~schema
+serie-parallele
+~~~
 ~~~py
 r1, r2 = 1000, 2200
 print("série :", r1 + r2)
@@ -214,6 +220,9 @@ v = sum(e / r for e, r in branches) / sum(1 / r for e, r in branches)
 print("tension du nœud :", v)
 print("courants entrants :", [round((e - v) / r * 1000, 3) for e, r in branches], "mA")
 ~~~
+~~~schema
+kirchhoff-noeud
+~~~
 <p>La somme des courants entrants est nulle, comme l'impose la loi des nœuds : c'est la vérification à faire à chaque calcul. Cas pratique : deux alimentations reliées par des résistances, ou un capteur dont la sortie charge un autre circuit.</p>`,
     setup: LAB,
     quiz: [
@@ -250,6 +259,9 @@ print(round(millman([(3.3, 10000), (0, 10000), (5, 10000)]), 3))
   {
     id: "el-05", section: "Les bases", title: "Diviseur de tension et convertisseur analogique-numérique", xp: 100,
     theory: `<p>Deux résistances en série entre @@Vin@@ et la masse forment un <strong>diviseur de tension</strong> : au point milieu, @@Vout = Vin × R2 / (R1 + R2)@@. C'est le montage le plus courant de l'électronique : lire un potentiomètre, une thermistance ou une photorésistance, ramener 5 V à 3,3 V, mesurer la tension d'une batterie.</p>
+~~~schema
+diviseur-tension
+~~~
 ~~~py
 vin, r1, r2 = 4.2, 100e3, 100e3   # batterie Li-ion pleine, pont de deux 100 kΩ
 vout = vin * r2 / (r1 + r2)

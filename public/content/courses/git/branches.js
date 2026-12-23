@@ -5,6 +5,9 @@ export default [
   {
     id: "git-04", section: "Branches", title: "Les branches", xp: 55,
     theory: R`<p>Une <strong>branche</strong> n'est qu'une étiquette mobile qui pointe sur un commit. Créer une branche est instantané : Git ne copie aucun fichier. @@HEAD@@ indique la branche sur laquelle tu travailles, et le prochain commit fera avancer cette branche-là.</p>
+~~~schema
+git-branches
+~~~
 ~~~git
 git init
 echo "accueil" > index.html
@@ -32,6 +35,9 @@ git branch
   {
     id: "git-05", section: "Branches", title: "Fusionner et résoudre un conflit", xp: 65,
     theory: R`<p>@@git merge <branche>@@ intègre le travail d'une branche dans la branche courante. Deux cas :</p><ul><li><strong>fast-forward</strong> : la branche courante n'a pas bougé depuis la création de l'autre. Git avance simplement l'étiquette, sans nouveau commit ;</li><li><strong>fusion à trois voies</strong> : les deux branches ont avancé. Git combine les changements depuis leur ancêtre commun et crée un <em>commit de fusion</em> à deux parents.</li></ul>
+~~~schema
+git-fusion
+~~~
 <p>Quand les deux branches ont modifié <strong>la même partie du même fichier</strong>, Git ne peut pas choisir : c'est un <strong>conflit</strong>. Il écrit les deux versions dans le fichier, entre des marqueurs.</p>
 ~~~git
 git init
@@ -67,6 +73,9 @@ git log --oneline
   {
     id: "git-06", section: "Branches", title: "Rebase et historique linéaire", xp: 65,
     theory: R`<p>@@git rebase main@@ <strong>rejoue</strong> les commits de ta branche par-dessus le dernier commit de @@main@@, comme si tu avais commencé ton travail à partir de la version la plus récente. Résultat : un historique linéaire, sans commit de fusion.</p>
+~~~schema
+git-rebase
+~~~
 ~~~git
 git init
 echo "base" > a.txt

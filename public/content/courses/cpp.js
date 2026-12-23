@@ -308,7 +308,10 @@ int main() {
     return 0;
 }
 ~~~
-<p>Le C++ ne vérifie pas les indices : lire @@notes[5]@@ ici est un comportement indéfini, source de bogues et de failles de sécurité.</p>`,
+<p>Le C++ ne vérifie pas les indices : lire @@notes[5]@@ ici est un comportement indéfini, source de bogues et de failles de sécurité.</p>
+~~~schema
+memoire-tableau
+~~~`,
     quiz: [
       { q: R`Pour @@int t[4];@@, quel est le dernier indice valide ?`, options: ["4", "3", "5", "0"], answer: 1,
         explain: "Les indices vont de 0 à taille − 1." }
@@ -368,7 +371,10 @@ int main() {
     return 0;
 }
 ~~~
-<p>Passer une adresse permet à une fonction de modifier une variable de l'appelant. Sans pointeur, la fonction reçoit une copie.</p>`,
+<p>Passer une adresse permet à une fonction de modifier une variable de l'appelant. Sans pointeur, la fonction reçoit une copie.</p>
+~~~schema
+memoire-pointeur
+~~~`,
     quiz: [
       { q: R`Si @@int x = 5; int *p = &x; *p = 9;@@, que vaut x ?`, options: ["5", "9", "L'adresse de x", "Erreur"], answer: 1,
         explain: "*p désigne x lui-même : on écrit 9 dans x." }
@@ -417,7 +423,10 @@ int main() {
     return 0;
 }
 ~~~
-<p>Chaque appel occupe de la place sur la pile : une récursion trop profonde provoque un <em>stack overflow</em>.</p>`,
+<p>Chaque appel occupe de la place sur la pile : une récursion trop profonde provoque un <em>stack overflow</em>.</p>
+~~~schema
+pile-recursion
+~~~`,
     quiz: [
       { q: "Que se passe-t-il sans cas de base ?", options: ["La fonction renvoie 0", "Les appels ne s'arrêtent pas jusqu'au débordement de pile", "Le compilateur l'ajoute", "Rien de spécial"], answer: 1,
         explain: "Sans condition d'arrêt, la pile d'appels grossit jusqu'au crash." }

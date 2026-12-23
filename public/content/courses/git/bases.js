@@ -17,6 +17,9 @@ export default [
   {
     id: "git-01", section: "Les bases", title: "Le modèle de Git et ton premier commit", xp: 50, setup: SETUP_GIT,
     theory: R`<p>Git est un <strong>gestionnaire de versions</strong> : il garde l'historique de ton projet sous forme de photos successives, les <strong>commits</strong>. Tout se joue entre trois zones :</p><ol><li>la <strong>copie de travail</strong> : tes fichiers, tels que tu les édites ;</li><li>l'<strong>index</strong> (staging area) : ce que tu prépares pour la prochaine photo ;</li><li>le <strong>dépôt</strong> (le dossier caché @@.git@@) : l'historique des commits.</li></ol><p>@@git add@@ fait passer un fichier de la copie de travail à l'index, @@git commit@@ fait passer l'index dans l'historique. Clique sur « Exécuter » : chaque commande s'exécute dans un dépôt simulé.</p>
+~~~schema
+git-zones
+~~~
 ~~~git
 git init
 echo "# Mon projet" > README.md

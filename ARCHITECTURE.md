@@ -179,6 +179,12 @@ La CI GitHub Actions lance cette validation à chaque push, puis publie `public/
 - Stratégies : réseau d'abord pour le site (le cache ne sert que sans réseau), cache d'abord pour les adresses versionnées du CDN (Pyodide, JSCPP), cache mis à jour en arrière-plan pour les polices. Les requêtes du worker Python passent aussi par le service worker : Python marche hors ligne une fois qu'il a servi une fois.
 - Les tests e2e bloquent le service worker, sauf `test_hors_ligne` et `test_python_hors_ligne`, qui coupent le réseau.
 
+## Schémas (sprint 19.22)
+
+- Un bloc `~~~schema` contenant un identifiant insère un schéma de `public/content/schemas.js` dans la théorie. `lib/schema.js` fournit les briques (boîtes, flèches, symboles électriques) ; les couleurs suivent le thème.
+- Les graphes Git sont produits par le simulateur à partir de vraies commandes : ils ne peuvent pas contredire la leçon.
+- Chaque schéma a une légende et une description complète pour les lecteurs d'écran. La validation refuse un schéma inconnu, inutilisé ou sans description.
+
 ## Mesure d'usage (sprint 19.22)
 
 - `lib/mesure.js` charge Vercel Web Analytics depuis le même domaine (`/_vercel/insights/script.js`, donc compatible avec la CSP), seulement sur les deux adresses de production Vercel, et jamais si le navigateur envoie « Do Not Track » ou Global Privacy Control.

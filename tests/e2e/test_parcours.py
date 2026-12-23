@@ -449,6 +449,19 @@ def test_seaborn_installe_a_la_demande(page):
     expect(console.locator("img.fig")).to_have_count(1)
 
 
+def test_schemas_des_lecons(page):
+    """Chaque schéma s'affiche dans sa leçon, tient dans un écran de téléphone, et se lit sans l'image."""
+    page.set_viewport_size({"width": 360, "height": 740})
+    for lecon, texte in [("cpp-08", "0x7010"), ("git-05", "trois voies"), ("el-06", "95 %"), ("em-05", "BSRR")]:
+        page.goto(page.base + "#" + lecon)
+        figure = page.locator("figure.sch")
+        expect(figure).to_have_count(1)
+        expect(figure).to_contain_text(texte)
+        expect(figure.locator("svg").first).to_have_attribute("aria-hidden", "true")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), lecon
+    assert page.errors == []
+
+
 def test_terminal_git(page):
     page.goto(page.base + "#git-01")
     term = page.locator(".gterm-in")

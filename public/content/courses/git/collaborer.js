@@ -36,6 +36,9 @@ git stash pop
   {
     id: "git-08", section: "Réparer et collaborer", title: "Travailler avec un dépôt distant", xp: 70,
     theory: R`<p>Un <strong>dépôt distant</strong> (sur GitHub, GitLab…) est une copie partagée du projet, appelée par convention @@origin@@. Ta copie locale garde des <em>références distantes</em> (@@origin/main@@) : la dernière position connue de chaque branche distante.</p>
+~~~schema
+git-distant
+~~~
 ~~~git
 git init
 echo "v1" > app.py

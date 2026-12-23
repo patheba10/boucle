@@ -266,6 +266,9 @@ int main(void) {
 }
 ~~~
 <p>Une <strong>chaîne</strong> C est un tableau de @@char@@ terminé par un octet nul (@@'\\0'@@). Rien ne vérifie qu'on reste dans les bornes : écrire après la fin d'un tableau écrase la mémoire voisine, et c'est la première source de bogues et de failles en C. Le mot-clé @@const@@ promet qu'une fonction ne modifiera pas ce qu'on lui passe.</p>
+~~~schema
+chaine-c
+~~~
 <p>Exemple de terrain : un module GPS envoie des phrases <strong>NMEA</strong> comme @@$GPGLL,4916.45,N,12311.12,W,225444,A*31@@. Les deux chiffres hexadécimaux après @@*@@ sont une <em>somme de contrôle</em> : le OU exclusif de tous les caractères entre @@$@@ et @@*@@. Le récepteur la recalcule pour détecter une phrase abîmée en route.</p>`,
     setup: LAB,
     quiz: [
@@ -338,6 +341,9 @@ int main(void) {
 GPIOA_ODR |= (1u << 5);       /* la LED de la carte Nucleo s'allume */
 ~~~
 <p>Les registres d'un périphérique se suivent en mémoire : on les décrit par une <strong>structure</strong>, et on manipule le périphérique avec un pointeur vers elle. C'est exactement ce que font les en-têtes CMSIS des STM32 : @@GPIOA->ODR@@, @@TIM2->ARR@@. Le mot-clé <strong>@@volatile@@</strong> est indispensable : il interdit au compilateur de supposer que la valeur ne change pas toute seule, ou de supprimer une écriture qui lui semble inutile. Sans lui, une boucle qui attend un bit d'état peut être optimisée en boucle infinie.</p>
+~~~schema
+registres-gpio
+~~~
 <p>Le simulateur de ce cours fournit @@mcu.h@@ : les mêmes structures que CMSIS (@@GPIO_TypeDef@@, @@TIM_TypeDef@@…), avec des variables à la place des adresses physiques, pour que le code tourne aussi bien ici qu'avec gcc. Le registre @@BSRR@@ (bit set/reset) met une broche à 1 avec le bit @@n@@, à 0 avec le bit @@n + 16@@, en une seule écriture atomique.</p>
 ~~~c
 #include <stdio.h>

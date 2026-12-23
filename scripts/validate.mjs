@@ -33,6 +33,8 @@ import { parse as parseJenkins, evaluate as evaluateJenkins } from "../public/as
 import { createShell, evaluate as evaluateShell } from "../public/assets/js/lib/shell/shell.js";
 import { splitCommands, runScriptTests } from "../public/assets/js/lib/shterm.js";
 import { creerExecuteur } from "./executeur.mjs";
+import { SCHEMAS } from "../public/content/schemas.js";
+import { figureHTML } from "../public/assets/js/lib/schema.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const require = createRequire(import.meta.url);
@@ -335,6 +337,16 @@ for (const [nom, G] of [["installer", INSTALL], ["installer-devops", INSTALL_DEV
   }
 }
 ok();
+
+/* ---------- Schémas ---------- */
+const cites = new Set(COURSES.flatMap((c) => c.lessons.flatMap((l) => [...l.theory.matchAll(/~~~schema\n([\s\S]*?)\n~~~/g)].map((m) => (SCHEMAS[m[1]] || fail(l.id, "schéma inconnu : " + m[1]), m[1])))));
+for (const [id, s] of Object.entries(SCHEMAS)) {
+  const html = figureHTML(id, SCHEMAS);
+  if (!cites.has(id)) fail("schéma " + id, "utilisé par aucune leçon");
+  else if (!s.legende || (s.description || "").length < 60) fail("schéma " + id, "légende ou description complète manquante");
+  else if (/undefined|NaN/.test(html) || !html.includes("<svg")) fail("schéma " + id, "dessin incorrect");
+  else ok();
+}
 
 /* ---------- Certifications : banques de questions ---------- */
 for (const c of CERTS) {

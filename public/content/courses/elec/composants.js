@@ -7,6 +7,9 @@ export default [
   {
     id: "el-06", section: "Composants", title: "Condensateurs et circuits RC", xp: 100,
     theory: `<p>Un <strong>condensateur</strong> stocke des charges : @@Q = C × U@@, avec @@C@@ en farads (en pratique pF, nF, µF). La tension à ses bornes ne peut pas sauter d'un coup : il lisse, il retarde, il filtre. Associé à une résistance, il forme un <strong>circuit RC</strong>, de constante de temps @@τ = R × C@@.</p>
+~~~schema
+circuit-rc
+~~~
 ~~~text
 charge sous V à travers R :   v(t) = V × (1 − e^(−t/τ))
 temps pour atteindre Vs :      t = −τ × ln(1 − Vs / V)
@@ -72,6 +75,9 @@ print(round(frequence_coupure(10e3, 100e-9), 1), "Hz", round(frequence_coupure(1
     id: "el-07", section: "Composants", title: "Diodes et LED", xp: 100,
     theory: `<p>Une <strong>diode</strong> laisse passer le courant dans un seul sens (de l'anode vers la cathode, marquée d'un trait), avec une chute de tension presque fixe quand elle conduit : environ 0,7 V pour une diode au silicium (1N4148, 1N4007), 0,3 V pour une Schottky. Usages : protection contre l'inversion de polarité, redressement, diode de roue libre aux bornes d'une bobine.</p>
 <p>Une <strong>LED</strong> est une diode qui éclaire, avec une tension directe @@Vf@@ qui dépend de la couleur : environ 2 V pour le rouge, 2,1 V pour le jaune, 3 V pour le bleu, le vert pur et le blanc. Elle ne limite pas son courant elle-même : sans <strong>résistance série</strong>, elle tire tout ce que la source peut fournir et grille, elle ou la broche qui la commande.</p>
+~~~schema
+circuit-led
+~~~
 ~~~text
 R = (Vcc − Vf) / I          puis valeur normalisée immédiatement au-dessus (courant un peu plus faible = sûr)
 ~~~
@@ -131,7 +137,10 @@ ib = i_charge / beta * facteur
 rb = (v_gpio - 0.7) / ib
 print("Ib =", round(ib * 1000, 2), "mA,  Rb max =", round(rb, 1), "Ω")
 ~~~
-<p>On prend la valeur normalisée <em>en dessous</em> : un peu plus de courant de base garantit la saturation. On vérifie ensuite que ce courant reste acceptable pour la broche (moins de 8 à 10 mA). La charge se place côté collecteur (montage « low side »), l'émetteur à la masse ; pour une bobine, on ajoute la diode de roue libre.</p>`,
+<p>On prend la valeur normalisée <em>en dessous</em> : un peu plus de courant de base garantit la saturation. On vérifie ensuite que ce courant reste acceptable pour la broche (moins de 8 à 10 mA). La charge se place côté collecteur (montage « low side »), l'émetteur à la masse ; pour une bobine, on ajoute la diode de roue libre.</p>
+~~~schema
+commande-npn
+~~~`,
     setup: LAB,
     quiz: [
       { q: "Pourquoi injecter plus de courant de base que Ic / β ?", options: ["Pour consommer plus", "Parce que β varie d'un exemplaire à l'autre et avec la température : la marge garantit la saturation", "Pour amplifier le signal", "Par erreur de calcul"], answer: 1, explain: "Un transistor mal saturé dissipe beaucoup plus et chauffe." },
@@ -177,6 +186,9 @@ except ValueError:
     theory: `<p>Le <strong>MOSFET à canal N</strong> se commande en <em>tension</em> : sa grille est isolée et ne consomme presque rien en régime établi. Au-delà d'une tension grille-source suffisante, il se comporte comme une petite résistance @@Rds(on)@@ (quelques milliohms à quelques ohms). Il dissipe alors @@P = I² × Rds(on)@@ : avec 20 mΩ et 5 A, seulement 0,5 W.</p>
 <p>Le piège classique est la tension de seuil. @@Vgs(th)@@, souvent 1 à 2 V, est la tension où le MOSFET <em>commence</em> à conduire, pas celle où il est pleinement passant. La valeur qui compte est la tension à laquelle la datasheet garantit @@Rds(on)@@ : beaucoup de MOSFET de puissance (IRF540N) ne sont spécifiés qu'à 10 V et conduisent mal sous les 3,3 V d'un ESP32. Il faut un modèle « logic level », spécifié à 4,5 V, 2,5 V voire 1,8 V.</p>
 <ul><li>une résistance de 100 Ω environ en série sur la grille limite le pic de courant à la commutation ;</li><li>une résistance de 10 à 100 kΩ entre grille et source garde le MOSFET bloqué pendant le démarrage du microcontrôleur, quand la broche flotte ;</li><li>pour une bobine (moteur, relais, électrovanne), la diode de roue libre reste obligatoire.</li></ul>
+~~~schema
+commande-mosfet
+~~~
 ~~~py
 i, rds = 3.0, 0.026                     # 3 A dans un MOSFET de 26 mΩ
 print("dissipation :", round(i ** 2 * rds, 3), "W")
