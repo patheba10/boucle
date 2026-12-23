@@ -1,5 +1,5 @@
 /* Boucle — routeur et pages. */
-import { COURSES, ROADMAPS, INSTALL, CERTS, PROJETS, GROUPES } from "../../content/index.js";
+import { COURSES, ROADMAPS, INSTALL, INSTALL_DEVOPS, CERTS, PROJETS, GROUPES } from "../../content/index.js";
 import { pageCerts, pageCert, bindCert } from "./lib/examview.js";
 import { pageProjets, pageProjet, bindProjet, projetsDeRoadmap, projetProgress } from "./lib/projets.js";
 import { rater, reussir, aReviser, prochaine, cle as cleRev, decoder } from "./lib/revision.js";
@@ -19,14 +19,17 @@ import { run, isPyReady, preloadPy } from "./lib/engines.js";
 import { check, consoleHTML, statusHTML, loadFailHTML } from "./lib/checker.js";
 import { gitTermHTML, mountGitTerm, runSnippetHTML } from "./lib/gitterm.js";
 import { evaluate as evaluateGit } from "./lib/gitsim.js";
-import { evaluate as evaluateWorkflow } from "./lib/workflow.js";
+import { evaluate as evaluateWf } from "./lib/workflow.js";
 import { reportHTML } from "./lib/wfview.js";
+import { evaluate as evaluateJenkins } from "./lib/jenkins/jenkinsfile.js";
+import { reportHTML as reportJenkins } from "./lib/jenkins/jkview.js";
 import { shTermHTML, mountShTerm, runShSnippet, runScriptTests } from "./lib/shterm.js";
-import { evaluate as evaluateShell } from "./lib/shell/shell.js";
+import { evaluate as evaluateShell, createShell } from "./lib/shell/shell.js";
+import { dashboardHTML } from "./lib/grafana/view.js";
 
 const toast = (msg) => rawToast(msg, I.bolt);
 function gain(n, msg) { S.xp += n; markDay(); save(); updateStats(); toast("+" + n + " XP · " + msg); }
-const firstLoad = (lang) => lang === "py" || lang === "sql" || lang === "c"
+const firstLoad = (lang) => lang === "py" || lang === "sql" || lang === "c" || lang === "cuda" || lang === "rust"
   ? (isPyReady() ? "Exécution…" : "Démarrage de Python (quelques secondes la première fois)…")
   : "Exécution…";
 
@@ -56,7 +59,7 @@ function lessonCode(l) {
 }
 
 /* ===================== Théorie (texte + extraits exécutables) ===================== */
-const LANG_LABEL = { py: "python", cpp: "c++", c: "c", git: "terminal git", bash: "terminal", ps: "powershell", text: "texte", yaml: "yaml", sh: "terminal linux", log: "journal", groovy: "jenkinsfile", hcl: "terraform", docker: "dockerfile" };
+const LANG_LABEL = { py: "python", cpp: "c++", c: "c", cuda: "cuda", rust: "rust", git: "terminal git", bash: "terminal", ps: "powershell", text: "texte", yaml: "yaml", sh: "terminal linux", log: "journal", groovy: "jenkinsfile", hcl: "terraform", docker: "dockerfile" };
 function theoryHTML(src, lang, canRun) {
   const parts = src.split(/~~~(\w+)([^\n]*)\n([\s\S]*?)\n~~~/);
   let h = "";
@@ -64,11 +67,11 @@ function theoryHTML(src, lang, canRun) {
     if (parts[i].trim()) h += inl(parts[i]);
     if (i + 3 < parts.length) {
       const l = parts[i + 1], opts = parts[i + 2], code = parts[i + 3];
-      const runnable = canRun && (l === "py" || l === "cpp" || l === "c" || l === "git" || l === "yaml" || l === "sh" || l === "sql") && !/norun|\btf\b/.test(opts);
+      const runnable = canRun && (l === "py" || l === "cpp" || l === "c" || l === "cuda" || l === "rust" || l === "git" || l === "yaml" || l === "groovy" || l === "sh" || l === "sql") && !/norun|\btf\b/.test(opts);
       const stdin = (/stdin:(.*)$/.exec(opts) || [])[1];
       const tfOnly = /\btf\b/.test(opts); // code TensorFlow : vérifié en CI avec le vrai TensorFlow, à exécuter sur sa machine ou dans Colab
       h += '<div class="snippet" data-lang="' + l + '"' + (stdin ? ' data-stdin="' + esc(stdin.trim()) + '"' : "") + '><div class="snippet-bar"><span class="lbl">' + (LANG_LABEL[l] || l) + (tfOnly ? " · TensorFlow (sur ta machine ou dans Colab)" : "") + (stdin ? " · entrée : " + esc(stdin.trim()) : "") + "</span>" +
-        (runnable ? '<button class="run" type="button">' + I.play + (l === "yaml" ? "Analyser" : "Exécuter") + "</button>" : "") + "</div><pre>" + highlight(code, l) + '</pre><textarea hidden>' + esc(code) + "</textarea></div>";
+        (runnable ? '<button class="run" type="button">' + I.play + (l === "yaml" || l === "groovy" ? "Analyser" : "Exécuter") + "</button>" : "") + "</div><pre>" + highlight(code, l) + '</pre><textarea hidden>' + esc(code) + "</textarea></div>";
     }
   }
   return h;
@@ -80,10 +83,11 @@ function bindSnippets(root) {
     const b = $(".run", sn); if (!b) return;
     b.addEventListener("click", async () => {
       const lang = sn.dataset.lang, code = $("textarea", sn).value;
-      let res = $(".res", sn); if (!res) { res = document.createElement(lang === "yaml" ? "div" : "pre"); res.className = "res" + (lang === "yaml" ? " wf-res" : ""); sn.appendChild(res); }
+      let res = $(".res", sn); if (!res) { res = document.createElement(lang === "yaml" || lang === "groovy" ? "div" : "pre"); res.className = "res" + (lang === "yaml" || lang === "groovy" ? " wf-res" : ""); sn.appendChild(res); }
       if (lang === "git") { res.innerHTML = runSnippetHTML(code); return; }
       if (lang === "sh") { res.innerHTML = runShSnippet(code, snipSetup); return; }
       if (lang === "yaml") { mountReport(res, () => code, null); return; }
+      if (lang === "groovy") { mountReport(res, () => code, null, reportJenkins); return; }
       b.disabled = true; res.innerHTML = statusHTML(firstLoad(lang));
       try { const r = await run(lang, code, lang === "sql" ? snipDb : sn.dataset.stdin || "", t => { res.innerHTML = statusHTML(t); }); res.innerHTML = consoleHTML(r, lang); }
       catch (e) { res.innerHTML = loadFailHTML(lang, e); }
@@ -110,7 +114,7 @@ function setNav(route) {
   const lesson = byId(route);
   $$(".nav a").forEach(a => {
     const t = a.getAttribute("href").slice(1);
-    const on = t === route || (t === "cours" && (COURSES.some(c => c.route === route) || !!lesson)) || (t === "roadmaps" && ROADMAPS.some(r => r.id === route)) || (t === "projets" && PROJETS.some(p => p.id === route)) || (t === "certifs" && route.startsWith("cert-"));
+    const on = t === route || (t === "cours" && (COURSES.some(c => c.route === route) || !!lesson)) || (t === "roadmaps" && route !== "robotique" && ROADMAPS.some(r => r.id === route)) || (t === "projets" && PROJETS.some(p => p.id === route)) || (t === "certifs" && route.startsWith("cert-"));
     if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   });
 }
@@ -195,7 +199,7 @@ function pageHome() {
     "</div></section>" +
     revisionCarte() +
     '<section class="card daily"><div class="daily-ic">' + I.target + '</div><div class="daily-txt"><b>Défi du jour</b><p>' + name + " · " + esc(dp.l.title) + (dDone ? " · déjà réussi, bravo." : " · un défi tiré au sort chaque jour.") + '</p></div><a class="btn ' + (dDone ? "" : "primary") + '" href="#' + dp.l.id + '">' + (dDone ? "Revoir" : "Relever le défi") + "</a></section>" +
-    '<section style="display:flex;flex-direction:column;gap:14px"><div class="sec-h"><h2>Cours</h2><a href="#installer">Installer ton environnement</a></div>' + groupesHTML() + "</section>" +
+    '<section style="display:flex;flex-direction:column;gap:14px"><div class="sec-h"><h2>Cours</h2><span class="sec-liens"><a href="#installer">Installer ton environnement</a><a href="#installer-devops">Outils DevOps</a></span></div>' + groupesHTML() + "</section>" +
     '<section style="display:flex;flex-direction:column;gap:14px"><div class="sec-h"><h2>Roadmaps métier</h2><a href="#roadmaps">Tout voir</a></div><div class="grid3">' +
       ROADMAPS.map(r => { const p = rmProgress(r); return '<a class="card rm-card" href="#' + r.id + '" style="--c:' + color(r.id) + '"><span class="k">' + esc(r.kicker) + "</span><h3>" + r.name + "</h3><p>" + esc(r.intro) + '</p><div class="bar"><i style="width:' + p.pct + '%"></i></div><div class="meta-row"><span>' + p.d + " / " + p.n + " étapes acquises</span><span>" + p.pct + " %</span></div></a>"; }).join("") +
     "</div></section>";
@@ -234,7 +238,7 @@ function defiCorpsHTML(x, k) {
   const { c, l } = x; const lang = l.lang || c.lang; const L = ls(l.id);
   const defis = defisDe(l); const ch = defis[k]; const fait = defiFait(L, ch);
   const cle = cleCode(l, ch); const code = S.code[cle] != null ? S.code[cle] : ch.starter || "";
-  const file = lang === "py" ? "main.py" : lang === "sql" ? "requete.sql" : lang === "c" ? "main.c" : "main.cpp";
+  const file = lang === "py" ? "main.py" : lang === "sql" ? "requete.sql" : lang === "c" ? "main.c" : lang === "cuda" ? "main.cu" : lang === "rust" ? "main.rs" : "main.cpp";
   return '<div class="block-h"><span class="n">3</span><h2>Défi' + (k ? " · " + NIVEAUX[ch.niveau].nom : "") + '</h2><span class="chip' + (fait ? " ok" : " acc") + '">' + (fait ? I.check + "Réussi" : "+" + xpDefi(l, ch, false) + " XP") + "</span></div>" +
     ongletsHTML(defis, L, k, I.check) +
     '<div class="prose">' + inl(ch.prompt) + "</div>" +
@@ -267,16 +271,17 @@ function pageLesson(x) {
         (lang === "git" ? gitTermHTML("gt-" + l.id) : shTermHTML("st-" + l.id)) +
         '<div class="ide-actions"><button class="btn sm primary" type="button" data-act="check">' + I.check + 'Vérifier</button><span class="kbd">↑ ↓ : commandes précédentes</span></div>' +
       "</div><div data-slot=\"hint\"></div><div data-slot=\"verdict\"></div></section>";
-  } else if (ch && (lang === "yaml" || lang === "sh")) {
+  } else if (ch && (lang === "yaml" || lang === "groovy" || lang === "sh")) {
     right = '<section class="card block" id="defi"><div class="block-h"><span class="n">3</span><h2>Défi</h2><span class="chip' + (st.chDone ? " ok" : " acc") + '">' + (st.chDone ? I.check + "Réussi" : "+" + Math.round(l.xp * 0.6) + " XP") + "</span></div>" +
       '<div class="prose">' + inl(ch.prompt) + "</div>" +
-      '<div class="ide" style="--c:' + color(c.id) + '"><div class="ide-bar"><span class="file"><i></i>' + esc(lang === "sh" ? (ch.file || "script.sh").split("/").pop() : ch.file || ".github/workflows/ci.yml") + "</span>" +
+      '<div class="ide" style="--c:' + color(c.id) + '"><div class="ide-bar"><span class="file"><i></i>' + esc(lang === "sh" ? (ch.file || "script.sh").split("/").pop() : ch.file || (lang === "groovy" ? "Jenkinsfile" : ".github/workflows/ci.yml")) + "</span>" +
         '<button class="tb" type="button" data-act="hint">' + I.bulb + "Indice</button>" +
         '<button class="tb" type="button" data-act="sol">' + I.eye + "Solution</button>" +
         '<button class="tb" type="button" data-act="reset">' + I.reset + "Réinitialiser</button></div>" +
         editorHTML("ed-" + l.id, ch.editorLang || lang, code) +
         '<div class="ide-actions"><button class="btn sm primary" type="button" data-act="check">' + I.check + esc(ch.checkLabel || (lang === "sh" ? "Tester le script" : "Vérifier")) + '</button><span class="kbd">' + esc(ch.checkNote || (lang === "sh" ? "Le script est lancé avec plusieurs jeux d'arguments" : "Le pipeline se redessine pendant que tu écris")) + "</span></div>" +
-        (lang === "yaml" ? '<div class="wf-live" aria-live="polite"></div>' : "") +
+        (lang === "yaml" || lang === "groovy" ? '<div class="wf-live" aria-live="polite"></div>' : "") +
+        (lang === "sh" && ch.preview === "grafana" ? '<div class="wf-live gf-live" aria-live="polite"></div>' : "") +
       "</div><div data-slot=\"hint\"></div><div data-slot=\"verdict\"></div></section>";
   } else if (ch) {
     right = '<section class="card block" id="defi">' + defiCorpsHTML(x, 0) + "</section>";
@@ -308,7 +313,7 @@ function bindLesson(x) {
   bindSnippets(app());
   if (lang === "py") preloadPy(lessonCode(l));
   if (lang === "sql") preloadPy("import sqlite3");
-  if (lang === "c") preloadPy("import pycparser");
+  if (lang === "c" || lang === "cuda") preloadPy("import pycparser");
   $$("[data-jump]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); const t = document.getElementById(a.dataset.jump); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); }));
   const qXP = ch ? Math.round(l.xp * 0.4) : l.xp, nQ = (l.quiz || []).length;
   $$(".quiz").forEach(qd => {
@@ -335,7 +340,7 @@ function bindLesson(x) {
   if (!ch) return;
   if (lang === "git" || (lang === "sh" && ch.kind !== "script")) { bindTermChallenge(x, L, lang); return; }
   if (lang === "sh") { bindScriptChallenge(x, L); return; }
-  if (lang === "yaml") { bindYamlChallenge(x, L); return; }
+  if (lang === "yaml" || lang === "groovy") { bindYamlChallenge(x, L); return; }
   bindEditeur(x, L, 0);
 }
 
@@ -356,7 +361,7 @@ function bindEditeur(x, L, k) {
     try {
       const stdin = lang === "cpp" ? ch.tests[0].input : lang === "sql" ? ch.db || l.db || c.db || "" : "";
       // En C, le code de l'élève n'a pas de main : « Exécuter » le lance avec le main des tests.
-      const r = await run(lang, ed.get() + (lang === "c" ? "\n" + ch.tests : ch.runWith ? "\n" + ch.runWith : ""), stdin, t => { cons.innerHTML = lbl + statusHTML(t); });
+      const r = await run(lang, ed.get() + (lang === "c" || lang === "cuda" || lang === "rust" ? "\n" + (ch.tests || "") : ch.runWith ? "\n" + ch.runWith : ""), stdin, t => { cons.innerHTML = lbl + statusHTML(t); });
       cons.innerHTML = '<span class="lbl">Console' + (stdin && lang === "cpp" ? " · entrée : " + esc(stdin.replace(/\n/g, " ⏎ ")) : "") + "</span>" + consoleHTML(r, lang);
     } catch (e) { cons.innerHTML = '<span class="lbl">Console</span>' + loadFailHTML(lang, e); }
     busy(false);
@@ -429,8 +434,12 @@ function bindTermChallenge(x, L, lang) {
 
 /* Défi de script Bash : écrit dans l'éditeur, lancé avec plusieurs jeux d'arguments. */
 function bindScriptChallenge(x, L) {
-  const { l } = x; const ch = l.challenge; let tSave;
-  const ed = mountEditor($('[data-ed="ed-' + l.id + '"]'), v => { clearTimeout(tSave); tSave = setTimeout(() => { S.code[l.id] = v; save(); }, 300); }, () => doCheck());
+  const { l } = x; const ch = l.challenge; let tSave, tPaint;
+  // Aperçu Grafana : le tableau de bord de l'éditeur, calculé sur le Prometheus du défi.
+  const live = $(".gf-live"); let world = null;
+  const paint = () => { if (!live) return; try { world = world || createShell(ch.setup || {}); live.innerHTML = dashboardHTML(ed.get(), world.prom.P); } catch (e) { live.innerHTML = '<div class="gf"><div class="gf-err">' + esc(e.message) + "</div></div>"; } };
+  const ed = mountEditor($('[data-ed="ed-' + l.id + '"]'), v => { clearTimeout(tSave); tSave = setTimeout(() => { S.code[l.id] = v; save(); }, 300); clearTimeout(tPaint); tPaint = setTimeout(paint, 400); }, () => doCheck());
+  paint();
   const slot = $('[data-slot="verdict"]');
   function doCheck() {
     const res = runScriptTests(ch, ed.get()); const ok = res.every(r => r.ok);
@@ -440,11 +449,11 @@ function bindScriptChallenge(x, L) {
     else if (!ok) { L.fails = (L.fails || 0) + 1; save(); }
   }
   $('[data-act="check"]').addEventListener("click", doCheck);
-  $('[data-act="reset"]').addEventListener("click", () => { ed.set(ch.starter); delete S.code[l.id]; save(); slot.innerHTML = ""; });
+  $('[data-act="reset"]').addEventListener("click", () => { ed.set(ch.starter); delete S.code[l.id]; save(); slot.innerHTML = ""; paint(); });
   bindIndices(ch);
   const solBtn = $('[data-act="sol"]'); let armed = false;
   solBtn.addEventListener("click", () => {
-    if (L.ch || L.sol || armed) { if (!L.ch && !L.sol) { L.sol = true; save(); } ed.set(ch.solution); armed = false; solBtn.innerHTML = I.eye + "Solution"; $('[data-slot="hint"]').innerHTML = '<div class="hint-box"><b>Solution chargée.</b> Lis-la ligne par ligne, puis clique sur Tester.' + (L.ch ? "" : " Le défi rapportera la moitié des XP.") + "</div>"; }
+    if (L.ch || L.sol || armed) { if (!L.ch && !L.sol) { L.sol = true; save(); } ed.set(ch.solution); paint(); armed = false; solBtn.innerHTML = I.eye + "Solution"; $('[data-slot="hint"]').innerHTML = '<div class="hint-box"><b>Solution chargée.</b> Lis-la ligne par ligne, puis clique sur Tester.' + (L.ch ? "" : " Le défi rapportera la moitié des XP.") + "</div>"; }
     else { armed = true; solBtn.innerHTML = I.eye + "Confirmer (½ XP)"; setTimeout(() => { if (armed) { armed = false; solBtn.innerHTML = I.eye + "Solution"; } }, 4000); }
   });
 }
@@ -456,31 +465,33 @@ function critHTML(res, okMsg) {
 }
 
 /* Rapport d'un workflow (problèmes + simulation), redessiné à la demande. */
-function mountReport(root, getText, events) {
+function mountReport(root, getText, events, render = reportHTML) {
   let sel = 0;
   const paint = () => {
-    root.innerHTML = reportHTML(getText(), events, sel);
+    root.innerHTML = render(getText(), events, sel);
     $$("[data-ev]", root).forEach(b => b.addEventListener("click", () => { sel = +b.dataset.ev; paint(); }));
   };
   paint();
   return paint;
 }
 
-/* Défi YAML : on analyse le workflow et on simule des événements, sans runner. */
+/* Défi YAML (GitHub Actions) ou Jenkinsfile : on analyse le fichier et on simule des événements, sans runner. */
 function bindYamlChallenge(x, L) {
-  const { l } = x; const ch = l.challenge;
+  const { c, l } = x; const ch = l.challenge;
+  const jenkins = (l.lang || c.lang) === "groovy";
+  const evaluateWorkflow = jenkins ? evaluateJenkins : evaluateWf;
   // Événements à simuler : ceux du défi, sinon ceux des scénarios vérifiés (échecs simulés compris).
-  const events = ch.events || (ch.checks.scenarios || []).map(s => (s.fail ? Object.assign({}, s.event, { fail: s.fail }) : s.event)).filter((e, i, a) => a.findIndex(o => JSON.stringify(o) === JSON.stringify(e)) === i);
+  const events = ch.events || (ch.checks.scenarios || []).map(s => (!jenkins && s.fail ? Object.assign({}, s.event, { fail: s.fail }) : s.event)).filter((e, i, a) => a.findIndex(o => JSON.stringify(o) === JSON.stringify(e)) === i);
   let tSave, tPaint, paint;
   const ed = mountEditor($('[data-ed="ed-' + l.id + '"]'), v => {
     clearTimeout(tSave); tSave = setTimeout(() => { S.code[l.id] = v; save(); }, 300);
     clearTimeout(tPaint); tPaint = setTimeout(() => paint(), 350);
   }, () => doCheck());
-  paint = mountReport($(".wf-live"), () => ed.get(), events.length ? events : null);
+  paint = mountReport($(".wf-live"), () => ed.get(), events.length ? events : null, jenkins ? reportJenkins : reportHTML);
   const slot = $('[data-slot="verdict"]');
   function doCheck() {
     const res = evaluateWorkflow(ed.get(), ch.checks); const ok = res.every(r => r.ok);
-    slot.innerHTML = critHTML(res, "Bravo, ton workflow fait exactement ce qui est demandé.");
+    slot.innerHTML = critHTML(res, jenkins ? "Bravo, ton pipeline Jenkins fait exactement ce qui est demandé." : "Bravo, ton workflow fait exactement ce qui est demandé.");
     if (ok && !L.ch) { L.ch = true; gain(Math.round(Math.round(l.xp * 0.6) * (L.sol ? 0.5 : 1)), L.sol ? "défi réussi (solution vue)" : "défi réussi"); refreshSteps(x); }
     else if (!ok) { L.fails = (L.fails || 0) + 1; save(); }
   }
@@ -531,11 +542,27 @@ function pageRoadmaps() {
     '<div class="grid3">' + ROADMAPS.map(r => { const p = rmProgress(r); const nodes = r.stages.reduce((a, s) => a + s.nodes.length, 0); return '<a class="card rm-card" href="#' + r.id + '" style="--c:' + color(r.id) + '"><span class="k">' + esc(r.kicker) + "</span><h3>" + r.name + "</h3><p>" + esc(r.intro) + '</p><div class="skills"><span class="chip">' + r.stages.length + " paliers</span><span class=\"chip\">" + nodes + " étapes</span><span class=\"chip\">" + r.certs.length + ' certifications</span></div><div class="bar"><i style="width:' + p.pct + '%"></i></div><div class="meta-row"><span>' + p.d + " / " + p.n + " acquises</span><span>" + p.pct + " %</span></div></a>"; }).join("") + "</div>";
 }
 
+/* Blocs propres à une roadmap qui suit un programme (roadmap Robotique) : rythme, budget, matériel, sécurité,
+   prompt de binôme, technologies ajoutées, conseils d'embauche. Tous les champs sont facultatifs. */
+function guideHTML(g) {
+  const bloc = (n, titre, corps) => '<section class="card block rm-guide"><div class="block-h"><span class="n">' + n + "</span><h2>" + titre + '</h2></div><div class="prose">' + corps + "</div></section>";
+  const liste = (xs) => "<ul>" + xs.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul>";
+  let n = 0; let h = "";
+  if (g.rythme || g.source) h += bloc(++n, "Le programme", (g.rythme ? "<p>" + esc(g.rythme) + "</p>" : "") + (g.source ? '<p class="rm-source">D\'après <a href="' + esc(g.source[1]) + '" target="_blank" rel="noopener">' + esc(g.source[0]) + "</a>, reformulé et complété ; les ajouts sont signalés « Ajout Boucle ».</p>" : ""));
+  if (g.budget) h += bloc(++n, "Trois budgets", '<div class="rm-budget">' + g.budget.map((b) => '<div><b>' + esc(b.nom) + '</b><span class="mono">' + esc(b.prix) + "</span><p>" + esc(b.detail) + "</p></div>").join("") + "</div>" + (g.budgetNote ? '<p class="rm-note">' + esc(g.budgetNote) + "</p>" : ""));
+  if (g.materiel) h += bloc(++n, "Le matériel, mois par mois", '<div class="rm-table"><table><thead><tr><th>Quand</th><th>Quoi</th><th>Prix indicatif</th></tr></thead><tbody>' + g.materiel.map(([q, m, p]) => "<tr><td>" + esc(q) + "</td><td>" + esc(m) + "</td><td>" + esc(p) + "</td></tr>").join("") + "</tbody></table></div>");
+  if (g.securite) h += bloc(++n, "Règles de sécurité", liste(g.securite));
+  if (g.prompt) h += bloc(++n, "Ton binôme de laboratoire", "<p>Colle ces instructions dans un projet Claude (ou un autre assistant) : il te fera prédire avant d'expliquer et rappellera la sécurité à chaque circuit.</p>" + '<div class="rm-prompt"><pre><code>' + esc(g.prompt) + '</code></pre><button class="btn" type="button" data-copier>Copier</button></div>');
+  if (g.ajouts) h += bloc(++n, "Ajouts Boucle", "<p>Technologies absentes de l'article mais courantes dans les équipes robotiques ; elles sont intégrées aux étapes ci-dessous.</p><ul>" + g.ajouts.map(([t, why, u]) => '<li><a href="' + esc(u) + '" target="_blank" rel="noopener"><b>' + esc(t) + "</b></a> : " + esc(why) + "</li>").join("") + "</ul>");
+  if (g.embauche) h += bloc(++n, "Portfolio et embauche", liste(g.embauche));
+  return h;
+}
 function pageRoadmap(r) {
   const p = rmProgress(r);
   return '<div style="--c:' + color(r.id) + ';display:flex;flex-direction:column;gap:26px">' +
     '<div class="crumbs"><a href="#home">Accueil</a><span>/</span><a href="#roadmaps">Roadmaps</a><span>/</span><span>' + r.name + "</span></div>" +
     '<section class="card rm-hero"><span class="k">' + esc(r.kicker) + "</span><h1>Roadmap " + r.name + '</h1><p class="lead">' + esc(r.intro) + '</p><div class="prog"><div class="bar"><i id="rm-bar" style="width:' + p.pct + '%"></i></div><b id="rm-count">' + p.d + " / " + p.n + "</b></div></section>" +
+    (r.guide ? guideHTML(r.guide) : "") +
     r.stages.map((s, si) => '<section class="stage"><div class="stage-h"><span class="no">' + String(si + 1).padStart(2, "0") + "</span><h2>" + esc(s.title) + "</h2><span>" + s.nodes.length + ' étapes</span></div><div class="nodes">' +
       s.nodes.map(n => {
         const on = nodeOn(n), auto = nodeAuto(n), k = nodeLessons(n);
@@ -550,6 +577,10 @@ function pageRoadmap(r) {
       '<div class="card"><h3>Projet portfolio</h3><p>' + esc(r.portfolio) + "</p></div></section>" + projetsDeRoadmap(S, PROJETS, r.id, color) + "</div>";
 }
 function bindRoadmap(r) {
+  $$("[data-copier]").forEach(b => b.addEventListener("click", () => {
+    const code = b.parentElement.querySelector("code"); const fin = () => { b.textContent = "Copié"; setTimeout(() => { b.textContent = "Copier"; }, 1500); };
+    try { navigator.clipboard.writeText(code.textContent).then(fin, () => { getSelection().selectAllChildren(code); }); } catch { getSelection().selectAllChildren(code); }
+  }));
   $$("[data-node] input:not([disabled])").forEach(inp => inp.addEventListener("change", () => {
     const art = inp.closest("[data-node]"); const id = art.dataset.node;
     if (inp.checked) { S.roadmap[id] = true; art.classList.add("done"); markDay(); toast("Étape acquise"); } else { delete S.roadmap[id]; art.classList.remove("done"); }
@@ -557,10 +588,10 @@ function bindRoadmap(r) {
   }));
 }
 
-function pageInstaller() {
-  return '<div class="crumbs"><a href="#home">Accueil</a><span>/</span><span>Installer</span></div>' +
-    '<section style="display:flex;flex-direction:column;gap:10px"><h1 style="font-size:clamp(30px,4vw,42px);font-weight:800">' + esc(INSTALL.title) + '</h1><p class="lead">' + inl(INSTALL.intro) + "</p></section>" +
-    INSTALL.sections.map((sec, i) => '<section class="card block" id="' + sec.id + '"><div class="block-h"><span class="n">' + (i + 1) + "</span><h2>" + esc(sec.title) + '</h2></div><div class="prose">' + theoryHTML(sec.body, "bash", false) + "</div></section>").join("");
+function pageInstaller(G, autre) {
+  return '<div class="crumbs"><a href="#home">Accueil</a><span>/</span><span>' + esc(G.title) + "</span></div>" +
+    '<section style="display:flex;flex-direction:column;gap:10px"><h1 style="font-size:clamp(30px,4vw,42px);font-weight:800">' + esc(G.title) + '</h1><p class="lead">' + inl(G.intro) + '</p><p><a href="#' + autre[0] + '">' + esc(autre[1]) + " →</a></p></section>" +
+    G.sections.map((sec, i) => '<section class="card block" id="' + sec.id + '"><div class="block-h"><span class="n">' + (i + 1) + "</span><h2>" + esc(sec.title) + '</h2></div><div class="prose">' + theoryHTML(sec.body, "bash", false) + "</div></section>").join("");
 }
 
 const STARTERS = {
@@ -598,12 +629,16 @@ function bindAtelier() {
 }
 
 /* ===================== Routeur ===================== */
+// Anciennes adresses : un cours scindé ou renommé garde ses liens.
+const ALIAS = { exploitation: "observabilite" };
 function render() {
-  const route = (location.hash || "#home").slice(1) || "home";
+  const brute = (location.hash || "#home").slice(1) || "home";
+  if (ALIAS[brute]) { history.replaceState(null, "", "#" + ALIAS[brute]); }
+  const route = ALIAS[brute] || brute;
   const el = app(); let bind = null;
   const course = COURSES.find(c => c.route === route);
   if (course) { el.innerHTML = pageCourse(course); }
-  else if (route === "installer") { el.innerHTML = pageInstaller(); bind = () => { snipSetup = {}; bindSnippets(app()); }; }
+  else if (route === "installer" || route === "installer-devops") { el.innerHTML = route === "installer" ? pageInstaller(INSTALL, ["installer-devops", "Installer les outils DevOps (Docker, Kubernetes, Jenkins, AWS…)"]) : pageInstaller(INSTALL_DEVOPS, ["installer", "Installer ton environnement (Python, VS Code, Git, WSL)"]); bind = () => { snipSetup = {}; bindSnippets(app()); }; }
   else if (route === "roadmaps") el.innerHTML = pageRoadmaps();
   else if (route === "cours") el.innerHTML = pageCours();
   else if (route === "revision") { el.innerHTML = pageRevision(); bind = bindRevision; }

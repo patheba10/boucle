@@ -6,6 +6,8 @@
    Python : CPython + le harnais du navigateur (public/assets/py/harness.py).
    C++    : g++ (vrai compilateur) ET JSCPP (l'interpréteur du navigateur).
    C      : gcc (vrai compilateur, avec mcu.h) ET minic (l'interpréteur du navigateur) : mêmes sorties exigées.
+   Rust   : rustc (vrai compilateur, s'il est installé) ET minirust (l'interpréteur du navigateur) : même sortie,
+            et le même verdict (le programme compile ou non, panique ou non).
    Git    : simulateur du navigateur (lib/gitsim.js).
    YAML   : moteur des workflows du navigateur (lib/workflow.js). */
 import { spawnSync } from "node:child_process";
@@ -15,14 +17,18 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import vm from "node:vm";
-import { COURSES, ROADMAPS, INSTALL, CERTS, PROJETS, GROUPES, EXERCICES_IDS } from "../public/content/index.js";
+import { COURSES, ROADMAPS, INSTALL, INSTALL_DEVOPS, CERTS, PROJETS, GROUPES, EXERCICES_IDS } from "../public/content/index.js";
 import { lintCert, buildExam, grade } from "../public/assets/js/lib/exam.js";
 import { sqlRunProgram, sqlCheckProgram, parseSqlCheck } from "../public/assets/js/lib/sql.js";
-import { cProgram } from "../public/assets/js/lib/engines.js";
-import { trous, codeComplet, codeOrdre, verifierOrdre, melange } from "../public/assets/js/lib/exercices.js";
+import { cProgram, cudaProgram, rustProgram } from "../public/assets/js/lib/engines.js";
+import { trous, codeComplet, codeOrdre, codeCorrige, verifierOrdre, melange } from "../public/assets/js/lib/exercices.js";
+import { loadAll as chargerYaml } from "../public/assets/js/vendor/js-yaml.mjs";
+import { parseDockerfile } from "../public/assets/js/lib/docker/dockerfile.js";
+import { parse as parsePromql } from "../public/assets/js/lib/prom/promql.js";
 import { NIVEAUX, LANGS_DEFIS } from "../public/assets/js/lib/defis.js";
 import { runScript, evaluate as evaluateGit } from "../public/assets/js/lib/gitsim.js";
 import { lint as lintWorkflow, evaluate as evaluateWorkflow } from "../public/assets/js/lib/workflow.js";
+import { parse as parseJenkins, evaluate as evaluateJenkins } from "../public/assets/js/lib/jenkins/jenkinsfile.js";
 import { createShell, evaluate as evaluateShell } from "../public/assets/js/lib/shell/shell.js";
 import { splitCommands, runScriptTests } from "../public/assets/js/lib/shterm.js";
 
@@ -30,7 +36,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const require = createRequire(import.meta.url);
 const MARK = "<<<BOUCLE-TESTS>>>";
 const norm = (s) => String(s).replace(/\r/g, "").split("\n").map((l) => l.replace(/\s+$/, "")).join("\n").replace(/\n+$/, "");
-const only = process.argv[2] || null; // ex. : node scripts/validate.mjs py-04
+const only = process.argv[2] || null; // ex. : node scripts/validate.mjs py-04, ou rs-* pour toutes les leçons rs-
 
 let problems = 0, checks = 0;
 const fail = (where, msg) => { problems++; console.error("✗ " + where + " — " + msg); };
@@ -71,8 +77,38 @@ function runGcc(code, strict = true) {
   return { out: r.stdout || "", err: r.status === 0 ? null : "exit " + r.status + (r.signal ? " " + r.signal : "") };
 }
 const runMinic = (code) => runPy(cProgram(code));
+// CUDA C : aucun GPU ni nvcc en CI ; minicuda (l'émulateur du navigateur) est la référence.
+const runMinicuda = (code) => runPy(cudaProgram(code));
+/* ---------- Rust ---------- */
+const RUSTC = spawnSync("rustc", ["--version"], { encoding: "utf8" }).status === 0;
+if (!RUSTC) console.warn("⚠ rustc absent : le Rust n'est vérifié qu'avec l'interpréteur du navigateur");
+const rustcCache = new Map();
+// Compilation en mode debug (comme cargo run) : un dépassement d'entier panique, comme dans minirust.
+function runRustc(code, stdin = "") {
+  if (!rustcCache.has(code)) {
+    const src = join(tmp, "r" + rustcCache.size + ".rs"), bin = src.replace(/\.rs$/, "");
+    writeFileSync(src, code);
+    const r = spawnSync("rustc", ["--edition", "2021", "-A", "warnings", "-o", bin, src], { encoding: "utf8" });
+    rustcCache.set(code, r.status === 0 ? { bin } : { err: (r.stderr.split("\n").find((x) => /^error/.test(x)) || r.stderr.split("\n")[0]).trim(), compile: true });
+  }
+  const c = rustcCache.get(code);
+  if (c.err) return { out: "", err: "compilation : " + c.err, compile: true };
+  const r = spawnSync(c.bin, [], { input: stdin, encoding: "utf8", timeout: 5000 });
+  return { out: r.stdout || "", err: r.status === 0 ? null : "exit " + r.status + (r.signal ? " " + r.signal : "") + " " + (r.stderr || "").split("\n").slice(0, 2).join(" ") };
+}
+const runMinirust = (code, stdin = "") => runPy(rustProgram(code), stdin);
+// Les deux exécutions doivent s'accorder : même sortie, même verdict (refus du compilateur, panique ou succès).
+function runRust(code, stdin = "") {
+  const m = runMinirust(code, stdin);
+  if (!RUSTC) return m;
+  const r = runRustc(code, stdin);
+  const comp = (x) => !!x.err && (x.compile || /^CompilationEchouee/.test(x.err));
+  if (comp(r) !== comp(m) || !!r.err !== !!m.err) return { out: m.out, err: "verdicts différents : rustc « " + (r.err || "ok") + " », navigateur « " + String(m.err || "ok").split("\n")[0] + " »", desaccord: true };
+  if (!r.err && norm(r.out) !== norm(m.out)) return { out: m.out, err: "sorties différentes entre rustc et le navigateur : " + JSON.stringify(r.out.slice(0, 200)) + " / " + JSON.stringify(m.out.slice(0, 200)), desaccord: true };
+  return m;
+}
 function cCheck(ch, code, runner) {
-  const r = runner(code + "\n" + ch.tests);
+  const r = runner(code + "\n" + (ch.tests || ""));
   return { pass: !r.err && norm(r.out) === norm(ch.expected), got: r.out, err: r.err };
 }
 
@@ -118,20 +154,55 @@ function cppCheck(ch, code, runner) {
 // Chaque code est exécuté : en Python, et en C avec gcc et l'interpréteur du navigateur (sorties identiques exigées).
 function executer(lang, code) {
   if (lang === "py") return runPy(code);
+  if (lang === "cuda") return runMinicuda(code);
+  if (lang === "rust") return runRust(code);
   const g = runGcc(code), m = runMinic(code);
   if (g.err) return { out: "", err: "gcc : " + g.err };
   if (m.err) return { out: "", err: "navigateur : " + m.err };
   if (norm(g.out) !== norm(m.out)) return { out: "", err: "sorties différentes entre gcc et le navigateur" };
   return g;
 }
+// Fichiers qu'on ne peut pas exécuter (YAML, Dockerfile, PromQL…) : le code complété doit s'analyser sans erreur.
+const ANALYSEURS = {
+  yaml: (code) => { chargerYaml(code); },
+  docker: (code) => { parseDockerfile(code); },
+  promql: (code) => { parsePromql(code); },
+  bash: () => {}, text: () => {},
+  // Un Jenkinsfile complet est analysé ; un fragment (un stage, une étape) n'est vérifié que pour sa structure.
+  groovy: (code) => { if (/^\s*pipeline\s*\{/.test(code)) { const e = parseJenkins(code).issues.find((i) => i.level === "error"); if (e) throw new Error("ligne " + e.line + " : " + e.msg); } }, hcl: () => {}, ini: () => {}, json: (code) => { JSON.parse(code); }
+};
+function analyser(lang, code) {
+  try { ANALYSEURS[lang](code); return ""; } catch (e) { return e.message; }
+}
 function verifierExercices(c, l) {
   (l.exercices || []).forEach((ex, i) => {
     const ou = l.id + " exercice " + (i + 1), lang = ex.lang || l.lang || c.lang;
-    if (!["sortie", "trous", "ordre"].includes(ex.type)) return fail(ou, "type inconnu : " + ex.type);
+    if (!["sortie", "trous", "ordre", "ligne"].includes(ex.type)) return fail(ou, "type inconnu : " + ex.type);
     if (!ex.explain) return fail(ou, "explication manquante");
     if (ex.indices !== undefined && (!Array.isArray(ex.indices) || !ex.indices.length || ex.indices.some((t) => typeof t !== "string" || !t.trim()))) return fail(ou, "indices : liste de textes non vides attendue");
-    if (lang !== "py" && lang !== "c") return fail(ou, "langage non exécutable : " + lang);
+    const statique = !!ANALYSEURS[lang];
+    if (lang !== "py" && lang !== "c" && lang !== "cuda" && lang !== "rust" && !statique) return fail(ou, "langage inconnu des exercices : " + lang);
+    if (statique && ex.type === "sortie") return fail(ou, "exercice « sortie » impossible en " + lang + " (rien à exécuter)");
     let code;
+    if (ex.type === "ligne") {
+      const n = String(ex.code || "").split("\n").length;
+      if (!Number.isInteger(ex.ligne) || ex.ligne < 1 || ex.ligne > n) return fail(ou, "ligne fautive hors du code : " + ex.ligne);
+      if (n < 3) return fail(ou, "il faut au moins 3 lignes");
+      if (typeof ex.correction !== "string" || ex.correction === ex.code.split("\n")[ex.ligne - 1]) return fail(ou, "correction manquante ou identique à la ligne fautive");
+      code = codeCorrige(ex);
+      if (lang === "py" || lang === "c" || lang === "cuda" || lang === "rust") {
+        const r = executer(lang, code);
+        if (r.err) return fail(ou, "le code corrigé ne s'exécute pas : " + r.err);
+        // attendu (facultatif) : la sortie du code corrigé ; le code d'origine, lui, doit planter ou afficher autre chose
+        if (ex.attendu != null) {
+          if (norm(r.out) !== norm(ex.attendu)) return fail(ou, "code corrigé : sortie " + JSON.stringify(r.out.slice(0, 200)) + " au lieu de " + JSON.stringify(ex.attendu));
+          const o = executer(lang, ex.code);
+          if (!o.err && norm(o.out) === norm(ex.attendu)) return fail(ou, "la ligne « fautive » ne change pas la sortie");
+        }
+        return ok();
+      }
+      const err = analyser(lang, code); return err ? fail(ou, "le code corrigé ne s'analyse pas : " + err) : ok();
+    }
     if (ex.type === "sortie") {
       if (!ex.code || ex.reponse == null) return fail(ou, "code ou réponse manquant");
       code = ex.code;
@@ -145,6 +216,7 @@ function verifierExercices(c, l) {
       if (verifierOrdre(ex, melange(ex.lignes.length, l.id + "/" + i))) return fail(ou, "le mélange donne déjà le bon ordre");
       code = codeOrdre(ex);
     }
+    if (statique) { const err = analyser(lang, code); return err ? fail(ou, "le code complété ne s'analyse pas : " + err) : ok(); }
     const r = executer(lang, code);
     if (r.err) return fail(ou, "le code ne s'exécute pas : " + r.err);
     const attendu = ex.type === "sortie" ? ex.reponse : ex.attendu;
@@ -187,7 +259,7 @@ function verifierDefisGradues(c, l) {
 
 /* ---------- Structure ---------- */
 const ids = new Set();
-const routes = new Set(["home", "roadmaps", "atelier", "installer", "projets", "certifs", "cours", "revision"]);
+const routes = new Set(["home", "roadmaps", "atelier", "installer", "installer-devops", "projets", "certifs", "cours", "revision"]);
 for (const c of COURSES) {
   if (!c.route || !c.badge) fail(c.id, "cours sans route ou badge");
   if (routes.has(c.route)) fail(c.id, "route en double : " + c.route);
@@ -205,7 +277,7 @@ for (const c of COURSES) for (const l of c.lessons) {
   const lang = l.lang || c.lang;
   if (l.challenge && lang === "git") for (const k of ["prompt", "setup", "checks", "solution", "hint"]) if (!l.challenge[k]) fail(l.id, "défi Git sans " + k);
   if (l.challenge && lang === "sh") for (const k of (l.challenge.kind === "script" ? ["prompt", "starter", "solution", "tests", "hint"] : ["prompt", "checks", "solution", "hint"])) if (!l.challenge[k]) fail(l.id, "défi Linux sans " + k);
-  if (l.challenge && lang === "yaml") for (const k of ["prompt", "starter", "checks", "solution", "hint"]) if (l.challenge[k] == null) fail(l.id, "défi YAML sans " + k);
+  if (l.challenge && (lang === "yaml" || lang === "groovy")) for (const k of ["prompt", "starter", "checks", "solution", "hint"]) if (l.challenge[k] == null) fail(l.id, "défi YAML sans " + k);
   if (l.practice && (!l.practice.title || !l.practice.body)) fail(l.id, "pratique sans titre ou sans contenu");
 }
 for (const r of ROADMAPS) for (const s of r.stages) for (const n of s.nodes) {
@@ -230,7 +302,14 @@ for (const p of PROJETS) {
 for (const c of COURSES) { const n = GROUPES.filter((g) => g.cours.includes(c.id)).length; if (n !== 1) fail(c.id, "cours présent dans " + n + " groupe(s) de la page Cours (il en faut exactement 1)"); }
 for (const g of GROUPES) for (const id of g.cours) if (!COURSES.some((c) => c.id === id)) fail("groupes", "cours inconnu : " + id);
 for (const id of EXERCICES_IDS) if (!ids.has(id)) fail("exercices", "leçon inconnue : " + id);
-for (const sec of INSTALL.sections) if (!sec.id || !sec.title || !sec.body) fail("installer", "section incomplète");
+for (const [nom, G] of [["installer", INSTALL], ["installer-devops", INSTALL_DEVOPS]]) {
+  const ids = new Set();
+  for (const sec of G.sections) {
+    if (!sec.id || !sec.title || !sec.body) fail(nom, "section incomplète");
+    else if (ids.has(sec.id)) fail(nom, "id de section en double : " + sec.id);
+    else { ids.add(sec.id); ok(); }
+  }
+}
 ok();
 
 /* ---------- Certifications : banques de questions ---------- */
@@ -243,7 +322,7 @@ for (const c of CERTS) {
 
 /* ---------- Exécution ---------- */
 for (const c of COURSES) for (const l of c.lessons) {
-  if (only && l.id !== only) continue;
+  if (only && l.id !== only && !(only.endsWith("*") && l.id.startsWith(only.slice(0, -1)))) continue;
   for (const b of l.theory.matchAll(/~~~(\w+)([^\n]*)\n([\s\S]*?)\n~~~/g)) {
     const [, lang, opts, code] = b;
     if (lang === "git") {
@@ -270,10 +349,35 @@ for (const c of COURSES) for (const l of c.lessons) {
       else ok();
       continue;
     }
+    if (lang === "groovy") {
+      if (/norun/.test(opts) || !/^\s*pipeline\s*\{/.test(code)) continue;
+      const { issues } = parseJenkins(code); const erreurs = issues.filter((i) => i.level === "error");
+      const voulu = /erreurs/.test(opts); // extrait volontairement faux
+      if (voulu) erreurs.length ? ok() : fail(l.id, "extrait Jenkinsfile marqué « erreurs » mais valide");
+      else erreurs.length ? fail(l.id, "extrait Jenkinsfile : ligne " + erreurs[0].line + " : " + erreurs[0].msg) : ok();
+      continue;
+    }
     if (lang === "sql") {
       if (/norun/.test(opts)) continue;
       const r = runPy(sqlRunProgram(l.db || c.db || "", code)); const voulu = /erreur/.test(opts);
       voulu ? (r.err ? ok() : fail(l.id, "extrait SQL marqué « erreur » mais accepté")) : r.err ? fail(l.id, "extrait SQL : " + r.err) : ok();
+      continue;
+    }
+    if (lang === "rust") {
+      if (/norun/.test(opts)) continue;
+      // option erreur : extrait qui montre volontairement un refus du compilateur ou une panique
+      const voulu = /erreur/.test(opts), m = runMinirust(code);
+      if (voulu) {
+        if (!m.err) fail(l.id, "extrait Rust marqué « erreur » mais accepté par le navigateur");
+        else if (RUSTC && !runRustc(code).err) fail(l.id, "extrait Rust marqué « erreur » mais accepté par rustc");
+        else ok();
+      } else { const r = runRust(code); r.err ? fail(l.id, "extrait Rust : " + String(r.err).split("\n").slice(0, 4).join(" ")) : ok(); }
+      continue;
+    }
+    if (lang === "cuda") {
+      if (/norun/.test(opts)) continue;
+      const m = runMinicuda(code); const voulu = /erreur/.test(opts);
+      voulu ? (m.err || /\(Boucle : /.test(m.out) ? ok() : fail(l.id, "extrait CUDA marqué « erreur » mais sans erreur")) : m.err ? fail(l.id, "extrait CUDA : " + m.err) : /\(Boucle : /.test(m.out) ? fail(l.id, "extrait CUDA : note de l'émulateur inattendue : " + m.out.slice(m.out.indexOf("(Boucle")).slice(0, 300)) : ok();
       continue;
     }
     if (lang === "c") {
@@ -331,6 +435,17 @@ for (const c of COURSES) for (const l of c.lessons) {
     process.stdout.write(".");
     continue;
   }
+  if (clang === "groovy") {
+    try {
+      const fin = evaluateJenkins(ch.solution, ch.checks).filter((r) => !r.ok);
+      fin.length ? fail(l.id, "la solution ne remplit pas : " + fin.map((r) => r.label).join(" ; ")) : ok();
+      const w = parseJenkins(ch.solution).issues.filter((i) => i.level === "warn");
+      w.length ? fail(l.id, "la solution déclenche un avertissement : ligne " + w[0].line + " : " + w[0].msg) : ok();
+      evaluateJenkins(ch.starter, ch.checks).every((r) => r.ok) ? fail(l.id, "le code de départ remplit déjà tous les critères") : ok();
+    } catch (e) { fail(l.id, String(e.message || e)); }
+    process.stdout.write(".");
+    continue;
+  }
   if (clang === "git") {
     try {
       const fin = evaluateGit(runScript(ch.setup, ch.solution).sim, ch.checks).filter((r) => !r.ok);
@@ -347,6 +462,20 @@ for (const c of COURSES) for (const l of c.lessons) {
     sol.err || !vs ? fail(l.id, "la solution SQL échoue : " + (sol.err || sol.out.slice(-200))) : vs.ok ? ok() : fail(l.id, "la solution SQL ne donne pas le résultat attendu : " + vs.note);
     const st = runPy(sqlCheckProgram(ch, db, ch.starter)); const vt = parseSqlCheck(st.out).verdict;
     !st.err && vt && vt.ok ? fail(l.id, "le code de départ SQL passe déjà") : ok();
+    process.stdout.write(".");
+    continue;
+  }
+  if (clang === "rust") {
+    const s = cCheck(ch, ch.solution, runRust);
+    s.pass ? ok() : fail(l.id, "solution Rust échoue : " + (String(s.err || "").split("\n").slice(0, 4).join(" ") || JSON.stringify(s.got)));
+    cCheck(ch, ch.starter, runMinirust).pass ? fail(l.id, "le code de départ passe déjà les tests") : ok();
+    process.stdout.write(".");
+    continue;
+  }
+  if (clang === "cuda") {
+    const s = cCheck(ch, ch.solution, runMinicuda);
+    s.pass ? ok() : fail(l.id, "solution (minicuda) échoue : " + (s.err || JSON.stringify(s.got)));
+    cCheck(ch, ch.starter, runMinicuda).pass ? fail(l.id, "le code de départ passe déjà les tests") : ok();
     process.stdout.write(".");
     continue;
   }

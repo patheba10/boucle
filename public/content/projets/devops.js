@@ -1,5 +1,54 @@
-/* Projets capstone de la roadmap DevOps (US-10a #106). */
+/* Projets capstone de la roadmap DevOps (US-10a #106) ; projet fil rouge (F10). */
 export default [
+  {
+    id: "pj-fil-rouge", roadmap: "devops", titre: "Fil rouge : la chaîne DevOps complète", niveau: "Avancé", duree: "6 à 8 semaines",
+    resume: "Les neuf outils du parcours assemblés en une seule chaîne : Ansible prépare la machine de CI, Jenkins construit l'image Docker, Argo CD déploie le chart Helm sur Kubernetes, Prometheus et Grafana surveillent, et AWS en option.",
+    technos: ["Ansible", "Jenkins", "Docker", "Helm", "Kubernetes (kind)", "Argo CD", "Prometheus", "Grafana", "AWS (optionnel)"],
+    contexte: `<p>Chaque module du parcours DevOps se termine par un mini-projet sur un seul outil. En entreprise, ces outils ne vivent jamais seuls : un changement de code traverse toute la chaîne, et c'est cette chaîne qu'un recruteur te demandera d'expliquer. Ce projet assemble l'API de la boutique de bout en bout, <strong>entièrement gratuit</strong> sur ta machine (kind, Jenkins en conteneur, registre local ou GitHub Container Registry).</p><p>Le principe : la CI <em>construit</em> et <em>publie</em>, Git <em>décrit</em> ce qui tourne, Argo CD <em>applique</em>, la supervision <em>prouve</em> que ça marche. Personne ne lance @@kubectl apply@@ à la main. La dernière étape, sur EKS, est optionnelle et payante : ne la fais qu'avec un budget et ses alertes déjà en place, et détruis le cluster le jour même.</p>`,
+    exigences: [
+      "Deux dépôts Git : le code de l'API (avec son Dockerfile et son Jenkinsfile) et le dépôt GitOps (chart Helm, valeurs par environnement, Applications Argo CD).",
+      "Un playbook Ansible idempotent qui prépare la machine de CI : Docker, Jenkins en conteneur avec ses plugins, les outils (kubectl, helm, kind) ; une seconde exécution ne change rien.",
+      "Un Jenkinsfile déclaratif : tests, construction de l'image multi-étapes non root, scan Trivy bloquant sur les vulnérabilités critiques, publication étiquetée par le SHA du commit, puis mise à jour du tag dans le dépôt GitOps (commit ou pull request). Aucun secret en clair : credentials Jenkins.",
+      "Un cluster kind à deux nœuds et un chart Helm de l'API : sondes, requêtes et limites, valeurs de staging et de production ; @@helm lint@@ et @@helm template@@ passent dans la CI.",
+      "Argo CD installé dans le cluster, une Application par environnement (synchronisation automatique, prune et selfHeal en staging, synchronisation manuelle en production) ; une dérive créée à la main est corrigée seule.",
+      "Prometheus (kube-prometheus-stack ou manifestes) qui collecte les métriques de l'API, une règle d'alerte sur le taux d'erreurs et la latence, routée par Alertmanager ; un tableau Grafana provisionné depuis Git (trafic, erreurs, latence au 95e centile, version déployée).",
+      "Un retour arrière par @@git revert@@ dans le dépôt GitOps, chronométré, et un incident provoqué (mauvaise image) détecté par l'alerte puis documenté dans un postmortem.",
+      "Optionnel et payant : la même chaîne sur EKS créé par eksctl ou Terraform, avec un budget AWS et ses alertes créés avant le cluster, et la preuve de la destruction (Cost Explorer, aucune NAT Gateway restante)."
+    ],
+    architecture: `Ansible ──▶ machine de CI : Docker + Jenkins (+ kubectl, helm, kind)
+
+développeur ──push──▶ dépôt API ──webhook──▶ Jenkins : tests → build → Trivy → push image:SHA
+                                                                   │
+                                                                   ▼ commit du tag (ou PR)
+                                                           dépôt GitOps (chart Helm, values-staging, values-prod)
+                                                                   │  surveillé par
+                                                                   ▼
+                        cluster kind (ou EKS, optionnel) ◀── Argo CD : sync auto staging, manuel prod
+                          │  API (Deployment, Service, sondes)
+                          ▼  /metrics
+                        Prometheus ──▶ Alertmanager ──▶ e-mail / salon
+                          └──────────▶ Grafana (tableau provisionné depuis Git)`,
+    jalons: [
+      { id: "depots", titre: "Deux dépôts et l'application", livrables: ["Dépôt de l'API : code, tests, Dockerfile multi-étapes non root, @@/metrics@@", "Dépôt GitOps : chart Helm, @@values-staging.yaml@@, @@values-prod.yaml@@", "README : le schéma ci-dessus, à jour"] },
+      { id: "ansible", titre: "Machine de CI par Ansible", livrables: ["Inventaire et playbook (rôles docker, jenkins, outils)", "Deuxième exécution : @@changed=0@@, capture à l'appui", "Jenkins démarre avec ses plugins, sans configuration à la main"] },
+      { id: "jenkins", titre: "Pipeline Jenkins", livrables: ["Jenkinsfile : tests, build, Trivy, push @@image:SHA@@", "Étape finale qui met à jour le tag dans le dépôt GitOps", "Credentials Jenkins pour le registre et Git ; rien en clair dans les journaux"] },
+      { id: "kind-helm", titre: "Cluster kind et chart Helm", livrables: ["Cluster kind à deux nœuds décrit dans un fichier de configuration", "Chart lint et rendu dans la CI ; installation manuelle une seule fois pour vérifier"] },
+      { id: "argocd", titre: "GitOps avec Argo CD", livrables: ["Applications staging et production (App of Apps facultatif)", "Un commit dans le dépôt GitOps déploie seul en staging ; production par synchronisation manuelle", "Dérive corrigée par selfHeal, démontrée"] },
+      { id: "observabilite", titre: "Prometheus et Grafana", livrables: ["Cible de l'API UP, règles d'alerte testées avec @@promtool@@", "Tableau Grafana provisionné depuis Git avec la version déployée", "Incident provoqué : alerte reçue, @@git revert@@, postmortem"] },
+      { id: "eks", titre: "EKS (optionnel, payant)", livrables: ["Budget de 5 $ et alertes réelles et prévues créés avant tout", "Même dépôt GitOps pointé vers EKS ; captures de l'application et de Grafana", "Cluster détruit le jour même, Cost Explorer vérifié le lendemain"] }
+    ],
+    criteres: [
+      "Un commit sur la branche principale de l'API arrive en staging sans aucune commande manuelle, en moins de 15 minutes.",
+      "Le pipeline échoue si les tests, le scan ou le rendu du chart échouent ; l'image en production est toujours étiquetée par un SHA.",
+      "Le cluster ne reçoit aucun @@kubectl apply@@ à la main : tout passe par le dépôt GitOps (vérifiable dans l'historique Git et Argo CD).",
+      "Le retour arrière par @@git revert@@ prend moins de 5 minutes et l'alerte se résout seule ensuite.",
+      "Tout se reconstruit depuis zéro avec le README : playbook Ansible, @@kind create cluster@@, installation d'Argo CD, une Application racine.",
+      "Coût nul sur le chemin principal ; pour l'option EKS, une facture expliquée ligne par ligne."
+    ],
+    extensions: ["Déploiement progressif (Argo Rollouts) avec analyse automatique des métriques Prometheus.", "Secrets chiffrés dans Git (Sealed Secrets ou SOPS) au lieu de secrets créés à la main.", "Environnements de prévisualisation par pull request avec un ApplicationSet.", "Remplacer Jenkins par GitHub Actions et comparer les deux dans le README."],
+    lecons: ["an-06", "jk-08", "dk-06", "hm-05", "ac-05", "ac-10", "pm-03", "gf-05", "aws-14", "aws-16"],
+    liens: [["Documentation Argo CD", "https://argo-cd.readthedocs.io/en/stable/"], ["kind : démarrage rapide", "https://kind.sigs.k8s.io/docs/user/quick-start/"], ["kube-prometheus-stack", "https://github.com/prometheus-community/helm-charts/tree/main/charts/kube-prometheus-stack"], ["Documentation Jenkins : Pipeline", "https://www.jenkins.io/doc/book/pipeline/"]]
+  },
   {
     id: "pj-plateforme", roadmap: "devops", titre: "Plateforme de déploiement d'une API", niveau: "Intermédiaire", duree: "4 à 6 semaines",
     resume: "Une API conteneurisée, testée et déployée automatiquement sur Kubernetes, avec infrastructure en Terraform et tableau de bord de supervision.",

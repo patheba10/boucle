@@ -1,0 +1,15 @@
+# Bibliothèques citées dans les extraits « non exécutés » du cours LLM (job CI « Vérifier les API citées »).
+# scripts/verifier_api.py vérifie, à ces versions, que chaque module, classe, fonction et argument nommé existe.
+# Aucun modèle n'est téléchargé et aucun appel réseau n'est fait. transformers 5.27.1 impose tokenizers < 1.
+transformers==5.27.1
+tokenizers==0.23.3
+huggingface-hub==2.8.0
+tiktoken==0.14.0
+anthropic==2.23.0
+pytest==8.3.5
+trl==1.20.0
+peft==0.22.0
+accelerate==1.16.0
+datasets==5.2.0
+sentence-transformers==6.3.0
+mcp==2.4.0

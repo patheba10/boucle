@@ -47,7 +47,7 @@ def test_accueil(page):
 
 
 def test_pages_principales_sans_erreur(page):
-    for route in ["cours", "python", "data", "git", "cicd", "cpp", "roadmaps", "devops", "installer", "atelier", "py-01", "np-01", "git-01", "git-12", "ci-01", "ci-20", "ci-22", "linux", "lx-01", "lx-10", "lx-14", "lx-19", "lx-21", "docker", "dk-01", "dk-06", "dk-09", "dk-11", "dk-12", "kubernetes", "k8s-01", "k8s-05", "k8s-07", "k8s-12", "exploitation", "ex-02", "ex-06", "ex-10", "ex-11", "terraform", "tf-02", "tf-05", "tf-08", "tf-11", "aws", "aws-02", "aws-04", "aws-08", "aws-12", "sql", "sql-01", "sql-10", "sql-16", "api", "api-04", "api-09", "api-11", "dl", "dl-05", "dl-09", "dl-10", "dl-13", "dl-15", "dl-16", "dl-20", "electronique", "el-01", "el-07", "el-12", "logique", "ln-01", "ln-08", "ln-10", "embarque", "em-01", "em-07", "em-13", "em-15", "em-17", "iot", "algo", "al-01", "al-08", "al-09", "al-12", "al-19", "al-20", "system-design", "sd-01", "sd-04", "sd-09", "entretiens", "it-02", "it-05", "certifs", "cert-clf", "cert-saa", "cert-entretien-devops", "cert-entretien-ml", "cert-entretien-embarque", "projets", "pj-plateforme", "pj-incidents", "pj-web-ha", "pj-serverless", "pj-ml-api", "pj-vision-mobile", "cloud", "ml", "pj-capteur-iot", "pj-tinyml-gestes", "cpp-10", "ci-23", "ci-24", "pj-site-durci"]:
+    for route in ["cours", "python", "data", "git", "cicd", "cpp", "roadmaps", "devops", "installer", "installer-devops", "dk-00", "dk-13", "dk-14", "jenkins", "jk-01", "jk-07", "jk-09", "jk-10", "jk-11", "atelier", "py-01", "np-01", "git-01", "git-12", "ci-01", "ci-20", "ci-22", "linux", "lx-01", "lx-10", "lx-14", "lx-19", "lx-21", "docker", "dk-01", "dk-06", "dk-09", "dk-11", "dk-12", "kubernetes", "k8s-01", "k8s-05", "k8s-07", "k8s-12", "k8s-00", "k8s-13", "k8s-14", "helm", "hm-01", "hm-05", "hm-07", "hm-08", "hm-09", "argocd", "ac-01", "ac-02", "ac-06", "ac-09", "ac-10", "ac-11", "observabilite", "ansible", "an-01", "an-02", "an-05", "an-06", "an-07", "ex-02", "ex-06", "ex-10", "ex-11", "pm-00", "pm-02", "pm-04", "pm-05", "pm-06", "gf-00", "gf-05", "gf-06", "gf-07", "terraform", "tf-02", "tf-05", "tf-08", "tf-11", "aws", "aws-00", "aws-02", "aws-04", "aws-08", "aws-12", "aws-13", "aws-14", "aws-15", "aws-16", "aws-17", "aws-18", "sql", "sql-01", "sql-10", "sql-16", "api", "api-04", "api-09", "api-11", "dl", "dl-05", "dl-09", "dl-10", "dl-13", "dl-15", "dl-16", "dl-20", "dl-21", "dl-22", "dl-23", "dl-24", "dl-25", "dl-26", "dl-27", "dl-28", "dl-29", "dl-30", "dl-31", "dl-32", "dl-33", "dl-34", "dl-35", "dl-36", "dl-37", "dl-38", "electronique", "el-01", "el-07", "el-12", "logique", "ln-01", "ln-08", "ln-10", "embarque", "em-01", "em-07", "em-13", "em-15", "em-17", "iot", "algo", "al-01", "al-08", "al-09", "al-12", "al-19", "al-20", "system-design", "sd-01", "sd-04", "sd-09", "entretiens", "it-02", "it-05", "certifs", "cert-clf", "cert-saa", "cert-entretien-devops", "cert-entretien-ml", "cert-entretien-embarque", "projets", "pj-plateforme", "pj-incidents", "pj-web-ha", "pj-serverless", "pj-ml-api", "pj-vision-mobile", "cloud", "ml", "pj-capteur-iot", "pj-tinyml-gestes", "cpp-10", "ci-23", "ci-24", "pj-site-durci", "pj-fil-rouge", "robotique", "pj-bras-so101", "ros2", "ro-00", "ro-03", "ro-07", "ro-12", "ro-14", "cu-00", "cu-03", "cu-07", "cu-11", "rust", "rs-00", "rs-05", "rs-14", "rs-16", "rs-17", "maths-ml", "ma-01", "ma-05", "ma-09", "machine-learning", "mc-01", "mc-04", "mc-07", "sk-07", "mc-08", "mc-11", "mc-13", "mc-14", "mc-15", "mc-17", "mc-18", "mc-22", "mc-24", "mc-30", "mc-32", "mc-33", "llm", "llm-01", "llm-02", "llm-03", "llm-04", "llm-05", "llm-06", "llm-07", "llm-08", "llm-09", "llm-10", "llm-11", "llm-12", "llm-13", "llm-14", "llm-15", "llm-16", "llm-17", "llm-18", "llm-19", "llm-20", "llm-21", "llm-22", "llm-23", "llm-24", "llm-25", "llm-26", "mlops", "mlops-01", "mlops-02", "mlops-03", "mlops-04", "mlops-05", "mlops-06", "mlops-07", "mlops-08", "mlops-09", "mlops-10", "mlops-11", "mlops-12", "mlops-13"]:
         page.goto(page.base + "#" + route)
         expect(page.locator("#app")).not_to_be_empty()
     assert page.errors == []
@@ -70,12 +70,12 @@ def test_projet_jalons_sauvegardes(page):
 def test_roadmap_suit_les_lecons(page):
     """Une étape de roadmap se coche d'elle-même quand toutes ses leçons liées sont terminées."""
     page.goto(page.base + "#iot")
-    expect(page.locator("#rm-count")).to_have_text("0 / 9")
+    expect(page.locator("#rm-count")).to_have_text("0 / 10")
     page.evaluate("""() => { const s = JSON.parse(localStorage.getItem("boucle-v1") || "{}");
         s.lessons = Object.assign(s.lessons || {}, { "em-16": { quiz: { 0: true, 1: true }, ch: false, sol: false } });
         localStorage.setItem("boucle-v1", JSON.stringify(s)); }""")
     page.reload()
-    expect(page.locator("#rm-count")).to_have_text("1 / 9")
+    expect(page.locator("#rm-count")).to_have_text("1 / 10")
     expect(page.locator("#chk-ei-pcb")).to_be_checked()
     expect(page.locator("#chk-ei-pcb")).to_be_disabled()
     expect(page.locator("[data-node=ei-pcb] [data-lecons]")).to_have_text("1 / 1 leçon terminée")
@@ -222,6 +222,21 @@ def test_installer_libelles_des_blocs(page):
     expect(page.locator(".snippet .run")).to_have_count(0)  # rien d'exécutable sur cette page
 
 
+def test_installer_outils_devops(page):
+    """Le guide des outils DevOps : lié depuis l'accueil et l'autre guide, blocs étiquetés, rien d'exécutable."""
+    page.goto(page.base)
+    page.locator("a[href='#installer-devops']").first.click()
+    expect(page.locator("h1")).to_have_text("Installer les outils DevOps")
+    expect(page.locator(".block-h h2")).to_have_count(10)
+    labels = page.locator(".snippet-bar .lbl").all_inner_texts()
+    assert "powershell" in labels and "terminal" in labels and "yaml" in labels
+    expect(page.locator(".snippet .run")).to_have_count(0)
+    page.locator("a[href='#installer']").last.click()
+    expect(page.locator("h1")).to_have_text("Installer ton environnement")
+    expect(page.locator("a[href='#installer-devops']").last).to_be_visible()
+    assert page.errors == []
+
+
 def test_parite_navigateur_toutes_les_solutions(page):
     """Chaque solution validée en CI (CPython 64 bits, g++) doit aussi passer dans le navigateur
     (Pyodide 32 bits, JSCPP). Hors ligne, on saute les cours qui ont besoin de paquets du CDN."""
@@ -232,7 +247,9 @@ def test_parite_navigateur_toutes_les_solutions(page):
             solution: Array.isArray(l.challenge.solution) ? l.challenge.solution : null,
             defis: (l.defis || []).length }))))""")
     if OFFLINE:
-        lessons = [l for l in lessons if l["course"] not in ("data", "sql", "api", "dl", "embarque")]  # paquets numpy, sqlite3, fastapi, pycparser… du CDN
+        lessons = [l for l in lessons if l["course"] not in ("data", "maths", "apprentissage", "sql", "api", "dl", "embarque")]  # paquets numpy, sqlite3, fastapi, pycparser… du CDN
+        lessons = [l for l in lessons if l["lang"] != "cuda"]  # minicuda repose sur pycparser, paquet du CDN
+        lessons = [l for l in lessons if not (l["course"] == "ros" and l["lang"] == "py" and l["id"] not in ("ro-05", "ro-06"))]  # graphiques : numpy, matplotlib
     assert lessons, "aucun défi trouvé"
     echecs = []
     for lesson in lessons:
@@ -266,6 +283,49 @@ def test_parite_navigateur_toutes_les_solutions(page):
             if "ok" not in (verdict.get_attribute("class") or ""):
                 echecs.append(f"{lesson['id']} défi {k} : " + page.locator(".console").inner_text()[:200])
     assert not echecs, "Solutions refusées dans le navigateur :\n" + "\n".join(echecs)
+
+
+@pytest.mark.skipif(OFFLINE, reason="minicuda repose sur pycparser, paquet Pyodide servi par le CDN")
+def test_cuda_dans_le_navigateur(page):
+    """Section CUDA du cours C++ : le défi de réduction échoue avec le code de départ (course critique signalée par
+    l'émulateur) et réussit avec la solution."""
+    page.goto(page.base + "#cu-05")
+    page.click('[data-act="check"]')
+    expect(page.locator('[data-slot="verdict"] .verdict.no')).to_be_visible(timeout=PY_TIMEOUT)
+    expect(page.locator(".console")).to_contain_text("course critique")
+    page.click('[data-act="sol"]')
+    page.click('[data-act="sol"]')
+    page.click('[data-act="check"]')
+    expect(page.locator('[data-slot="verdict"] .verdict.ok')).to_be_visible(timeout=PY_TIMEOUT)
+    assert page.errors == []
+
+
+def test_rust_dans_le_navigateur(page):
+    """Cours Rust : un extrait refusé par le compilateur affiche l'erreur au format de rustc ; le code de départ d'un
+    défi est refusé (la fonction prend la possession) avec une piste en français, la solution est acceptée."""
+    page.goto(page.base + "#rs-04")
+    page.locator(".snippet .run").first.click()
+    expect(page.locator(".snippet .res").first).to_contain_text("error[E0382]: borrow of moved value: `s1`", timeout=PY_TIMEOUT)
+    page.click('[data-act="check"]')
+    expect(page.locator('[data-slot="verdict"] .verdict.no')).to_be_visible(timeout=PY_TIMEOUT)
+    expect(page.locator(".console")).to_contain_text("error[E0308]")
+    page.click('[data-act="sol"]')
+    page.click('[data-act="sol"]')
+    page.click('[data-act="check"]')
+    expect(page.locator('[data-slot="verdict"] .verdict.ok')).to_be_visible(timeout=PY_TIMEOUT)
+    page.goto(page.base + "#cours")
+    expect(page.locator("a[href='#rust']")).to_be_visible()
+    assert page.errors == []
+
+
+def test_section_cuda(page):
+    """La section CUDA apparaît dans le cours C++, avec son titre de section et l'étiquette de langage des extraits."""
+    page.goto(page.base + "#cpp")
+    expect(page.locator("li.sec h2", has_text="CUDA : programmer le GPU")).to_be_visible()
+    page.goto(page.base + "#cu-01")
+    expect(page.locator("body")).to_contain_text("cuda")
+    expect(page.locator("body")).to_contain_text("blockIdx.x * blockDim.x + threadIdx.x")
+    assert page.errors == []
 
 
 @pytest.mark.skipif(OFFLINE, reason="sqlite3 est un paquet Pyodide servi par le CDN")
@@ -304,6 +364,46 @@ def test_keras_dans_le_navigateur(page):
     page.locator(".snippet .run").first.click()
     expect(page.locator(".snippet .res").first).to_contain_text("Total params: 65", timeout=PY_TIMEOUT)
     expect(page.locator(".snippet .res").first).to_contain_text("exactitude finale")
+    assert page.errors == []
+
+
+@pytest.mark.skipif(OFFLINE, reason="pydantic est un paquet Pyodide servi par le CDN")
+def test_llm_factice_dans_le_navigateur(page):
+    """boucle_llm est chargé par le worker Python : l'extraction validée par pydantic de la leçon llm-18 tourne."""
+    page.goto(page.base + "#llm-18")
+    page.locator(".snippet .run").first.click()
+    expect(page.locator(".snippet .res").first).to_contain_text("montant=24900.0", timeout=PY_TIMEOUT)
+    expect(page.locator(".snippet .res").first).to_contain_text("3 champs invalides")
+    assert page.errors == []
+
+
+def test_tests_du_service_de_credit_dans_le_navigateur(page):
+    """mlops-05 : entraîne deux modèles, sert l'API avec FastAPI et lance la suite de tests, dans le temps imparti."""
+    page.goto(page.base + "#mlops-05")
+    page.locator(".snippet .run").first.click()
+    res = page.locator(".snippet .res").first
+    expect(res).to_contain_text("telephone : 10% des décisions changent", timeout=PY_TIMEOUT)
+    expect(res).to_contain_text("9 réussis, 0 échoué(s)", timeout=PY_TIMEOUT)
+    assert page.errors == []
+
+
+def test_jalon_j4_dans_le_navigateur(page):
+    """mlops-13 : entraînement, miniflow, API FastAPI, dérive simulée et fiche du modèle, dans le temps imparti."""
+    page.goto(page.base + "#mlops-13")
+    page.locator(".snippet .run").first.click()
+    res = page.locator(".snippet .res").first
+    expect(res).to_contain_text("✓ modèle enregistré, alias champion", timeout=PY_TIMEOUT)
+    expect(res).to_contain_text("✓ fiche du modèle complète", timeout=PY_TIMEOUT)
+    assert page.errors == []
+
+
+def test_miniflow_dans_le_navigateur(page):
+    """miniflow remplace mlflow dans le worker : l'extrait des courbes de la leçon mlops-02 tourne."""
+    page.goto(page.base + "#mlops-02")
+    page.locator(".snippet .run").nth(1).click()
+    res = page.locator(".snippet .res").first
+    expect(res).to_contain_text("refusé : Changing param values is not allowed", timeout=PY_TIMEOUT)
+    expect(res).to_contain_text("(4, 0.2)")
     assert page.errors == []
 
 
@@ -360,6 +460,229 @@ def test_workflow_yaml(page):
     page.locator(".wf-tabs button", has_text="en échec").click()
     expect(live.locator(".wf-job.skipped")).to_contain_text("build")
     expect(live.locator(".wf-job.failure")).to_contain_text("tests")
+
+
+def test_cours_ansible_et_observabilite(page):
+    """L'ancien cours Exploitation est scindé : l'ancienne adresse mène à Observabilité, Ansible a son cours,
+    et la progression des leçons déplacées est conservée (mêmes identifiants)."""
+    page.goto(page.base + "#ex-09")
+    page.goto(page.base + "#exploitation")
+    expect(page).to_have_url(re.compile("#observabilite$"))
+    expect(page.locator("h1")).to_have_text("Observabilité et SRE")
+    page.goto(page.base + "#ansible")
+    titres = page.locator("a[href^='#an-'], a[href^='#ex-']").all_inner_texts()
+    assert "À quoi sert Ansible ?" in titres[0]
+    assert any("Playbooks" in t for t in titres)
+    page.goto(page.base + "#an-03")
+    page.click('[data-act="sol"]')
+    page.click('[data-act="sol"]')
+    page.click('[data-act="check"]')
+    expect(page.locator('[data-slot="verdict"] .verdict.ok')).to_be_visible()
+    assert page.errors == []
+
+
+def test_cours_helm(page):
+    """Cours Helm : défi de gabarit validé par helm dans le terminal simulé ; exercice « ligne fautive »
+    sur le piège des versions lues comme des nombres ; RBAC seul dans Kubernetes."""
+    page.goto(page.base + "#helm")
+    titres = page.locator("a[href^='#hm-']").all_inner_texts()
+    assert "À quoi sert Helm ?" in titres[0]
+    page.goto(page.base + "#hm-03")
+    page.click('[data-act="check"]')
+    expect(page.locator('[data-slot="verdict"] .verdict.no')).to_be_visible()
+    page.click('[data-act="sol"]')
+    page.click('[data-act="sol"]')
+    page.click('[data-act="check"]')
+    expect(page.locator('[data-slot="verdict"] .verdict.ok')).to_be_visible()
+    page.goto(page.base + "#hm-06")
+    ex = page.locator("#exercices [data-ex]").nth(0)
+    ex.locator("[data-ligne='3']").click()
+    ex.locator("[data-ex-verif]").click()
+    expect(ex.locator(".ex-corr")).to_contain_text('tag: "1.10"')
+    page.goto(page.base + "#k8s-11")
+    expect(page.locator("h1")).to_have_text("Droits (RBAC)")
+    expect(page.locator("a[href='#helm']").first).to_be_visible()
+    assert page.errors == []
+
+
+def test_cours_argocd(page):
+    """Cours Argo CD : défi d'Application déclarative vérifié par le contrôleur simulé ; exercice « ligne
+    fautive » sur le namespace des Applications ; défi terminal par git et argocd."""
+    page.goto(page.base + "#argocd")
+    titres = page.locator("a[href^='#ac-']").all_inner_texts()
+    assert "À quoi sert Argo CD ?" in titres[0]
+    page.goto(page.base + "#ac-04")
+    page.click('[data-act="check"]')
+    expect(page.locator('[data-slot="verdict"] .verdict.no')).to_be_visible()
+    page.click('[data-act="sol"]')
+    page.click('[data-act="sol"]')
+    page.click('[data-act="check"]')
+    expect(page.locator('[data-slot="verdict"] .verdict.ok')).to_be_visible()
+    ex = page.locator("#exercices [data-ex]").nth(0)
+    ex.locator("[data-ligne='5']").click()
+    ex.locator("[data-ex-verif]").click()
+    expect(ex.locator(".ex-corr")).to_contain_text("namespace: argocd")
+    page.goto(page.base + "#ac-05")
+    for cmd in ["sed -i 's/boutique-api:1.0/boutique-api:1.1/' apps/boutique/deployment.yaml", 'git commit -am "Boutique 1.1"', "git push", "argocd app get boutique"]:
+        page.fill(".gterm-in", cmd)
+        page.press(".gterm-in", "Enter")
+    expect(page.locator(".gterm-out")).to_contain_text("Synced to HEAD")
+    page.click('[data-act="check"]')
+    expect(page.locator('[data-slot="verdict"] .verdict.ok')).to_be_visible()
+    assert page.errors == []
+
+
+def test_module_prometheus(page):
+    """Module Prometheus du cours Observabilité : « À quoi ça sert » en tête, défi Alertmanager vérifié par le
+    routage simulé, exercice « ligne fautive » sur une cible mal écrite."""
+    page.goto(page.base + "#observabilite")
+    titres = page.locator("a[href^='#pm-'], a[href^='#ex-']").all_inner_texts()
+    assert "À quoi sert Prometheus ?" in titres[0]
+    assert any("Alertmanager" in t for t in titres)
+    page.goto(page.base + "#pm-03")
+    page.click('[data-act="check"]')
+    expect(page.locator('[data-slot="verdict"] .verdict.no')).to_be_visible()
+    page.click('[data-act="sol"]')
+    page.click('[data-act="sol"]')
+    page.click('[data-act="check"]')
+    expect(page.locator('[data-slot="verdict"] .verdict.ok')).to_be_visible()
+    page.goto(page.base + "#pm-01")
+    ex = page.locator("#exercices [data-ex]").nth(1)
+    ex.locator("[data-ligne='4']").click()
+    ex.locator("[data-ex-verif]").click()
+    expect(ex.locator(".ex-corr")).to_contain_text('targets: ["localhost:9100"]')
+    assert page.errors == []
+
+
+def test_module_grafana(page):
+    """Module Grafana : l'aperçu du tableau de bord suit l'éditeur (erreurs, puis panneaux calculés), le défi est
+    vérifié par le critère dashboard ; défi terminal de provisionnement couvert par la parité des solutions."""
+    page.goto(page.base + "#gf-01")
+    expect(page.locator(".gf-live .gf-err")).to_contain_text("expr vide")
+    page.click('[data-act="check"]')
+    expect(page.locator('[data-slot="verdict"] .verdict.no')).to_be_visible()
+    page.click('[data-act="sol"]')
+    page.click('[data-act="sol"]')
+    expect(page.locator(".gf-live .gf-panel")).to_have_count(2)
+    expect(page.locator(".gf-live .gf-ts svg").first).to_be_visible()
+    assert page.locator(".gf-live polyline").count() == 3
+    expect(page.locator(".gf-live .gf-stat b")).to_contain_text("%")
+    page.click('[data-act="check"]')
+    expect(page.locator('[data-slot="verdict"] .verdict.ok')).to_be_visible()
+    page.goto(page.base + "#gf-03")
+    page.click('[data-act="sol"]')
+    page.click('[data-act="sol"]')
+    expect(page.locator(".gf-live .gf-gauge")).to_have_count(2)
+    assert page.errors == []
+
+
+def test_module_aws(page):
+    """Compléments AWS : « À quoi sert AWS ? » en tête, Lambda invoquée dans le terminal (réponse calculée par le
+    handler Python), budget vérifié par le critère awsCosts."""
+    page.goto(page.base + "#aws")
+    titres = page.locator("a[href^='#aws-']").all_inner_texts()
+    assert "À quoi sert AWS ?" in titres[0]
+    assert any("EKS" in t for t in titres)
+    page.goto(page.base + "#aws-13")
+    for cmd in ["cd prix", "zip function.zip app.py", "aws lambda create-function --function-name prix-ttc --runtime python3.12 --handler app.handler --role arn:aws:iam::123456789012:role/lambda-boutique-exec --zip-file fileb://function.zip", "aws lambda invoke --function-name prix-ttc --cli-binary-format raw-in-base64-out --payload file://commande.json reponse.json", "cat reponse.json", "aws logs tail /aws/lambda/prix-ttc"]:
+        page.fill(".gterm-in", cmd)
+        page.press(".gterm-in", "Enter")
+    expect(page.locator(".gterm-out")).to_contain_text("70.13")
+    page.click('[data-act="check"]')
+    expect(page.locator('[data-slot="verdict"] .verdict.ok')).to_be_visible()
+    page.goto(page.base + "#aws-14")
+    page.click('[data-act="check"]')
+    expect(page.locator('[data-slot="verdict"] .verdict.no')).to_be_visible()
+    page.click('[data-act="sol"]')
+    page.click('[data-act="sol"]')
+    page.click('[data-act="check"]')
+    expect(page.locator('[data-slot="verdict"] .verdict.ok')).to_be_visible()
+    assert page.errors == []
+
+
+def test_projet_fil_rouge(page):
+    """Projet fil rouge : dernier nœud de la roadmap DevOps, carte en tête des projets DevOps, jalons cochables."""
+    page.goto(page.base + "#devops")
+    expect(page.locator("body")).to_contain_text("La chaîne complète")
+    expect(page.locator("a.rm-card[href='#pj-fil-rouge']")).to_be_visible()
+    page.goto(page.base + "#pj-fil-rouge")
+    expect(page.locator("body")).to_contain_text("EKS (optionnel, payant)")
+    expect(page.locator("a.int[href='#ac-05']")).to_be_visible()
+    assert page.errors == []
+
+
+def test_onglet_robotique(page):
+    """Onglet Robotique : six mois en paliers, blocs du guide (budget, matériel, sécurité, prompt copiable),
+    étape cochable, projet du bras SO-101 en bas de page, onglet actif dans la navigation."""
+    page.goto(page.base + "#home")
+    page.click(".nav a[href='#robotique']")
+    expect(page.locator(".nav a[href='#robotique']")).to_have_attribute("aria-current", "page")
+    assert page.locator(".nav a[href='#roadmaps']").get_attribute("aria-current") is None
+    expect(page.locator(".stage")).to_have_count(6)
+    expect(page.locator(".rm-budget > div")).to_have_count(3)
+    expect(page.locator(".rm-table tbody tr")).to_have_count(7)
+    expect(page.locator(".rm-prompt code")).to_contain_text("binôme de laboratoire")
+    expect(page.locator("body")).to_contain_text("micro-ROS")
+    page.locator("[data-node='rb-so101'] label.check").click()
+    expect(page.locator("[data-node='rb-so101']")).to_have_class(re.compile("done"))
+    expect(page.locator("a.rm-card[href='#pj-bras-so101']")).to_be_visible()
+    page.goto(page.base + "#roadmaps")
+    expect(page.locator("a.rm-card[href='#robotique']")).to_be_visible()
+    assert page.errors == []
+
+
+def test_cours_ros2(page):
+    """Cours Robotique et ROS 2 : ROS 2 simulé dans le terminal (environnement à charger, turtlesim), nœud rclpy
+    simulé dans Pyodide (capteur de température, paramètre, avertissement), et théorie rclpy exécutable."""
+    page.goto(page.base + "#ros2")
+    titres = page.locator("a[href^='#ro-']").all_inner_texts()
+    assert "À quoi sert ROS 2 ?" in titres[0]
+    page.goto(page.base + "#ro-01")
+    for cmd in ["ros2 node list", "source /opt/ros/jazzy/setup.bash", "ros2 node list",
+                'ros2 topic pub -t 2 /turtle1/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 2.0}, angular: {z: 0.8}}"']:
+        page.fill(".gterm-in", cmd)
+        page.press(".gterm-in", "Enter")
+    expect(page.locator(".gterm-out")).to_contain_text("ros2: command not found")
+    expect(page.locator(".gterm-out")).to_contain_text("/turtlesim")
+    page.click('[data-act="check"]')
+    expect(page.locator('[data-slot="verdict"] .verdict.ok')).to_be_visible()
+    page.goto(page.base + "#ro-05")
+    page.locator(".snippet .run").first.click()
+    expect(page.locator(".snippet .res").first).to_contain_text("[bavard]: Publié : Bonjour 0", timeout=PY_TIMEOUT)
+    page.goto(page.base + "#ro-06")
+    page.click('[data-act="check"]')
+    expect(page.locator('[data-slot="verdict"] .verdict.no')).to_be_visible(timeout=PY_TIMEOUT)
+    page.click('[data-act="sol"]')
+    page.click('[data-act="sol"]')
+    page.click('[data-act="check"]')
+    expect(page.locator('[data-slot="verdict"] .verdict.ok')).to_be_visible(timeout=PY_TIMEOUT)
+    expect(page.locator(".console")).to_contain_text("[WARN]")
+    assert page.errors == []
+
+
+def test_defi_jenkins(page):
+    """Défi Jenkinsfile : erreurs de Jenkins en direct, builds simulés, verdict ; secret masqué dans la console."""
+    page.goto(page.base + "#jk-02")
+    live = page.locator(".wf-live")
+    expect(live).to_contain_text('Missing required section "agent"')
+    expect(live).to_contain_text("MultipleCompilationErrorsException")
+    page.click('[data-act="check"]')
+    expect(page.locator('[data-slot="verdict"]')).to_contain_text("erreurs à corriger")
+    page.click('[data-act="sol"]')
+    page.click('[data-act="sol"]')
+    expect(live).to_contain_text("Aucune erreur de structure")
+    expect(live.locator(".wf-job")).to_have_count(3)
+    live.locator(".wf-tabs button", has_text="Tests en échec").click()
+    expect(live.locator(".wf-job.failure")).to_contain_text("Tests")
+    expect(live.locator(".wf-job.skipped")).to_contain_text("Paquet")
+    page.click('[data-act="check"]')
+    expect(page.locator('[data-slot="verdict"] .verdict.ok')).to_be_visible()
+    page.goto(page.base + "#jk-04")
+    page.click('[data-act="sol"]')
+    page.click('[data-act="sol"]')
+    live.locator(".jk-console summary").click()
+    expect(live.locator(".jk-console pre")).to_contain_text("docker login ghcr.io -u ****")
+    assert page.errors == []
 
 
 def test_extrait_yaml_analyse(page):
@@ -478,6 +801,79 @@ def test_voir_reponse_exercice(page):
     page.reload()
     expect(page.locator("#exercices .ex.fait")).to_have_count(2)
     expect(page.locator("#exercices [data-ex]").nth(1).locator("[data-ex-verif]")).to_have_text("Réponse vue")
+    assert page.errors == []
+
+
+def test_exercice_ligne_fautive(page):
+    """Trouver la ligne fautive d'un Dockerfile : diagnostic, réussite, correction affichée, état conservé."""
+    page.goto(page.base + "#dk-04")
+    ex = page.locator("#exercices [data-ex]").nth(1)
+    expect(ex.locator(".quiz-q")).to_contain_text("Trouve la ligne fautive")
+    ex.locator("[data-ex-verif]").click()
+    expect(ex.locator(".explain.no")).to_contain_text("Clique sur la ligne")
+    ex.locator("[data-ligne='3']").click()
+    expect(ex.locator("[data-ligne='3']")).to_have_attribute("aria-pressed", "true")
+    ex.locator("[data-ex-verif]").click()
+    expect(ex.locator(".explain.no")).to_contain_text("plus bas")
+    ex.locator("[data-ligne='7']").click()
+    expect(ex.locator("[data-ligne='3']")).to_have_attribute("aria-pressed", "false")
+    ex.locator("[data-ex-verif]").click()
+    expect(ex.locator(".explain b")).to_have_text("Exact.")
+    expect(ex.locator(".ex-corr")).to_contain_text("0.0.0.0")
+    page.reload()
+    ex = page.locator("#exercices [data-ex]").nth(1)
+    expect(ex).to_have_class(re.compile("fait"))
+    expect(ex.locator(".ex-ligne.choisie")).to_have_attribute("data-ligne", "7")
+    assert page.errors == []
+
+
+def test_module_docker(page):
+    """Gabarit de module sur Docker : « À quoi ça sert » en tête du cours, pièges, mini-projet avant l'entretien."""
+    page.goto(page.base + "#docker")
+    titres = page.locator("a[href^='#dk-']").all_inner_texts()
+    assert "À quoi sert Docker ?" in titres[0]
+    page.goto(page.base + "#dk-13")
+    ex = page.locator("#exercices [data-ex]").nth(0)
+    ex.locator("[data-ligne='1']").click()
+    ex.locator("[data-ex-verif]").click()
+    expect(ex.locator(".explain b")).to_have_text("Exact.")
+    expect(ex.locator(".ex-corr")).to_contain_text("python:3.12-slim")
+    page.goto(page.base + "#dk-14")
+    expect(page.locator("h1")).to_contain_text("Mini-projet")
+    assert page.errors == []
+
+
+def test_jenkinsfile_analyse(page):
+    """Un extrait Jenkinsfile s'analyse dans le navigateur : graphe des stages, builds simulés, console."""
+    page.goto(page.base + "#ci-20")
+    sn = page.locator(".snippet[data-lang='groovy']")
+    expect(sn.locator(".snippet-bar .lbl")).to_have_text("jenkinsfile")
+    sn.locator(".run").click()
+    expect(sn.locator(".wf-ok")).to_be_visible()
+    expect(sn.locator(".jk-res")).to_contain_text("Réussi")
+    expect(sn.locator(".wf-job")).to_have_count(2)
+    sn.locator("[data-ev='1']").click()
+    expect(sn.locator(".wf-job.skipped")).to_have_count(1)
+    sn.locator(".jk-console summary").click()
+    expect(sn.locator(".jk-console pre")).to_contain_text("Stage \"Déployer\" skipped due to when conditional")
+    assert page.errors == []
+
+
+def test_module_kubernetes(page):
+    """Gabarit de module sur Kubernetes : « À quoi ça sert » en tête, exercice sur un vrai manifeste, mini-projet."""
+    page.goto(page.base + "#kubernetes")
+    titres = page.locator("a[href^='#k8s-']").all_inner_texts()
+    assert "À quoi sert Kubernetes ?" in titres[0]
+    page.goto(page.base + "#k8s-02")
+    ex = page.locator("#exercices [data-ex]").nth(0)
+    ex.locator("[data-ligne='9']").click()
+    ex.locator("[data-ex-verif]").click()
+    expect(ex.locator(".explain.no")).to_contain_text("plus bas")
+    ex.locator("[data-ligne='13']").click()
+    ex.locator("[data-ex-verif]").click()
+    expect(ex.locator(".ex-corr")).to_contain_text("app: api")
+    page.goto(page.base + "#k8s-14")
+    expect(page.locator("h1")).to_contain_text("Mini-projet")
     assert page.errors == []
 
 

@@ -178,6 +178,27 @@ def _prepare_keras(code):
     minikeras.installer()
 
 
+def _prepare_mlflow(code):
+    """MLflow n'existe pas dans Pyodide : « mlflow » désigne miniflow (même API pour le sous-ensemble du cours MLOps)."""
+    if "mlflow" not in code:
+        return
+    try:
+        import mlflow  # noqa: F401 — le vrai, en CI (vérification avec MLflow)
+        return
+    except ImportError:
+        pass
+    import miniflow
+    miniflow.installer()
+
+
+def _prepare_rclpy(code):
+    """ROS 2 n'existe pas dans Pyodide : « rclpy » et les paquets de messages désignent minirclpy (temps simulé)."""
+    if "rclpy" not in code and "_msgs" not in code:
+        return
+    import minirclpy
+    minirclpy.installer()
+
+
 class _Outils:
     """Objet « boucle » disponible dans le code des tests d'un défi (après la ligne #@boucle)."""
 
@@ -301,6 +322,8 @@ def run(code, stdin=""):
     _prepare_matplotlib(code)
     _prepare_asgi(code)
     _prepare_keras(code)
+    _prepare_rclpy(code)
+    _prepare_mlflow(code)
     namespace = {"__name__": "__main__", "boucle": _Outils(code)}
     if "\n#@boucle" in code or code.startswith("#@boucle"):
         # Défi de tests : le code de l'élève est un fichier de tests, lancé par pytest (boucle.pytest / boucle.mutants).

@@ -1,0 +1,101 @@
+POLITIQUE DE CRÉDIT AUTOMOBILE — CRÉDIT BOUCLE AUTO (ORGANISME FICTIF)
+Document fictif écrit pour les leçons de Boucle. Version 3.1 du 1er mars 2026, complétée par la note de service NS-2026-07. Toute ressemblance avec la politique d'un établissement réel serait fortuite.
+
+[P-1.1] Objet du document
+La présente politique fixe les règles d'octroi des crédits destinés au financement de véhicules particuliers, neufs ou d'occasion, par l'intermédiaire des concessionnaires partenaires. Elle s'applique aux analystes crédit, aux responsables d'agence et au comité de crédit. Les règles qu'elle contient sont des minimums : un analyste peut toujours refuser un dossier qui les respecte s'il juge le risque trop élevé, en motivant sa décision.
+
+[P-1.2] Produits concernés
+Trois produits sont couverts : le crédit classique amortissable, la location avec option d'achat (LOA) et la location longue durée (LLD). Les règles de solvabilité des sections 3 et 4 s'appliquent aux trois produits. Les règles propres à la LOA et à la LLD figurent en section 6.
+
+[P-1.3] Hiérarchie des textes
+En cas de contradiction entre deux textes, la note de service la plus récente l'emporte sur la politique, et la politique l'emporte sur ses annexes. Une annexe dont la date est antérieure à celle de la politique est réputée remplacée sur les points où elle la contredit.
+
+[P-2.1] Éligibilité de l'emprunteur
+L'emprunteur doit être majeur, résider en France métropolitaine et disposer d'un compte bancaire ouvert à son nom depuis au moins six mois. Un emprunteur de plus de 75 ans à la fin prévue du crédit ne peut être financé qu'avec une assurance emprunteur acceptée.
+
+[P-2.2] Situation professionnelle
+Sont acceptés les salariés en contrat à durée indéterminée hors période d'essai, les fonctionnaires, les retraités et les travailleurs indépendants justifiant de deux bilans ou de deux avis d'imposition. Les salariés en contrat à durée déterminée sont acceptés si le contrat court au moins jusqu'à la fin de la sixième mensualité, ou si un co-emprunteur en contrat à durée indéterminée est présent.
+
+[P-2.3] Fichiers et incidents
+Toute inscription active au fichier national des incidents de remboursement des crédits aux particuliers entraîne un refus. Un incident régularisé depuis plus de douze mois n'est pas bloquant mais doit être signalé dans la note de synthèse.
+
+[P-2.4] Co-emprunteur
+Le co-emprunteur est solidaire de la totalité du crédit. Ses revenus et ses charges sont additionnés à ceux de l'emprunteur pour le calcul du taux d'endettement. Un co-emprunteur ne peut pas être un associé du concessionnaire vendeur.
+
+[P-3.1] Revenus retenus
+Les revenus retenus sont les revenus nets mensuels avant impôt, justifiés par les trois derniers bulletins de salaire ou le dernier avis d'imposition. Les primes ne sont retenues que si elles sont versées régulièrement depuis deux ans. Les allocations logement et les pensions alimentaires reçues sont retenues pour leur montant justifié. Les revenus locatifs sont retenus à 70 % de leur montant brut.
+
+[P-3.2] Taux d'endettement
+Le taux d'endettement, aussi appelé taux d'effort, est le rapport entre les charges mensuelles de crédit (y compris la mensualité demandée) et les revenus nets mensuels retenus. Il ne doit pas dépasser 35 %. Le loyer de la résidence principale n'est pas compté dans les charges pour ce calcul, mais il entre dans le reste à vivre.
+
+[P-3.3] Dérogation au taux d'endettement
+Une dérogation jusqu'à 40 % est possible lorsque le reste à vivre dépasse 2 000 euros par mois pour une personne seule, ou 3 000 euros pour un couple. La dérogation est accordée par le responsable d'agence et motivée par écrit.
+
+[P-3.4] Reste à vivre
+Le reste à vivre est le revenu net mensuel retenu, diminué de toutes les charges fixes : mensualités de crédit, loyer ou mensualité immobilière, pensions alimentaires versées. Il doit être au moins de 800 euros pour une personne seule, augmenté de 300 euros par adulte et de 200 euros par enfant à charge supplémentaires.
+
+[P-3.5] Charges retenues
+Sont comptés comme charges : les mensualités de tous les crédits en cours, y compris les crédits renouvelables pour leur mensualité contractuelle, les pensions alimentaires versées et les loyers de LOA ou de LLD en cours. Un crédit dont il reste moins de trois mensualités n'est pas compté.
+
+[P-4.1] Durée maximale
+La durée maximale d'un crédit est de 84 mois pour un véhicule neuf et de 72 mois pour un véhicule d'occasion. Quelle que soit la durée, le véhicule ne doit jamais avoir plus de dix ans à la dernière échéance.
+
+[P-4.2] Apport personnel
+Un apport personnel de 10 % du prix du véhicule est exigé pour les véhicules d'occasion de plus de trois ans. Aucun apport n'est exigé pour les véhicules neufs, sauf si le montant financé dépasse 50 000 euros, auquel cas l'apport minimal est de 15 %.
+
+[P-4.3] Montants
+Le montant financé est compris entre 3 000 et 75 000 euros. Au-delà de 75 000 euros, le dossier relève du comité de crédit. Le montant financé ne peut pas dépasser le prix du véhicule toutes taxes comprises, frais de mise en circulation inclus.
+
+[P-4.4] Âge et kilométrage du véhicule
+Les véhicules d'occasion financés ont moins de huit ans et moins de 150 000 kilomètres à la date de la demande. Les véhicules de collection et les véhicules importés hors de l'Union européenne ne sont pas financés.
+
+[P-5.1] Score de crédit
+Chaque dossier reçoit un score de 0 à 1 000 calculé par le modèle de notation interne. Un score inférieur à 450 entraîne un refus, un score entre 450 et 600 impose l'avis d'un second analyste, et un score supérieur à 600 permet une décision par l'analyste seul.
+
+[P-5.2] Variables du score
+Le modèle de notation utilise notamment l'ancienneté professionnelle, l'ancienneté bancaire, le taux d'endettement, le reste à vivre, l'apport, la durée demandée et l'historique de remboursement chez Crédit Boucle Auto. Il n'utilise ni le sexe, ni la nationalité, ni la situation familiale en tant que telle, ni l'adresse au-delà du département.
+
+[P-5.3] Explication des décisions
+Tout refus est notifié par écrit au client avec ses principaux motifs, exprimés en langage clair. Les motifs sont tirés des contributions des variables au score et des règles de la présente politique. Un client peut demander un réexamen par un analyste ; le réexamen ne peut pas être confié au seul modèle.
+
+[P-5.4] Usage des outils d'intelligence artificielle
+Les assistants fondés sur des modèles de langage peuvent aider l'analyste à résumer un dossier ou à retrouver une règle de la politique. Ils ne prennent aucune décision d'octroi. Toute règle citée par un assistant doit être vérifiée dans le texte de la politique avant d'être utilisée dans une note de synthèse.
+
+[P-6.1] Location avec option d'achat
+La durée d'une LOA est comprise entre 24 et 60 mois. Le premier loyer majoré ne peut pas dépasser 20 % du prix du véhicule. La valeur de rachat en fin de contrat est fixée dès la signature.
+
+[P-6.2] Location longue durée
+La durée d'une LLD est comprise entre 24 et 60 mois, avec un kilométrage annuel contractuel compris entre 10 000 et 40 000 kilomètres. Les kilomètres supplémentaires sont facturés au tarif fixé au contrat.
+
+[P-6.3] Loyers et taux d'endettement
+Pour une LOA ou une LLD, le loyer mensuel est compté comme une mensualité de crédit dans le calcul du taux d'endettement et du reste à vivre.
+
+[P-7.1] Pièces justificatives
+Le dossier comprend une pièce d'identité en cours de validité, un justificatif de domicile de moins de trois mois, les justificatifs de revenus de la section 3.1, un relevé d'identité bancaire et le bon de commande du véhicule. Les pièces sont conservées cinq ans après la fin du contrat.
+
+[P-7.2] Vérification des pièces
+L'analyste vérifie la cohérence des pièces entre elles : nom, adresse, employeur et montants. Toute incohérence non expliquée suspend l'instruction et doit être signalée au service de prévention de la fraude.
+
+[P-7.3] Délai de décision
+Une décision est rendue sous 48 heures ouvrées à compter de la réception du dossier complet. Un dossier incomplet est suspendu, et le concessionnaire est informé des pièces manquantes le jour même.
+
+[P-8.1] Délégations de décision
+L'analyste décide seul jusqu'à 30 000 euros financés. Entre 30 000 et 75 000 euros, la décision revient au responsable d'agence. Au-delà, ou pour toute dérogation cumulée à plus d'une règle, le comité de crédit statue.
+
+[P-8.2] Conflits d'intérêts
+Un analyste ne peut pas instruire le dossier d'un membre de sa famille, d'un collègue de son agence ou d'un concessionnaire dont il détient des parts. Il le transmet à un autre analyste et le signale à son responsable.
+
+[P-9.1] Taux et tarification
+Le taux nominal dépend de la durée, de l'âge du véhicule et du score, selon la grille tarifaire en vigueur publiée chaque trimestre. Aucune remise ne peut porter le taux en dessous du taux plancher de la grille.
+
+[P-9.2] Assurance emprunteur
+L'assurance emprunteur est facultative sauf dans le cas prévu en section 2.1. Le client peut choisir l'assureur de son choix, à garanties équivalentes.
+
+[A-1] Annexe 1 — Ancienne grille de solvabilité (version du 15 janvier 2024)
+Le taux d'endettement maximal est de 33 %. Aucune dérogation n'est possible. La durée maximale est de 72 mois pour tous les véhicules.
+
+[A-2] Annexe 2 — Exemple de calcul
+Un emprunteur seul perçoit 3 000 euros nets par mois, rembourse déjà 250 euros par mois pour un autre crédit et demande une mensualité de 500 euros. Son taux d'endettement est de (250 + 500) / 3 000 = 25 %. S'il paie un loyer de 900 euros, son reste à vivre est de 3 000 − 250 − 500 − 900 = 1 350 euros, au-dessus du minimum de 800 euros.
+
+[NS-2026-07] Note de service du 15 septembre 2026 — Véhicules d'occasion anciens
+À compter du 1er octobre 2026, la durée maximale d'un crédit pour un véhicule d'occasion de plus de cinq ans est ramenée à 48 mois. Pour les véhicules d'occasion de cinq ans ou moins, la durée maximale reste de 72 mois. L'apport minimal pour un véhicule d'occasion de plus de cinq ans est porté à 20 % du prix.
