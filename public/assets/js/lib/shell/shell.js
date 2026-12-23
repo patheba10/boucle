@@ -217,6 +217,8 @@ export class Shell {
   }
   invoke(name, args, io, line) {
     if (this.funcs.has(name)) return this.callFunc(name, args, io);
+    // Commandes propres à un terminal (git et help du terminal Git, voir gitsim.js) : prioritaires sur les autres.
+    if (this.extra && Object.hasOwn(this.extra, name)) return this.extra[name](this, args, io);
     const b = BUILTINS[name];
     if (b) { try { return b(this, args, io); } catch (e) { if (e instanceof ShErr) { io.err(e.message + "\n"); return e.status; } throw e; } }
     if (name.includes("/")) return this.runFile(name, args, io, line);

@@ -2,6 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createSim, runScript, evaluate, snapshot } from "../../public/assets/js/lib/gitsim.js";
+import { createShell } from "../../public/assets/js/lib/shell/shell.js";
 
 /** Exécute des lignes et échoue si l'une échoue, sauf si elle est préfixée par « ! » (échec attendu). */
 function sh(sim, ...lines) {
@@ -49,7 +50,7 @@ test("modifications, diff, restore et commit -a", () => {
 
 test(".gitignore filtre les fichiers non suivis et git add", () => {
   const s = base();
-  sh(s, 'echo ".venv/" > .gitignore', 'echo "*.log" >> .gitignore', 'echo "x" > debug.log', 'echo "y" > .venv/lib.py', 'echo "z" > notes.txt');
+  sh(s, 'echo ".venv/" > .gitignore', 'echo "*.log" >> .gitignore', 'echo "x" > debug.log', "mkdir .venv", 'echo "y" > .venv/lib.py', 'echo "z" > notes.txt');
   const st = sh(s, "git status");
   assert.match(st, /\.gitignore/); assert.match(st, /notes\.txt/);
   assert.doesNotMatch(st, /debug\.log|\.venv/);
@@ -201,4 +202,51 @@ test("runScript, evaluate et snapshot", () => {
   assert.equal(snap.branch, "f");
   assert.throws(() => evaluate(sim, { inconnu: 1 }), /critère de vérification inconnu/);
   assert.throws(() => runScript(["git commit -m x"], []), /mise en place invalide/);
+});
+
+/* ---------- Le shell est celui du terminal Linux (audit #26) ---------- */
+test("une même commande donne la même chose dans le terminal Git et dans le terminal Linux", () => {
+  const git = createSim(), linux = createShell({ host: "boucle" });
+  linux.run("mkdir projet && cd projet");
+  for (const cmd of ["mkdir -p src/app docs", 'echo "print(1)" > src/app/main.py', 'printf "b\\na\\n" > liste.txt', "sort liste.txt | head -1", "ls", "ls src", "cat liste.txt docs/absent.md",
+    "cp liste.txt docs/copie.txt && mv docs/copie.txt docs/l.txt", "ls docs/*.txt", "wc -l < liste.txt", "grep -n a liste.txt", "NOM=Awa; echo \"Bonjour $NOM\" && pwd", "echo x > absent/f.txt",
+    "for f in a b; do touch $f.md; done; ls *.md", "rm liste.txt a.md && ls", "cd src/app && pwd", "cat main.py", "commande_inconnue", 'echo "guillemet']) {
+    const a = git.run(cmd), b = linux.run(cmd);
+    assert.equal(a.out, b.chunks.map((c) => c[1]).join("").replace(/\n$/, ""), cmd);
+    assert.equal(a.ok, b.code === 0, cmd);
+  }
+});
+
+test("git dans un tuyau, un sous-dossier, une boucle ; codes de retour", () => {
+  const s = base();
+  sh(s, "mkdir src", "for i in 1 2 3; do echo $i > src/f$i.py; git add .; git commit -m \"feat: f$i\"; done");
+  assert.equal(sh(s, "git log --oneline | wc -l").trim(), "4");
+  assert.match(sh(s, "git log --oneline | head -1"), /feat: f3$/);
+  assert.equal(sh(s, "!git status > etat.txt; grep -c clean etat.txt"), "0"); // etat.txt existe déjà quand git regarde, comme en vrai
+  assert.equal(sh(s, "git push 2> /dev/null || echo refusé"), "refusé");
+  assert.match(sh(s, "!cd src && git status"), /racine du projet : cd ~\/projet/);
+  assert.match(sh(s, "!cd /tmp && git status"), /^fatal: not a git repository/);
+  assert.equal(sh(s, "cd ~/projet && ls src/*.py | wc -l").trim(), "3");
+  assert.equal(s.prompt(), "eleve@boucle:~/projet$");
+});
+
+test("dossiers : Git ne voit pas les vides et retire ceux qu'il vide", () => {
+  const s = base();
+  sh(s, "mkdir vide");
+  ok(s, { clean: true, untracked: [] });
+  sh(s, "git switch -c f", "mkdir -p a/b", "echo x > a/b/c.txt", "git add .", 'git commit -m "c"', "git switch main");
+  assert.equal(sh(s, "ls"), "app.py  vide");
+  sh(s, "git switch f");
+  ok(s, { files: { "a/b/c.txt": "x" }, clean: true });
+});
+
+test(".git : visible avec ls -a, HEAD suit la branche, rm -rf .git fait perdre l'historique", () => {
+  const s = base();
+  assert.match(sh(s, "ls -a"), /\.git\b/);
+  assert.equal(sh(s, "git switch -c f && cat .git/HEAD").split("\n").pop(), "ref: refs/heads/f");
+  ok(s, { clean: true, untracked: [] });
+  sh(s, "rm -rf .git");
+  assert.match(sh(s, "!git status"), /not a git repository/);
+  assert.equal(sh(s, "cat app.py"), "v1");
+  assert.equal(snapshot(s).commits.length, 0);
 });

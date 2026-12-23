@@ -62,7 +62,7 @@ ES modules natifs, sans framework ni étape de build.
 
 **Un interpréteur gardé ouvert pour la validation.** `scripts/serveur_py.py` importe une fois NumPy, pandas, scikit-learn, FastAPI…, puis duplique un processus (`os.fork`) par exécution : le programme trouve les modules déjà chargés, et tout ce qu'il modifie disparaît avec lui. `scripts/executeur.mjs` lui parle de façon synchrone par deux fifos ; sans `fork` (Windows) ou avec `BOUCLE_PY_ISOLE=1`, il relance un interpréteur par exécution. `scripts/validate.mjs` répartit les leçons entre un processus par cœur (`BOUCLE_PROCESSUS`). Un extrait qui dépasse 15 s de calcul est refusé, car le navigateur l'arrête à 20 s ; un test e2e chronomètre les plus lourds dans Pyodide.
 
-**Git.** `lib/gitsim.js` est un simulateur Git écrit en JavaScript pur, sans DOM. Il gère la copie de travail, l'index, les commits, les branches, la fusion à trois voies avec conflits, le rebase interruptible, reset, revert, stash, cherry-pick, les tags et un dépôt distant `origin`. Le navigateur (`lib/gitterm.js` : terminal, graphe des commits, état des fichiers) et la CI (validateur, tests unitaires `node:test`) exécutent le même code. Les hachages dépendent seulement du contenu et d'une horloge logique : un exercice donne toujours les mêmes identifiants.
+**Git.** `lib/gitsim.js` est un simulateur Git écrit en JavaScript pur, sans DOM. Il gère la copie de travail, l'index, les commits, les branches, la fusion à trois voies avec conflits, le rebase interruptible, reset, revert, stash, cherry-pick, les tags et un dépôt distant `origin`. Le navigateur (`lib/gitterm.js` : terminal, graphe des commits, état des fichiers) et la CI (validateur, tests unitaires `node:test`) exécutent le même code. Les hachages dépendent seulement du contenu et d'une horloge logique : un exercice donne toujours les mêmes identifiants. Tout ce qui n'est pas `git` passe par le shell du terminal Linux (`lib/shell/shell.js`) : chaque dépôt a son shell, sa copie de travail est le dossier `~/projet` de ce shell, et `git` y est une commande comme les autres (sorties, codes de retour, tuyaux).
 
 **Workflows GitHub Actions.** `lib/workflow.js` lit le YAML avec js-yaml 4.1.0 (schéma YAML 1.2, comme GitHub : `on` reste une clé), copié dans `assets/js/vendor/` pour que la CI et le navigateur exécutent le même octet (un test unitaire compare la copie au paquet npm épinglé). Il fournit :
 
@@ -178,6 +178,18 @@ La CI GitHub Actions lance cette validation à chaque push, puis publie `public/
 - `public/sw.js` met en cache, à l'installation, la liste des fichiers du site écrite par `scripts/precache.mjs` avec une empreinte du contenu. Changer un fichier change l'empreinte, donc `sw.js` : le navigateur installe la nouvelle version et l'activation supprime l'ancien cache. Après toute modification de `public/`, lancer `npm run precache` ; un test unitaire échoue si la liste est périmée.
 - Stratégies : réseau d'abord pour le site (le cache ne sert que sans réseau), cache d'abord pour les adresses versionnées du CDN (Pyodide, JSCPP), cache mis à jour en arrière-plan pour les polices. Les requêtes du worker Python passent aussi par le service worker : Python marche hors ligne une fois qu'il a servi une fois.
 - Les tests e2e bloquent le service worker, sauf `test_hors_ligne` et `test_python_hors_ligne`, qui coupent le réseau.
+
+## Schémas (sprint 19.22)
+
+- Un bloc `~~~schema` contenant un identifiant insère un schéma de `public/content/schemas.js` dans la théorie. `lib/schema.js` fournit les briques (boîtes, flèches, symboles électriques) ; les couleurs suivent le thème.
+- Les graphes Git sont produits par le simulateur à partir de vraies commandes : ils ne peuvent pas contredire la leçon.
+- Chaque schéma a une légende et une description complète pour les lecteurs d'écran. La validation refuse un schéma inconnu, inutilisé ou sans description.
+
+## Mesure d'usage (sprint 19.22)
+
+- `lib/mesure.js` charge Vercel Web Analytics depuis le même domaine (`/_vercel/insights/script.js`, donc compatible avec la CSP), seulement sur les deux adresses de production Vercel, et jamais si le navigateur envoie « Do Not Track » ou Global Privacy Control.
+- Le site navigue par fragment (`#py-04`), que Vercel ne suit pas : `render()` signale chaque page comme `/py-04`. L'adresse réelle n'est jamais transmise ; une route inconnue devient `/autre`, car le fragment contient un jeton au retour d'une connexion.
+- Plan gratuit : 50 000 événements par mois, un mois d'historique ; au-delà, la collecte s'arrête sans rien facturer. L'activation se fait dans le projet Vercel.
 
 ## Content-Security-Policy (sprint 14.2)
 

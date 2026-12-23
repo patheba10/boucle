@@ -372,7 +372,10 @@ while n:
     n = n.suivant
 ~~~
 <p>Trois techniques reviennent sans cesse :</p>
-<ul><li><strong>inverser</strong> en place avec trois références (@@precedent@@, @@courant@@, @@suivant@@) ;</li><li>les <strong>deux pointeurs</strong> lent et rapide (algorithme de Floyd) : le rapide avance de deux nœuds, le lent d'un seul. S'il y a un cycle, ils finissent par se rencontrer ; sinon, le rapide atteint la fin. Le même procédé trouve le milieu d'une liste en un passage ;</li><li>un <strong>nœud sentinelle</strong> en tête pour éviter les cas particuliers de la liste vide.</li></ul>`,
+<ul><li><strong>inverser</strong> en place avec trois références (@@precedent@@, @@courant@@, @@suivant@@) ;</li><li>les <strong>deux pointeurs</strong> lent et rapide (algorithme de Floyd) : le rapide avance de deux nœuds, le lent d'un seul. S'il y a un cycle, ils finissent par se rencontrer ; sinon, le rapide atteint la fin. Le même procédé trouve le milieu d'une liste en un passage ;</li><li>un <strong>nœud sentinelle</strong> en tête pour éviter les cas particuliers de la liste vide.</li></ul>
+~~~schema
+liste-chainee
+~~~`,
     setup: LAB,
     quiz: [
       { q: "Quelle est la complexité pour accéder au 1000e élément d'une liste chaînée ?", options: ["O(1)", "O(log n)", "O(n)", "O(n²)"], answer: 2, explain: "Il faut suivre les liens un par un depuis la tête." },

@@ -6,9 +6,13 @@
    - World : magasin d'objets partagé (commits) et horloge logique (hachages et dates déterministes).
    - Repo  : copie de travail (fs), index, branches, HEAD, tags, stash, états merge/rebase/cherry-pick.
    - Un dépôt distant « origin » est un autre Repo du même World : push/fetch ne copient que des références.
-*/
 
-const HOME = "/home/eleve/projet";
+   Tout ce qui n'est pas git (ls, echo, cat, mkdir, grep, tuyaux, redirections…) passe par le shell du terminal Linux
+   (lib/shell/shell.js) : chaque dépôt a son shell, et sa copie de travail est le dossier ~/projet de ce shell.
+*/
+import { createShell } from "./shell/shell.js";
+
+const RACINE = "/home/eleve/projet";
 const AUTHOR = "Élève <eleve@boucle.dev>";
 
 /* ---------- Utilitaires ---------- */
@@ -20,25 +24,9 @@ function fnv(str, seed) {
 const hash40 = (s) => [1, 2, 3, 4, 5].map((k) => fnv(s, k * 7919)).join("");
 const short = (id) => id.slice(0, 7);
 const plural = (n, word) => n + " " + word + (n > 1 ? "s" : "");
-const sortedKeys = (o) => Object.keys(o).sort();
 const toLines = (s) => (s === undefined || s === "" ? [] : s.replace(/\n$/, "").split("\n"));
 const firstLine = (msg) => msg.split("\n")[0];
 const sameTree = (a, b) => { const ka = Object.keys(a), kb = Object.keys(b); return ka.length === kb.length && ka.every((k) => k in b && a[k] === b[k]); };
-
-function tokenize(line) {
-  const out = []; let cur = ""; let q = null; let has = false;
-  for (let i = 0; i < line.length; i++) {
-    const c = line[i];
-    if (q) { if (c === q) q = null; else if (c === "\\" && q === '"' && i + 1 < line.length && '"\\$'.includes(line[i + 1])) cur += line[++i]; else cur += c; continue; }
-    if (c === '"' || c === "'") { q = c; has = true; continue; }
-    if (c === " " || c === "\t") { if (has || cur) { out.push(cur); cur = ""; has = false; } continue; }
-    if (c === ">") { if (has || cur) { out.push(cur); cur = ""; has = false; } if (line[i + 1] === ">") { out.push(">>"); i++; } else out.push(">"); continue; }
-    cur += c;
-  }
-  if (q) throw new SimError("syntaxe : guillemet non fermé");
-  if (has || cur) out.push(cur);
-  return out;
-}
 
 class SimError extends Error {}
 
@@ -98,13 +86,57 @@ class World {
   }
 }
 
+/** Copie de travail vue comme un objet { chemin relatif: contenu } : lire, écrire ou supprimer une clé agit sur les
+    fichiers du shell. Le dossier .git et les dossiers vides n'y figurent pas, comme pour Git. */
+function vueFichiers(shell) {
+  const fs = shell.fs, abs = (p) => RACINE + "/" + p;
+  const noeud = (p) => { try { const n = fs.stat(abs(p)); return n.t === "f" ? n : null; } catch { return null; } };
+  const dansGit = (p) => p === ".git" || p.startsWith(".git/");
+  const chemins = (dir = fs.stat(RACINE), pre = "") => Object.entries(dir.children).flatMap(([nom, n]) =>
+    pre === "" && nom === ".git" ? [] : n.t === "d" ? chemins(n, pre + nom + "/") : n.t === "f" ? [pre + nom] : []);
+  const parent = (p) => p.slice(0, p.lastIndexOf("/"));
+  return new Proxy({}, {
+    has: (_, p) => typeof p === "string" && !dansGit(p) && !!noeud(p),
+    get: (_, p) => (typeof p === "string" && !dansGit(p) ? noeud(p)?.data : undefined),
+    set(_, p, data) {
+      if (p.includes("/")) fs.mkdir(parent(abs(p)), shell.user, { parents: true });
+      fs.write(abs(p), data, shell.user); return true;
+    },
+    deleteProperty(_, p) {
+      if (!noeud(p)) return true;
+      fs.remove(abs(p), "root");
+      // Git retire aussi les dossiers qu'il vient de vider.
+      for (let d = parent(abs(p)); d !== RACINE && !Object.keys(fs.stat(d).children).length; d = parent(d)) fs.remove(d, "root", { dirOk: true });
+      return true;
+    },
+    ownKeys: () => chemins().sort(),
+    getOwnPropertyDescriptor: (_, p) => { const n = noeud(p); return n ? { value: n.data, writable: true, enumerable: true, configurable: true } : undefined; }
+  });
+}
+
 class Repo {
   constructor(world, name) {
     this.world = world; this.name = name; this.url = "https://github.com/eleve/" + name + ".git";
-    this.fs = {}; this.index = {}; this.inited = false;
+    this.shell = createShell({ host: "boucle" });
+    this.shell.fs.mkdir(RACINE, "eleve"); this.shell.cwd = RACINE;
+    this.fichiers = vueFichiers(this.shell);
+    this.index = {}; this.inited = false;
     this.branches = {}; this.head = { branch: "main" }; this.tags = {};
     this.stash = []; this.op = null; // { kind: "merge" | "rebase" | "cherry-pick" | "revert", ... }
     this.remotes = {}; this.remoteRefs = {}; this.upstream = {};
+  }
+  get fs() { return this.fichiers; }
+  set fs(arbre) { for (const p of Object.keys(this.fichiers)) if (!(p in arbre)) delete this.fichiers[p]; Object.assign(this.fichiers, arbre); }
+  /** Dossier .git visible par ls -a. L'historique est dans World ; seul HEAD est écrit, pour qu'on puisse le lire. */
+  ecrireGit() {
+    this.shell.fs.mkdir(RACINE + "/.git", "eleve", { parents: true });
+    this.shell.fs.write(RACINE + "/.git/HEAD", (this.head.branch ? "ref: refs/heads/" + this.head.branch : this.head.detached) + "\n", "eleve");
+  }
+  /** Après rm -rf .git, il n'y a plus de dépôt : les fichiers restent, l'historique est perdu. */
+  oublierSiSupprime() {
+    if (!this.inited || this.shell.fs.exists(RACINE + "/.git")) return;
+    this.inited = false; this.index = {}; this.branches = {}; this.head = { branch: "main" }; this.tags = {};
+    this.stash = []; this.op = null; this.remotes = {}; this.remoteRefs = {}; this.upstream = {};
   }
   headId() { return this.head.branch ? this.branches[this.head.branch] || null : this.head.detached; }
   headTree() { const id = this.headId(); return id ? this.world.get(id).tree : {}; }
@@ -123,44 +155,44 @@ export class GitSim {
 
   origin() {
     let o = this.world.repos.get("origin");
-    if (!o) { o = new Repo(this.world, "projet-origin"); o.inited = true; this.world.repos.set("origin", o); }
+    if (!o) { o = new Repo(this.world, "projet-origin"); o.inited = true; o.ecrireGit(); this.world.repos.set("origin", o); }
     return o;
   }
 
-  /** Exécute une ligne (commandes séparées par &&). Renvoie { out, ok }. */
+  /** Exécute une ligne dans le shell du dépôt (« @origin … » : dans celui du dépôt distant). Renvoie { out, ok }. */
   run(line) {
     line = line.trim();
     if (!line || line.startsWith("#")) return { out: "", ok: true };
     let repo = this.repo;
     if (line.startsWith("@origin ")) { repo = this.origin(); line = line.slice(8); }
-    const outs = [];
-    for (const part of line.split(/\s+&&\s+/)) {
-      try {
-        const out = this.exec(repo, tokenize(part));
-        if (out) outs.push(out);
-      } catch (e) {
-        if (e instanceof SimError) { outs.push(e.message); return { out: outs.join("\n"), ok: false }; }
-        throw e;
-      }
-    }
-    return { out: outs.join("\n"), ok: true };
+    repo.shell.extra = { git: (sh, args, io) => this.commandeGit(repo, sh, args, io), help: (sh, args, io) => { io.out(HELP + "\n"); return 0; } };
+    const { code, chunks } = repo.shell.run(line);
+    repo.oublierSiSupprime();
+    return { out: chunks.map((c) => c[1]).join("").replace(/\n$/, ""), ok: code === 0 };
   }
 
-  exec(repo, argv) {
-    const [cmd, ...args] = argv;
-    switch (cmd) {
-      case "git": return this.git(repo, args);
-      case "echo": return shEcho(repo, args);
-      case "cat": return args.map((f) => { if (!(f in repo.fs)) throw new SimError("cat: " + f + ": No such file or directory"); return repo.fs[f].replace(/\n$/, ""); }).join("\n");
-      case "ls": { const all = args.includes("-a"); return sortedKeys(repo.fs).filter((f) => all || !f.startsWith(".")).join("  "); }
-      case "touch": args.forEach((f) => { if (!(f in repo.fs)) repo.fs[f] = ""; }); return "";
-      case "rm": args.filter((a) => !a.startsWith("-")).forEach((f) => { if (!(f in repo.fs)) throw new SimError("rm: cannot remove '" + f + "': No such file or directory"); delete repo.fs[f]; }); return "";
-      case "mkdir": case "clear": case "cd": return "";
-      case "pwd": return HOME;
-      case "help": return HELP;
-      default: throw new SimError(cmd + ": command not found");
+  /** La commande git, vue du shell : sortie standard, erreurs et code de retour. */
+  commandeGit(repo, sh, args, io) {
+    const avecDepot = args.length && !["init", "config", "--version", "version"].includes(args[0]);
+    try {
+      if (sh.cwd !== RACINE && args.length && !["config", "--version", "version"].includes(args[0])) {
+        if (avecDepot && !sh.cwd.startsWith(RACINE + "/")) throw new SimError("fatal: not a git repository (or any of the parent directories): .git");
+        throw new SimError("(simulateur) git se lance ici depuis la racine du projet : cd ~/projet");
+      }
+      const out = this.git(repo, args);
+      if (repo.inited) repo.ecrireGit();
+      if (out) io.out(out + "\n");
+      return 0;
+    } catch (e) {
+      if (!(e instanceof SimError)) throw e;
+      if (repo.inited) repo.ecrireGit(); // un conflit de fusion ou de rebase change l'état du dépôt
+      io.err(e.message + "\n");
+      return /^(fatal|usage)/.test(e.message) ? 128 : 1;
     }
   }
+
+  /** Invite du terminal, avec le dossier courant : eleve@boucle:~/projet$ */
+  prompt() { return this.repo.shell.prompt().trimEnd(); }
 
   git(repo, args) {
     const [sub, ...rest] = args;
@@ -188,27 +220,11 @@ export function runScript(setup, commands) {
 
 const HELP = [
   "Commandes disponibles dans ce terminal simulé :",
-  "  fichiers : ls, cat, echo \"texte\" > fichier, echo \"texte\" >> fichier, touch, rm, pwd",
   "  git : init, status, add, restore, rm, commit, log, diff, show, branch, switch, checkout,",
   "        merge, rebase, cherry-pick, revert, reset, stash, tag, remote, push, fetch, pull",
+  "  fichiers et texte : les commandes du terminal Linux (ls, cd, cat, echo, mkdir, cp, mv, rm, grep, sed, head…),",
+  "        avec redirections (>, >>), tuyaux (|), && et variables, par exemple : git log --oneline | head -3",
 ].join("\n");
-
-/* ---------- Commandes shell ---------- */
-function shEcho(repo, args) {
-  let interp = false; const words = [];
-  let redirect = null, target = null;
-  for (let i = 0; i < args.length; i++) {
-    if (args[i] === "-e" && !words.length) { interp = true; continue; }
-    if (args[i] === ">" || args[i] === ">>") { redirect = args[i]; target = args[i + 1]; break; }
-    words.push(args[i]);
-  }
-  let text = words.join(" ");
-  if (interp) text = text.replace(/\\n/g, "\n").replace(/\\t/g, "\t");
-  if (!redirect) return text;
-  if (!target) throw new SimError("syntaxe : fichier manquant après " + redirect);
-  repo.fs[target] = (redirect === ">>" ? repo.fs[target] || "" : "") + text + "\n";
-  return "";
-}
 
 /* ---------- Résolution de références ---------- */
 function resolve(repo, ref, quiet) {
@@ -341,9 +357,9 @@ function newCommit(repo, parents, message, tree, label) {
 
 /* ---------- Commandes git ---------- */
 function gInit(repo) {
-  if (repo.inited) return "Reinitialized existing Git repository in " + HOME + "/.git/";
+  if (repo.inited) return "Reinitialized existing Git repository in " + RACINE + "/.git/";
   repo.inited = true; repo.head = { branch: "main" };
-  return "Initialized empty Git repository in " + HOME + "/.git/";
+  return "Initialized empty Git repository in " + RACINE + "/.git/";
 }
 
 function opBanner(repo) {
@@ -533,7 +549,7 @@ const GIT = {
     if (args[0] === "-d" || args[0] === "-D") {
       const name = args[1];
       if (!repo.branches[name]) throw new SimError("error: branch '" + name + "' not found.");
-      if (name === repo.head.branch) throw new SimError("error: Cannot delete branch '" + name + "' checked out at '" + HOME + "'");
+      if (name === repo.head.branch) throw new SimError("error: Cannot delete branch '" + name + "' checked out at '" + RACINE + "'");
       const id = repo.branches[name];
       if (args[0] === "-d" && !W.isAncestor(id, repo.headId())) throw new SimError("error: the branch '" + name + "' is not fully merged.\nhint: If you are sure you want to delete it, run 'git branch -D " + name + "'");
       delete repo.branches[name];

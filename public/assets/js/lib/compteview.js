@@ -188,7 +188,8 @@ export function bindCompte({ deconnecte, supprime, profilMaj }) {
 export function pageConfidentialite() {
   return '<section class="card block prose legal"><h1>Politique de confidentialité</h1>' +
     "<p>Boucle est un projet personnel d'apprentissage, gratuit et sans publicité. Cette page explique quelles données sont gardées quand tu crées un compte, et ce que tu peux en faire.</p>" +
-    "<h2>Sans compte</h2><p>Rien ne quitte ton navigateur : ta progression est enregistrée dans son stockage local. Aucun cookie de suivi, aucune mesure d'audience, aucun outil publicitaire.</p>" +
+    "<h2>Sans compte</h2><p>Ta progression ne quitte pas ton navigateur : elle est enregistrée dans son stockage local. Aucun cookie de suivi, aucun outil publicitaire.</p>" +
+    "<h2>Mesure d'usage</h2><p>La version du site hébergée par Vercel (adresse en vercel.app) compte les pages vues avec Vercel Web Analytics, pour savoir quelles leçons servent. Sont relevés : la page, le site d'où tu viens, le pays, le type d'appareil, le système et le navigateur. Il n'y a ni cookie ni identifiant durable : Vercel distingue les visiteurs par une empreinte de la requête, remise à zéro chaque jour. Ton compte, ta progression et ton code n'y figurent pas. Pour ne pas être compté, active « Ne pas me pister » ou Global Privacy Control dans ton navigateur, ou utilise la version GitHub Pages, qui ne mesure rien.</p>" +
     "<h2>Avec un compte</h2><ul>" +
       "<li><b>Ce qui est gardé</b> : ton adresse e-mail, ton nom affiché et ton avatar (fournis par GitHub ou Google si tu te connectes avec eux), ton objectif et ta roadmap si tu les choisis, et ta progression (XP, leçons, défis, code écrit dans les exercices, révisions).</li>" +
       "<li><b>Pourquoi</b> : te connecter et retrouver ta progression sur tous tes appareils. Rien d'autre : pas de revente, pas de profilage, pas de courriel commercial.</li>" +
@@ -200,5 +201,5 @@ export function pageConfidentialite() {
       "<li><b>Rectification</b> : ton nom, ton objectif et ta roadmap se modifient dans Mon compte.</li>" +
       "<li><b>Suppression</b> : « Supprimer mon compte », dans Mon compte, efface immédiatement ton compte et toutes ses données.</li></ul>" +
     "<h2>Contact</h2><p>Pour toute question sur tes données : formulaire de signalement privé du dépôt GitHub du projet (onglet Security), ou une issue si la question n'a rien de personnel.</p>" +
-    '<p class="muted petit">Dernière mise à jour : 13 novembre 2026.</p></section>';
+    '<p class="muted petit">Dernière mise à jour : 22 décembre 2026.</p></section>';
 }

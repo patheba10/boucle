@@ -19,6 +19,9 @@ import { run, isPyReady, preloadPy } from "./lib/engines.js";
 import { check, consoleHTML, statusHTML, loadFailHTML } from "./lib/checker.js";
 import { gitTermHTML, mountGitTerm, runSnippetHTML } from "./lib/gitterm.js";
 import { evaluate as evaluateGit } from "./lib/gitsim.js";
+import { demarrerMesure } from "./lib/mesure.js";
+import { figureHTML } from "./lib/schema.js";
+import { SCHEMAS } from "../../content/schemas.js";
 import { evaluate as evaluateWf } from "./lib/workflow.js";
 import { reportHTML } from "./lib/wfview.js";
 import { evaluate as evaluateJenkins } from "./lib/jenkins/jenkinsfile.js";
@@ -67,6 +70,7 @@ function theoryHTML(src, lang, canRun) {
     if (parts[i].trim()) h += inl(parts[i]);
     if (i + 3 < parts.length) {
       const l = parts[i + 1], opts = parts[i + 2], code = parts[i + 3];
+      if (l === "schema") { h += figureHTML(code.trim(), SCHEMAS); continue; }
       const runnable = canRun && (l === "py" || l === "cpp" || l === "c" || l === "cuda" || l === "rust" || l === "git" || l === "yaml" || l === "groovy" || l === "sh" || l === "sql") && !/norun|\btf\b/.test(opts);
       const stdin = (/stdin:(.*)$/.exec(opts) || [])[1];
       const tfOnly = /\btf\b/.test(opts); // code TensorFlow : vérifié en CI avec le vrai TensorFlow, à exécuter sur sa machine ou dans Colab
@@ -631,6 +635,11 @@ function bindAtelier() {
 /* ===================== Routeur ===================== */
 // Anciennes adresses : un cours scindé ou renommé garde ses liens.
 const ALIAS = { exploitation: "observabilite" };
+/* Mesure d'usage anonyme, sur le site Vercel seulement (lib/mesure.js). Une adresse inconnue est comptée « /autre » : au
+   retour d'une connexion, le fragment contient un jeton qui ne doit partir nulle part. */
+const PAGES = new Set(["installer", "installer-devops", "roadmaps", "cours", "revision", "certifs", "projets", "atelier", "connexion", "inscription", "mot-de-passe-oublie", "nouveau-mot-de-passe", "compte", "confidentialite",
+  ...COURSES.map(c => c.route), ...ROADMAPS.map(r => r.id), ...PROJETS.map(p => p.id), ...CERTS.map(c => "cert-" + c.id)]);
+const signalerPage = demarrerMesure(route => PAGES.has(route) || !!byId(route));
 function render() {
   const brute = (location.hash || "#home").slice(1) || "home";
   if (ALIAS[brute]) { history.replaceState(null, "", "#" + ALIAS[brute]); }
@@ -667,6 +676,7 @@ function render() {
   else el.innerHTML = pageHome();
   el.insertAdjacentHTML("beforeend", '<p class="foot"><span id="synchro">' + texteSynchro() + '</span> <button type="button" id="export">Exporter</button> · <button type="button" id="import">Importer</button><input type="file" id="import-fichier" accept="application/json,.json" hidden> · <button type="button" id="wipe">Réinitialiser la progression</button></p>');
   setNav(route); updateStats(); if (bind) bind();
+  signalerPage(route);
   /* Sauvegarde (audit #16) : un fichier JSON à recharger sur un autre navigateur. */
   $("#export").addEventListener("click", () => {
     const url = URL.createObjectURL(new Blob([exporter(S)], { type: "application/json" }));

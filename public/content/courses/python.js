@@ -208,6 +208,9 @@ print(15 in notes)
 for n in notes:
     if n >= 12:
         print("réussi :", n)
+~~~
+~~~schema
+liste-indices
 ~~~`,
     quiz: [
       { q: R`Après @@l = [1, 2]; l.append([3])@@, que vaut @@len(l)@@ ?`, options: ["2", "3", "4", "Erreur"], answer: 1,

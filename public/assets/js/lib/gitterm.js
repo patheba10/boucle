@@ -1,4 +1,5 @@
-/* Terminal Git simulé : saisie avec historique, graphe des commits et état des fichiers. */
+/* Terminal Git simulé : saisie avec historique, graphe des commits et état des fichiers. Les commandes autres que git
+   sont celles du terminal Linux (voir gitsim.js). */
 import { esc, $ } from "./util.js";
 import { runScript, snapshot } from "./gitsim.js";
 
@@ -40,6 +41,7 @@ export function mountGitTerm(root, { setup = [], history = [], onCommand } = {})
     $(".gterm-graph", root).innerHTML = graphSVG(snap);
     const g = $(".gterm-graph", root); g.scrollLeft = g.scrollWidth;
     $(".gterm-files", root).innerHTML = snap.files.length ? snap.files.map(fileRow).join("") : '<li class="gterm-dim">dossier vide</li>';
+    $(".gterm-ps1", root).textContent = sim.prompt();
     screen.scrollTop = screen.scrollHeight;
   }
 

@@ -17,6 +17,9 @@ export default [
   {
     id: "git-01", section: "Les bases", title: "Le modèle de Git et ton premier commit", xp: 50, setup: SETUP_GIT,
     theory: R`<p>Git est un <strong>gestionnaire de versions</strong> : il garde l'historique de ton projet sous forme de photos successives, les <strong>commits</strong>. Tout se joue entre trois zones :</p><ol><li>la <strong>copie de travail</strong> : tes fichiers, tels que tu les édites ;</li><li>l'<strong>index</strong> (staging area) : ce que tu prépares pour la prochaine photo ;</li><li>le <strong>dépôt</strong> (le dossier caché @@.git@@) : l'historique des commits.</li></ol><p>@@git add@@ fait passer un fichier de la copie de travail à l'index, @@git commit@@ fait passer l'index dans l'historique. Clique sur « Exécuter » : chaque commande s'exécute dans un dépôt simulé.</p>
+~~~schema
+git-zones
+~~~
 ~~~git
 git init
 echo "# Mon projet" > README.md
@@ -98,7 +101,7 @@ git status
     ],
     challenge: {
       prompt: R`<p>Le dossier contient un secret (@@.env@@), des logs et un environnement virtuel. Et tu as abîmé @@app.py@@ par erreur.</p><ol><li>Crée un @@.gitignore@@ qui ignore @@.env@@, tous les fichiers @@*.log@@ et le dossier @@.venv/@@ ;</li><li>committe-le avec le message @@chore: ignorer les fichiers locaux@@ ;</li><li>restaure @@app.py@@ dans son état du dernier commit.</li></ol>`,
-      setup: ["git init", 'echo "print(42)" > app.py', "git add .", 'git commit -m "feat: réponse"', 'echo "SECRET=abc" > .env', 'echo "erreur" > debug.log', 'echo "trace" > serveur.log', 'echo "lib" > .venv/site.py', 'echo "oups" > app.py'],
+      setup: ["git init", 'echo "print(42)" > app.py', "git add .", 'git commit -m "feat: réponse"', 'echo "SECRET=abc" > .env', 'echo "erreur" > debug.log', 'echo "trace" > serveur.log', 'mkdir .venv', 'echo "lib" > .venv/site.py', 'echo "oups" > app.py'],
       checks: { headMessage: "chore: ignorer les fichiers locaux", untracked: [], clean: true, files: { "app.py": "print(42)" }, committed: { ".env": null, "debug.log": null } },
       solution: ['echo ".env" > .gitignore', 'echo "*.log" >> .gitignore', 'echo ".venv/" >> .gitignore', "git add .gitignore", 'git commit -m "chore: ignorer les fichiers locaux"', "git restore app.py"],
       hint: "Crée .gitignore avec echo \"...\" > .gitignore, puis ajoute les autres motifs avec >> (ajout en fin de fichier). git status ne doit plus montrer que .gitignore et app.py."
