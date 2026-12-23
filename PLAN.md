@@ -3,7 +3,7 @@
 Objectif : un parcours complet pour devenir un ingénieur solide et passer les entretiens, en DevOps / Cloud, en ML, ou en embarqué.
 On avance étape par étape : chaque étape se termine par un commit, une CI verte et un déploiement.
 
-**Où on en est (décembre 2026, version 0.83.1)** : toutes les étapes ci-dessous sont livrées, soit 30 cours et 509 leçons. Le détail de chaque version est dans le [CHANGELOG](CHANGELOG.md), celui de chaque sprint dans `docs/sprints/`. Ce qui reste ouvert est à la fin, dans « Et maintenant ».
+**Où on en est (décembre 2026, version 0.83.2)** : toutes les étapes ci-dessous sont livrées, soit 30 cours et 509 leçons. Le détail de chaque version est dans le [CHANGELOG](CHANGELOG.md), celui de chaque sprint dans `docs/sprints/`. Ce qui reste ouvert est à la fin, dans « Et maintenant ».
 
 ## Étape 1 — Fondations ✅
 
