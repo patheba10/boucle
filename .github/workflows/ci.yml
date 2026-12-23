@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:     # relancer le déploiement après un changement de variable (docs/comptes.md)
 
 permissions:
   contents: read
@@ -256,7 +257,7 @@ jobs:
   deploy-github-pages:
     name: Publier sur GitHub Pages
     needs: [validate-content, audit, base-de-donnees, e2e, tensorflow, api-citees, mlflow, service-credit]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

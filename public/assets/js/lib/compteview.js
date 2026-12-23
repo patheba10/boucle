@@ -1,7 +1,7 @@
 /* Pages des comptes : connexion et inscription, nouveau mot de passe, mon compte ; lien de l'en-tête. */
 import { esc, $, $$ } from "./util.js";
 import {
-  actif, utilisateur, nomAffiche, messageErreur, verifierFormulaire, connexion, inscription, connexionFournisseur,
+  actif, utilisateur, nomAffiche, messageErreur, verifierFormulaire, connexion, inscription, connexionFournisseur, fournisseursActifs,
   motDePasseOublie, changerMotDePasse, deconnexion, lireProfil, majProfil, supprimerCompte
 } from "./compte.js";
 
@@ -64,6 +64,9 @@ async function soumettre(form, action) {
 
 export function bindConnexion({ apres }) {
   if (!actif()) return;
+  // Un fournisseur pas encore configuré dans Supabase n'a pas de bouton : il mènerait à une page d'erreur.
+  const boutons = $$("[data-fournisseur]");
+  if (boutons.length) fournisseursActifs().then((f) => { if (f) boutons.forEach((b) => { if (f[b.dataset.fournisseur] === false) b.remove(); }); });
   $$("[data-fournisseur]").forEach((b) => b.addEventListener("click", async () => {
     b.disabled = true;
     try { await connexionFournisseur(b.dataset.fournisseur, apres); } catch (e) { b.disabled = false; message($(".auth-form"), messageErreur(e)); }

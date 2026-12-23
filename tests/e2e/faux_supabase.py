@@ -26,6 +26,7 @@ class FauxSupabase:
         self.progression = {"donnees": {}, "revision": 1}
         self.avant_ecriture = None
         self.supprimes = []
+        self.fournisseurs = {"github": True, "google": False, "email": True}
 
     def _user(self, email):
         u = self.utilisateurs[email]
@@ -63,6 +64,8 @@ class FauxSupabase:
         corps = json.loads(req.post_data) if req.post_data else {}
         self.appels.append((req.method, url.path, parse_qs(url.query), corps))
         chemin, q = url.path, parse_qs(url.query)
+        if chemin == "/auth/v1/settings":
+            return self._json(route, 200, {"external": self.fournisseurs, "disable_signup": False})
         if chemin == "/auth/v1/token" and q.get("grant_type") == ["password"]:
             if corps.get("email") in self.utilisateurs and corps.get("password") == MOT_DE_PASSE:
                 return self._json(route, 200, self._session(corps["email"]))
