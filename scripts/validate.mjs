@@ -68,8 +68,9 @@ const ok = () => { checks++; };
 /* ---------- Python ---------- */
 // Un interpréteur gardé ouvert, un processus neuf par exécution (scripts/executeur.mjs).
 const runPy = creerExecuteur();
-// Le navigateur arrête un programme au bout de 20 s, et y calcule plusieurs fois moins vite que CPython.
-const CPU_MAX = 8;
+// Le navigateur arrête un programme au bout de 20 s. Seuil large : le temps de calcul mesuré ici peut doubler quand tous
+// les cœurs travaillent. La mesure exacte, dans Pyodide, est faite par test_extraits_lourds (tests/e2e).
+const CPU_MAX = 15;
 function pyCheck(ch, code) {
   if (ch.tests) {
     const r = runPy(code + "\nprint(" + JSON.stringify(MARK) + ")\n" + ch.tests);
