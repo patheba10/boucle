@@ -4,6 +4,17 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Ver
 
 ## [Non publié]
 
+## [0.81.0] — 2026-12-22
+
+Sprint 19.21 : dernière partie du module MLOps, « gouverner ». Le cours « MLOps : du modèle à la production » est complet (13 leçons), et le jalon J4 du fil rouge est relié à ses leçons.
+
+### Ajouté
+- **Leçons mlops-11 à mlops-13** (#301) : fiche du modèle générée à chaque entraînement ; équité par tranche d'âge (taux d'accord, égalité des chances, parité prédictive, avec intervalles) et coût chiffré d'un seuil par groupe ; repères réglementaires (RGPD article 22, Loi 25 article 12.1, règlement européen sur l'IA : scoring de crédit à haut risque, obligations applicables au 2 décembre 2027 depuis le règlement (UE) 2026/1744) et vérification complète du jalon J4. 6 exercices.
+- **Service de crédit** : `fiche_modele.py`, exécuté par la CI ; taux d'accord par tranche d'âge dans les métriques ; test de complétude de la fiche.
+
+### Modifié
+- Jalon J4 du fil rouge relié à la leçon mlops-13 ; l'environnement de vérification MLflow épingle FastAPI, Starlette, pydantic, joblib et httpx2 aux versions du service.
+
 ## [0.80.0] — 2026-12-22
 
 Sprint 19.20 : troisième partie du module MLOps, « surveiller ».
