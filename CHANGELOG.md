@@ -4,6 +4,18 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Ver
 
 ## [Non publié]
 
+## [0.83.0] — 2026-12-23
+
+Sprint 19.23 : deuxième série de schémas et plan à jour.
+
+### Ajouté
+- **Dix-neuf schémas** (#315), 39 au total. Réseaux : DNS, connexion TCP, couches TCP/IP, sous-réseaux. Conteneurs : couches et réseau Docker, architecture, mise à jour et Ingress de Kubernetes. CI/CD et cloud : pipeline, blue/green et canary, VPC. IA : validation croisée, neurone, rétropropagation, convolution, attention, RAG, cycle MLOps.
+- Leçon lx-16 : ce qui se passe avant la première ligne de HTTP (résolution DNS, puis ouverture de la connexion TCP).
+
+### Modifié
+- **PLAN.md** (#315) : étapes 10 à 14 (confort et comptes, cours DevOps, robotique et Rust, section IA, fin de l'audit) et ce qui reste ouvert.
+- Audit : schémas terminés (#8) ; vrai compilateur C++ (#15) et éditeur (#18) écartés, le C et le C++ se pratiquant dans VS Code.
+
 ## [0.82.0] — 2026-12-23
 
 Sprint 19.22 : les points restants de l'audit, hors C++ et éditeur.
