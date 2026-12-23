@@ -51,8 +51,8 @@ const installed = new Set();
 
 async function loadPackages(id, code) {
   try {
-    // miniflow importe pandas et NumPy lui-même : le code de l'élève ne les nomme pas toujours.
-    const scan = /\bmlflow\b/.test(code) ? "import numpy, pandas\n" + code : code;
+    // miniflow et minikeras importent pandas et NumPy eux-mêmes : le code de l'élève ne les nomme pas toujours.
+    const scan = (/\bmlflow\b/.test(code) ? "import numpy, pandas\n" : /keras|tensorflow/.test(code) ? "import numpy\n" : "") + code;
     await pyodide.loadPackagesFromImports(scan, {
       messageCallback: (msg) => self.postMessage({ id, status: msg }),
       errorCallback: () => {}
@@ -99,6 +99,14 @@ self.onmessage = async (event) => {
   if (type === "preload") { self.postMessage({ id, preloaded: true }); return; }
   writeFiles(files);
   self.postMessage({ id, phase: "running" });
-  const result = JSON.parse(runJson(code, stdin || ""));
-  self.postMessage(Object.assign({ id }, result));
+  try {
+    const result = JSON.parse(runJson(code, stdin || ""));
+    self.postMessage(Object.assign({ id }, result));
+  } catch (e) {
+    // Erreur du harnais lui-même (l'erreur d'un programme, elle, revient dans result) : sans réponse, la page
+    // attendrait la limite de 20 s et parlerait à tort d'un programme trop long.
+    const texte = String((e && e.message) || e).trim();
+    if (e && e.name === "PythonError") self.postMessage({ id, out: "", err: texte.split("\n").pop() });
+    else self.postMessage({ id, fatal: "Python s'est arrêté : " + texte.split("\n")[0] });
+  }
 };

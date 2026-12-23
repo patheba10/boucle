@@ -391,6 +391,14 @@ def test_tests_du_service_de_credit_dans_le_navigateur(page):
 LECONS_LOURDES = ["mc-15", "mc-17", "mc-26", "mc-27", "mc-32", "sk-06", "dl-25", "dl-26", "dl-27", "dl-30"]
 
 
+@pytest.mark.skipif(OFFLINE, reason="numpy, paquet Pyodide servi par le CDN")
+def test_keras_seul_charge_numpy(page):
+    """Un programme qui n'importe que keras : minikeras a besoin de NumPy, que le code ne nomme pas (dl-25)."""
+    console = run_atelier(page, "import keras\nprint(keras.layers.Dense(3).name)\n")
+    expect(console).to_contain_text("dense")
+    assert page.errors == []
+
+
 @pytest.mark.skipif(OFFLINE, reason="numpy et scikit-learn, paquets Pyodide servis par le CDN")
 def test_extraits_lourds_sous_la_limite_du_navigateur(page, capsys):
     """La validation tourne avec CPython ; Pyodide calcule plusieurs fois moins vite et le site arrête un programme à
