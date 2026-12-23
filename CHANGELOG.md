@@ -4,6 +4,23 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Ver
 
 ## [Non publié]
 
+## [0.82.0] — 2026-12-23
+
+Sprint 19.22 : les points restants de l'audit, hors C++ et éditeur.
+
+### Ajouté
+- **Vingt schémas dans la théorie** (#312) : mémoire et pointeurs, Git, circuits. Couleurs du thème, lisibles sur téléphone, description pour les lecteurs d'écran ; les graphes Git viennent du simulateur.
+- **Mesure d'usage** (#308) : pages vues anonymes sur le site Vercel seulement, sans cookie, « Do Not Track » et Global Privacy Control respectés ; politique de confidentialité mise à jour. Le site GitHub Pages ne mesure rien.
+- Test de bout en bout qui chronomètre dans Pyodide les extraits les plus lourds.
+
+### Modifié
+- **Le terminal Git utilise le shell du terminal Linux** (#306) : `cd`, `mkdir`, `grep`, tuyaux, variables et boucles y fonctionnent ; `.git` est visible.
+- **Validation cinq fois plus rapide** (#304) : un interpréteur Python gardé ouvert, un processus neuf par programme, travail réparti sur les cœurs (473 s à 76–91 s sur 2 cœurs).
+
+### Corrigé
+- Un programme qui n'importe que `keras` bloquait 20 s dans le navigateur : NumPy n'était pas chargé, et l'erreur ne remontait pas.
+- Extraits trop lents pour le navigateur : mc-17 (21 s avec CPython), dl-25, dl-26, dl-27 et mc-26 allégés, mêmes conclusions (#310).
+
 ## [0.81.0] — 2026-12-22
 
 Sprint 19.21 : dernière partie du module MLOps, « gouverner ». Le cours « MLOps : du modèle à la production » est complet (13 leçons), et le jalon J4 du fil rouge est relié à ses leçons.
