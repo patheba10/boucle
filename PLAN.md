@@ -3,7 +3,7 @@
 Objectif : un parcours complet pour devenir un ingénieur solide et passer les entretiens, en DevOps / Cloud, en ML, ou en embarqué.
 On avance étape par étape : chaque étape se termine par un commit, une CI verte et un déploiement.
 
-**Où on en est (décembre 2026, version 0.83.0)** : toutes les étapes ci-dessous sont livrées, soit 30 cours et 509 leçons. Le détail de chaque version est dans le [CHANGELOG](CHANGELOG.md), celui de chaque sprint dans `docs/sprints/`. Ce qui reste ouvert est à la fin, dans « Et maintenant ».
+**Où on en est (décembre 2026, version 0.83.1)** : toutes les étapes ci-dessous sont livrées, soit 30 cours et 509 leçons. Le détail de chaque version est dans le [CHANGELOG](CHANGELOG.md), celui de chaque sprint dans `docs/sprints/`. Ce qui reste ouvert est à la fin, dans « Et maintenant ».
 
 ## Étape 1 — Fondations ✅
 
@@ -109,7 +109,7 @@ Livrée des sprints 11.1 à 17.1 (versions 0.33.0 à 0.46.0), à partir des cons
 1. Navigation regroupée par domaines, révision espacée des quiz, indices progressifs, export et import de la progression (sprints 11.1 à 11.4).
 2. Exercices courts (prédire la sortie, compléter, remettre dans l'ordre) et défis gradués, jusqu'au niveau entretien (sprints 12.1 à 13.1).
 3. Site installable et utilisable hors ligne, Content-Security-Policy stricte, suites de l'audit de sécurité (sprints 14.1 à 15.1).
-4. Comptes facultatifs avec Supabase : connexion, synchronisation de la progression, espace personnel (sprints 16.1 à 16.4). Le code est livré ; la mise en service demande un projet Supabase (voir « Et maintenant »).
+4. Comptes facultatifs avec Supabase : connexion, synchronisation de la progression, espace personnel (sprints 16.1 à 16.4). En service depuis le 23 décembre 2026, avec la connexion GitHub.
 5. Aide aux exercices : diagnostic, indices, « voir la réponse » (sprint 17.1).
 
 ## Étape 11 — Un cours par outil DevOps ✅
@@ -149,7 +149,7 @@ Un fil rouge relie les modules : le scoring de crédit (jeu German Credit). J1 :
 
 Aucune nouvelle étape n'est décidée. Reste ouvert :
 
-- **Mettre les comptes en service** : créer le projet Supabase et suivre [docs/comptes.md](docs/comptes.md). Sans cela, la progression reste dans le navigateur ; « Exporter » et « Importer », en bas de page, la sauvegardent à la main.
+- **Compléter les comptes, si besoin** : ils sont en service avec GitHub depuis le 23 décembre 2026. Google, l'envoi d'e-mails et les migrations automatiques restent facultatifs ([docs/comptes.md](docs/comptes.md)).
 
 Écarté :
 

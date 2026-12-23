@@ -4,6 +4,18 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Ver
 
 ## [Non publié]
 
+## [0.83.1] — 2026-12-23
+
+Sprint 19.24 : les comptes sont en service.
+
+### Ajouté
+- **Comptes en service** avec la connexion GitHub : la progression suit d'un appareil à l'autre. Base Supabase au Canada.
+- Le workflow CI se relance à la main (**Run workflow**), par exemple après un changement de variable.
+
+### Corrigé
+- Page de connexion : un fournisseur pas encore activé dans Supabase (Google) n'a plus de bouton ; il menait à une page d'erreur.
+- `docs/comptes.md` : nouveau nom du champ chez GitHub (« Redirect URI »), adresses Vercel exactes, mise en pause du forfait gratuit.
+
 ## [0.83.0] — 2026-12-23
 
 Sprint 19.23 : deuxième série de schémas et plan à jour.

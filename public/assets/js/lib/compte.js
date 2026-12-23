@@ -110,6 +110,14 @@ export async function inscription(email, motDePasse, nom) {
   return !!data.session;
 }
 
+/** Fournisseurs activés dans le projet Supabase, par exemple { github: true, google: false } ; null si on ne sait pas. */
+export async function fournisseursActifs() {
+  try {
+    const r = await fetch(SUPABASE_URL + "/auth/v1/settings", { headers: { apikey: SUPABASE_ANON_KEY } });
+    return r.ok ? (await r.json()).external || null : null;
+  } catch { return null; }
+}
+
 export async function connexionFournisseur(fournisseur, retour) {
   const c = await obtenirClient();
   try { sessionStorage.setItem(APRES, retour || "#compte"); } catch { /* navigation privée */ }

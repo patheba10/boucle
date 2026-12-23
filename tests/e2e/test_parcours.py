@@ -1084,6 +1084,7 @@ def test_inscription_et_mot_de_passe_oublie(page_comptes):
 def test_connexion_github_redirige_vers_le_fournisseur(page_comptes):
     page = page_comptes
     page.goto(page.base + "#connexion")
+    expect(page.locator('[data-fournisseur="google"]')).to_have_count(0)  # désactivé dans le projet : pas de bouton
     page.click('[data-fournisseur="github"]')
     page.wait_for_url(re.compile(r"test\.supabase\.co/auth/v1/authorize"))
     q = parse_qs(urlparse(page.url).query)
