@@ -401,7 +401,8 @@ def test_keras_seul_charge_numpy(page):
 
 @pytest.mark.skipif(OFFLINE, reason="numpy et scikit-learn, paquets Pyodide servis par le CDN")
 def test_extraits_lourds_sous_la_limite_du_navigateur(page, capsys):
-    """La validation tourne avec CPython ; le site, lui, arrête un programme au bout de 20 s dans Pyodide. Chaque extrait des leçons les plus lourdes doit finir à temps, avec une marge pour les machines lentes."""
+    """La validation tourne avec CPython ; le site, lui, arrête un programme au bout de 20 s dans Pyodide. Chaque extrait des leçons les plus lourdes doit finir à temps. Le temps varie du
+    simple au double selon la machine de CI : la marge à 15 s couvre une machine lente."""
     page.goto(page.base)
     durees = page.evaluate("""async (ids) => {
         const { COURSES } = await import('./content/index.js'), { runPy } = await import('./assets/js/lib/engines.js');
