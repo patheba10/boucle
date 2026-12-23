@@ -60,8 +60,12 @@ def entrainer(C=1.0, exclues=("telephone",), ecrire=True):
         json.dump(metriques, f, indent=1)
     return modele, fiche, metriques`;
 
-export const APP = PY`"""Service de décision de crédit : POST /predire, GET /sante."""
+export const APP = PY`"""Service de décision de crédit : POST /predire, GET /sante, et une ligne de journal JSON par requête."""
 import json
+import logging
+import sys
+import time
+from datetime import datetime, timezone
 
 import joblib
 import pandas as pd
@@ -91,6 +95,41 @@ class Decision(BaseModel):
 
 
 app = FastAPI(title="Décision de crédit")
+
+journal = logging.getLogger("service-credit")
+if not journal.handlers:                       # une ligne JSON par requête sur la sortie standard (logs du conteneur)
+    sortie = logging.StreamHandler(sys.stdout)
+    sortie.setFormatter(logging.Formatter("%(message)s"))
+    journal.addHandler(sortie)
+    journal.setLevel(logging.INFO)
+
+
+class Journal:
+    """Middleware ASGI : route, statut, latence et version du modèle ; jamais le contenu du dossier."""
+
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http":
+            return await self.app(scope, receive, send)
+        debut, reponse = time.perf_counter(), {"statut": 500}
+
+        async def envoyer(message):
+            if message["type"] == "http.response.start":
+                reponse["statut"] = message["status"]
+            await send(message)
+
+        try:
+            await self.app(scope, receive, envoyer)
+        finally:
+            journal.info(json.dumps({"horodatage": datetime.now(timezone.utc).isoformat(timespec="milliseconds"),
+                                     "route": scope["path"], "statut": reponse["statut"],
+                                     "latence_ms": round(1000 * (time.perf_counter() - debut), 2),
+                                     "version_modele": FICHE["version"]}))
+
+
+app.add_middleware(Journal)
 
 
 @app.get("/sante")
@@ -203,7 +242,7 @@ USER service
 EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=3s --start-period=10s \
   CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8000/sante')"
-CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000"]`;
+CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000", "--no-access-log"]`;
 
 export const DOCKERIGNORE = PY`tests/
 __pycache__/
@@ -281,7 +320,8 @@ export const JOB = PY`service-credit:
         for i in $(seq 1 30); do curl -fsS localhost:8000/sante && break; sleep 1; done
         curl -fsS -X POST localhost:8000/predire -H "Content-Type: application/json" -d @exemple_dossier.json | tee reponse.json
         python -c "import json; r = json.load(open('reponse.json')); assert r['decision'] in ('accord', 'refus'), r"
-        docker inspect --format "utilisateur : {{.Config.User}}" credit`;
+        docker inspect --format "utilisateur : {{.Config.User}}" credit
+        docker logs credit 2>&1 | grep '"route": "/predire"'`;
 
 const TESTCLIENT = `<p><strong>Dans cette leçon</strong>, le service est une vraie application FastAPI, appelée avec @@TestClient@@ dans ton navigateur (comme dans le cours API). La CI de Boucle lance en plus le même fichier avec un vrai serveur, dans un conteneur Docker (leçon mlops-06).</p>
 <p><strong>Sur ta machine</strong> : le service complet est dans le dépôt de Boucle, dossier @@exemples/service-credit@@ ; @@pip install -r requirements-test.txt@@ (versions épinglées et auditées), puis @@python entrainer.py@@ et @@uvicorn app:app --port 8000@@.</p>`;
@@ -335,7 +375,7 @@ print(r.status_code, r.json()["detail"][0]["loc"], r.json()["detail"][0]["msg"])
 r = client.post("/predire", json=dossier | {"categories": dossier["categories"] | {"objet": "trottinette"}})
 print(r.status_code, r.json()["detail"])
 ~~~
-<p>Le premier dossier du jeu de données reçoit un accord (probabilité de défaut 0,039, sous le seuil de 0,1667). Une durée de 0 mois est refusée par pydantic, avant le modèle. Une catégorie que le modèle n'a jamais vue est refusée par le service : sans ce contrôle, @@OneHotEncoder(handle_unknown="ignore")@@ l'aurait transformée en zéros sans rien dire, et le modèle aurait décidé sur un dossier qu'il ne comprend pas.</p>
+<p>Chaque requête écrit une ligne de journal JSON : route, statut, latence, version du modèle, jamais le contenu du dossier (leçon mlops-07). Le premier dossier du jeu de données reçoit un accord (probabilité de défaut 0,039, sous le seuil de 0,1667). Une durée de 0 mois est refusée par pydantic, avant le modèle. Une catégorie que le modèle n'a jamais vue est refusée par le service : sans ce contrôle, @@OneHotEncoder(handle_unknown="ignore")@@ l'aurait transformée en zéros sans rien dire, et le modèle aurait décidé sur un dossier qu'il ne comprend pas.</p>
 <p>Sur ta machine, le même fichier tourne derrière un vrai serveur ; FastAPI publie aussi la description de l'API (OpenAPI) et une page de documentation interactive :</p>
 ~~~text
 python entrainer.py
@@ -424,6 +464,7 @@ modele_complet, fiche, m_complet = entrainer(exclues=())
 
 ${APP}
 
+journal.setLevel(logging.WARNING)                 # pas de ligne de journal pendant les tests
 from fastapi.testclient import TestClient
 
 ${TESTS}
@@ -524,7 +565,7 @@ ${DOCKERFILE}
 ~~~text
 ${DOCKERIGNORE}
 ~~~
-<p>Le modèle est entraîné par la CI avant la construction, puis copié dans l'image : l'image est donc la version du modèle, et on peut toujours redémarrer exactement celle qui a décidé. Les dépendances viennent de @@requirements.txt@@, avec des versions exactes et auditées :</p>
+<p>@@--no-access-log@@ coupe le journal d'accès d'uvicorn : le service écrit déjà sa propre ligne JSON par requête, qui suffit. Le modèle est entraîné par la CI avant la construction, puis copié dans l'image : l'image est donc la version du modèle, et on peut toujours redémarrer exactement celle qui a décidé. Les dépendances viennent de @@requirements.txt@@, avec des versions exactes et auditées :</p>
 ~~~text
 ${REQUIREMENTS}
 ~~~

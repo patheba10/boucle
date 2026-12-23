@@ -1,5 +1,6 @@
 // Le code montré dans les leçons mlops-04 à mlops-06 doit être celui du service du dépôt (exemples/service-credit),
 // que le job CI « Construire et tester le service de crédit » entraîne, teste, conteneurise et interroge.
+// En cas d'échec après une modification du service : python3 scripts/copier_service_mlops.py
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -22,7 +23,7 @@ test("les constantes des leçons sont les fichiers du service", () => {
 test("le job montré dans mlops-06 est celui de la CI", () => {
   const ci = lire(".github/workflows/ci.yml");
   const reindente = servir.JOB.split("\n").map((l) => (l ? "  " + l : l)).join("\n");
-  assert.ok(ci.includes(reindente), "le job service-credit de ci.yml a changé : mettre à jour JOB dans servir.js");
+  assert.ok(ci.includes(reindente), "le job service-credit de ci.yml a changé : lancer python3 scripts/copier_service_mlops.py");
 });
 
 test("les leçons utilisent les constantes", () => {

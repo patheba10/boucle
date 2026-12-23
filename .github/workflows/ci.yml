@@ -217,6 +217,7 @@ jobs:
           curl -fsS -X POST localhost:8000/predire -H "Content-Type: application/json" -d @exemple_dossier.json | tee reponse.json
           python -c "import json; r = json.load(open('reponse.json')); assert r['decision'] in ('accord', 'refus'), r"
           docker inspect --format "utilisateur : {{.Config.User}}" credit
+          docker logs credit 2>&1 | grep '"route": "/predire"'
 
   api-citees:
     name: Vérifier les API citées
