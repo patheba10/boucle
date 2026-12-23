@@ -60,6 +60,8 @@ ES modules natifs, sans framework ni étape de build.
 
 **Même code en CI et dans le navigateur.** `scripts/run_py.py` utilise le même `harness.py` que le worker : un exercice validé en CI se comporte de la même façon pour l'élève.
 
+**Un interpréteur gardé ouvert pour la validation.** `scripts/serveur_py.py` importe une fois NumPy, pandas, scikit-learn, FastAPI…, puis duplique un processus (`os.fork`) par exécution : le programme trouve les modules déjà chargés, et tout ce qu'il modifie disparaît avec lui. `scripts/executeur.mjs` lui parle de façon synchrone par deux fifos ; sans `fork` (Windows) ou avec `BOUCLE_PY_ISOLE=1`, il relance un interpréteur par exécution. `scripts/validate.mjs` répartit les leçons entre un processus par cœur (`BOUCLE_PROCESSUS`). Un extrait qui dépasse 15 s de calcul est refusé, car le navigateur l'arrête à 20 s ; un test e2e chronomètre les plus lourds dans Pyodide.
+
 **Git.** `lib/gitsim.js` est un simulateur Git écrit en JavaScript pur, sans DOM. Il gère la copie de travail, l'index, les commits, les branches, la fusion à trois voies avec conflits, le rebase interruptible, reset, revert, stash, cherry-pick, les tags et un dépôt distant `origin`. Le navigateur (`lib/gitterm.js` : terminal, graphe des commits, état des fichiers) et la CI (validateur, tests unitaires `node:test`) exécutent le même code. Les hachages dépendent seulement du contenu et d'une horloge logique : un exercice donne toujours les mêmes identifiants.
 
 **Workflows GitHub Actions.** `lib/workflow.js` lit le YAML avec js-yaml 4.1.0 (schéma YAML 1.2, comme GitHub : `on` reste une clé), copié dans `assets/js/vendor/` pour que la CI et le navigateur exécutent le même octet (un test unitaire compare la copie au paquet npm épinglé). Il fournit :
