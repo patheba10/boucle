@@ -339,7 +339,7 @@ from sklearn.neighbors import KNeighborsClassifier
 
 grille = {"n_neighbors": list(range(1, 40, 4)), "p": [1, 2]}      # 20 réglages
 interne, imbrique = [], []
-for graine in range(8):
+for graine in range(4):
     rng = np.random.default_rng(graine)
     X, y = rng.normal(size=(80, 20)), np.tile([0, 1], 40)
     recherche = GridSearchCV(KNeighborsClassifier(), grille, cv=StratifiedKFold(5, shuffle=True, random_state=0))

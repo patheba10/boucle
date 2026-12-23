@@ -51,8 +51,8 @@ def cnn(tete, nom):
     m = keras.Sequential([keras.Input(shape=(8, 8, 1)), layers.Conv2D(16, 3, padding="same", activation="relu"),
                           layers.Conv2D(32, 3, strides=2, padding="same", activation="relu"), *tete,
                           layers.Dense(10, activation="softmax")])
-    m.compile(optimizer="adam", loss="sparse_categorical_crossentropy", metrics=["accuracy"])
-    h = m.fit(X[:1500], y[:1500], validation_data=(X[1500:], y[1500:]), epochs=8, verbose=0)
+    m.compile(optimizer=keras.optimizers.Adam(0.003), loss="sparse_categorical_crossentropy", metrics=["accuracy"])
+    h = m.fit(X[:1500], y[:1500], validation_data=(X[1500:], y[1500:]), epochs=4, verbose=0)
     print(f"{nom:22s} {m.count_params():6d} paramètres   validation {h.history['val_accuracy'][-1]:.2f}")
 
 cnn([layers.Flatten(), layers.Dense(64, activation="relu")], "Flatten + Dense(64)")
@@ -142,7 +142,7 @@ def reseau(residuel, blocs=25):
         x = layers.Add()([x, h]) if residuel else h                 # la seule différence
     m = keras.Model(entree, layers.Dense(10, activation="softmax")(layers.LayerNormalization()(x)))
     m.compile(optimizer=keras.optimizers.Adam(0.001), loss="sparse_categorical_crossentropy", metrics=["accuracy"])
-    h = m.fit(X[:1500], y[:1500], validation_data=(X[1500:], y[1500:]), epochs=8, verbose=0)
+    h = m.fit(X[:1500], y[:1500], validation_data=(X[1500:], y[1500:]), epochs=4, verbose=0)
     return h.history["val_accuracy"][-1], m.count_params()
 
 for residuel in (False, True):
@@ -277,15 +277,15 @@ def unet(raccourci):
         u = layers.Concatenate()([u, fin])
     masque = layers.Conv2D(1, 1, activation="sigmoid")(layers.Conv2D(8, 3, padding="same", activation="relu")(u))
     m = keras.Model(e, masque)
-    m.compile(optimizer=keras.optimizers.Adam(0.01), loss="binary_crossentropy")        # une probabilité par pixel
-    m.fit(X_tr, M_tr, epochs=12, verbose=0)
+    m.compile(optimizer=keras.optimizers.Adam(0.02), loss="binary_crossentropy")        # une probabilité par pixel
+    m.fit(X_tr, M_tr, epochs=6, verbose=0)
     P, V = m.predict(X_te, verbose=0) > 0.5, M_te > 0.5
     return np.mean((P & V).sum(axis=(1, 2, 3)) / np.maximum((P | V).sum(axis=(1, 2, 3)), 1))
 
 print(f"sans raccourci : IoU moyenne {unet(False):.3f}")
 print(f"avec raccourci : IoU moyenne {unet(True):.3f}")
 ~~~
-<p>Les deux réseaux trouvent les disques, mais le raccourci fait gagner quelques points d'IoU : les pixels du bord, perdus par la réduction à 8×8, reviennent par la copie des cartes fines. Sur de vraies images médicales ou satellites, cet écart devient décisif.</p>
+<p>Les deux réseaux trouvent les disques, mais le raccourci fait gagner plusieurs points d'IoU : les pixels du bord, perdus par la réduction à 8×8, reviennent par la copie des cartes fines. Sur de vraies images médicales ou satellites, cet écart devient décisif.</p>
 <p><strong>Pièges.</strong> Comparer des mAP calculées avec des seuils d'IoU différents (mAP@0.5 contre mAP@0.5:0.95) ; régler le seuil de NMS trop bas (deux objets proches fusionnent) ou trop haut (doublons) ; mesurer une segmentation à l'exactitude par pixel quand l'objet occupe 2 % de l'image (prédire « fond » partout fait 98 %) ; oublier les coordonnées : certains formats donnent (x1, y1, x2, y2), d'autres (centre x, centre y, largeur, hauteur), normalisés ou non.</p>`,
     quiz: [
       { q: "Deux boîtes de 4 × 4 se recouvrent sur un carré de 2 × 2. Quelle est leur IoU ?", options: ["0,25", "4 / 28 ≈ 0,14 : l'union vaut 16 + 16 − 4 = 28", "0,5", "4 / 32 = 0,125"], answer: 1, explain: "On retire l'intersection une fois de la somme des aires pour obtenir l'union." },
