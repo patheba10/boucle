@@ -4,7 +4,7 @@
    sont actifs. La sécurité des données repose sur les règles RLS de la base (supabase/migrations). */
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from "../../../config.js";
 
-const LIB = new URL("../vendor/supabase-2.118.0.js", import.meta.url).href;
+const LIB = new URL("../vendor/supabase-2.120.1.js", import.meta.url).href;
 const APRES = "boucle-apres-connexion"; // page où revenir après une connexion GitHub ou Google
 
 export const actif = () => !!(SUPABASE_URL && SUPABASE_ANON_KEY);
