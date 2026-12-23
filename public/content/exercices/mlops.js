@@ -123,5 +123,56 @@ try:
 except SystemExit as e:
     print("code de sortie :", e.code)`, reponse: "code de sortie : 1",
       explain: R`Un code de sortie non nul arrête le job de CI : c'est ainsi qu'une porte de qualité bloque la suite (tests, image, déploiement).` }
+  ],
+  "mlops-07": [
+    { type: "sortie", consigne: "Que valent la moyenne et le p99 de ces latences ?", code: R`import numpy as np
+lat = np.array([20.0] * 98 + [2000.0, 2000.0])
+print(round(lat.mean(), 1), np.percentile(lat, 50), round(np.percentile(lat, 99), 1))`, reponse: "59.6 20.0 2000.0",
+      explain: R`Deux requêtes sur cent à 2 s font passer la moyenne de 20 à 59,6 ms, une valeur qu'aucune requête n'a eue ; le p50 reste à 20 ms et le p99 montre la queue (2 000 ms).` },
+    { type: "ligne", consigne: "Le journal ne doit pas contenir le dossier (données personnelles). Quelle ligne corriger ?", code: R`import json
+dossier = {"montant": 2500, "duree_mois": 24, "nom": "Awa Diop"}
+ligne = {"route": "/predire", "statut": 200, "latence_ms": 4.2}
+ligne["dossier"] = dossier
+print(sorted(ligne))`, ligne: 4, correction: R`ligne["version_modele"] = "logistique-d5fc0503"`, attendu: "['latence_ms', 'route', 'statut', 'version_modele']",
+      explain: R`Le journal décrit la requête (route, statut, latence, version), pas la personne. Les entrées, si on doit les garder, vont dans un stockage protégé, avec une durée de conservation.` }
+  ],
+  "mlops-08": [
+    { type: "ligne", consigne: "Les classes du PSI doivent être fixées sur la référence. Quelle ligne corriger ?", code: R`import numpy as np
+ref = np.arange(100)
+prod = np.arange(100) + 50
+bornes = np.quantile(prod, [0.25, 0.5, 0.75])
+a = np.bincount(np.searchsorted(bornes, ref, side="right"), minlength=4) / 100
+b = np.bincount(np.searchsorted(bornes, prod, side="right"), minlength=4) / 100
+print(b.tolist())`, ligne: 4, correction: R`bornes = np.quantile(ref, [0.25, 0.5, 0.75])`, attendu: "[0.0, 0.0, 0.25, 0.75]",
+      explain: R`Avec des classes calculées sur la production, la production tombe toujours à 25 % par classe : elle se compare à elle-même et la dérive disparaît.` },
+    { type: "sortie", consigne: "Quel est le niveau de ce PSI selon l'usage courant ?", code: R`for psi in (0.04, 0.18, 0.41):
+    print("stable" if psi < 0.1 else ("à surveiller" if psi < 0.25 else "changement"), end=" ; ")`, reponse: "stable ; à surveiller ; changement ;",
+      explain: R`Les seuils de 0,1 et 0,25 sont une convention répandue dans le crédit, pas une loi : on les ajuste au bruit de la taille de fenêtre.` }
+  ],
+  "mlops-09": [
+    { type: "sortie", consigne: "Sur quels dossiers peut-on mesurer le taux de défaut ?", code: R`decisions = ["accord", "refus", "accord", "refus", "accord"]
+defauts = [0, None, 1, None, 0]                 # None : jamais observé
+observes = [d for d, dec in zip(defauts, decisions) if dec == "accord"]
+print(len(observes), sum(observes) / len(observes))`, reponse: "3 0.3333333333333333",
+      explain: R`Un dossier refusé n'a pas de crédit, donc pas de remboursement à observer : on mesure le défaut sur les seuls acceptés (biais de sélection).` },
+    { type: "ligne", consigne: "L'écart n'est réel que si la prédiction sort de l'intervalle du taux observé. Quelle ligne corriger ?", code: R`predit, bas, haut = 0.08, 0.035, 0.098
+ecart = predit != (bas + haut) / 2
+print("écart" if ecart else "dans le bruit")`, ligne: 2, correction: R`ecart = not (bas <= predit <= haut)`, attendu: "dans le bruit",
+      explain: R`Le taux observé n'est connu qu'à un intervalle près : un écart compte seulement si la prédiction sort de cet intervalle.` }
+  ],
+  "mlops-10": [
+    { type: "sortie", consigne: "Combien d'alertes cette règle déclenche-t-elle ?", code: R`serie = [0.3, 0.1, 0.3, 0.3, 0.3, 0.3, 0.3]
+suite, n = 0, 0
+for x in serie:
+    suite = suite + 1 if x > 0.25 else 0
+    if suite == 3:
+        n += 1
+print(n)`, reponse: "1",
+      explain: R`La suite atteint 3 une seule fois (au 5e jour) ; ensuite elle vaut 4, 5 : la condition « == 3 » ne se répète pas pour le même épisode.` },
+    { type: "ligne", consigne: "La recalibration doit décaler le logit, pas la probabilité. Quelle ligne corriger ?", code: R`import math
+p, decalage = 0.08, 1.0
+q = p + decalage
+print(round(q, 3))`, ligne: 3, correction: R`q = 1 / (1 + math.exp(-(math.log(p / (1 - p)) + decalage)))`, attendu: "0.191",
+      explain: R`Ajouter 1 à une probabilité donne 1,08, ce qui n'a pas de sens ; on décale le logit puis on repasse par la sigmoïde : 0,08 devient 0,191.` }
   ]
 };

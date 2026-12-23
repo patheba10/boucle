@@ -1,5 +1,9 @@
-"""Service de décision de crédit : POST /predire, GET /sante."""
+"""Service de décision de crédit : POST /predire, GET /sante, et une ligne de journal JSON par requête."""
 import json
+import logging
+import sys
+import time
+from datetime import datetime, timezone
 
 import joblib
 import pandas as pd
@@ -29,6 +33,41 @@ class Decision(BaseModel):
 
 
 app = FastAPI(title="Décision de crédit")
+
+journal = logging.getLogger("service-credit")
+if not journal.handlers:                       # une ligne JSON par requête sur la sortie standard (logs du conteneur)
+    sortie = logging.StreamHandler(sys.stdout)
+    sortie.setFormatter(logging.Formatter("%(message)s"))
+    journal.addHandler(sortie)
+    journal.setLevel(logging.INFO)
+
+
+class Journal:
+    """Middleware ASGI : route, statut, latence et version du modèle ; jamais le contenu du dossier."""
+
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http":
+            return await self.app(scope, receive, send)
+        debut, reponse = time.perf_counter(), {"statut": 500}
+
+        async def envoyer(message):
+            if message["type"] == "http.response.start":
+                reponse["statut"] = message["status"]
+            await send(message)
+
+        try:
+            await self.app(scope, receive, envoyer)
+        finally:
+            journal.info(json.dumps({"horodatage": datetime.now(timezone.utc).isoformat(timespec="milliseconds"),
+                                     "route": scope["path"], "statut": reponse["statut"],
+                                     "latence_ms": round(1000 * (time.perf_counter() - debut), 2),
+                                     "version_modele": FICHE["version"]}))
+
+
+app.add_middleware(Journal)
 
 
 @app.get("/sante")
