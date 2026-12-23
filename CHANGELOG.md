@@ -4,6 +4,17 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Ver
 
 ## [Non publié]
 
+## [0.80.0] — 2026-12-22
+
+Sprint 19.20 : troisième partie du module MLOps, « surveiller ».
+
+### Ajouté
+- **Leçons mlops-07 à mlops-10** (#298) : journaux structurés, latence par percentiles, objectif de service et budget d'erreur ; dérive des données (PSI numérique et catégoriel, test de Kolmogorov-Smirnov, taille d'effet contre p-valeur) ; dérive de concept (étiquettes tardives et limitées aux dossiers acceptés, calibration par cohorte avec intervalle de Wilson) ; règles d'alerte avec persistance et repos, recalibration du logit évaluée sur une période suivante. 8 exercices.
+- `scripts/copier_service_mlops.py` : recopie les fichiers du service de crédit dans les leçons.
+
+### Modifié
+- Le service de `exemples/service-credit` écrit une ligne de journal JSON par requête (route, statut, latence, version du modèle, jamais le dossier) ; uvicorn tourne sans son journal d'accès ; le job CI vérifie la ligne dans les journaux du conteneur.
+
 ## [0.79.0] — 2026-12-22
 
 Sprint 19.19 : deuxième partie du module MLOps, « servir et tester ».
