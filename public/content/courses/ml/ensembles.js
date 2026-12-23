@@ -224,13 +224,13 @@ logistique = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000))
 modeles = {
     "k-NN (k = 25)": make_pipeline(StandardScaler(), KNeighborsClassifier(25)),
     "arbre (profondeur 4)": DecisionTreeClassifier(max_depth=4, random_state=0),
-    "forêt aléatoire": RandomForestClassifier(n_estimators=200, min_samples_leaf=5, random_state=0),
-    "HistGradientBoosting": HistGradientBoostingClassifier(learning_rate=0.05, max_iter=150, max_depth=3, random_state=0),
+    "forêt aléatoire": RandomForestClassifier(n_estimators=60, min_samples_leaf=5, random_state=0),
+    "HistGradientBoosting": HistGradientBoostingClassifier(learning_rate=0.1, max_iter=60, max_depth=3, random_state=0),
     "régression logistique": logistique,
 }
 modeles["stacking"] = StackingClassifier(
     estimators=[("lr", logistique), ("rf", modeles["forêt aléatoire"]), ("hgb", modeles["HistGradientBoosting"])],
-    final_estimator=LogisticRegression(), cv=5, stack_method="predict_proba")
+    final_estimator=LogisticRegression(), cv=3, stack_method="predict_proba")
 plis = StratifiedKFold(5, shuffle=True, random_state=0)
 for nom, m in modeles.items():
     print(f"{nom:24s} AUC {cross_val_score(m, X, y, cv=plis, scoring='roc_auc').mean():.3f}")
@@ -243,7 +243,7 @@ for nom, m in modeles.items():
 <tr><td>Texte, images, son</td><td>réseaux de neurones (module 2)</td><td>apprennent eux-mêmes les représentations</td></tr>
 <tr><td>Dernier point de score en compétition</td><td>stacking de modèles variés</td><td>combine des erreurs différentes ; coûteux à maintenir</td></tr></table>
 <p><strong>Pièges courants.</strong></p>
-<ul><li>Entraîner le méta-modèle sur des prédictions « dans l'échantillon » : les modèles de base, qui ont mémorisé l'entraînement, y paraissent parfaits, et le méta-modèle leur fait trop confiance. @@StackingClassifier@@ utilise des prédictions hors pli (@@cv=5@@).</li>
+<ul><li>Entraîner le méta-modèle sur des prédictions « dans l'échantillon » : les modèles de base, qui ont mémorisé l'entraînement, y paraissent parfaits, et le méta-modèle leur fait trop confiance. @@StackingClassifier@@ utilise des prédictions hors pli (ici @@cv=3@@).</li>
 <li>Empiler des modèles très semblables (trois boosting) : leurs erreurs sont corrélées, le gain est nul.</li>
 <li>Oublier le coût : cinq modèles à entraîner, surveiller et expliquer pour un point d'AUC. En production, la simplicité a une valeur.</li></ul>`,
     quiz: [
