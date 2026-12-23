@@ -5,6 +5,8 @@ import { writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 export function verifier(url, cle) {
+  // Copier-coller depuis le navigateur : espaces autour, barre finale.
+  url = (url || "").trim().replace(/\/+$/, ""); cle = (cle || "").trim();
   if (!url && !cle) return null;
   if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(url || "")) throw new Error("SUPABASE_URL attendue de la forme https://<projet>.supabase.co");
   if (/^sb_secret_/.test(cle || "")) throw new Error("SUPABASE_ANON_KEY : c'est une clé secrète. Mets la clé publique (anon ou publishable).");

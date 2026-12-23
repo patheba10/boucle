@@ -4,6 +4,11 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Ver
 
 ## [Non publié]
 
+## [0.83.2] — 2026-12-23
+
+### Corrigé
+- Déploiement : une barre finale ou un espace dans `SUPABASE_URL` ou `SUPABASE_ANON_KEY` ne bloque plus la publication sur GitHub Pages.
+
 ## [0.83.1] — 2026-12-23
 
 Sprint 19.24 : les comptes sont en service.

@@ -1,6 +1,6 @@
 {
   "name": "boucle",
-  "version": "0.83.1",
+  "version": "0.83.2",
   "private": true,
   "type": "module",
   "description": "Plateforme d'apprentissage : Python, C++, data, Git, hardware et roadmaps métier.",

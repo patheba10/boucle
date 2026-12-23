@@ -23,3 +23,9 @@ test("clé secrète, rôle service_role ou adresse douteuse refusés", () => {
   assert.throws(() => verifier("https://evil.example/x", jwt("anon")), /SUPABASE_URL/);
   assert.throws(() => verifier("https://abcd1234.supabase.co", "n'importe quoi"), /SUPABASE_ANON_KEY/);
 });
+
+test("espaces et barre finale d'un copier-coller retirés", () => {
+  assert.deepEqual(verifier(" https://abcd.supabase.co/ ", "sb_publishable_abc\n"), { url: "https://abcd.supabase.co", cle: "sb_publishable_abc" });
+  assert.throws(() => verifier("https://abcd.supabase.co/rest/v1", "sb_publishable_abc"), /attendue/);
+  assert.equal(verifier(" ", ""), null);
+});
