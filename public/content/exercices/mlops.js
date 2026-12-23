@@ -174,5 +174,36 @@ p, decalage = 0.08, 1.0
 q = p + decalage
 print(round(q, 3))`, ligne: 3, correction: R`q = 1 / (1 + math.exp(-(math.log(p / (1 - p)) + decalage)))`, attendu: "0.191",
       explain: R`Ajouter 1 à une probabilité donne 1,08, ce qui n'a pas de sens ; on décale le logit puis on repasse par la sigmoïde : 0,08 devient 0,191.` }
+  ],
+  "mlops-11": [
+    { type: "ligne", consigne: "La fiche doit afficher les chiffres du modèle entraîné, pas des valeurs écrites à la main. Quelle ligne corriger ?", code: R`metriques = {"cout_validation": 0.535, "cout_test": 0.485}
+fiche = {"version": "logistique-d5fc0503"}
+cout = 0.51
+print(f"{fiche['version']} : coût de validation {cout:.3f}")`, ligne: 3, correction: R`cout = metriques["cout_validation"]`, attendu: "logistique-d5fc0503 : coût de validation 0.535",
+      explain: R`Un chiffre recopié à la main décrit un ancien modèle dès le réentraînement suivant ; la fiche lit les métriques produites par l'entraînement.` },
+    { type: "sortie", consigne: "Quels titres de section ce code trouve-t-il ?", code: R`texte = "# Fiche\n## Usage prévu\ntexte\n### Détail\n## Limites connues\n"
+print([l[3:] for l in texte.splitlines() if l.startswith("## ")])`, reponse: "['Usage prévu', 'Limites connues']",
+      explain: R`« ### Détail » commence par « ### », pas par « ## » suivi d'une espace : seules les sections de niveau 2 comptent.` }
+  ],
+  "mlops-12": [
+    { type: "sortie", consigne: "Quel est le ratio d'impact, et franchit-il le repère de 0,8 ?", code: R`accord_groupe, accord_reference = 0.268, 0.418
+ratio = accord_groupe / accord_reference
+print(round(ratio, 2), ratio < 0.8)`, reponse: "0.64 True",
+      explain: R`26,8 % / 41,8 % ≈ 0,64 : sous le repère des quatre cinquièmes, l'écart doit être expliqué et documenté.` },
+    { type: "ligne", consigne: "L'égalité des chances compare l'accord des BONS clients (défaut = 0). Quelle ligne corriger ?", code: R`accord = [True, False, True, True, False, True]
+defaut = [0, 0, 1, 0, 1, 0]
+bons = [a for a, d in zip(accord, defaut) if d == 1]
+print(round(sum(bons) / len(bons), 3))`, ligne: 3, correction: R`bons = [a for a, d in zip(accord, defaut) if d == 0]`, attendu: "0.75",
+      explain: R`Les bons clients sont ceux qui ont remboursé (défaut = 0) : 3 accords sur 4.` }
+  ],
+  "mlops-13": [
+    { type: "sortie", consigne: "À partir de quelle date les obligations « haut risque » s'appliquent-elles au scoring de crédit ?", code: R`dates = {"initiale": "2026-08-02", "après le règlement (UE) 2026/1744": "2027-12-02"}
+print(dates["après le règlement (UE) 2026/1744"])`, reponse: "2027-12-02",
+      explain: R`L'omnibus numérique, en vigueur depuis le 27 juillet 2026, a reporté les obligations de l'annexe III (dont le point 5 b, la solvabilité des personnes physiques) au 2 décembre 2027.` },
+    { type: "ligne", consigne: "Le journal doit permettre de retrouver quel modèle a décidé. Quelle ligne corriger ?", code: R`import json
+ligne = {"horodatage": "2026-12-22T10:00:00Z", "route": "/predire", "statut": 200}
+ligne["latence_ms"] = 4.1
+print(sorted(ligne))`, ligne: 3, correction: R`ligne["version_modele"] = "logistique-d5fc0503"`, attendu: "['horodatage', 'route', 'statut', 'version_modele']",
+      explain: R`Sans la version du modèle, une réclamation ne peut pas être rattachée au modèle qui a pris la décision : c'est le cœur de l'exigence de journalisation.` }
   ]
 };

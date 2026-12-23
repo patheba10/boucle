@@ -51,6 +51,12 @@ def entrainer(C=1.0, exclues=("telephone",), ecrire=True):
     metriques = {"cout_validation": cout_moyen(y_app, p_val),
                  "cout_test": cout_moyen(y_test, modele.predict_proba(X_test)[:, 1]),
                  "cout_tout_refuser": cout_moyen(y_test, np.ones(len(y_test)))}
+    # équité : taux d'accord par tranche d'âge, sur les prédictions hors pli (l'âge n'est pas une variable du modèle)
+    age, accord = df.loc[X_app.index, "age"].to_numpy(), p_val <= SEUIL
+    metriques["groupes_age"] = {
+        nom: {"n": int(g.sum()), "taux_accord": float(accord[g].mean()),
+              "accord_bons_clients": float(accord[g & (y_app == 0)].mean())}
+        for nom, g in (("moins de 25 ans", age < 25), ("25 ans et plus", age >= 25))}
     if not ecrire:
         return modele, fiche, metriques
     joblib.dump(modele, "modele.joblib")
@@ -221,7 +227,14 @@ def test_performance_minimale():
 def test_reproductible():
     a, _, _ = entrainer(ecrire=False)
     b, _, _ = entrainer(ecrire=False)
-    assert np.array_equal(a[-1].coef_, b[-1].coef_)`;
+    assert np.array_equal(a[-1].coef_, b[-1].coef_)
+
+
+def test_fiche_du_modele_complete():
+    with open("metriques.json") as f:
+        texte = ecrire_fiche(FICHE, json.load(f))
+    titres = [l[3:] for l in texte.splitlines() if l.startswith("## ")]
+    assert titres == SECTIONS and FICHE["version"] in texte`;
 
 export const DOCKERFILE = PY`FROM python:3.13-slim
 
@@ -250,7 +263,9 @@ __pycache__/
 data/
 metriques.json
 reference.json
-requirements-test.txt`;
+requirements-test.txt
+FICHE_MODELE.md
+fiche_modele.py`;
 
 export const REQUIREMENTS = PY`fastapi==0.165.2
 starlette==1.10.0
@@ -308,6 +323,9 @@ export const JOB = PY`service-credit:
     - name: Porte de qualité
       run: python porte_qualite.py
 
+    - name: Fiche du modèle
+      run: python fiche_modele.py
+
     - name: Tests du service et du modèle
       run: python -m pytest -q tests
 
@@ -322,6 +340,55 @@ export const JOB = PY`service-credit:
         python -c "import json; r = json.load(open('reponse.json')); assert r['decision'] in ('accord', 'refus'), r"
         docker inspect --format "utilisateur : {{.Config.User}}" credit
         docker logs credit 2>&1 | grep '"route": "/predire"'`;
+
+export const CARTE = PY`"""Écrit la fiche du modèle (model card) à partir de ce que l'entraînement a produit : FICHE_MODELE.md."""
+import json
+
+SECTIONS = ["Détails du modèle", "Usage prévu", "Hors du champ", "Données", "Performances", "Analyse par groupe",
+            "Limites connues", "Surveillance", "Contact et décisions"]
+
+
+def ecrire_fiche(fiche, metriques):
+    g = metriques["groupes_age"]
+    jeunes, autres = g["moins de 25 ans"], g["25 ans et plus"]
+    ratio = jeunes["taux_accord"] / autres["taux_accord"]
+    lignes = [
+        f"# Fiche du modèle {fiche['version']}",
+        "## Détails du modèle",
+        f"Régression logistique (scikit-learn {fiche['scikit-learn']}) dans un pipeline avec sa préparation ; "
+        f"refus si la probabilité de défaut dépasse {fiche['seuil']:.4f} (coût 5 pour un mauvais payeur accepté, "
+        f"1 pour un bon client refusé). Données : empreinte MD5 {fiche['donnees_md5']}.",
+        "## Usage prévu",
+        "Aide à la décision pour des demandes de crédit à la consommation de particuliers, avec une personne qui "
+        "revoit tout refus contesté.",
+        "## Hors du champ",
+        "Crédit aux entreprises, crédit immobilier, décision sans possibilité de révision humaine, toute population "
+        "différente de celle des données (autre pays, autre époque).",
+        "## Données",
+        "German Credit (Statlog, UCI), 1 000 crédits accordés dans une banque du sud de l'Allemagne en 1973-1975, "
+        "mauvais payeurs surreprésentés ; 800 pour l'apprentissage, 200 mis de côté pour le test. Variables exclues "
+        "par la politique de crédit : téléphone, âge, situation personnelle, nationalité.",
+        "## Performances",
+        f"Coût moyen par dossier : {metriques['cout_validation']:.3f} en validation croisée, "
+        f"{metriques['cout_test']:.3f} sur le test (200 dossiers, intervalle large), contre "
+        f"{metriques['cout_tout_refuser']:.3f} pour la règle « tout refuser ».",
+        "## Analyse par groupe",
+        f"Taux d'accord : {jeunes['taux_accord']:.1%} pour les moins de 25 ans ({jeunes['n']} dossiers), "
+        f"{autres['taux_accord']:.1%} pour les autres ({autres['n']}) ; ratio {ratio:.2f}. Bons clients acceptés : "
+        f"{jeunes['accord_bons_clients']:.1%} contre {autres['accord_bons_clients']:.1%}. Le taux de défaut réel est "
+        "plus élevé chez les moins de 25 ans dans ces données ; l'écart est documenté et suivi, et sa correction "
+        "éventuelle relève de la conformité.",
+        "## Limites connues",
+        "Données anciennes et peu nombreuses ; codage erroné de plusieurs variables du jeu Statlog (Grömping, 2019), "
+        "dont la variable qui mêle sexe et situation familiale : aucune analyse par sexe n'est possible ; étiquettes "
+        "observées seulement pour les crédits accordés.",
+        "## Surveillance",
+        "Journal JSON par requête ; PSI par variable chaque mois (alerte au-delà de 0,25 trois fenêtres de suite) ; "
+        "calibration par cohorte d'octroi avec intervalle de Wilson ; taux d'accord par tranche d'âge.",
+        "## Contact et décisions",
+        "Équipe responsable du modèle ; toute mise en production passe par la porte de qualité de la CI.",
+    ]
+    return "\n\n".join(lignes) + "\n"`;
 
 const TESTCLIENT = `<p><strong>Dans cette leçon</strong>, le service est une vraie application FastAPI, appelée avec @@TestClient@@ dans ton navigateur (comme dans le cours API). La CI de Boucle lance en plus le même fichier avec un vrai serveur, dans un conteneur Docker (leçon mlops-06).</p>
 <p><strong>Sur ta machine</strong> : le service complet est dans le dépôt de Boucle, dossier @@exemples/service-credit@@ ; @@pip install -r requirements-test.txt@@ (versions épinglées et auditées), puis @@python entrainer.py@@ et @@uvicorn app:app --port 8000@@.</p>`;
@@ -467,6 +534,8 @@ ${APP}
 journal.setLevel(logging.WARNING)                 # pas de ligne de journal pendant les tests
 from fastapi.testclient import TestClient
 
+${CARTE}
+
 ${TESTS}
 
 def lancer():                                     # ce que fait pytest : appeler chaque test_… et noter les échecs
@@ -495,8 +564,8 @@ print(f"coût de validation : {m_complet['cout_validation']:.3f} avec téléphon
 python entrainer.py
 logistique-d5fc0503 {'cout_validation': 0.535, 'cout_test': 0.485, 'cout_tout_refuser': 0.7}
 python -m pytest -q tests
-........                                                                 [100%]
-8 passed in 1.55s
+.........                                                                [100%]
+9 passed in 1.24s
 ~~~
 <p><strong>Pièges.</strong></p>
 <ul>

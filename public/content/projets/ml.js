@@ -1,5 +1,5 @@
 /* Projets capstone de la roadmap ML (US-10b #107). pj-ml-api est devenu le fil rouge de la section IA (#252) :
-   l'identifiant est conservé, les jalons J2 à J4 seront reliés aux leçons des modules suivants. */
+   l'identifiant est conservé, les jalons J2 à J4 sont reliés aux leçons dl-38, llm-26 et mlops-13. */
 export default [
   {
     id: "pj-ml-api", roadmap: "ml", titre: "Fil rouge : plateforme de scoring de crédit assistée par IA", niveau: "Intermédiaire à avancé", duree: "8 à 10 semaines, en 4 jalons",
@@ -11,7 +11,7 @@ export default [
       "J1 : une page de limites (taille et ancienneté des données, erreurs de codage connues, variables sensibles) et une comparaison des taux de refus entre groupes.",
       "J2 (Deep learning, leçon dl-38) : un réseau de neurones tabulaire (plongements des variables catégorielles, API fonctionnelle à plusieurs entrées) comparé au modèle J1 sur les mêmes plis, avec arrêt précoce ; conclusion honnête, même s'il ne gagne pas.",
       "J3 (LLM, leçon llm-26) : un assistant qui rédige l'explication d'une décision à partir des contributions SHAP du dossier (exactes pour une régression logistique) et d'une politique de crédit (RAG sur un document fourni), sans inventer de chiffres ; un jeu de questions d'évaluation ; aucune clé d'API dans le dépôt.",
-      "J4 (MLOps) : le modèle versionné dans MLflow ; une API FastAPI @@POST /predire@@ validée par Pydantic, conteneurisée, testée par pytest dans la CI ; un rapport de dérive par variable avec un seuil d'alerte ; une fiche du modèle (model card)."
+      "J4 (MLOps, leçon mlops-13) : le modèle versionné dans MLflow ; une API FastAPI @@POST /predire@@ validée par Pydantic, conteneurisée, testée par pytest dans la CI ; un rapport de dérive par variable avec un seuil d'alerte ; une fiche du modèle (model card)."
     ],
     architecture: `german_credit.csv ──▶ J1 : pipeline scikit-learn (référence, modèles, seuil de coût) ──┐
                      └─▶ J2 : réseau de neurones tabulaire, mêmes plis ─────────────────┤ meilleur modèle
@@ -34,7 +34,7 @@ export default [
       "J4 : l'API répond en moins de 50 ms au 95e centile ; une dérive simulée (une variable décalée) est détectée."
     ],
     extensions: ["Refaire J1 sur le jeu corrigé South German Credit (UCI, 2019) et comparer.", "Réentraînement automatique déclenché par la dérive.", "Optimiser directement le coût en validation croisée (TunedThresholdClassifierCV)."],
-    lecons: ["mc-32", "mc-24", "mc-25", "mc-26", "mc-28", "dl-38", "dl-30", "dl-26", "llm-26", "llm-20", "llm-24", "sql-10", "api-04", "dl-15"],
+    lecons: ["mc-32", "mc-24", "mc-25", "mc-26", "mc-28", "dl-38", "dl-30", "dl-26", "llm-26", "llm-20", "llm-24", "mlops-13", "mlops-06", "mlops-08", "mlops-12", "sql-10", "api-04", "dl-15"],
     liens: [["German Credit (UCI)", "https://archive.ics.uci.edu/dataset/144/statlog+german+credit+data"], ["Guide scikit-learn", "https://scikit-learn.org/stable/user_guide.html"], ["MLflow", "https://mlflow.org/docs/latest/index.html"]]
   },
   {

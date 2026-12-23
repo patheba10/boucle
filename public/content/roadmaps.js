@@ -215,7 +215,7 @@ export default [
     { title: "MLOps et LLM", nodes: [
       { id: "ml-ops", title: "MLOps", desc: "Suivi d'expériences, versionnage des données et des modèles, déploiement en API, surveillance de la dérive.",
         skills: ["MLflow", "FastAPI", "Docker", "dérive des données"], project: "Le jalon J4 du fil rouge (page Projets) : servir le modèle de crédit derrière une API FastAPI conteneurisée, suivie dans MLflow et surveillée contre la dérive.",
-        lessons: ["mlops-01", "mlops-02", "mlops-03", "mlops-04", "mlops-05", "mlops-06", "mlops-07", "mlops-08", "mlops-09", "mlops-10"],
+        lessons: ["mlops-01", "mlops-02", "mlops-03", "mlops-04", "mlops-05", "mlops-06", "mlops-07", "mlops-08", "mlops-09", "mlops-10", "mlops-11", "mlops-12", "mlops-13"],
         links: [["MLflow", "https://mlflow.org/docs/latest/index.html"], ["FastAPI (fr)", "https://fastapi.tiangolo.com/fr/"]] },
       { id: "ml-llm-base", title: "LLM : fondations", desc: "Modèles de langage et perplexité, tokenisation BPE, plongements, attention multi-têtes et masque causal, RoPE, bloc transformer, BERT, GPT et T5, un mini-GPT entraîné, lois d'échelle et dimensionnement.",
         skills: ["perplexité", "BPE", "attention", "RoPE", "transformer", "lois d'échelle"], project: "Entraîner un mini-GPT au niveau des caractères, le comparer à des n-grammes par la perplexité sur un texte jamais vu, et dimensionner la mémoire nécessaire pour servir un vrai LLM.",
