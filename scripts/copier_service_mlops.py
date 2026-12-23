@@ -30,6 +30,7 @@ CONSTANTES = {
     "REQUIREMENTS": lire("requirements.txt"),
     "PORTE": lire("porte_qualite.py").split(MAIN)[0],
     "JOB": job(),
+    "CARTE": lire("fiche_modele.py").split(MAIN)[0],
 }
 
 texte = LECON.read_text(encoding="utf-8")

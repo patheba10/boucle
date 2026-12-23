@@ -45,6 +45,12 @@ def entrainer(C=1.0, exclues=("telephone",), ecrire=True):
     metriques = {"cout_validation": cout_moyen(y_app, p_val),
                  "cout_test": cout_moyen(y_test, modele.predict_proba(X_test)[:, 1]),
                  "cout_tout_refuser": cout_moyen(y_test, np.ones(len(y_test)))}
+    # équité : taux d'accord par tranche d'âge, sur les prédictions hors pli (l'âge n'est pas une variable du modèle)
+    age, accord = df.loc[X_app.index, "age"].to_numpy(), p_val <= SEUIL
+    metriques["groupes_age"] = {
+        nom: {"n": int(g.sum()), "taux_accord": float(accord[g].mean()),
+              "accord_bons_clients": float(accord[g & (y_app == 0)].mean())}
+        for nom, g in (("moins de 25 ans", age < 25), ("25 ans et plus", age >= 25))}
     if not ecrire:
         return modele, fiche, metriques
     joblib.dump(modele, "modele.joblib")
@@ -57,4 +63,4 @@ def entrainer(C=1.0, exclues=("telephone",), ecrire=True):
 
 if __name__ == "__main__":
     _, fiche, metriques = entrainer()
-    print(fiche["version"], {k: round(v, 3) for k, v in metriques.items()})
+    print(fiche["version"], {k: round(v, 3) for k, v in metriques.items() if isinstance(v, float)})

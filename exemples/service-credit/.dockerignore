@@ -5,3 +5,5 @@ data/
 metriques.json
 reference.json
 requirements-test.txt
+FICHE_MODELE.md
+fiche_modele.py

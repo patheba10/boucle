@@ -204,6 +204,9 @@ jobs:
       - name: Porte de qualité
         run: python porte_qualite.py
 
+      - name: Fiche du modèle
+        run: python fiche_modele.py
+
       - name: Tests du service et du modèle
         run: python -m pytest -q tests
 

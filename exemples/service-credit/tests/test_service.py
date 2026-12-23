@@ -8,6 +8,7 @@ from fastapi.testclient import TestClient
 
 from app import FICHE, app, modele
 from entrainer import DONNEES, entrainer
+from fiche_modele import SECTIONS, ecrire_fiche
 
 # --- début du corps des tests (repris tel quel dans la leçon mlops-05) ---
 client = TestClient(app)
@@ -82,3 +83,10 @@ def test_reproductible():
     a, _, _ = entrainer(ecrire=False)
     b, _, _ = entrainer(ecrire=False)
     assert np.array_equal(a[-1].coef_, b[-1].coef_)
+
+
+def test_fiche_du_modele_complete():
+    with open("metriques.json") as f:
+        texte = ecrire_fiche(FICHE, json.load(f))
+    titres = [l[3:] for l in texte.splitlines() if l.startswith("## ")]
+    assert titres == SECTIONS and FICHE["version"] in texte
