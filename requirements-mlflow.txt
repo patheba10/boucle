@@ -1,0 +1,15 @@
+# Job CI « Vérifier le code MLflow » : le code des leçons MLOps, écrit pour miniflow dans le navigateur, est rejoué avec
+# le vrai MLflow (scripts/verifier_mlflow.mjs), et miniflow est comparé à son API (tests/mlflow).
+# numpy, pandas et scikit-learn aux versions de Pyodide 0.29.5, comme requirements.txt ; FastAPI, Starlette, pydantic,
+# joblib et httpx2 aux versions du service de crédit (exemples/service-credit), pour la leçon mlops-13.
+mlflow==3.19.0
+numpy==2.2.5
+pandas==2.3.3
+scikit-learn==1.7.0
+scipy==1.14.1
+pytest==8.3.5
+fastapi==0.165.2
+starlette==1.10.0
+pydantic==2.14.4
+joblib==1.5.3
+httpx2==2.18.1

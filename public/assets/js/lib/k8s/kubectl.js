@@ -71,12 +71,12 @@ function must(cl, kind, name, ns) {
   if (!obj) throw new K8sErr("Error from server (NotFound): " + KINDS[kind].plural + (GROUPED[kind] ? "." + GROUPED[kind] : "") + ' "' + name + '" not found');
   return obj;
 }
-const GROUPED = { Deployment: "apps", ReplicaSet: "apps", Ingress: "networking.k8s.io", HorizontalPodAutoscaler: "autoscaling" };
+const GROUPED = { Deployment: "apps", ReplicaSet: "apps", Ingress: "networking.k8s.io", HorizontalPodAutoscaler: "autoscaling", Application: "argoproj.io" };
 
 /* ===================== affichage ===================== */
 function rowsFor(cl, kind, items, o) {
   const wide = o.o === "wide"; const nsCol = o.A;
-  const head = { Pod: ["NAME", "READY", "STATUS", "RESTARTS", "AGE", ...(wide ? ["IP", "NODE", "NOMINATED NODE", "READINESS GATES"] : [])], Deployment: ["NAME", "READY", "UP-TO-DATE", "AVAILABLE", "AGE", ...(wide ? ["CONTAINERS", "IMAGES", "SELECTOR"] : [])], ReplicaSet: ["NAME", "DESIRED", "CURRENT", "READY", "AGE", ...(wide ? ["CONTAINERS", "IMAGES", "SELECTOR"] : [])], Service: ["NAME", "TYPE", "CLUSTER-IP", "EXTERNAL-IP", "PORT(S)", "AGE", ...(wide ? ["SELECTOR"] : [])], ConfigMap: ["NAME", "DATA", "AGE"], Secret: ["NAME", "TYPE", "DATA", "AGE"], Namespace: ["NAME", "STATUS", "AGE"], Node: ["NAME", "STATUS", "ROLES", "AGE", "VERSION"], Endpoints: ["NAME", "ENDPOINTS", "AGE"], Ingress: ["NAME", "CLASS", "HOSTS", "ADDRESS", "PORTS", "AGE"], HorizontalPodAutoscaler: ["NAME", "REFERENCE", "TARGETS", "MINPODS", "MAXPODS", "REPLICAS", "AGE"], PersistentVolumeClaim: ["NAME", "STATUS", "VOLUME", "CAPACITY", "ACCESS MODES", "STORAGECLASS", "VOLUMEATTRIBUTESCLASS", "AGE"], ServiceAccount: ["NAME", "SECRETS", "AGE"], Role: ["NAME", "CREATED AT"], RoleBinding: ["NAME", "ROLE", "AGE"], Event: ["LAST SEEN", "TYPE", "REASON", "OBJECT", "MESSAGE"] }[kind];
+  const head = { Pod: ["NAME", "READY", "STATUS", "RESTARTS", "AGE", ...(wide ? ["IP", "NODE", "NOMINATED NODE", "READINESS GATES"] : [])], Deployment: ["NAME", "READY", "UP-TO-DATE", "AVAILABLE", "AGE", ...(wide ? ["CONTAINERS", "IMAGES", "SELECTOR"] : [])], ReplicaSet: ["NAME", "DESIRED", "CURRENT", "READY", "AGE", ...(wide ? ["CONTAINERS", "IMAGES", "SELECTOR"] : [])], Service: ["NAME", "TYPE", "CLUSTER-IP", "EXTERNAL-IP", "PORT(S)", "AGE", ...(wide ? ["SELECTOR"] : [])], ConfigMap: ["NAME", "DATA", "AGE"], Secret: ["NAME", "TYPE", "DATA", "AGE"], Namespace: ["NAME", "STATUS", "AGE"], Node: ["NAME", "STATUS", "ROLES", "AGE", "VERSION"], Endpoints: ["NAME", "ENDPOINTS", "AGE"], Ingress: ["NAME", "CLASS", "HOSTS", "ADDRESS", "PORTS", "AGE"], HorizontalPodAutoscaler: ["NAME", "REFERENCE", "TARGETS", "MINPODS", "MAXPODS", "REPLICAS", "AGE"], PersistentVolumeClaim: ["NAME", "STATUS", "VOLUME", "CAPACITY", "ACCESS MODES", "STORAGECLASS", "VOLUMEATTRIBUTESCLASS", "AGE"], ServiceAccount: ["NAME", "SECRETS", "AGE"], Role: ["NAME", "CREATED AT"], RoleBinding: ["NAME", "ROLE", "AGE"], Application: ["NAME", "SYNC STATUS", "HEALTH STATUS"], Event: ["LAST SEEN", "TYPE", "REASON", "OBJECT", "MESSAGE"] }[kind];
   const sel = (m) => Object.entries(m || {}).map(([k, v]) => k + "=" + v).join(",");
   const row = (x) => {
     const A = age(cl, x.metadata.creationTimestamp); const s = x.spec || {};
@@ -96,6 +96,7 @@ function rowsFor(cl, kind, items, o) {
       case "ServiceAccount": return [x.metadata.name, 0, A];
       case "Role": return [x.metadata.name, "2026-11-12T09:30:00Z"];
       case "RoleBinding": return [x.metadata.name, "Role/" + (x.roleRef || {}).name, A];
+      case "Application": return [x.metadata.name, ((x.status || {}).sync || {}).status || "", ((x.status || {}).health || {}).status || ""];
       default: return [x.metadata.name, A];
     }
   };

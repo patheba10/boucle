@@ -1,0 +1,1001 @@
+statut_compte,duree_mois,historique,objet,montant,epargne,anciennete_emploi,taux_effort,statut_personnel,autres_debiteurs,anciennete_residence,patrimoine,age,autres_credits,logement,nb_credits,emploi,personnes_a_charge,telephone,travailleur_etranger,defaut
+< 0 DM,6,compte critique,radio ou télévision,1169,inconnue ou aucune,>= 7 ans,4,homme célibataire,aucun,4,immobilier,67,aucun,propriétaire,2,employé qualifié,1,oui,oui,0
+0 à 200 DM,48,crédits en cours remboursés à temps,radio ou télévision,5951,< 100 DM,1 à 4 ans,2,"femme divorcée, séparée ou mariée",aucun,2,immobilier,22,aucun,propriétaire,1,employé qualifié,1,non,oui,1
+aucun compte,12,compte critique,études,2096,< 100 DM,4 à 7 ans,2,homme célibataire,aucun,3,immobilier,49,aucun,propriétaire,1,non qualifié résident,2,non,oui,0
+< 0 DM,42,crédits en cours remboursés à temps,mobilier,7882,< 100 DM,4 à 7 ans,2,homme célibataire,garant,4,épargne-logement ou assurance vie,45,aucun,logé gratuitement,1,employé qualifié,2,non,oui,0
+< 0 DM,24,retards passés,voiture neuve,4870,< 100 DM,1 à 4 ans,3,homme célibataire,aucun,4,inconnu ou aucun,53,aucun,logé gratuitement,2,employé qualifié,2,non,oui,1
+aucun compte,36,crédits en cours remboursés à temps,études,9055,inconnue ou aucune,1 à 4 ans,2,homme célibataire,aucun,4,inconnu ou aucun,35,aucun,logé gratuitement,1,non qualifié résident,2,oui,oui,0
+aucun compte,24,crédits en cours remboursés à temps,mobilier,2835,500 à 1000 DM,>= 7 ans,3,homme célibataire,aucun,4,épargne-logement ou assurance vie,53,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+0 à 200 DM,36,crédits en cours remboursés à temps,voiture d'occasion,6948,< 100 DM,1 à 4 ans,2,homme célibataire,aucun,2,voiture ou autre,35,aucun,locataire,1,cadre ou indépendant,1,oui,oui,0
+aucun compte,12,crédits en cours remboursés à temps,radio ou télévision,3059,>= 1000 DM,4 à 7 ans,2,homme divorcé ou séparé,aucun,4,immobilier,61,aucun,propriétaire,1,non qualifié résident,1,non,oui,0
+0 à 200 DM,30,compte critique,voiture neuve,5234,< 100 DM,sans emploi,4,homme marié ou veuf,aucun,2,voiture ou autre,28,aucun,propriétaire,2,cadre ou indépendant,1,non,oui,1
+0 à 200 DM,12,crédits en cours remboursés à temps,voiture neuve,1295,< 100 DM,< 1 an,3,"femme divorcée, séparée ou mariée",aucun,1,voiture ou autre,25,aucun,locataire,1,employé qualifié,1,non,oui,1
+< 0 DM,48,crédits en cours remboursés à temps,entreprise,4308,< 100 DM,< 1 an,3,"femme divorcée, séparée ou mariée",aucun,4,épargne-logement ou assurance vie,24,aucun,locataire,1,employé qualifié,1,non,oui,1
+0 à 200 DM,12,crédits en cours remboursés à temps,radio ou télévision,1567,< 100 DM,1 à 4 ans,1,"femme divorcée, séparée ou mariée",aucun,1,voiture ou autre,22,aucun,propriétaire,1,employé qualifié,1,oui,oui,0
+< 0 DM,24,compte critique,voiture neuve,1199,< 100 DM,>= 7 ans,4,homme célibataire,aucun,4,voiture ou autre,60,aucun,propriétaire,2,non qualifié résident,1,non,oui,1
+< 0 DM,15,crédits en cours remboursés à temps,voiture neuve,1403,< 100 DM,1 à 4 ans,2,"femme divorcée, séparée ou mariée",aucun,4,voiture ou autre,28,aucun,locataire,1,employé qualifié,1,non,oui,0
+< 0 DM,24,crédits en cours remboursés à temps,radio ou télévision,1282,100 à 500 DM,1 à 4 ans,4,"femme divorcée, séparée ou mariée",aucun,2,voiture ou autre,32,aucun,propriétaire,1,non qualifié résident,1,non,oui,1
+aucun compte,24,compte critique,radio ou télévision,2424,inconnue ou aucune,>= 7 ans,4,homme célibataire,aucun,4,épargne-logement ou assurance vie,53,aucun,propriétaire,2,employé qualifié,1,non,oui,0
+< 0 DM,30,aucun crédit ou tous remboursés,entreprise,8072,inconnue ou aucune,< 1 an,2,homme célibataire,aucun,3,voiture ou autre,25,banque,propriétaire,3,employé qualifié,1,non,oui,0
+0 à 200 DM,24,crédits en cours remboursés à temps,voiture d'occasion,12579,< 100 DM,>= 7 ans,4,"femme divorcée, séparée ou mariée",aucun,2,inconnu ou aucun,44,aucun,logé gratuitement,1,cadre ou indépendant,1,oui,oui,1
+aucun compte,24,crédits en cours remboursés à temps,radio ou télévision,3430,500 à 1000 DM,>= 7 ans,3,homme célibataire,aucun,2,voiture ou autre,31,aucun,propriétaire,1,employé qualifié,2,oui,oui,0
+aucun compte,9,compte critique,voiture neuve,2134,< 100 DM,1 à 4 ans,4,homme célibataire,aucun,4,voiture ou autre,48,aucun,propriétaire,3,employé qualifié,1,oui,oui,0
+< 0 DM,6,crédits en cours remboursés à temps,radio ou télévision,2647,500 à 1000 DM,1 à 4 ans,2,homme célibataire,aucun,3,immobilier,44,aucun,locataire,1,employé qualifié,2,non,oui,0
+< 0 DM,10,compte critique,voiture neuve,2241,< 100 DM,< 1 an,1,homme célibataire,aucun,3,immobilier,48,aucun,locataire,2,non qualifié résident,2,non,non,0
+0 à 200 DM,12,compte critique,voiture d'occasion,1804,100 à 500 DM,< 1 an,3,homme célibataire,aucun,4,épargne-logement ou assurance vie,44,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+aucun compte,10,compte critique,mobilier,2069,inconnue ou aucune,1 à 4 ans,2,homme marié ou veuf,aucun,1,voiture ou autre,26,aucun,propriétaire,2,employé qualifié,1,non,non,0
+< 0 DM,6,crédits en cours remboursés à temps,mobilier,1374,< 100 DM,1 à 4 ans,1,homme célibataire,aucun,2,immobilier,36,banque,propriétaire,1,non qualifié résident,1,oui,oui,0
+aucun compte,6,aucun crédit ou tous remboursés,radio ou télévision,426,< 100 DM,>= 7 ans,4,homme marié ou veuf,aucun,4,voiture ou autre,39,aucun,propriétaire,1,non qualifié résident,1,non,oui,0
+>= 200 DM,12,tous remboursés dans cette banque,radio ou télévision,409,>= 1000 DM,1 à 4 ans,3,"femme divorcée, séparée ou mariée",aucun,3,immobilier,42,aucun,locataire,2,employé qualifié,1,non,oui,0
+0 à 200 DM,7,crédits en cours remboursés à temps,radio ou télévision,2415,< 100 DM,1 à 4 ans,3,homme célibataire,garant,2,immobilier,34,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+< 0 DM,60,retards passés,entreprise,6836,< 100 DM,>= 7 ans,3,homme célibataire,aucun,4,inconnu ou aucun,63,aucun,propriétaire,2,employé qualifié,1,oui,oui,1
+0 à 200 DM,18,crédits en cours remboursés à temps,entreprise,1913,>= 1000 DM,< 1 an,3,homme marié ou veuf,aucun,3,immobilier,36,banque,propriétaire,1,employé qualifié,1,oui,oui,0
+< 0 DM,24,crédits en cours remboursés à temps,mobilier,4020,< 100 DM,1 à 4 ans,2,homme célibataire,aucun,2,voiture ou autre,27,magasins,propriétaire,1,employé qualifié,1,non,oui,0
+0 à 200 DM,18,crédits en cours remboursés à temps,voiture neuve,5866,100 à 500 DM,1 à 4 ans,2,homme célibataire,aucun,2,voiture ou autre,30,aucun,propriétaire,2,employé qualifié,1,oui,oui,0
+aucun compte,12,compte critique,entreprise,1264,inconnue ou aucune,>= 7 ans,4,homme célibataire,aucun,4,inconnu ou aucun,57,aucun,locataire,1,non qualifié résident,1,non,oui,0
+>= 200 DM,12,crédits en cours remboursés à temps,mobilier,1474,< 100 DM,< 1 an,4,"femme divorcée, séparée ou mariée",aucun,1,épargne-logement ou assurance vie,33,banque,propriétaire,1,cadre ou indépendant,1,oui,oui,0
+0 à 200 DM,45,compte critique,radio ou télévision,4746,< 100 DM,< 1 an,4,homme célibataire,aucun,2,épargne-logement ou assurance vie,25,aucun,propriétaire,2,non qualifié résident,1,non,oui,1
+aucun compte,48,compte critique,études,6110,< 100 DM,1 à 4 ans,1,homme célibataire,aucun,3,inconnu ou aucun,31,banque,logé gratuitement,1,employé qualifié,1,oui,oui,0
+>= 200 DM,18,crédits en cours remboursés à temps,radio ou télévision,2100,< 100 DM,1 à 4 ans,4,homme célibataire,co-emprunteur,2,immobilier,37,magasins,propriétaire,1,employé qualifié,1,non,oui,1
+>= 200 DM,10,crédits en cours remboursés à temps,électroménager,1225,< 100 DM,1 à 4 ans,2,homme célibataire,aucun,2,voiture ou autre,37,aucun,propriétaire,1,employé qualifié,1,oui,oui,0
+0 à 200 DM,9,crédits en cours remboursés à temps,radio ou télévision,458,< 100 DM,1 à 4 ans,4,homme célibataire,aucun,3,immobilier,24,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+aucun compte,30,crédits en cours remboursés à temps,radio ou télévision,2333,500 à 1000 DM,>= 7 ans,4,homme célibataire,aucun,2,voiture ou autre,30,banque,propriétaire,1,cadre ou indépendant,1,non,oui,0
+0 à 200 DM,12,crédits en cours remboursés à temps,radio ou télévision,1158,500 à 1000 DM,1 à 4 ans,3,homme divorcé ou séparé,aucun,1,voiture ou autre,26,aucun,propriétaire,1,employé qualifié,1,oui,oui,0
+0 à 200 DM,18,retards passés,réparations,6204,< 100 DM,1 à 4 ans,2,homme célibataire,aucun,4,immobilier,44,aucun,propriétaire,1,non qualifié résident,2,oui,oui,0
+< 0 DM,30,compte critique,voiture d'occasion,6187,100 à 500 DM,4 à 7 ans,1,homme marié ou veuf,aucun,4,voiture ou autre,24,aucun,locataire,2,employé qualifié,1,non,oui,0
+< 0 DM,48,compte critique,voiture d'occasion,6143,< 100 DM,>= 7 ans,4,"femme divorcée, séparée ou mariée",aucun,4,inconnu ou aucun,58,magasins,logé gratuitement,2,non qualifié résident,1,non,oui,1
+aucun compte,11,compte critique,voiture neuve,1393,< 100 DM,< 1 an,4,"femme divorcée, séparée ou mariée",aucun,4,voiture ou autre,35,aucun,propriétaire,2,cadre ou indépendant,1,non,oui,0
+aucun compte,36,crédits en cours remboursés à temps,radio ou télévision,2299,500 à 1000 DM,>= 7 ans,4,homme célibataire,aucun,4,voiture ou autre,39,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+< 0 DM,6,crédits en cours remboursés à temps,voiture d'occasion,1352,500 à 1000 DM,sans emploi,1,"femme divorcée, séparée ou mariée",aucun,2,épargne-logement ou assurance vie,23,aucun,locataire,1,sans emploi ou non qualifié non résident,1,oui,oui,0
+aucun compte,11,compte critique,voiture neuve,7228,< 100 DM,1 à 4 ans,1,homme célibataire,aucun,4,épargne-logement ou assurance vie,39,aucun,propriétaire,2,non qualifié résident,1,non,oui,0
+aucun compte,12,crédits en cours remboursés à temps,radio ou télévision,2073,100 à 500 DM,1 à 4 ans,4,"femme divorcée, séparée ou mariée",co-emprunteur,2,immobilier,28,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+0 à 200 DM,24,retards passés,mobilier,2333,inconnue ou aucune,< 1 an,4,homme célibataire,aucun,2,épargne-logement ou assurance vie,29,banque,propriétaire,1,non qualifié résident,1,non,oui,0
+0 à 200 DM,27,retards passés,voiture d'occasion,5965,< 100 DM,>= 7 ans,1,homme célibataire,aucun,2,voiture ou autre,30,aucun,propriétaire,2,cadre ou indépendant,1,oui,oui,0
+aucun compte,12,crédits en cours remboursés à temps,radio ou télévision,1262,< 100 DM,1 à 4 ans,3,homme célibataire,aucun,2,voiture ou autre,25,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+aucun compte,18,crédits en cours remboursés à temps,voiture d'occasion,3378,inconnue ou aucune,1 à 4 ans,2,homme célibataire,aucun,1,épargne-logement ou assurance vie,31,aucun,propriétaire,1,employé qualifié,1,oui,oui,0
+0 à 200 DM,36,retards passés,voiture neuve,2225,< 100 DM,>= 7 ans,4,homme célibataire,aucun,4,inconnu ou aucun,57,banque,logé gratuitement,2,employé qualifié,1,oui,oui,1
+aucun compte,6,tous remboursés dans cette banque,voiture neuve,783,inconnue ou aucune,1 à 4 ans,1,homme célibataire,garant,2,immobilier,26,magasins,propriétaire,1,non qualifié résident,2,non,oui,0
+0 à 200 DM,12,crédits en cours remboursés à temps,radio ou télévision,6468,inconnue ou aucune,sans emploi,2,homme célibataire,aucun,1,inconnu ou aucun,52,aucun,propriétaire,1,cadre ou indépendant,1,oui,oui,1
+aucun compte,36,compte critique,radio ou télévision,9566,< 100 DM,1 à 4 ans,2,"femme divorcée, séparée ou mariée",aucun,2,voiture ou autre,31,magasins,propriétaire,2,employé qualifié,1,non,oui,0
+>= 200 DM,18,crédits en cours remboursés à temps,voiture neuve,1961,< 100 DM,>= 7 ans,3,"femme divorcée, séparée ou mariée",aucun,2,voiture ou autre,23,aucun,propriétaire,1,cadre ou indépendant,1,non,oui,0
+< 0 DM,36,compte critique,mobilier,6229,< 100 DM,< 1 an,4,"femme divorcée, séparée ou mariée",co-emprunteur,4,inconnu ou aucun,23,aucun,locataire,2,non qualifié résident,1,oui,oui,1
+0 à 200 DM,9,crédits en cours remboursés à temps,entreprise,1391,< 100 DM,1 à 4 ans,2,homme marié ou veuf,aucun,1,immobilier,27,banque,propriétaire,1,employé qualifié,1,oui,oui,0
+0 à 200 DM,15,compte critique,radio ou télévision,1537,inconnue ou aucune,>= 7 ans,4,homme célibataire,garant,4,immobilier,50,aucun,propriétaire,2,employé qualifié,1,oui,oui,0
+0 à 200 DM,36,aucun crédit ou tous remboursés,entreprise,1953,< 100 DM,>= 7 ans,4,homme célibataire,aucun,4,inconnu ou aucun,61,aucun,logé gratuitement,1,cadre ou indépendant,1,oui,oui,1
+0 à 200 DM,48,aucun crédit ou tous remboursés,entreprise,14421,< 100 DM,1 à 4 ans,2,homme célibataire,aucun,2,voiture ou autre,25,aucun,propriétaire,1,employé qualifié,1,oui,oui,1
+aucun compte,24,crédits en cours remboursés à temps,radio ou télévision,3181,< 100 DM,< 1 an,4,"femme divorcée, séparée ou mariée",aucun,4,épargne-logement ou assurance vie,26,aucun,propriétaire,1,employé qualifié,1,oui,oui,0
+aucun compte,27,crédits en cours remboursés à temps,réparations,5190,inconnue ou aucune,>= 7 ans,4,homme célibataire,aucun,4,épargne-logement ou assurance vie,48,aucun,propriétaire,4,employé qualifié,2,oui,oui,0
+aucun compte,12,crédits en cours remboursés à temps,radio ou télévision,2171,< 100 DM,< 1 an,2,"femme divorcée, séparée ou mariée",aucun,2,voiture ou autre,29,banque,propriétaire,1,employé qualifié,1,non,oui,0
+0 à 200 DM,12,crédits en cours remboursés à temps,voiture neuve,1007,>= 1000 DM,1 à 4 ans,4,homme marié ou veuf,aucun,1,immobilier,22,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+aucun compte,36,crédits en cours remboursés à temps,études,1819,< 100 DM,1 à 4 ans,4,homme célibataire,aucun,4,inconnu ou aucun,37,magasins,logé gratuitement,1,employé qualifié,1,oui,oui,1
+aucun compte,36,crédits en cours remboursés à temps,radio ou télévision,2394,inconnue ou aucune,1 à 4 ans,4,"femme divorcée, séparée ou mariée",aucun,4,voiture ou autre,25,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+aucun compte,36,crédits en cours remboursés à temps,voiture d'occasion,8133,< 100 DM,1 à 4 ans,1,"femme divorcée, séparée ou mariée",aucun,2,épargne-logement ou assurance vie,30,banque,propriétaire,1,employé qualifié,1,non,oui,0
+aucun compte,7,compte critique,radio ou télévision,730,inconnue ou aucune,>= 7 ans,4,homme célibataire,aucun,2,épargne-logement ou assurance vie,46,aucun,locataire,2,non qualifié résident,1,oui,oui,0
+< 0 DM,8,compte critique,autre,1164,< 100 DM,>= 7 ans,3,homme célibataire,aucun,4,inconnu ou aucun,51,banque,logé gratuitement,2,cadre ou indépendant,2,oui,oui,0
+0 à 200 DM,42,compte critique,entreprise,5954,< 100 DM,4 à 7 ans,2,"femme divorcée, séparée ou mariée",aucun,1,immobilier,41,banque,propriétaire,2,non qualifié résident,1,non,oui,0
+< 0 DM,36,crédits en cours remboursés à temps,études,1977,inconnue ou aucune,>= 7 ans,4,homme célibataire,aucun,4,inconnu ou aucun,40,aucun,propriétaire,1,cadre ou indépendant,1,oui,oui,1
+< 0 DM,12,compte critique,voiture d'occasion,1526,< 100 DM,>= 7 ans,4,homme célibataire,aucun,4,inconnu ou aucun,66,aucun,logé gratuitement,2,cadre ou indépendant,1,non,oui,0
+< 0 DM,42,crédits en cours remboursés à temps,radio ou télévision,3965,< 100 DM,< 1 an,4,homme célibataire,aucun,3,voiture ou autre,34,aucun,propriétaire,1,employé qualifié,1,non,oui,1
+0 à 200 DM,11,retards passés,radio ou télévision,4771,< 100 DM,4 à 7 ans,2,homme célibataire,aucun,4,épargne-logement ou assurance vie,51,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+aucun compte,54,aucun crédit ou tous remboursés,voiture d'occasion,9436,inconnue ou aucune,1 à 4 ans,2,homme célibataire,aucun,2,épargne-logement ou assurance vie,39,aucun,propriétaire,1,non qualifié résident,2,non,oui,0
+0 à 200 DM,30,crédits en cours remboursés à temps,mobilier,3832,< 100 DM,< 1 an,2,homme marié ou veuf,aucun,1,épargne-logement ou assurance vie,22,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+aucun compte,24,crédits en cours remboursés à temps,radio ou télévision,5943,inconnue ou aucune,< 1 an,1,"femme divorcée, séparée ou mariée",aucun,1,voiture ou autre,44,aucun,propriétaire,2,employé qualifié,1,oui,oui,1
+aucun compte,15,crédits en cours remboursés à temps,radio ou télévision,1213,500 à 1000 DM,>= 7 ans,4,homme célibataire,aucun,3,épargne-logement ou assurance vie,47,magasins,propriétaire,1,employé qualifié,1,oui,oui,0
+aucun compte,18,crédits en cours remboursés à temps,entreprise,1568,100 à 500 DM,1 à 4 ans,3,"femme divorcée, séparée ou mariée",aucun,4,épargne-logement ou assurance vie,24,aucun,locataire,1,non qualifié résident,1,non,oui,0
+< 0 DM,24,crédits en cours remboursés à temps,autre,1755,< 100 DM,>= 7 ans,4,"femme divorcée, séparée ou mariée",garant,4,immobilier,58,aucun,propriétaire,1,non qualifié résident,1,oui,oui,0
+< 0 DM,10,crédits en cours remboursés à temps,radio ou télévision,2315,< 100 DM,>= 7 ans,3,homme célibataire,aucun,4,immobilier,52,aucun,propriétaire,1,non qualifié résident,1,non,oui,0
+aucun compte,12,compte critique,entreprise,1412,< 100 DM,1 à 4 ans,4,"femme divorcée, séparée ou mariée",garant,2,immobilier,29,aucun,propriétaire,2,cadre ou indépendant,1,oui,oui,0
+0 à 200 DM,18,compte critique,mobilier,1295,< 100 DM,< 1 an,4,"femme divorcée, séparée ou mariée",aucun,1,épargne-logement ou assurance vie,27,aucun,propriétaire,2,employé qualifié,1,non,oui,0
+0 à 200 DM,36,crédits en cours remboursés à temps,études,12612,100 à 500 DM,1 à 4 ans,1,homme célibataire,aucun,4,inconnu ou aucun,47,aucun,logé gratuitement,1,employé qualifié,2,oui,oui,1
+< 0 DM,18,crédits en cours remboursés à temps,voiture neuve,2249,100 à 500 DM,4 à 7 ans,4,homme célibataire,aucun,3,voiture ou autre,30,aucun,propriétaire,1,cadre ou indépendant,2,oui,oui,0
+< 0 DM,12,aucun crédit ou tous remboursés,réparations,1108,< 100 DM,4 à 7 ans,4,homme célibataire,aucun,3,immobilier,28,aucun,propriétaire,2,employé qualifié,1,non,oui,1
+aucun compte,12,compte critique,radio ou télévision,618,< 100 DM,>= 7 ans,4,homme célibataire,aucun,4,immobilier,56,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+< 0 DM,12,compte critique,voiture d'occasion,1409,< 100 DM,>= 7 ans,4,homme célibataire,aucun,3,immobilier,54,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+aucun compte,12,compte critique,radio ou télévision,797,inconnue ou aucune,>= 7 ans,4,"femme divorcée, séparée ou mariée",aucun,3,épargne-logement ou assurance vie,33,banque,propriétaire,1,non qualifié résident,2,non,oui,1
+>= 200 DM,24,compte critique,mobilier,3617,inconnue ou aucune,>= 7 ans,4,homme célibataire,co-emprunteur,4,inconnu ou aucun,20,aucun,locataire,2,employé qualifié,1,non,oui,0
+0 à 200 DM,12,crédits en cours remboursés à temps,voiture neuve,1318,>= 1000 DM,>= 7 ans,4,homme célibataire,aucun,4,immobilier,54,aucun,propriétaire,1,employé qualifié,1,oui,oui,0
+0 à 200 DM,54,aucun crédit ou tous remboursés,entreprise,15945,< 100 DM,< 1 an,3,homme célibataire,aucun,4,inconnu ou aucun,58,aucun,locataire,1,employé qualifié,1,oui,oui,1
+aucun compte,12,compte critique,études,2012,inconnue ou aucune,4 à 7 ans,4,"femme divorcée, séparée ou mariée",aucun,2,voiture ou autre,61,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+0 à 200 DM,18,crédits en cours remboursés à temps,entreprise,2622,100 à 500 DM,1 à 4 ans,4,homme célibataire,aucun,4,voiture ou autre,34,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+0 à 200 DM,36,compte critique,radio ou télévision,2337,< 100 DM,>= 7 ans,4,homme célibataire,aucun,4,immobilier,36,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+0 à 200 DM,20,retards passés,voiture d'occasion,7057,inconnue ou aucune,4 à 7 ans,3,homme célibataire,aucun,4,épargne-logement ou assurance vie,36,banque,locataire,2,cadre ou indépendant,2,oui,oui,0
+aucun compte,24,crédits en cours remboursés à temps,voiture neuve,1469,100 à 500 DM,>= 7 ans,4,homme marié ou veuf,aucun,4,immobilier,41,aucun,locataire,1,non qualifié résident,1,non,oui,0
+0 à 200 DM,36,crédits en cours remboursés à temps,radio ou télévision,2323,< 100 DM,4 à 7 ans,4,homme célibataire,aucun,4,voiture ou autre,24,aucun,locataire,1,employé qualifié,1,non,oui,0
+aucun compte,6,retards passés,radio ou télévision,932,< 100 DM,1 à 4 ans,3,"femme divorcée, séparée ou mariée",aucun,2,immobilier,24,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+0 à 200 DM,9,compte critique,mobilier,1919,< 100 DM,4 à 7 ans,4,homme célibataire,aucun,3,voiture ou autre,35,aucun,locataire,1,employé qualifié,1,oui,oui,0
+aucun compte,12,crédits en cours remboursés à temps,voiture d'occasion,2445,inconnue ou aucune,< 1 an,2,homme marié ou veuf,aucun,4,voiture ou autre,26,aucun,locataire,1,employé qualifié,1,oui,oui,0
+0 à 200 DM,24,compte critique,autre,11938,< 100 DM,1 à 4 ans,2,homme célibataire,co-emprunteur,3,voiture ou autre,39,aucun,propriétaire,2,cadre ou indépendant,2,oui,oui,1
+aucun compte,18,tous remboursés dans cette banque,voiture neuve,6458,< 100 DM,>= 7 ans,2,homme célibataire,aucun,4,inconnu ou aucun,39,banque,propriétaire,2,cadre ou indépendant,2,oui,oui,1
+0 à 200 DM,12,crédits en cours remboursés à temps,voiture neuve,6078,< 100 DM,4 à 7 ans,2,homme célibataire,aucun,2,voiture ou autre,32,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+< 0 DM,24,crédits en cours remboursés à temps,mobilier,7721,inconnue ou aucune,< 1 an,1,"femme divorcée, séparée ou mariée",aucun,2,épargne-logement ou assurance vie,30,aucun,propriétaire,1,employé qualifié,1,oui,non,0
+0 à 200 DM,14,crédits en cours remboursés à temps,entreprise,1410,500 à 1000 DM,>= 7 ans,1,homme marié ou veuf,aucun,2,immobilier,35,aucun,propriétaire,1,employé qualifié,1,oui,oui,0
+0 à 200 DM,6,retards passés,entreprise,1449,100 à 500 DM,>= 7 ans,1,homme divorcé ou séparé,aucun,2,voiture ou autre,31,banque,propriétaire,2,employé qualifié,2,non,oui,0
+>= 200 DM,15,crédits en cours remboursés à temps,études,392,< 100 DM,< 1 an,4,"femme divorcée, séparée ou mariée",aucun,4,épargne-logement ou assurance vie,23,aucun,locataire,1,employé qualifié,1,oui,oui,0
+0 à 200 DM,18,crédits en cours remboursés à temps,voiture neuve,6260,< 100 DM,4 à 7 ans,3,homme célibataire,aucun,3,immobilier,28,aucun,locataire,1,non qualifié résident,1,non,oui,0
+aucun compte,36,compte critique,voiture neuve,7855,< 100 DM,1 à 4 ans,4,"femme divorcée, séparée ou mariée",aucun,2,immobilier,25,magasins,propriétaire,2,employé qualifié,1,oui,oui,1
+< 0 DM,12,crédits en cours remboursés à temps,radio ou télévision,1680,500 à 1000 DM,>= 7 ans,3,homme marié ou veuf,aucun,1,immobilier,35,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+aucun compte,48,compte critique,radio ou télévision,3578,inconnue ou aucune,>= 7 ans,4,homme célibataire,aucun,1,immobilier,47,aucun,propriétaire,1,employé qualifié,1,oui,oui,0
+< 0 DM,42,crédits en cours remboursés à temps,radio ou télévision,7174,inconnue ou aucune,4 à 7 ans,4,"femme divorcée, séparée ou mariée",aucun,3,voiture ou autre,30,aucun,propriétaire,1,cadre ou indépendant,1,oui,oui,1
+< 0 DM,10,compte critique,mobilier,2132,inconnue ou aucune,< 1 an,2,"femme divorcée, séparée ou mariée",co-emprunteur,3,immobilier,27,aucun,locataire,2,employé qualifié,1,non,non,0
+< 0 DM,33,compte critique,mobilier,4281,500 à 1000 DM,1 à 4 ans,1,"femme divorcée, séparée ou mariée",aucun,4,voiture ou autre,23,aucun,propriétaire,2,employé qualifié,1,non,oui,1
+0 à 200 DM,12,compte critique,voiture neuve,2366,500 à 1000 DM,4 à 7 ans,3,homme divorcé ou séparé,aucun,3,voiture ou autre,36,aucun,propriétaire,1,cadre ou indépendant,1,oui,oui,0
+< 0 DM,21,crédits en cours remboursés à temps,radio ou télévision,1835,< 100 DM,1 à 4 ans,3,"femme divorcée, séparée ou mariée",aucun,2,immobilier,25,aucun,propriétaire,2,employé qualifié,1,oui,oui,1
+aucun compte,24,compte critique,voiture d'occasion,3868,< 100 DM,>= 7 ans,4,"femme divorcée, séparée ou mariée",aucun,2,voiture ou autre,41,aucun,locataire,2,cadre ou indépendant,1,oui,oui,0
+aucun compte,12,crédits en cours remboursés à temps,mobilier,1768,< 100 DM,1 à 4 ans,3,homme célibataire,aucun,2,immobilier,24,aucun,locataire,1,non qualifié résident,1,non,oui,0
+>= 200 DM,10,compte critique,voiture neuve,781,< 100 DM,>= 7 ans,4,homme célibataire,aucun,4,inconnu ou aucun,63,aucun,logé gratuitement,2,employé qualifié,1,oui,oui,0
+0 à 200 DM,18,crédits en cours remboursés à temps,mobilier,1924,inconnue ou aucune,< 1 an,4,"femme divorcée, séparée ou mariée",aucun,3,immobilier,27,aucun,locataire,1,employé qualifié,1,non,oui,1
+< 0 DM,12,compte critique,voiture neuve,2121,< 100 DM,1 à 4 ans,4,homme célibataire,aucun,2,épargne-logement ou assurance vie,30,aucun,propriétaire,2,employé qualifié,1,non,oui,0
+< 0 DM,12,crédits en cours remboursés à temps,radio ou télévision,701,< 100 DM,1 à 4 ans,4,homme marié ou veuf,aucun,2,immobilier,40,aucun,propriétaire,1,non qualifié résident,1,non,oui,0
+0 à 200 DM,12,crédits en cours remboursés à temps,réparations,639,< 100 DM,1 à 4 ans,4,homme célibataire,aucun,2,voiture ou autre,30,aucun,propriétaire,1,employé qualifié,1,non,oui,1
+0 à 200 DM,12,compte critique,voiture d'occasion,1860,< 100 DM,sans emploi,4,homme célibataire,aucun,2,voiture ou autre,34,aucun,propriétaire,2,cadre ou indépendant,1,oui,oui,0
+< 0 DM,12,compte critique,voiture neuve,3499,< 100 DM,1 à 4 ans,3,"femme divorcée, séparée ou mariée",co-emprunteur,2,immobilier,29,aucun,propriétaire,2,employé qualifié,1,non,oui,1
+0 à 200 DM,48,crédits en cours remboursés à temps,voiture neuve,8487,inconnue ou aucune,4 à 7 ans,1,"femme divorcée, séparée ou mariée",aucun,2,voiture ou autre,24,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+< 0 DM,36,retards passés,études,6887,< 100 DM,1 à 4 ans,4,homme célibataire,aucun,3,épargne-logement ou assurance vie,29,magasins,propriétaire,1,employé qualifié,1,oui,oui,1
+aucun compte,15,crédits en cours remboursés à temps,mobilier,2708,< 100 DM,< 1 an,2,homme célibataire,aucun,3,épargne-logement ou assurance vie,27,banque,propriétaire,2,non qualifié résident,1,non,oui,0
+aucun compte,18,crédits en cours remboursés à temps,mobilier,1984,< 100 DM,1 à 4 ans,4,homme célibataire,aucun,4,inconnu ou aucun,47,banque,logé gratuitement,2,employé qualifié,1,non,oui,0
+aucun compte,60,crédits en cours remboursés à temps,radio ou télévision,10144,100 à 500 DM,4 à 7 ans,2,"femme divorcée, séparée ou mariée",aucun,4,immobilier,21,aucun,propriétaire,1,employé qualifié,1,oui,oui,0
+aucun compte,12,compte critique,radio ou télévision,1240,inconnue ou aucune,>= 7 ans,4,"femme divorcée, séparée ou mariée",aucun,2,immobilier,38,aucun,propriétaire,2,employé qualifié,1,oui,oui,0
+aucun compte,27,retards passés,voiture d'occasion,8613,>= 1000 DM,1 à 4 ans,2,homme célibataire,aucun,2,voiture ou autre,27,aucun,propriétaire,2,employé qualifié,1,non,oui,0
+0 à 200 DM,12,crédits en cours remboursés à temps,radio ou télévision,766,500 à 1000 DM,1 à 4 ans,4,homme célibataire,aucun,3,immobilier,66,aucun,propriétaire,1,non qualifié résident,1,non,oui,1
+0 à 200 DM,15,compte critique,radio ou télévision,2728,inconnue ou aucune,4 à 7 ans,4,homme célibataire,garant,2,immobilier,35,banque,propriétaire,3,employé qualifié,1,oui,oui,0
+>= 200 DM,12,crédits en cours remboursés à temps,radio ou télévision,1881,< 100 DM,1 à 4 ans,2,"femme divorcée, séparée ou mariée",aucun,2,voiture ou autre,44,aucun,locataire,1,non qualifié résident,1,oui,oui,0
+>= 200 DM,6,crédits en cours remboursés à temps,voiture neuve,709,>= 1000 DM,< 1 an,2,homme marié ou veuf,aucun,2,immobilier,27,aucun,propriétaire,1,sans emploi ou non qualifié non résident,1,non,non,0
+0 à 200 DM,36,crédits en cours remboursés à temps,radio ou télévision,4795,< 100 DM,< 1 an,4,"femme divorcée, séparée ou mariée",aucun,1,inconnu ou aucun,30,aucun,propriétaire,1,cadre ou indépendant,1,oui,oui,0
+< 0 DM,27,crédits en cours remboursés à temps,radio ou télévision,3416,< 100 DM,1 à 4 ans,3,homme célibataire,aucun,2,voiture ou autre,27,aucun,propriétaire,1,cadre ou indépendant,1,non,oui,0
+< 0 DM,18,crédits en cours remboursés à temps,mobilier,2462,< 100 DM,1 à 4 ans,2,homme célibataire,aucun,2,voiture ou autre,22,aucun,propriétaire,1,employé qualifié,1,non,oui,1
+aucun compte,21,compte critique,mobilier,2288,< 100 DM,< 1 an,4,"femme divorcée, séparée ou mariée",aucun,4,épargne-logement ou assurance vie,23,aucun,propriétaire,1,employé qualifié,1,oui,oui,0
+0 à 200 DM,48,tous remboursés dans cette banque,entreprise,3566,100 à 500 DM,4 à 7 ans,4,homme célibataire,aucun,2,voiture ou autre,30,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+< 0 DM,6,compte critique,voiture neuve,860,< 100 DM,>= 7 ans,1,"femme divorcée, séparée ou mariée",aucun,4,inconnu ou aucun,39,aucun,propriétaire,2,employé qualifié,1,oui,oui,0
+aucun compte,12,compte critique,voiture neuve,682,100 à 500 DM,4 à 7 ans,4,"femme divorcée, séparée ou mariée",aucun,3,voiture ou autre,51,aucun,propriétaire,2,employé qualifié,1,oui,oui,0
+< 0 DM,36,compte critique,mobilier,5371,< 100 DM,1 à 4 ans,3,homme célibataire,garant,2,épargne-logement ou assurance vie,28,aucun,propriétaire,2,employé qualifié,1,non,oui,0
+aucun compte,18,compte critique,radio ou télévision,1582,>= 1000 DM,>= 7 ans,4,homme célibataire,aucun,4,voiture ou autre,46,aucun,propriétaire,2,employé qualifié,1,non,oui,0
+aucun compte,6,crédits en cours remboursés à temps,radio ou télévision,1346,100 à 500 DM,>= 7 ans,2,homme célibataire,aucun,4,inconnu ou aucun,42,banque,logé gratuitement,1,employé qualifié,2,oui,oui,0
+aucun compte,10,crédits en cours remboursés à temps,radio ou télévision,1924,< 100 DM,1 à 4 ans,1,homme célibataire,aucun,4,épargne-logement ou assurance vie,38,aucun,propriétaire,1,employé qualifié,1,oui,non,0
+>= 200 DM,36,crédits en cours remboursés à temps,radio ou télévision,5848,< 100 DM,1 à 4 ans,4,homme célibataire,aucun,1,voiture ou autre,24,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+0 à 200 DM,24,compte critique,voiture d'occasion,7758,>= 1000 DM,>= 7 ans,2,"femme divorcée, séparée ou mariée",aucun,4,inconnu ou aucun,29,aucun,locataire,1,employé qualifié,1,non,oui,0
+0 à 200 DM,24,retards passés,entreprise,6967,100 à 500 DM,4 à 7 ans,4,homme célibataire,aucun,4,voiture ou autre,36,aucun,locataire,1,cadre ou indépendant,1,oui,oui,0
+< 0 DM,12,crédits en cours remboursés à temps,mobilier,1282,< 100 DM,1 à 4 ans,2,"femme divorcée, séparée ou mariée",aucun,4,voiture ou autre,20,aucun,locataire,1,employé qualifié,1,non,oui,1
+< 0 DM,9,compte critique,réparations,1288,100 à 500 DM,>= 7 ans,3,homme célibataire,garant,4,immobilier,48,aucun,propriétaire,2,employé qualifié,2,non,non,0
+< 0 DM,12,tous remboursés dans cette banque,reconversion,339,< 100 DM,>= 7 ans,4,homme marié ou veuf,aucun,1,voiture ou autre,45,banque,propriétaire,1,non qualifié résident,1,non,oui,0
+0 à 200 DM,24,crédits en cours remboursés à temps,voiture neuve,3512,100 à 500 DM,4 à 7 ans,2,homme célibataire,aucun,3,voiture ou autre,38,banque,propriétaire,2,employé qualifié,1,oui,oui,0
+aucun compte,6,compte critique,radio ou télévision,1898,inconnue ou aucune,1 à 4 ans,1,homme célibataire,aucun,2,immobilier,34,aucun,propriétaire,2,non qualifié résident,2,non,oui,0
+aucun compte,24,compte critique,radio ou télévision,2872,100 à 500 DM,>= 7 ans,3,homme célibataire,aucun,4,immobilier,36,aucun,propriétaire,1,employé qualifié,2,oui,oui,0
+aucun compte,18,compte critique,voiture neuve,1055,< 100 DM,< 1 an,4,"femme divorcée, séparée ou mariée",aucun,1,épargne-logement ou assurance vie,30,aucun,propriétaire,2,employé qualifié,1,non,oui,0
+aucun compte,15,crédits en cours remboursés à temps,électroménager,1262,500 à 1000 DM,4 à 7 ans,4,homme célibataire,aucun,3,épargne-logement ou assurance vie,36,aucun,propriétaire,2,employé qualifié,1,oui,oui,0
+0 à 200 DM,10,crédits en cours remboursés à temps,voiture neuve,7308,< 100 DM,sans emploi,2,homme célibataire,aucun,4,inconnu ou aucun,70,banque,logé gratuitement,1,cadre ou indépendant,1,oui,oui,0
+aucun compte,36,crédits en cours remboursés à temps,voiture neuve,909,500 à 1000 DM,>= 7 ans,4,homme célibataire,aucun,4,épargne-logement ou assurance vie,36,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+aucun compte,6,crédits en cours remboursés à temps,mobilier,2978,500 à 1000 DM,1 à 4 ans,1,homme célibataire,aucun,2,voiture ou autre,32,aucun,propriétaire,1,employé qualifié,1,oui,oui,0
+< 0 DM,18,crédits en cours remboursés à temps,mobilier,1131,< 100 DM,sans emploi,4,"femme divorcée, séparée ou mariée",aucun,2,voiture ou autre,33,aucun,propriétaire,1,employé qualifié,1,non,oui,1
+0 à 200 DM,11,crédits en cours remboursés à temps,mobilier,1577,>= 1000 DM,< 1 an,4,"femme divorcée, séparée ou mariée",aucun,1,immobilier,20,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+aucun compte,24,crédits en cours remboursés à temps,mobilier,3972,< 100 DM,4 à 7 ans,2,"femme divorcée, séparée ou mariée",aucun,4,épargne-logement ou assurance vie,25,aucun,locataire,1,employé qualifié,1,oui,oui,0
+0 à 200 DM,24,compte critique,entreprise,1935,< 100 DM,>= 7 ans,4,homme divorcé ou séparé,aucun,4,immobilier,31,aucun,propriétaire,2,employé qualifié,1,oui,oui,1
+< 0 DM,15,aucun crédit ou tous remboursés,voiture neuve,950,< 100 DM,>= 7 ans,4,homme célibataire,aucun,3,voiture ou autre,33,aucun,locataire,2,employé qualifié,2,non,oui,1
+aucun compte,12,crédits en cours remboursés à temps,mobilier,763,< 100 DM,1 à 4 ans,4,"femme divorcée, séparée ou mariée",aucun,1,immobilier,26,aucun,propriétaire,1,employé qualifié,1,oui,oui,0
+0 à 200 DM,24,retards passés,mobilier,2064,< 100 DM,sans emploi,3,"femme divorcée, séparée ou mariée",aucun,2,épargne-logement ou assurance vie,34,aucun,propriétaire,1,cadre ou indépendant,1,oui,oui,1
+0 à 200 DM,8,crédits en cours remboursés à temps,radio ou télévision,1414,< 100 DM,1 à 4 ans,4,homme célibataire,garant,2,immobilier,33,aucun,propriétaire,1,employé qualifié,1,non,non,0
+< 0 DM,21,retards passés,études,3414,< 100 DM,< 1 an,2,homme célibataire,aucun,1,épargne-logement ou assurance vie,26,aucun,propriétaire,2,employé qualifié,1,non,oui,1
+aucun compte,30,tous remboursés dans cette banque,voiture d'occasion,7485,inconnue ou aucune,sans emploi,4,"femme divorcée, séparée ou mariée",aucun,1,immobilier,53,banque,propriétaire,1,cadre ou indépendant,1,oui,oui,1
+< 0 DM,12,crédits en cours remboursés à temps,mobilier,2577,< 100 DM,1 à 4 ans,2,homme divorcé ou séparé,aucun,1,voiture ou autre,42,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+< 0 DM,6,compte critique,radio ou télévision,338,500 à 1000 DM,>= 7 ans,4,homme célibataire,aucun,4,voiture ou autre,52,aucun,propriétaire,2,employé qualifié,1,non,oui,0
+aucun compte,12,crédits en cours remboursés à temps,radio ou télévision,1963,< 100 DM,4 à 7 ans,4,homme célibataire,aucun,2,voiture ou autre,31,aucun,locataire,2,cadre ou indépendant,2,oui,oui,0
+< 0 DM,21,compte critique,voiture neuve,571,< 100 DM,>= 7 ans,4,homme célibataire,aucun,4,immobilier,65,aucun,propriétaire,2,employé qualifié,1,non,oui,0
+aucun compte,36,retards passés,entreprise,9572,< 100 DM,< 1 an,1,homme divorcé ou séparé,aucun,1,voiture ou autre,28,aucun,propriétaire,2,employé qualifié,1,non,oui,1
+0 à 200 DM,36,retards passés,entreprise,4455,< 100 DM,1 à 4 ans,2,homme divorcé ou séparé,aucun,2,immobilier,30,magasins,propriétaire,2,cadre ou indépendant,1,oui,oui,1
+< 0 DM,21,tous remboursés dans cette banque,voiture neuve,1647,inconnue ou aucune,1 à 4 ans,4,homme célibataire,aucun,2,épargne-logement ou assurance vie,40,aucun,propriétaire,2,non qualifié résident,2,non,oui,1
+aucun compte,24,compte critique,mobilier,3777,>= 1000 DM,1 à 4 ans,4,homme célibataire,aucun,4,immobilier,50,aucun,propriétaire,1,employé qualifié,1,oui,oui,0
+0 à 200 DM,18,compte critique,voiture neuve,884,< 100 DM,>= 7 ans,4,homme célibataire,aucun,4,voiture ou autre,36,banque,propriétaire,1,employé qualifié,2,oui,oui,1
+aucun compte,15,compte critique,radio ou télévision,1360,< 100 DM,1 à 4 ans,4,homme célibataire,aucun,2,épargne-logement ou assurance vie,31,aucun,propriétaire,2,employé qualifié,1,non,oui,0
+0 à 200 DM,9,tous remboursés dans cette banque,voiture d'occasion,5129,< 100 DM,>= 7 ans,2,"femme divorcée, séparée ou mariée",aucun,4,inconnu ou aucun,74,banque,logé gratuitement,1,cadre ou indépendant,2,oui,oui,1
+0 à 200 DM,16,compte critique,voiture neuve,1175,< 100 DM,sans emploi,2,homme célibataire,aucun,3,voiture ou autre,68,aucun,logé gratuitement,3,sans emploi ou non qualifié non résident,1,oui,oui,0
+< 0 DM,12,crédits en cours remboursés à temps,radio ou télévision,674,100 à 500 DM,4 à 7 ans,4,homme marié ou veuf,aucun,1,épargne-logement ou assurance vie,20,aucun,propriétaire,1,employé qualifié,1,non,oui,1
+0 à 200 DM,18,aucun crédit ou tous remboursés,mobilier,3244,< 100 DM,1 à 4 ans,1,"femme divorcée, séparée ou mariée",aucun,4,voiture ou autre,33,banque,propriétaire,2,employé qualifié,1,oui,oui,0
+aucun compte,24,crédits en cours remboursés à temps,entreprise,4591,>= 1000 DM,1 à 4 ans,2,homme célibataire,aucun,3,épargne-logement ou assurance vie,54,aucun,propriétaire,3,cadre ou indépendant,1,oui,oui,1
+0 à 200 DM,48,aucun crédit ou tous remboursés,entreprise,3844,100 à 500 DM,4 à 7 ans,4,homme célibataire,aucun,4,inconnu ou aucun,34,aucun,logé gratuitement,1,non qualifié résident,2,non,oui,1
+0 à 200 DM,27,crédits en cours remboursés à temps,entreprise,3915,< 100 DM,1 à 4 ans,4,homme célibataire,aucun,2,voiture ou autre,36,aucun,propriétaire,1,employé qualifié,2,oui,oui,1
+aucun compte,6,crédits en cours remboursés à temps,radio ou télévision,2108,< 100 DM,4 à 7 ans,2,homme marié ou veuf,aucun,2,immobilier,29,aucun,locataire,1,employé qualifié,1,non,oui,0
+0 à 200 DM,45,crédits en cours remboursés à temps,radio ou télévision,3031,100 à 500 DM,1 à 4 ans,4,homme célibataire,garant,4,épargne-logement ou assurance vie,21,aucun,locataire,1,employé qualifié,1,non,oui,1
+0 à 200 DM,9,compte critique,études,1501,< 100 DM,>= 7 ans,2,"femme divorcée, séparée ou mariée",aucun,3,voiture ou autre,34,aucun,propriétaire,2,cadre ou indépendant,1,oui,oui,1
+aucun compte,6,compte critique,radio ou télévision,1382,< 100 DM,1 à 4 ans,1,"femme divorcée, séparée ou mariée",aucun,1,voiture ou autre,28,aucun,propriétaire,2,employé qualifié,1,oui,oui,0
+0 à 200 DM,12,crédits en cours remboursés à temps,mobilier,951,100 à 500 DM,< 1 an,4,"femme divorcée, séparée ou mariée",aucun,4,voiture ou autre,27,banque,locataire,4,employé qualifié,1,non,oui,1
+0 à 200 DM,24,crédits en cours remboursés à temps,voiture d'occasion,2760,inconnue ou aucune,>= 7 ans,4,homme célibataire,aucun,4,inconnu ou aucun,36,banque,logé gratuitement,1,employé qualifié,1,oui,oui,0
+0 à 200 DM,18,retards passés,mobilier,4297,< 100 DM,>= 7 ans,4,homme divorcé ou séparé,aucun,3,inconnu ou aucun,40,aucun,propriétaire,1,cadre ou indépendant,1,oui,oui,1
+aucun compte,9,compte critique,études,936,500 à 1000 DM,>= 7 ans,4,homme célibataire,aucun,2,voiture ou autre,52,aucun,propriétaire,2,employé qualifié,1,oui,oui,0
+< 0 DM,12,crédits en cours remboursés à temps,voiture neuve,1168,< 100 DM,1 à 4 ans,4,homme marié ou veuf,aucun,3,immobilier,27,aucun,propriétaire,1,non qualifié résident,1,non,oui,0
+aucun compte,27,retards passés,entreprise,5117,< 100 DM,4 à 7 ans,3,homme célibataire,aucun,4,voiture ou autre,26,aucun,propriétaire,2,employé qualifié,1,non,oui,0
+< 0 DM,12,crédits en cours remboursés à temps,reconversion,902,< 100 DM,4 à 7 ans,4,homme marié ou veuf,aucun,4,épargne-logement ou assurance vie,21,aucun,locataire,1,employé qualifié,1,non,oui,1
+aucun compte,12,compte critique,voiture neuve,1495,< 100 DM,>= 7 ans,4,homme célibataire,aucun,1,immobilier,38,aucun,propriétaire,2,non qualifié résident,2,non,oui,0
+< 0 DM,30,compte critique,voiture d'occasion,10623,< 100 DM,>= 7 ans,3,homme célibataire,aucun,4,inconnu ou aucun,38,aucun,logé gratuitement,3,cadre ou indépendant,2,oui,oui,0
+aucun compte,12,compte critique,mobilier,1935,< 100 DM,>= 7 ans,4,homme célibataire,aucun,4,immobilier,43,aucun,propriétaire,3,employé qualifié,1,oui,oui,0
+0 à 200 DM,12,compte critique,électroménager,1424,< 100 DM,4 à 7 ans,4,homme célibataire,aucun,3,épargne-logement ou assurance vie,26,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+< 0 DM,24,crédits en cours remboursés à temps,entreprise,6568,< 100 DM,1 à 4 ans,2,homme marié ou veuf,aucun,2,voiture ou autre,21,magasins,propriétaire,1,non qualifié résident,1,non,oui,0
+aucun compte,12,crédits en cours remboursés à temps,voiture d'occasion,1413,>= 1000 DM,4 à 7 ans,3,homme célibataire,aucun,2,épargne-logement ou assurance vie,55,aucun,propriétaire,1,employé qualifié,1,non,non,0
+aucun compte,9,compte critique,radio ou télévision,3074,inconnue ou aucune,1 à 4 ans,1,homme célibataire,aucun,2,immobilier,33,aucun,propriétaire,2,employé qualifié,2,non,oui,0
+aucun compte,36,crédits en cours remboursés à temps,radio ou télévision,3835,inconnue ou aucune,>= 7 ans,2,"femme divorcée, séparée ou mariée",aucun,4,immobilier,45,aucun,propriétaire,1,non qualifié résident,1,oui,oui,0
+< 0 DM,27,aucun crédit ou tous remboursés,entreprise,5293,< 100 DM,sans emploi,2,homme célibataire,aucun,4,épargne-logement ou assurance vie,50,magasins,propriétaire,2,employé qualifié,1,oui,oui,1
+>= 200 DM,30,retards passés,entreprise,1908,< 100 DM,>= 7 ans,4,homme célibataire,aucun,4,immobilier,66,aucun,propriétaire,1,cadre ou indépendant,1,oui,oui,1
+aucun compte,36,compte critique,radio ou télévision,3342,inconnue ou aucune,>= 7 ans,4,homme célibataire,aucun,2,voiture ou autre,51,aucun,propriétaire,1,employé qualifié,1,oui,oui,0
+0 à 200 DM,6,compte critique,reconversion,932,inconnue ou aucune,4 à 7 ans,1,"femme divorcée, séparée ou mariée",aucun,3,épargne-logement ou assurance vie,39,aucun,propriétaire,2,non qualifié résident,1,non,oui,0
+< 0 DM,18,aucun crédit ou tous remboursés,entreprise,3104,< 100 DM,4 à 7 ans,3,homme célibataire,aucun,1,épargne-logement ou assurance vie,31,banque,propriétaire,1,employé qualifié,1,oui,oui,0
+>= 200 DM,36,crédits en cours remboursés à temps,radio ou télévision,3913,< 100 DM,1 à 4 ans,2,homme célibataire,aucun,2,immobilier,23,aucun,propriétaire,1,employé qualifié,1,oui,oui,0
+< 0 DM,24,crédits en cours remboursés à temps,mobilier,3021,< 100 DM,1 à 4 ans,2,homme divorcé ou séparé,aucun,2,immobilier,24,aucun,locataire,1,non qualifié résident,1,non,oui,0
+aucun compte,10,crédits en cours remboursés à temps,voiture neuve,1364,< 100 DM,1 à 4 ans,2,"femme divorcée, séparée ou mariée",aucun,4,voiture ou autre,64,aucun,propriétaire,1,employé qualifié,1,oui,oui,0
+0 à 200 DM,12,crédits en cours remboursés à temps,radio ou télévision,625,< 100 DM,< 1 an,4,homme marié ou veuf,garant,1,immobilier,26,banque,propriétaire,1,non qualifié résident,1,non,oui,0
+< 0 DM,12,crédits en cours remboursés à temps,études,1200,inconnue ou aucune,1 à 4 ans,4,"femme divorcée, séparée ou mariée",aucun,4,épargne-logement ou assurance vie,23,banque,locataire,1,employé qualifié,1,oui,oui,0
+aucun compte,12,crédits en cours remboursés à temps,radio ou télévision,707,< 100 DM,1 à 4 ans,4,homme célibataire,aucun,2,immobilier,30,banque,propriétaire,2,employé qualifié,1,non,oui,0
+aucun compte,24,retards passés,entreprise,2978,inconnue ou aucune,1 à 4 ans,4,homme célibataire,aucun,4,immobilier,32,aucun,propriétaire,2,employé qualifié,2,oui,oui,0
+aucun compte,15,crédits en cours remboursés à temps,voiture d'occasion,4657,< 100 DM,1 à 4 ans,3,homme célibataire,aucun,2,voiture ou autre,30,aucun,propriétaire,1,employé qualifié,1,oui,oui,0
+aucun compte,36,aucun crédit ou tous remboursés,réparations,2613,< 100 DM,1 à 4 ans,4,homme célibataire,aucun,2,voiture ou autre,27,aucun,propriétaire,2,employé qualifié,1,non,oui,0
+0 à 200 DM,48,crédits en cours remboursés à temps,radio ou télévision,10961,>= 1000 DM,4 à 7 ans,1,homme célibataire,co-emprunteur,2,inconnu ou aucun,27,banque,propriétaire,2,employé qualifié,1,oui,oui,1
+< 0 DM,12,crédits en cours remboursés à temps,mobilier,7865,< 100 DM,>= 7 ans,4,homme célibataire,aucun,4,inconnu ou aucun,53,aucun,logé gratuitement,1,cadre ou indépendant,1,oui,oui,1
+aucun compte,9,crédits en cours remboursés à temps,radio ou télévision,1478,< 100 DM,4 à 7 ans,4,homme célibataire,aucun,2,voiture ou autre,22,aucun,propriétaire,1,employé qualifié,1,non,oui,1
+< 0 DM,24,crédits en cours remboursés à temps,mobilier,3149,< 100 DM,< 1 an,4,homme célibataire,aucun,1,inconnu ou aucun,22,banque,logé gratuitement,1,employé qualifié,1,non,oui,0
+>= 200 DM,36,crédits en cours remboursés à temps,radio ou télévision,4210,< 100 DM,1 à 4 ans,4,homme célibataire,aucun,2,voiture ou autre,26,aucun,propriétaire,1,employé qualifié,1,non,oui,1
+aucun compte,9,crédits en cours remboursés à temps,voiture neuve,2507,500 à 1000 DM,>= 7 ans,2,homme célibataire,aucun,4,inconnu ou aucun,51,aucun,logé gratuitement,1,non qualifié résident,1,non,oui,0
+aucun compte,12,crédits en cours remboursés à temps,radio ou télévision,2141,100 à 500 DM,4 à 7 ans,3,homme célibataire,aucun,1,inconnu ou aucun,35,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+0 à 200 DM,18,crédits en cours remboursés à temps,radio ou télévision,866,< 100 DM,1 à 4 ans,4,homme marié ou veuf,garant,2,immobilier,25,aucun,propriétaire,1,non qualifié résident,1,non,oui,0
+aucun compte,4,compte critique,radio ou télévision,1544,< 100 DM,4 à 7 ans,2,homme célibataire,aucun,1,immobilier,42,aucun,propriétaire,3,non qualifié résident,2,non,oui,0
+< 0 DM,24,crédits en cours remboursés à temps,radio ou télévision,1823,< 100 DM,sans emploi,4,homme célibataire,aucun,2,voiture ou autre,30,magasins,propriétaire,1,cadre ou indépendant,2,non,oui,1
+0 à 200 DM,6,crédits en cours remboursés à temps,voiture neuve,14555,inconnue ou aucune,sans emploi,1,homme célibataire,aucun,2,épargne-logement ou assurance vie,23,aucun,propriétaire,1,sans emploi ou non qualifié non résident,1,oui,oui,1
+0 à 200 DM,21,crédits en cours remboursés à temps,entreprise,2767,100 à 500 DM,>= 7 ans,4,homme divorcé ou séparé,aucun,2,voiture ou autre,61,banque,locataire,2,non qualifié résident,1,non,oui,1
+aucun compte,12,compte critique,radio ou télévision,1291,< 100 DM,1 à 4 ans,4,"femme divorcée, séparée ou mariée",aucun,2,épargne-logement ou assurance vie,35,aucun,propriétaire,2,employé qualifié,1,non,oui,0
+< 0 DM,30,crédits en cours remboursés à temps,radio ou télévision,2522,< 100 DM,>= 7 ans,1,homme célibataire,garant,3,épargne-logement ou assurance vie,39,aucun,propriétaire,1,employé qualifié,2,non,oui,0
+< 0 DM,24,crédits en cours remboursés à temps,voiture neuve,915,inconnue ou aucune,>= 7 ans,4,"femme divorcée, séparée ou mariée",aucun,2,voiture ou autre,29,banque,propriétaire,1,employé qualifié,1,non,oui,1
+aucun compte,6,crédits en cours remboursés à temps,radio ou télévision,1595,< 100 DM,4 à 7 ans,3,homme célibataire,aucun,2,épargne-logement ou assurance vie,51,aucun,propriétaire,1,employé qualifié,2,non,oui,0
+< 0 DM,48,aucun crédit ou tous remboursés,voiture d'occasion,4605,< 100 DM,>= 7 ans,3,homme célibataire,aucun,4,inconnu ou aucun,24,aucun,logé gratuitement,2,employé qualifié,2,non,oui,1
+aucun compte,12,compte critique,entreprise,1185,< 100 DM,1 à 4 ans,3,"femme divorcée, séparée ou mariée",aucun,2,immobilier,27,aucun,propriétaire,2,employé qualifié,1,non,oui,0
+aucun compte,12,tous remboursés dans cette banque,reconversion,3447,500 à 1000 DM,1 à 4 ans,4,"femme divorcée, séparée ou mariée",aucun,3,immobilier,35,aucun,propriétaire,1,non qualifié résident,2,non,oui,0
+aucun compte,24,crédits en cours remboursés à temps,entreprise,1258,< 100 DM,4 à 7 ans,4,homme célibataire,aucun,1,immobilier,25,aucun,propriétaire,1,employé qualifié,1,oui,oui,0
+aucun compte,12,compte critique,radio ou télévision,717,< 100 DM,>= 7 ans,4,homme célibataire,aucun,4,immobilier,52,aucun,propriétaire,3,employé qualifié,1,non,oui,0
+aucun compte,6,aucun crédit ou tous remboursés,voiture neuve,1204,100 à 500 DM,1 à 4 ans,4,homme célibataire,aucun,1,inconnu ou aucun,35,banque,locataire,1,employé qualifié,1,non,non,0
+>= 200 DM,24,crédits en cours remboursés à temps,mobilier,1925,< 100 DM,1 à 4 ans,2,homme célibataire,aucun,2,immobilier,26,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+aucun compte,18,crédits en cours remboursés à temps,radio ou télévision,433,< 100 DM,sans emploi,3,"femme divorcée, séparée ou mariée",co-emprunteur,4,immobilier,22,aucun,locataire,1,employé qualifié,1,non,oui,1
+< 0 DM,6,compte critique,voiture neuve,666,>= 1000 DM,4 à 7 ans,3,"femme divorcée, séparée ou mariée",aucun,4,immobilier,39,aucun,propriétaire,2,non qualifié résident,1,oui,oui,0
+>= 200 DM,12,crédits en cours remboursés à temps,mobilier,2251,< 100 DM,1 à 4 ans,1,"femme divorcée, séparée ou mariée",aucun,2,voiture ou autre,46,aucun,propriétaire,1,non qualifié résident,1,non,oui,0
+0 à 200 DM,30,crédits en cours remboursés à temps,voiture neuve,2150,< 100 DM,1 à 4 ans,4,"femme divorcée, séparée ou mariée",garant,2,inconnu ou aucun,24,banque,propriétaire,1,employé qualifié,1,non,oui,1
+aucun compte,24,retards passés,mobilier,4151,100 à 500 DM,1 à 4 ans,2,homme célibataire,aucun,3,épargne-logement ou assurance vie,35,aucun,propriétaire,2,employé qualifié,1,non,oui,0
+0 à 200 DM,9,crédits en cours remboursés à temps,mobilier,2030,inconnue ou aucune,4 à 7 ans,2,homme célibataire,aucun,1,voiture ou autre,24,aucun,propriétaire,1,employé qualifié,1,oui,oui,0
+0 à 200 DM,60,retards passés,radio ou télévision,7418,inconnue ou aucune,1 à 4 ans,1,homme célibataire,aucun,1,immobilier,27,aucun,propriétaire,1,non qualifié résident,1,non,oui,0
+aucun compte,24,compte critique,radio ou télévision,2684,< 100 DM,1 à 4 ans,4,homme célibataire,aucun,2,immobilier,35,aucun,propriétaire,2,non qualifié résident,1,non,oui,0
+< 0 DM,12,tous remboursés dans cette banque,radio ou télévision,2149,< 100 DM,1 à 4 ans,4,homme divorcé ou séparé,aucun,1,inconnu ou aucun,29,aucun,logé gratuitement,1,employé qualifié,1,non,oui,1
+aucun compte,15,crédits en cours remboursés à temps,voiture d'occasion,3812,100 à 500 DM,< 1 an,1,"femme divorcée, séparée ou mariée",aucun,4,voiture ou autre,23,aucun,propriétaire,1,employé qualifié,1,oui,oui,0
+aucun compte,11,compte critique,radio ou télévision,1154,100 à 500 DM,sans emploi,4,"femme divorcée, séparée ou mariée",aucun,4,immobilier,57,aucun,propriétaire,3,non qualifié résident,1,non,oui,0
+< 0 DM,12,crédits en cours remboursés à temps,mobilier,1657,< 100 DM,1 à 4 ans,2,homme célibataire,aucun,2,immobilier,27,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+< 0 DM,24,crédits en cours remboursés à temps,radio ou télévision,1603,< 100 DM,>= 7 ans,4,"femme divorcée, séparée ou mariée",aucun,4,voiture ou autre,55,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+< 0 DM,18,compte critique,voiture neuve,5302,< 100 DM,>= 7 ans,2,homme célibataire,aucun,4,inconnu ou aucun,36,aucun,logé gratuitement,3,cadre ou indépendant,1,oui,oui,0
+aucun compte,12,compte critique,études,2748,< 100 DM,>= 7 ans,2,"femme divorcée, séparée ou mariée",aucun,4,inconnu ou aucun,57,banque,logé gratuitement,3,non qualifié résident,1,non,oui,0
+aucun compte,10,compte critique,voiture neuve,1231,< 100 DM,>= 7 ans,3,homme célibataire,aucun,4,immobilier,32,aucun,propriétaire,2,non qualifié résident,2,non,non,0
+0 à 200 DM,15,crédits en cours remboursés à temps,radio ou télévision,802,< 100 DM,>= 7 ans,4,homme célibataire,aucun,3,voiture ou autre,37,aucun,propriétaire,1,employé qualifié,2,non,oui,1
+aucun compte,36,compte critique,entreprise,6304,inconnue ou aucune,>= 7 ans,4,homme célibataire,aucun,4,immobilier,36,aucun,propriétaire,2,employé qualifié,1,non,oui,0
+aucun compte,24,crédits en cours remboursés à temps,radio ou télévision,1533,< 100 DM,< 1 an,4,"femme divorcée, séparée ou mariée",aucun,3,voiture ou autre,38,magasins,propriétaire,1,employé qualifié,1,oui,oui,0
+< 0 DM,14,crédits en cours remboursés à temps,voiture neuve,8978,< 100 DM,>= 7 ans,1,homme divorcé ou séparé,aucun,4,épargne-logement ou assurance vie,45,aucun,propriétaire,1,cadre ou indépendant,1,oui,non,1
+aucun compte,24,crédits en cours remboursés à temps,radio ou télévision,999,inconnue ou aucune,>= 7 ans,4,homme célibataire,aucun,2,voiture ou autre,25,aucun,propriétaire,2,employé qualifié,1,non,oui,0
+aucun compte,18,crédits en cours remboursés à temps,voiture neuve,2662,inconnue ou aucune,4 à 7 ans,4,homme célibataire,aucun,3,épargne-logement ou assurance vie,32,aucun,propriétaire,1,employé qualifié,1,non,non,0
+aucun compte,12,compte critique,mobilier,1402,500 à 1000 DM,4 à 7 ans,3,"femme divorcée, séparée ou mariée",aucun,4,voiture ou autre,37,aucun,locataire,1,employé qualifié,1,oui,oui,0
+0 à 200 DM,48,tous remboursés dans cette banque,voiture neuve,12169,inconnue ou aucune,sans emploi,4,homme célibataire,co-emprunteur,4,inconnu ou aucun,36,aucun,logé gratuitement,1,cadre ou indépendant,1,oui,oui,0
+0 à 200 DM,48,crédits en cours remboursés à temps,radio ou télévision,3060,< 100 DM,4 à 7 ans,4,homme célibataire,aucun,4,immobilier,28,aucun,propriétaire,2,employé qualifié,1,non,oui,1
+< 0 DM,30,crédits en cours remboursés à temps,réparations,11998,< 100 DM,< 1 an,1,homme divorcé ou séparé,aucun,1,inconnu ou aucun,34,aucun,propriétaire,1,non qualifié résident,1,oui,oui,1
+aucun compte,9,crédits en cours remboursés à temps,radio ou télévision,2697,< 100 DM,1 à 4 ans,1,homme célibataire,aucun,2,immobilier,32,aucun,propriétaire,1,employé qualifié,2,non,oui,0
+aucun compte,18,compte critique,radio ou télévision,2404,< 100 DM,1 à 4 ans,2,"femme divorcée, séparée ou mariée",aucun,2,voiture ou autre,26,aucun,propriétaire,2,employé qualifié,1,non,oui,0
+< 0 DM,12,crédits en cours remboursés à temps,mobilier,1262,inconnue ou aucune,>= 7 ans,2,homme divorcé ou séparé,aucun,4,épargne-logement ou assurance vie,49,aucun,propriétaire,1,non qualifié résident,1,oui,oui,0
+aucun compte,6,crédits en cours remboursés à temps,mobilier,4611,< 100 DM,< 1 an,1,"femme divorcée, séparée ou mariée",aucun,4,épargne-logement ou assurance vie,32,aucun,propriétaire,1,employé qualifié,1,non,oui,1
+aucun compte,24,crédits en cours remboursés à temps,radio ou télévision,1901,100 à 500 DM,1 à 4 ans,4,homme célibataire,aucun,4,voiture ou autre,29,aucun,locataire,1,cadre ou indépendant,1,oui,oui,0
+aucun compte,15,compte critique,voiture d'occasion,3368,>= 1000 DM,>= 7 ans,3,homme célibataire,aucun,4,inconnu ou aucun,23,aucun,locataire,2,employé qualifié,1,oui,oui,0
+aucun compte,12,crédits en cours remboursés à temps,mobilier,1574,< 100 DM,1 à 4 ans,4,homme célibataire,aucun,2,immobilier,50,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+>= 200 DM,18,tous remboursés dans cette banque,radio ou télévision,1445,inconnue ou aucune,4 à 7 ans,4,homme célibataire,aucun,4,voiture ou autre,49,banque,propriétaire,1,non qualifié résident,1,non,oui,0
+aucun compte,15,compte critique,mobilier,1520,inconnue ou aucune,>= 7 ans,4,homme célibataire,aucun,4,épargne-logement ou assurance vie,63,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+0 à 200 DM,24,compte critique,voiture neuve,3878,100 à 500 DM,< 1 an,4,homme divorcé ou séparé,aucun,2,voiture ou autre,37,aucun,propriétaire,1,employé qualifié,1,oui,oui,0
+< 0 DM,47,crédits en cours remboursés à temps,voiture neuve,10722,< 100 DM,< 1 an,1,"femme divorcée, séparée ou mariée",aucun,1,immobilier,35,aucun,propriétaire,1,non qualifié résident,1,oui,oui,0
+< 0 DM,48,crédits en cours remboursés à temps,voiture d'occasion,4788,< 100 DM,4 à 7 ans,4,homme célibataire,aucun,3,épargne-logement ou assurance vie,26,aucun,propriétaire,1,employé qualifié,2,non,oui,0
+0 à 200 DM,48,retards passés,autre,7582,100 à 500 DM,sans emploi,2,homme célibataire,aucun,4,inconnu ou aucun,31,aucun,logé gratuitement,1,cadre ou indépendant,1,oui,oui,0
+0 à 200 DM,12,crédits en cours remboursés à temps,radio ou télévision,1092,< 100 DM,1 à 4 ans,4,"femme divorcée, séparée ou mariée",garant,4,immobilier,49,aucun,propriétaire,2,employé qualifié,1,oui,oui,0
+< 0 DM,24,retards passés,radio ou télévision,1024,< 100 DM,< 1 an,4,homme marié ou veuf,aucun,4,immobilier,48,magasins,propriétaire,1,employé qualifié,1,non,oui,1
+aucun compte,12,crédits en cours remboursés à temps,entreprise,1076,< 100 DM,1 à 4 ans,2,homme marié ou veuf,aucun,2,immobilier,26,aucun,propriétaire,1,employé qualifié,1,oui,non,0
+0 à 200 DM,36,crédits en cours remboursés à temps,voiture d'occasion,9398,< 100 DM,< 1 an,1,homme marié ou veuf,aucun,4,voiture ou autre,28,aucun,locataire,1,cadre ou indépendant,1,oui,oui,1
+< 0 DM,24,compte critique,voiture d'occasion,6419,< 100 DM,>= 7 ans,2,"femme divorcée, séparée ou mariée",aucun,4,inconnu ou aucun,44,aucun,logé gratuitement,2,cadre ou indépendant,2,oui,oui,0
+>= 200 DM,42,compte critique,voiture d'occasion,4796,< 100 DM,>= 7 ans,4,homme célibataire,aucun,4,inconnu ou aucun,56,aucun,logé gratuitement,1,employé qualifié,1,non,oui,0
+aucun compte,48,compte critique,entreprise,7629,inconnue ou aucune,>= 7 ans,4,homme divorcé ou séparé,aucun,2,voiture ou autre,46,banque,propriétaire,2,cadre ou indépendant,2,non,oui,0
+0 à 200 DM,48,crédits en cours remboursés à temps,mobilier,9960,< 100 DM,< 1 an,1,"femme divorcée, séparée ou mariée",aucun,2,voiture ou autre,26,aucun,propriétaire,1,employé qualifié,1,oui,oui,1
+aucun compte,12,crédits en cours remboursés à temps,voiture d'occasion,4675,inconnue ou aucune,< 1 an,1,"femme divorcée, séparée ou mariée",aucun,4,voiture ou autre,20,aucun,locataire,1,employé qualifié,1,non,oui,0
+aucun compte,10,crédits en cours remboursés à temps,voiture neuve,1287,inconnue ou aucune,>= 7 ans,4,homme célibataire,co-emprunteur,2,épargne-logement ou assurance vie,45,aucun,propriétaire,1,non qualifié résident,1,non,non,0
+aucun compte,18,crédits en cours remboursés à temps,mobilier,2515,< 100 DM,1 à 4 ans,3,homme célibataire,aucun,4,immobilier,43,aucun,propriétaire,1,employé qualifié,1,oui,oui,0
+0 à 200 DM,21,compte critique,mobilier,2745,>= 1000 DM,4 à 7 ans,3,homme célibataire,aucun,2,voiture ou autre,32,aucun,propriétaire,2,employé qualifié,1,oui,oui,0
+aucun compte,6,crédits en cours remboursés à temps,voiture neuve,672,< 100 DM,sans emploi,1,"femme divorcée, séparée ou mariée",aucun,4,immobilier,54,aucun,propriétaire,1,sans emploi ou non qualifié non résident,1,oui,oui,0
+0 à 200 DM,36,aucun crédit ou tous remboursés,radio ou télévision,3804,< 100 DM,1 à 4 ans,4,"femme divorcée, séparée ou mariée",aucun,1,voiture ou autre,42,aucun,propriétaire,1,employé qualifié,1,oui,oui,1
+>= 200 DM,24,compte critique,voiture neuve,1344,inconnue ou aucune,4 à 7 ans,4,homme célibataire,aucun,2,immobilier,37,banque,propriétaire,2,non qualifié résident,2,non,oui,1
+< 0 DM,10,compte critique,voiture neuve,1038,< 100 DM,4 à 7 ans,4,homme célibataire,co-emprunteur,3,épargne-logement ou assurance vie,49,aucun,propriétaire,2,employé qualifié,1,oui,oui,0
+aucun compte,48,compte critique,voiture neuve,10127,500 à 1000 DM,1 à 4 ans,2,homme célibataire,aucun,2,inconnu ou aucun,44,banque,logé gratuitement,1,employé qualifié,1,non,oui,1
+aucun compte,6,crédits en cours remboursés à temps,mobilier,1543,>= 1000 DM,1 à 4 ans,4,homme divorcé ou séparé,aucun,2,immobilier,33,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+aucun compte,30,crédits en cours remboursés à temps,voiture d'occasion,4811,inconnue ou aucune,4 à 7 ans,2,"femme divorcée, séparée ou mariée",aucun,4,épargne-logement ou assurance vie,24,magasins,locataire,1,non qualifié résident,1,non,oui,0
+< 0 DM,12,crédits en cours remboursés à temps,radio ou télévision,727,100 à 500 DM,< 1 an,4,homme marié ou veuf,aucun,3,inconnu ou aucun,33,aucun,propriétaire,1,non qualifié résident,1,oui,oui,1
+0 à 200 DM,8,crédits en cours remboursés à temps,mobilier,1237,< 100 DM,1 à 4 ans,3,"femme divorcée, séparée ou mariée",aucun,4,immobilier,24,aucun,propriétaire,1,employé qualifié,1,non,oui,1
+0 à 200 DM,9,crédits en cours remboursés à temps,voiture neuve,276,< 100 DM,1 à 4 ans,4,homme marié ou veuf,aucun,4,immobilier,22,aucun,locataire,1,non qualifié résident,1,non,oui,0
+0 à 200 DM,48,crédits en cours remboursés à temps,autre,5381,inconnue ou aucune,sans emploi,3,homme célibataire,aucun,4,inconnu ou aucun,40,banque,logé gratuitement,1,sans emploi ou non qualifié non résident,1,oui,oui,0
+aucun compte,24,crédits en cours remboursés à temps,mobilier,5511,100 à 500 DM,1 à 4 ans,4,homme célibataire,aucun,1,voiture ou autre,25,magasins,propriétaire,1,employé qualifié,1,non,oui,0
+>= 200 DM,24,crédits en cours remboursés à temps,mobilier,3749,< 100 DM,< 1 an,2,"femme divorcée, séparée ou mariée",aucun,4,voiture ou autre,26,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+0 à 200 DM,12,crédits en cours remboursés à temps,voiture neuve,685,< 100 DM,4 à 7 ans,2,homme marié ou veuf,aucun,3,voiture ou autre,25,banque,propriétaire,1,non qualifié résident,1,non,oui,1
+>= 200 DM,4,crédits en cours remboursés à temps,voiture neuve,1494,inconnue ou aucune,< 1 an,1,homme célibataire,aucun,2,immobilier,29,aucun,propriétaire,1,non qualifié résident,2,non,non,0
+< 0 DM,36,tous remboursés dans cette banque,mobilier,2746,< 100 DM,>= 7 ans,4,homme célibataire,aucun,4,voiture ou autre,31,banque,propriétaire,1,employé qualifié,1,non,oui,1
+< 0 DM,12,crédits en cours remboursés à temps,mobilier,708,< 100 DM,1 à 4 ans,2,homme célibataire,garant,3,épargne-logement ou assurance vie,38,aucun,propriétaire,1,non qualifié résident,2,non,oui,0
+0 à 200 DM,24,crédits en cours remboursés à temps,mobilier,4351,inconnue ou aucune,1 à 4 ans,1,"femme divorcée, séparée ou mariée",aucun,4,épargne-logement ou assurance vie,48,aucun,propriétaire,1,non qualifié résident,1,oui,oui,0
+aucun compte,12,compte critique,études,701,< 100 DM,1 à 4 ans,4,homme célibataire,aucun,2,voiture ou autre,32,aucun,propriétaire,2,employé qualifié,1,non,oui,0
+< 0 DM,15,retards passés,mobilier,3643,< 100 DM,>= 7 ans,1,"femme divorcée, séparée ou mariée",aucun,4,épargne-logement ou assurance vie,27,aucun,propriétaire,2,non qualifié résident,1,non,oui,0
+0 à 200 DM,30,compte critique,voiture neuve,4249,< 100 DM,sans emploi,4,homme marié ou veuf,aucun,2,voiture ou autre,28,aucun,propriétaire,2,cadre ou indépendant,1,non,oui,1
+< 0 DM,24,crédits en cours remboursés à temps,radio ou télévision,1938,< 100 DM,< 1 an,4,homme divorcé ou séparé,aucun,3,épargne-logement ou assurance vie,32,aucun,propriétaire,1,employé qualifié,1,non,oui,1
+< 0 DM,24,crédits en cours remboursés à temps,voiture d'occasion,2910,< 100 DM,4 à 7 ans,2,homme célibataire,aucun,1,inconnu ou aucun,34,aucun,logé gratuitement,1,cadre ou indépendant,1,oui,oui,0
+< 0 DM,18,crédits en cours remboursés à temps,mobilier,2659,>= 1000 DM,1 à 4 ans,4,homme célibataire,aucun,2,voiture ou autre,28,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+aucun compte,18,compte critique,voiture neuve,1028,< 100 DM,1 à 4 ans,4,"femme divorcée, séparée ou mariée",aucun,3,immobilier,36,aucun,propriétaire,2,employé qualifié,1,non,oui,0
+< 0 DM,8,compte critique,voiture neuve,3398,< 100 DM,4 à 7 ans,1,homme célibataire,aucun,4,immobilier,39,aucun,propriétaire,2,non qualifié résident,1,non,non,0
+aucun compte,12,compte critique,mobilier,5801,inconnue ou aucune,>= 7 ans,2,homme célibataire,aucun,4,épargne-logement ou assurance vie,49,aucun,locataire,1,employé qualifié,1,oui,oui,0
+aucun compte,24,crédits en cours remboursés à temps,voiture neuve,1525,>= 1000 DM,4 à 7 ans,4,"femme divorcée, séparée ou mariée",aucun,3,voiture ou autre,34,aucun,propriétaire,1,employé qualifié,2,oui,oui,0
+>= 200 DM,36,crédits en cours remboursés à temps,radio ou télévision,4473,< 100 DM,>= 7 ans,4,homme célibataire,aucun,2,voiture ou autre,31,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+0 à 200 DM,6,crédits en cours remboursés à temps,radio ou télévision,1068,< 100 DM,>= 7 ans,4,homme célibataire,aucun,4,voiture ou autre,28,aucun,propriétaire,1,employé qualifié,2,non,oui,0
+< 0 DM,24,compte critique,voiture d'occasion,6615,< 100 DM,sans emploi,2,homme célibataire,aucun,4,inconnu ou aucun,75,aucun,logé gratuitement,2,cadre ou indépendant,1,oui,oui,0
+aucun compte,18,compte critique,études,1864,100 à 500 DM,1 à 4 ans,4,"femme divorcée, séparée ou mariée",aucun,2,immobilier,30,aucun,propriétaire,2,employé qualifié,1,non,oui,1
+0 à 200 DM,60,crédits en cours remboursés à temps,voiture neuve,7408,100 à 500 DM,< 1 an,4,"femme divorcée, séparée ou mariée",aucun,2,épargne-logement ou assurance vie,24,aucun,propriétaire,1,cadre ou indépendant,1,non,oui,1
+aucun compte,48,compte critique,voiture d'occasion,11590,100 à 500 DM,1 à 4 ans,2,"femme divorcée, séparée ou mariée",aucun,4,voiture ou autre,24,banque,locataire,2,non qualifié résident,1,non,oui,1
+< 0 DM,24,aucun crédit ou tous remboursés,mobilier,4110,< 100 DM,>= 7 ans,3,homme célibataire,aucun,4,inconnu ou aucun,23,banque,locataire,2,employé qualifié,2,non,oui,1
+< 0 DM,6,compte critique,mobilier,3384,< 100 DM,1 à 4 ans,1,homme divorcé ou séparé,aucun,4,immobilier,44,aucun,locataire,1,cadre ou indépendant,1,oui,oui,1
+0 à 200 DM,13,crédits en cours remboursés à temps,radio ou télévision,2101,< 100 DM,< 1 an,2,"femme divorcée, séparée ou mariée",garant,4,épargne-logement ou assurance vie,23,aucun,propriétaire,1,non qualifié résident,1,non,oui,0
+< 0 DM,15,crédits en cours remboursés à temps,électroménager,1275,inconnue ou aucune,1 à 4 ans,4,"femme divorcée, séparée ou mariée",aucun,2,voiture ou autre,24,aucun,locataire,1,employé qualifié,1,non,oui,1
+< 0 DM,24,crédits en cours remboursés à temps,mobilier,4169,< 100 DM,1 à 4 ans,4,homme célibataire,aucun,4,épargne-logement ou assurance vie,28,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+0 à 200 DM,10,crédits en cours remboursés à temps,mobilier,1521,< 100 DM,1 à 4 ans,4,homme divorcé ou séparé,aucun,2,voiture ou autre,31,aucun,propriétaire,1,non qualifié résident,1,non,oui,0
+0 à 200 DM,24,compte critique,études,5743,< 100 DM,< 1 an,2,"femme divorcée, séparée ou mariée",aucun,4,inconnu ou aucun,24,aucun,logé gratuitement,2,employé qualifié,1,oui,oui,0
+< 0 DM,21,crédits en cours remboursés à temps,mobilier,3599,< 100 DM,4 à 7 ans,1,"femme divorcée, séparée ou mariée",aucun,4,voiture ou autre,26,aucun,locataire,1,non qualifié résident,1,non,oui,0
+0 à 200 DM,18,crédits en cours remboursés à temps,radio ou télévision,3213,500 à 1000 DM,< 1 an,1,homme marié ou veuf,aucun,3,immobilier,25,aucun,locataire,1,employé qualifié,1,non,oui,0
+0 à 200 DM,18,crédits en cours remboursés à temps,entreprise,4439,< 100 DM,>= 7 ans,1,homme célibataire,co-emprunteur,1,immobilier,33,banque,propriétaire,1,cadre ou indépendant,1,oui,oui,0
+>= 200 DM,10,crédits en cours remboursés à temps,voiture neuve,3949,< 100 DM,< 1 an,1,homme célibataire,garant,1,épargne-logement ou assurance vie,37,aucun,propriétaire,1,non qualifié résident,2,non,oui,0
+aucun compte,15,compte critique,radio ou télévision,1459,< 100 DM,1 à 4 ans,4,"femme divorcée, séparée ou mariée",aucun,2,voiture ou autre,43,aucun,propriétaire,1,non qualifié résident,1,non,oui,0
+0 à 200 DM,13,compte critique,radio ou télévision,882,< 100 DM,< 1 an,4,homme célibataire,garant,4,immobilier,23,aucun,propriétaire,2,employé qualifié,1,non,oui,0
+0 à 200 DM,24,crédits en cours remboursés à temps,radio ou télévision,3758,500 à 1000 DM,sans emploi,1,"femme divorcée, séparée ou mariée",aucun,4,inconnu ou aucun,23,aucun,locataire,1,sans emploi ou non qualifié non résident,1,non,oui,0
+aucun compte,6,retards passés,entreprise,1743,100 à 500 DM,1 à 4 ans,1,homme célibataire,aucun,2,immobilier,34,aucun,propriétaire,2,non qualifié résident,1,non,oui,0
+0 à 200 DM,9,compte critique,études,1136,>= 1000 DM,>= 7 ans,4,homme célibataire,aucun,3,inconnu ou aucun,32,aucun,logé gratuitement,2,employé qualifié,2,non,oui,1
+aucun compte,9,crédits en cours remboursés à temps,électroménager,1236,< 100 DM,< 1 an,1,"femme divorcée, séparée ou mariée",aucun,4,immobilier,23,aucun,locataire,1,employé qualifié,1,oui,oui,0
+0 à 200 DM,9,crédits en cours remboursés à temps,mobilier,959,< 100 DM,1 à 4 ans,1,"femme divorcée, séparée ou mariée",aucun,2,voiture ou autre,29,aucun,propriétaire,1,employé qualifié,1,non,non,1
+aucun compte,18,compte critique,voiture d'occasion,3229,inconnue ou aucune,sans emploi,2,homme célibataire,aucun,4,inconnu ou aucun,38,aucun,propriétaire,1,cadre ou indépendant,1,oui,oui,0
+< 0 DM,12,aucun crédit ou tous remboursés,radio ou télévision,6199,< 100 DM,1 à 4 ans,4,homme célibataire,aucun,2,épargne-logement ou assurance vie,28,aucun,locataire,2,employé qualifié,1,oui,oui,1
+aucun compte,10,crédits en cours remboursés à temps,études,727,500 à 1000 DM,>= 7 ans,4,homme célibataire,aucun,4,inconnu ou aucun,46,aucun,logé gratuitement,1,employé qualifié,1,oui,oui,0
+0 à 200 DM,24,crédits en cours remboursés à temps,voiture neuve,1246,< 100 DM,< 1 an,4,homme célibataire,aucun,2,immobilier,23,magasins,propriétaire,1,non qualifié résident,1,non,oui,1
+aucun compte,12,compte critique,radio ou télévision,2331,inconnue ou aucune,>= 7 ans,1,homme célibataire,co-emprunteur,4,immobilier,49,aucun,propriétaire,1,employé qualifié,1,oui,oui,0
+aucun compte,36,retards passés,radio ou télévision,4463,< 100 DM,1 à 4 ans,4,homme célibataire,aucun,2,voiture ou autre,26,aucun,propriétaire,2,cadre ou indépendant,1,oui,oui,1
+aucun compte,12,crédits en cours remboursés à temps,radio ou télévision,776,< 100 DM,1 à 4 ans,4,homme marié ou veuf,aucun,2,immobilier,28,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+< 0 DM,30,crédits en cours remboursés à temps,mobilier,2406,< 100 DM,4 à 7 ans,4,"femme divorcée, séparée ou mariée",aucun,4,immobilier,23,aucun,locataire,1,employé qualifié,1,non,oui,1
+0 à 200 DM,18,crédits en cours remboursés à temps,études,1239,inconnue ou aucune,1 à 4 ans,4,homme célibataire,aucun,4,inconnu ou aucun,61,aucun,logé gratuitement,1,employé qualifié,1,non,oui,0
+>= 200 DM,12,crédits en cours remboursés à temps,radio ou télévision,3399,inconnue ou aucune,>= 7 ans,2,homme célibataire,aucun,3,voiture ou autre,37,aucun,propriétaire,1,cadre ou indépendant,1,non,oui,0
+>= 200 DM,12,retards passés,voiture neuve,2247,< 100 DM,1 à 4 ans,2,"femme divorcée, séparée ou mariée",aucun,2,voiture ou autre,36,magasins,propriétaire,2,employé qualifié,1,oui,oui,0
+aucun compte,6,crédits en cours remboursés à temps,mobilier,1766,< 100 DM,1 à 4 ans,1,homme marié ou veuf,aucun,2,épargne-logement ou assurance vie,21,aucun,locataire,1,employé qualifié,1,non,oui,0
+< 0 DM,18,crédits en cours remboursés à temps,mobilier,2473,< 100 DM,sans emploi,4,homme célibataire,aucun,1,voiture ou autre,25,aucun,propriétaire,1,sans emploi ou non qualifié non résident,1,non,oui,1
+aucun compte,12,crédits en cours remboursés à temps,entreprise,1542,< 100 DM,4 à 7 ans,2,homme célibataire,aucun,4,voiture ou autre,36,aucun,propriétaire,1,employé qualifié,1,oui,oui,0
+aucun compte,18,compte critique,voiture d'occasion,3850,< 100 DM,4 à 7 ans,3,homme célibataire,aucun,1,voiture ou autre,27,aucun,propriétaire,2,employé qualifié,1,non,oui,0
+< 0 DM,18,crédits en cours remboursés à temps,mobilier,3650,< 100 DM,< 1 an,1,"femme divorcée, séparée ou mariée",aucun,4,voiture ou autre,22,aucun,locataire,1,employé qualifié,1,non,oui,0
+< 0 DM,36,crédits en cours remboursés à temps,mobilier,3446,< 100 DM,>= 7 ans,4,homme célibataire,aucun,2,voiture ou autre,42,aucun,propriétaire,1,employé qualifié,2,non,oui,1
+0 à 200 DM,18,crédits en cours remboursés à temps,mobilier,3001,< 100 DM,4 à 7 ans,2,"femme divorcée, séparée ou mariée",aucun,4,immobilier,40,aucun,locataire,1,employé qualifié,1,non,oui,0
+aucun compte,36,crédits en cours remboursés à temps,voiture neuve,3079,inconnue ou aucune,1 à 4 ans,4,homme célibataire,aucun,4,immobilier,36,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+aucun compte,18,compte critique,radio ou télévision,6070,< 100 DM,>= 7 ans,3,homme célibataire,aucun,4,voiture ou autre,33,aucun,propriétaire,2,employé qualifié,1,oui,oui,0
+aucun compte,10,compte critique,mobilier,2146,< 100 DM,< 1 an,1,"femme divorcée, séparée ou mariée",aucun,3,immobilier,23,aucun,locataire,2,employé qualifié,1,non,oui,0
+aucun compte,60,compte critique,voiture neuve,13756,inconnue ou aucune,>= 7 ans,2,homme célibataire,aucun,4,inconnu ou aucun,63,banque,logé gratuitement,1,cadre ou indépendant,1,oui,oui,0
+0 à 200 DM,60,tous remboursés dans cette banque,autre,14782,100 à 500 DM,>= 7 ans,3,"femme divorcée, séparée ou mariée",aucun,4,inconnu ou aucun,60,banque,logé gratuitement,2,cadre ou indépendant,1,oui,oui,1
+< 0 DM,48,tous remboursés dans cette banque,entreprise,7685,< 100 DM,4 à 7 ans,2,"femme divorcée, séparée ou mariée",garant,4,voiture ou autre,37,aucun,locataire,1,employé qualifié,1,non,oui,1
+aucun compte,18,retards passés,radio ou télévision,2320,< 100 DM,sans emploi,2,homme marié ou veuf,aucun,3,immobilier,34,aucun,propriétaire,2,employé qualifié,1,non,oui,0
+aucun compte,7,retards passés,radio ou télévision,846,inconnue ou aucune,>= 7 ans,3,homme célibataire,aucun,4,inconnu ou aucun,36,aucun,logé gratuitement,1,employé qualifié,1,non,oui,0
+0 à 200 DM,36,crédits en cours remboursés à temps,voiture neuve,14318,< 100 DM,>= 7 ans,4,homme célibataire,aucun,2,inconnu ou aucun,57,aucun,logé gratuitement,1,cadre ou indépendant,1,oui,oui,1
+aucun compte,6,compte critique,voiture neuve,362,100 à 500 DM,1 à 4 ans,4,"femme divorcée, séparée ou mariée",aucun,4,voiture ou autre,52,aucun,propriétaire,2,non qualifié résident,1,non,oui,0
+< 0 DM,20,crédits en cours remboursés à temps,mobilier,2212,inconnue ou aucune,4 à 7 ans,4,homme célibataire,aucun,4,voiture ou autre,39,aucun,propriétaire,1,employé qualifié,1,oui,oui,0
+0 à 200 DM,18,crédits en cours remboursés à temps,voiture d'occasion,12976,< 100 DM,sans emploi,3,"femme divorcée, séparée ou mariée",aucun,4,inconnu ou aucun,38,aucun,logé gratuitement,1,cadre ou indépendant,1,oui,oui,1
+aucun compte,22,crédits en cours remboursés à temps,voiture neuve,1283,inconnue ou aucune,4 à 7 ans,4,"femme divorcée, séparée ou mariée",aucun,4,épargne-logement ou assurance vie,25,aucun,locataire,1,employé qualifié,1,non,oui,0
+>= 200 DM,12,crédits en cours remboursés à temps,voiture neuve,1330,< 100 DM,< 1 an,4,homme célibataire,aucun,1,immobilier,26,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+aucun compte,30,retards passés,entreprise,4272,100 à 500 DM,1 à 4 ans,2,homme célibataire,aucun,2,épargne-logement ou assurance vie,26,aucun,propriétaire,2,non qualifié résident,1,non,oui,0
+aucun compte,18,compte critique,radio ou télévision,2238,< 100 DM,1 à 4 ans,2,"femme divorcée, séparée ou mariée",aucun,1,voiture ou autre,25,aucun,propriétaire,2,employé qualifié,1,non,oui,0
+aucun compte,18,crédits en cours remboursés à temps,radio ou télévision,1126,inconnue ou aucune,< 1 an,4,"femme divorcée, séparée ou mariée",aucun,2,immobilier,21,aucun,locataire,1,employé qualifié,1,oui,oui,0
+0 à 200 DM,18,compte critique,mobilier,7374,< 100 DM,sans emploi,4,homme célibataire,aucun,4,épargne-logement ou assurance vie,40,magasins,propriétaire,2,cadre ou indépendant,1,oui,oui,0
+0 à 200 DM,15,compte critique,entreprise,2326,500 à 1000 DM,1 à 4 ans,2,homme célibataire,aucun,4,voiture ou autre,27,banque,propriétaire,1,employé qualifié,1,non,oui,0
+aucun compte,9,crédits en cours remboursés à temps,entreprise,1449,< 100 DM,4 à 7 ans,3,"femme divorcée, séparée ou mariée",aucun,2,voiture ou autre,27,aucun,propriétaire,2,employé qualifié,1,non,oui,0
+aucun compte,18,crédits en cours remboursés à temps,voiture neuve,1820,< 100 DM,1 à 4 ans,2,homme marié ou veuf,aucun,2,épargne-logement ou assurance vie,30,aucun,propriétaire,1,cadre ou indépendant,1,oui,oui,0
+0 à 200 DM,12,crédits en cours remboursés à temps,mobilier,983,>= 1000 DM,< 1 an,1,"femme divorcée, séparée ou mariée",aucun,4,immobilier,19,aucun,locataire,1,non qualifié résident,1,non,oui,0
+< 0 DM,36,crédits en cours remboursés à temps,voiture neuve,3249,< 100 DM,4 à 7 ans,2,homme célibataire,aucun,4,inconnu ou aucun,39,banque,logé gratuitement,1,cadre ou indépendant,2,oui,oui,0
+< 0 DM,6,compte critique,radio ou télévision,1957,< 100 DM,4 à 7 ans,1,"femme divorcée, séparée ou mariée",aucun,4,voiture ou autre,31,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+aucun compte,9,compte critique,mobilier,2406,< 100 DM,sans emploi,2,homme célibataire,aucun,3,voiture ou autre,31,aucun,propriétaire,1,cadre ou indépendant,1,non,oui,0
+0 à 200 DM,39,retards passés,études,11760,100 à 500 DM,4 à 7 ans,2,homme célibataire,aucun,3,inconnu ou aucun,32,aucun,locataire,1,employé qualifié,1,oui,oui,0
+< 0 DM,12,crédits en cours remboursés à temps,mobilier,2578,< 100 DM,sans emploi,3,"femme divorcée, séparée ou mariée",aucun,4,inconnu ou aucun,55,aucun,logé gratuitement,1,cadre ou indépendant,1,non,oui,0
+< 0 DM,36,compte critique,mobilier,2348,< 100 DM,1 à 4 ans,3,homme marié ou veuf,aucun,2,épargne-logement ou assurance vie,46,aucun,propriétaire,2,employé qualifié,1,oui,oui,0
+0 à 200 DM,12,crédits en cours remboursés à temps,voiture neuve,1223,< 100 DM,>= 7 ans,1,homme divorcé ou séparé,aucun,1,immobilier,46,aucun,locataire,2,employé qualifié,1,non,oui,1
+aucun compte,24,compte critique,radio ou télévision,1516,>= 1000 DM,1 à 4 ans,4,"femme divorcée, séparée ou mariée",aucun,1,immobilier,43,aucun,propriétaire,2,non qualifié résident,1,non,oui,0
+aucun compte,18,crédits en cours remboursés à temps,radio ou télévision,1473,< 100 DM,< 1 an,3,homme marié ou veuf,aucun,4,immobilier,39,aucun,propriétaire,1,employé qualifié,1,oui,oui,0
+0 à 200 DM,18,compte critique,entreprise,1887,inconnue ou aucune,1 à 4 ans,4,homme marié ou veuf,aucun,4,immobilier,28,banque,propriétaire,2,employé qualifié,1,non,oui,0
+aucun compte,24,retards passés,entreprise,8648,< 100 DM,< 1 an,2,homme célibataire,aucun,2,voiture ou autre,27,banque,propriétaire,2,employé qualifié,1,oui,oui,1
+aucun compte,14,retards passés,voiture neuve,802,< 100 DM,1 à 4 ans,4,homme célibataire,aucun,2,voiture ou autre,27,aucun,propriétaire,2,non qualifié résident,1,non,oui,0
+0 à 200 DM,18,retards passés,voiture neuve,2899,inconnue ou aucune,>= 7 ans,4,homme célibataire,aucun,4,voiture ou autre,43,aucun,propriétaire,1,employé qualifié,2,non,oui,0
+0 à 200 DM,24,crédits en cours remboursés à temps,radio ou télévision,2039,< 100 DM,< 1 an,1,homme marié ou veuf,aucun,1,épargne-logement ou assurance vie,22,aucun,propriétaire,1,employé qualifié,1,oui,oui,1
+aucun compte,24,compte critique,voiture d'occasion,2197,inconnue ou aucune,4 à 7 ans,4,homme célibataire,aucun,4,voiture ou autre,43,aucun,propriétaire,2,employé qualifié,2,oui,oui,0
+< 0 DM,15,crédits en cours remboursés à temps,radio ou télévision,1053,< 100 DM,< 1 an,4,homme marié ou veuf,aucun,2,immobilier,27,aucun,propriétaire,1,employé qualifié,1,non,non,0
+aucun compte,24,crédits en cours remboursés à temps,radio ou télévision,3235,500 à 1000 DM,>= 7 ans,3,homme divorcé ou séparé,aucun,2,voiture ou autre,26,aucun,propriétaire,1,cadre ou indépendant,1,oui,oui,0
+>= 200 DM,12,compte critique,voiture neuve,939,500 à 1000 DM,4 à 7 ans,4,homme marié ou veuf,aucun,2,immobilier,28,aucun,propriétaire,3,employé qualifié,1,oui,oui,1
+0 à 200 DM,24,crédits en cours remboursés à temps,radio ou télévision,1967,< 100 DM,>= 7 ans,4,"femme divorcée, séparée ou mariée",aucun,4,voiture ou autre,20,aucun,propriétaire,1,employé qualifié,1,oui,oui,0
+aucun compte,33,compte critique,voiture d'occasion,7253,< 100 DM,4 à 7 ans,3,homme célibataire,aucun,2,voiture ou autre,35,aucun,propriétaire,2,cadre ou indépendant,1,oui,oui,0
+aucun compte,12,compte critique,entreprise,2292,< 100 DM,sans emploi,4,homme célibataire,aucun,2,voiture ou autre,42,magasins,propriétaire,2,cadre ou indépendant,1,oui,oui,1
+aucun compte,10,crédits en cours remboursés à temps,voiture neuve,1597,500 à 1000 DM,1 à 4 ans,3,homme célibataire,aucun,2,inconnu ou aucun,40,aucun,locataire,1,non qualifié résident,2,non,non,0
+< 0 DM,24,crédits en cours remboursés à temps,voiture neuve,1381,inconnue ou aucune,1 à 4 ans,4,"femme divorcée, séparée ou mariée",aucun,2,épargne-logement ou assurance vie,35,aucun,propriétaire,1,employé qualifié,1,non,oui,1
+aucun compte,36,compte critique,voiture d'occasion,5842,< 100 DM,>= 7 ans,2,homme célibataire,aucun,2,épargne-logement ou assurance vie,35,aucun,propriétaire,2,employé qualifié,2,oui,oui,0
+< 0 DM,12,crédits en cours remboursés à temps,voiture neuve,2579,< 100 DM,< 1 an,4,homme célibataire,aucun,1,immobilier,33,aucun,propriétaire,1,non qualifié résident,2,non,oui,1
+< 0 DM,18,retards passés,études,8471,inconnue ou aucune,1 à 4 ans,1,"femme divorcée, séparée ou mariée",aucun,2,voiture ou autre,23,aucun,locataire,2,employé qualifié,1,oui,oui,0
+aucun compte,21,crédits en cours remboursés à temps,voiture neuve,2782,500 à 1000 DM,4 à 7 ans,1,"femme divorcée, séparée ou mariée",aucun,2,voiture ou autre,31,banque,propriétaire,1,cadre ou indépendant,1,non,oui,0
+0 à 200 DM,18,crédits en cours remboursés à temps,voiture neuve,1042,inconnue ou aucune,1 à 4 ans,4,"femme divorcée, séparée ou mariée",aucun,2,épargne-logement ou assurance vie,33,aucun,propriétaire,1,employé qualifié,1,non,oui,1
+aucun compte,15,crédits en cours remboursés à temps,voiture neuve,3186,>= 1000 DM,4 à 7 ans,2,"femme divorcée, séparée ou mariée",aucun,3,voiture ou autre,20,aucun,locataire,1,employé qualifié,1,non,oui,0
+0 à 200 DM,12,crédits en cours remboursés à temps,voiture d'occasion,2028,inconnue ou aucune,1 à 4 ans,4,homme célibataire,aucun,2,voiture ou autre,30,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+0 à 200 DM,12,compte critique,voiture neuve,958,< 100 DM,4 à 7 ans,2,homme célibataire,aucun,3,immobilier,47,aucun,propriétaire,2,non qualifié résident,2,non,oui,0
+aucun compte,21,retards passés,mobilier,1591,100 à 500 DM,4 à 7 ans,4,homme célibataire,aucun,3,immobilier,34,aucun,propriétaire,2,cadre ou indépendant,1,non,oui,0
+0 à 200 DM,12,crédits en cours remboursés à temps,mobilier,2762,inconnue ou aucune,>= 7 ans,1,"femme divorcée, séparée ou mariée",aucun,2,épargne-logement ou assurance vie,25,banque,propriétaire,1,employé qualifié,1,oui,oui,1
+0 à 200 DM,18,crédits en cours remboursés à temps,voiture d'occasion,2779,< 100 DM,1 à 4 ans,1,homme marié ou veuf,aucun,3,voiture ou autre,21,aucun,locataire,1,employé qualifié,1,oui,oui,0
+aucun compte,28,compte critique,radio ou télévision,2743,< 100 DM,>= 7 ans,4,homme célibataire,aucun,2,voiture ou autre,29,aucun,propriétaire,2,employé qualifié,1,non,oui,0
+aucun compte,18,compte critique,radio ou télévision,1149,>= 1000 DM,1 à 4 ans,4,homme célibataire,aucun,3,immobilier,46,aucun,propriétaire,2,employé qualifié,1,non,oui,0
+aucun compte,9,crédits en cours remboursés à temps,mobilier,1313,< 100 DM,>= 7 ans,1,homme célibataire,aucun,4,voiture ou autre,20,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+< 0 DM,18,compte critique,réparations,1190,< 100 DM,sans emploi,2,"femme divorcée, séparée ou mariée",aucun,4,inconnu ou aucun,55,aucun,logé gratuitement,3,sans emploi ou non qualifié non résident,2,non,oui,1
+aucun compte,5,crédits en cours remboursés à temps,entreprise,3448,< 100 DM,4 à 7 ans,1,homme célibataire,aucun,4,immobilier,74,aucun,propriétaire,1,non qualifié résident,1,non,oui,0
+0 à 200 DM,24,crédits en cours remboursés à temps,autre,11328,< 100 DM,1 à 4 ans,2,homme célibataire,co-emprunteur,3,voiture ou autre,29,banque,propriétaire,2,cadre ou indépendant,1,oui,oui,1
+< 0 DM,6,compte critique,mobilier,1872,< 100 DM,sans emploi,4,homme célibataire,aucun,4,inconnu ou aucun,36,aucun,logé gratuitement,3,cadre ou indépendant,1,oui,oui,0
+aucun compte,24,compte critique,réparations,2058,< 100 DM,1 à 4 ans,4,homme divorcé ou séparé,aucun,2,immobilier,33,aucun,propriétaire,2,employé qualifié,1,oui,oui,0
+< 0 DM,9,crédits en cours remboursés à temps,mobilier,2136,< 100 DM,1 à 4 ans,3,homme célibataire,aucun,2,immobilier,25,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+0 à 200 DM,12,crédits en cours remboursés à temps,radio ou télévision,1484,inconnue ou aucune,1 à 4 ans,2,homme marié ou veuf,aucun,1,immobilier,25,aucun,propriétaire,1,employé qualifié,1,oui,oui,1
+aucun compte,6,crédits en cours remboursés à temps,réparations,660,500 à 1000 DM,4 à 7 ans,2,homme marié ou veuf,aucun,4,immobilier,23,aucun,locataire,1,non qualifié résident,1,non,oui,0
+aucun compte,24,compte critique,voiture neuve,1287,>= 1000 DM,>= 7 ans,4,"femme divorcée, séparée ou mariée",aucun,4,immobilier,37,aucun,propriétaire,2,employé qualifié,1,oui,oui,0
+< 0 DM,42,compte critique,réparations,3394,< 100 DM,sans emploi,4,homme célibataire,co-emprunteur,4,voiture ou autre,65,aucun,propriétaire,2,sans emploi ou non qualifié non résident,1,non,oui,0
+>= 200 DM,12,tous remboursés dans cette banque,entreprise,609,< 100 DM,< 1 an,4,"femme divorcée, séparée ou mariée",aucun,1,immobilier,26,aucun,propriétaire,1,sans emploi ou non qualifié non résident,1,non,oui,1
+aucun compte,12,crédits en cours remboursés à temps,voiture neuve,1884,< 100 DM,>= 7 ans,4,homme célibataire,aucun,4,voiture ou autre,39,aucun,propriétaire,1,cadre ou indépendant,1,oui,oui,0
+< 0 DM,12,crédits en cours remboursés à temps,mobilier,1620,< 100 DM,1 à 4 ans,2,"femme divorcée, séparée ou mariée",co-emprunteur,3,épargne-logement ou assurance vie,30,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+0 à 200 DM,20,retards passés,autre,2629,< 100 DM,1 à 4 ans,2,homme célibataire,aucun,3,voiture ou autre,29,banque,propriétaire,2,employé qualifié,1,oui,oui,0
+aucun compte,12,crédits en cours remboursés à temps,études,719,< 100 DM,>= 7 ans,4,homme célibataire,aucun,4,voiture ou autre,41,banque,propriétaire,1,non qualifié résident,2,non,oui,1
+0 à 200 DM,48,compte critique,mobilier,5096,< 100 DM,1 à 4 ans,2,"femme divorcée, séparée ou mariée",aucun,3,voiture ou autre,30,aucun,propriétaire,1,cadre ou indépendant,1,oui,oui,1
+aucun compte,9,compte critique,études,1244,inconnue ou aucune,>= 7 ans,4,"femme divorcée, séparée ou mariée",aucun,4,épargne-logement ou assurance vie,41,aucun,locataire,2,non qualifié résident,1,non,oui,0
+< 0 DM,36,crédits en cours remboursés à temps,voiture neuve,1842,< 100 DM,< 1 an,4,"femme divorcée, séparée ou mariée",aucun,4,voiture ou autre,34,aucun,propriétaire,1,employé qualifié,1,oui,oui,1
+0 à 200 DM,7,crédits en cours remboursés à temps,radio ou télévision,2576,< 100 DM,1 à 4 ans,2,homme célibataire,garant,2,immobilier,35,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+>= 200 DM,12,crédits en cours remboursés à temps,mobilier,1424,inconnue ou aucune,>= 7 ans,3,"femme divorcée, séparée ou mariée",aucun,4,immobilier,55,aucun,propriétaire,1,cadre ou indépendant,1,oui,oui,0
+0 à 200 DM,15,retards passés,réparations,1512,>= 1000 DM,1 à 4 ans,3,homme marié ou veuf,aucun,3,épargne-logement ou assurance vie,61,magasins,propriétaire,2,employé qualifié,1,non,oui,1
+aucun compte,36,compte critique,voiture d'occasion,11054,inconnue ou aucune,1 à 4 ans,4,homme célibataire,aucun,2,voiture ou autre,30,aucun,propriétaire,1,cadre ou indépendant,1,oui,oui,0
+aucun compte,6,crédits en cours remboursés à temps,radio ou télévision,518,< 100 DM,1 à 4 ans,3,"femme divorcée, séparée ou mariée",aucun,1,immobilier,29,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+aucun compte,12,aucun crédit ou tous remboursés,mobilier,2759,< 100 DM,>= 7 ans,2,homme célibataire,aucun,4,épargne-logement ou assurance vie,34,aucun,propriétaire,2,employé qualifié,1,non,oui,0
+aucun compte,24,crédits en cours remboursés à temps,voiture d'occasion,2670,< 100 DM,>= 7 ans,4,homme célibataire,aucun,4,voiture ou autre,35,aucun,propriétaire,1,cadre ou indépendant,1,oui,oui,0
+< 0 DM,24,crédits en cours remboursés à temps,voiture neuve,4817,< 100 DM,4 à 7 ans,2,homme célibataire,co-emprunteur,3,épargne-logement ou assurance vie,31,aucun,propriétaire,1,employé qualifié,1,oui,oui,1
+aucun compte,24,crédits en cours remboursés à temps,voiture d'occasion,2679,< 100 DM,< 1 an,4,"femme divorcée, séparée ou mariée",aucun,1,inconnu ou aucun,29,aucun,propriétaire,1,cadre ou indépendant,1,oui,oui,0
+< 0 DM,11,compte critique,voiture neuve,3905,< 100 DM,1 à 4 ans,2,homme célibataire,aucun,2,immobilier,36,aucun,locataire,2,employé qualifié,2,non,oui,0
+< 0 DM,12,crédits en cours remboursés à temps,voiture d'occasion,3386,< 100 DM,>= 7 ans,3,homme célibataire,aucun,4,inconnu ou aucun,35,aucun,logé gratuitement,1,employé qualifié,1,oui,oui,1
+< 0 DM,6,crédits en cours remboursés à temps,électroménager,343,< 100 DM,< 1 an,4,"femme divorcée, séparée ou mariée",aucun,1,immobilier,27,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+aucun compte,18,crédits en cours remboursés à temps,radio ou télévision,4594,< 100 DM,< 1 an,3,homme célibataire,aucun,2,voiture ou autre,32,aucun,propriétaire,1,employé qualifié,1,oui,oui,0
+< 0 DM,36,crédits en cours remboursés à temps,mobilier,3620,< 100 DM,1 à 4 ans,1,homme célibataire,garant,2,épargne-logement ou assurance vie,37,aucun,propriétaire,1,employé qualifié,2,non,oui,0
+< 0 DM,15,crédits en cours remboursés à temps,voiture neuve,1721,< 100 DM,< 1 an,2,homme célibataire,aucun,3,immobilier,36,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+0 à 200 DM,12,crédits en cours remboursés à temps,mobilier,3017,< 100 DM,< 1 an,3,"femme divorcée, séparée ou mariée",aucun,1,immobilier,34,aucun,locataire,1,cadre ou indépendant,1,non,oui,0
+0 à 200 DM,12,crédits en cours remboursés à temps,reconversion,754,inconnue ou aucune,>= 7 ans,4,homme célibataire,aucun,4,épargne-logement ou assurance vie,38,aucun,propriétaire,2,employé qualifié,1,non,oui,0
+aucun compte,18,crédits en cours remboursés à temps,entreprise,1950,< 100 DM,4 à 7 ans,4,homme célibataire,aucun,1,voiture ou autre,34,magasins,propriétaire,2,employé qualifié,1,oui,oui,0
+< 0 DM,24,crédits en cours remboursés à temps,voiture d'occasion,2924,< 100 DM,1 à 4 ans,3,homme célibataire,garant,4,inconnu ou aucun,63,banque,propriétaire,1,employé qualifié,2,oui,oui,0
+< 0 DM,24,retards passés,radio ou télévision,1659,< 100 DM,< 1 an,4,"femme divorcée, séparée ou mariée",aucun,2,voiture ou autre,29,aucun,locataire,1,non qualifié résident,1,oui,oui,1
+aucun compte,48,retards passés,radio ou télévision,7238,inconnue ou aucune,>= 7 ans,3,homme célibataire,aucun,3,voiture ou autre,32,banque,propriétaire,2,employé qualifié,2,non,oui,0
+aucun compte,33,retards passés,entreprise,2764,< 100 DM,1 à 4 ans,2,"femme divorcée, séparée ou mariée",aucun,2,voiture ou autre,26,aucun,propriétaire,2,employé qualifié,1,oui,oui,0
+aucun compte,24,retards passés,voiture d'occasion,4679,< 100 DM,4 à 7 ans,3,homme célibataire,aucun,3,voiture ou autre,35,aucun,propriétaire,2,non qualifié résident,1,oui,oui,0
+0 à 200 DM,24,crédits en cours remboursés à temps,radio ou télévision,3092,100 à 500 DM,< 1 an,3,homme marié ou veuf,aucun,2,voiture ou autre,22,aucun,locataire,1,employé qualifié,1,oui,oui,1
+< 0 DM,6,crédits en cours remboursés à temps,études,448,< 100 DM,< 1 an,4,"femme divorcée, séparée ou mariée",aucun,4,épargne-logement ou assurance vie,23,aucun,propriétaire,1,employé qualifié,1,non,oui,1
+< 0 DM,9,crédits en cours remboursés à temps,voiture neuve,654,< 100 DM,1 à 4 ans,4,homme célibataire,aucun,3,voiture ou autre,28,aucun,propriétaire,1,non qualifié résident,1,non,oui,1
+aucun compte,6,crédits en cours remboursés à temps,reconversion,1238,inconnue ou aucune,sans emploi,4,homme célibataire,aucun,4,épargne-logement ou assurance vie,36,aucun,propriétaire,1,cadre ou indépendant,2,oui,oui,0
+0 à 200 DM,18,compte critique,radio ou télévision,1245,< 100 DM,1 à 4 ans,4,homme marié ou veuf,aucun,2,voiture ou autre,33,aucun,propriétaire,1,employé qualifié,1,non,oui,1
+< 0 DM,18,aucun crédit ou tous remboursés,mobilier,3114,< 100 DM,< 1 an,1,"femme divorcée, séparée ou mariée",aucun,4,épargne-logement ou assurance vie,26,aucun,locataire,1,employé qualifié,1,non,oui,1
+aucun compte,39,crédits en cours remboursés à temps,voiture d'occasion,2569,500 à 1000 DM,1 à 4 ans,4,homme célibataire,aucun,4,voiture ou autre,24,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+>= 200 DM,24,crédits en cours remboursés à temps,radio ou télévision,5152,< 100 DM,4 à 7 ans,4,homme célibataire,aucun,2,voiture ou autre,25,banque,propriétaire,1,employé qualifié,1,non,oui,0
+0 à 200 DM,12,crédits en cours remboursés à temps,entreprise,1037,100 à 500 DM,4 à 7 ans,3,homme célibataire,aucun,4,immobilier,39,aucun,propriétaire,1,non qualifié résident,1,non,oui,0
+< 0 DM,15,compte critique,mobilier,1478,< 100 DM,>= 7 ans,4,homme célibataire,aucun,4,voiture ou autre,44,aucun,propriétaire,2,employé qualifié,2,oui,oui,0
+0 à 200 DM,12,compte critique,radio ou télévision,3573,< 100 DM,1 à 4 ans,1,"femme divorcée, séparée ou mariée",aucun,1,immobilier,23,aucun,propriétaire,1,non qualifié résident,1,non,oui,0
+0 à 200 DM,24,crédits en cours remboursés à temps,voiture neuve,1201,< 100 DM,< 1 an,4,homme célibataire,aucun,1,épargne-logement ou assurance vie,26,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+< 0 DM,30,crédits en cours remboursés à temps,mobilier,3622,>= 1000 DM,>= 7 ans,4,"femme divorcée, séparée ou mariée",aucun,4,épargne-logement ou assurance vie,57,aucun,locataire,2,employé qualifié,1,oui,oui,0
+aucun compte,15,retards passés,mobilier,960,>= 1000 DM,4 à 7 ans,3,"femme divorcée, séparée ou mariée",aucun,2,épargne-logement ou assurance vie,30,aucun,propriétaire,2,employé qualifié,1,non,oui,0
+aucun compte,12,compte critique,voiture neuve,1163,500 à 1000 DM,1 à 4 ans,4,homme célibataire,aucun,4,immobilier,44,aucun,propriétaire,1,employé qualifié,1,oui,oui,0
+0 à 200 DM,6,retards passés,voiture neuve,1209,< 100 DM,sans emploi,4,homme célibataire,aucun,4,épargne-logement ou assurance vie,47,aucun,propriétaire,1,cadre ou indépendant,1,oui,oui,1
+aucun compte,12,crédits en cours remboursés à temps,radio ou télévision,3077,< 100 DM,1 à 4 ans,2,homme célibataire,aucun,4,voiture ou autre,52,aucun,propriétaire,1,employé qualifié,1,oui,oui,0
+aucun compte,24,crédits en cours remboursés à temps,voiture neuve,3757,< 100 DM,>= 7 ans,4,"femme divorcée, séparée ou mariée",co-emprunteur,4,inconnu ou aucun,62,aucun,logé gratuitement,1,employé qualifié,1,oui,oui,0
+aucun compte,10,crédits en cours remboursés à temps,voiture neuve,1418,100 à 500 DM,1 à 4 ans,3,homme célibataire,aucun,2,immobilier,35,aucun,locataire,1,non qualifié résident,1,non,non,0
+aucun compte,6,crédits en cours remboursés à temps,voiture neuve,3518,< 100 DM,1 à 4 ans,2,homme célibataire,garant,3,épargne-logement ou assurance vie,26,aucun,locataire,1,employé qualifié,1,non,oui,0
+aucun compte,12,compte critique,radio ou télévision,1934,< 100 DM,>= 7 ans,2,homme célibataire,aucun,2,inconnu ou aucun,26,aucun,propriétaire,2,employé qualifié,1,non,oui,0
+0 à 200 DM,27,aucun crédit ou tous remboursés,entreprise,8318,< 100 DM,>= 7 ans,2,"femme divorcée, séparée ou mariée",aucun,4,inconnu ou aucun,42,aucun,logé gratuitement,2,cadre ou indépendant,1,oui,oui,1
+aucun compte,6,compte critique,radio ou télévision,1237,100 à 500 DM,1 à 4 ans,1,"femme divorcée, séparée ou mariée",aucun,1,épargne-logement ou assurance vie,27,aucun,propriétaire,2,employé qualifié,1,non,oui,0
+0 à 200 DM,6,crédits en cours remboursés à temps,radio ou télévision,368,inconnue ou aucune,>= 7 ans,4,homme célibataire,aucun,4,épargne-logement ou assurance vie,38,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+< 0 DM,12,compte critique,voiture neuve,2122,< 100 DM,1 à 4 ans,3,homme célibataire,aucun,2,immobilier,39,aucun,locataire,2,non qualifié résident,2,non,non,0
+< 0 DM,24,crédits en cours remboursés à temps,mobilier,2996,inconnue ou aucune,1 à 4 ans,2,homme marié ou veuf,aucun,4,voiture ou autre,20,aucun,propriétaire,1,employé qualifié,1,non,oui,1
+0 à 200 DM,36,crédits en cours remboursés à temps,mobilier,9034,100 à 500 DM,< 1 an,4,homme célibataire,co-emprunteur,1,inconnu ou aucun,29,aucun,locataire,1,cadre ou indépendant,1,oui,oui,1
+aucun compte,24,compte critique,mobilier,1585,< 100 DM,4 à 7 ans,4,homme célibataire,aucun,3,épargne-logement ou assurance vie,40,aucun,propriétaire,2,employé qualifié,1,non,oui,0
+0 à 200 DM,18,crédits en cours remboursés à temps,radio ou télévision,1301,< 100 DM,>= 7 ans,4,homme marié ou veuf,garant,2,immobilier,32,aucun,propriétaire,1,non qualifié résident,1,non,oui,0
+>= 200 DM,6,compte critique,voiture neuve,1323,100 à 500 DM,>= 7 ans,2,homme divorcé ou séparé,aucun,4,voiture ou autre,28,aucun,propriétaire,2,employé qualifié,2,oui,oui,0
+< 0 DM,24,crédits en cours remboursés à temps,voiture neuve,3123,< 100 DM,< 1 an,4,"femme divorcée, séparée ou mariée",aucun,1,épargne-logement ou assurance vie,27,aucun,propriétaire,1,employé qualifié,1,non,oui,1
+< 0 DM,36,crédits en cours remboursés à temps,voiture d'occasion,5493,< 100 DM,>= 7 ans,2,homme célibataire,aucun,4,inconnu ou aucun,42,aucun,logé gratuitement,1,employé qualifié,2,non,oui,0
+>= 200 DM,9,crédits en cours remboursés à temps,radio ou télévision,1126,100 à 500 DM,>= 7 ans,2,homme divorcé ou séparé,aucun,4,immobilier,49,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+0 à 200 DM,24,compte critique,radio ou télévision,1216,100 à 500 DM,< 1 an,4,homme célibataire,aucun,4,inconnu ou aucun,38,banque,propriétaire,2,employé qualifié,2,non,oui,1
+< 0 DM,24,crédits en cours remboursés à temps,voiture neuve,1207,< 100 DM,< 1 an,4,"femme divorcée, séparée ou mariée",aucun,4,épargne-logement ou assurance vie,24,aucun,locataire,1,employé qualifié,1,non,oui,1
+aucun compte,10,crédits en cours remboursés à temps,voiture neuve,1309,inconnue ou aucune,1 à 4 ans,4,homme célibataire,garant,4,épargne-logement ou assurance vie,27,aucun,propriétaire,1,non qualifié résident,1,non,oui,1
+>= 200 DM,15,compte critique,voiture d'occasion,2360,500 à 1000 DM,1 à 4 ans,2,homme célibataire,aucun,2,voiture ou autre,36,aucun,propriétaire,1,employé qualifié,1,oui,oui,0
+0 à 200 DM,15,tous remboursés dans cette banque,voiture neuve,6850,100 à 500 DM,sans emploi,1,homme célibataire,aucun,2,épargne-logement ou assurance vie,34,aucun,propriétaire,1,cadre ou indépendant,2,oui,oui,1
+aucun compte,24,crédits en cours remboursés à temps,radio ou télévision,1413,< 100 DM,1 à 4 ans,4,homme marié ou veuf,aucun,2,épargne-logement ou assurance vie,28,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+aucun compte,39,crédits en cours remboursés à temps,voiture d'occasion,8588,100 à 500 DM,>= 7 ans,4,homme célibataire,aucun,2,voiture ou autre,45,aucun,propriétaire,1,cadre ou indépendant,1,oui,oui,0
+< 0 DM,12,crédits en cours remboursés à temps,voiture neuve,759,< 100 DM,4 à 7 ans,4,homme célibataire,aucun,2,immobilier,26,aucun,propriétaire,1,employé qualifié,1,non,oui,1
+aucun compte,36,crédits en cours remboursés à temps,voiture d'occasion,4686,< 100 DM,1 à 4 ans,2,homme célibataire,aucun,2,inconnu ou aucun,32,aucun,logé gratuitement,1,cadre ou indépendant,1,oui,oui,0
+>= 200 DM,15,crédits en cours remboursés à temps,entreprise,2687,< 100 DM,4 à 7 ans,2,homme célibataire,aucun,4,épargne-logement ou assurance vie,26,aucun,locataire,1,employé qualifié,1,oui,oui,0
+0 à 200 DM,12,retards passés,radio ou télévision,585,< 100 DM,1 à 4 ans,4,homme marié ou veuf,co-emprunteur,4,immobilier,20,aucun,locataire,2,employé qualifié,1,non,oui,0
+aucun compte,24,crédits en cours remboursés à temps,voiture neuve,2255,inconnue ou aucune,< 1 an,4,homme célibataire,aucun,1,épargne-logement ou assurance vie,54,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+< 0 DM,6,compte critique,voiture neuve,609,< 100 DM,4 à 7 ans,4,"femme divorcée, séparée ou mariée",aucun,3,épargne-logement ou assurance vie,37,aucun,propriétaire,2,employé qualifié,1,non,non,0
+< 0 DM,6,compte critique,voiture neuve,1361,< 100 DM,< 1 an,2,homme célibataire,aucun,4,immobilier,40,aucun,propriétaire,1,non qualifié résident,2,non,non,0
+aucun compte,36,compte critique,mobilier,7127,< 100 DM,< 1 an,2,"femme divorcée, séparée ou mariée",aucun,4,épargne-logement ou assurance vie,23,aucun,locataire,2,employé qualifié,1,oui,oui,1
+< 0 DM,6,crédits en cours remboursés à temps,voiture neuve,1203,100 à 500 DM,>= 7 ans,3,homme célibataire,aucun,2,épargne-logement ou assurance vie,43,aucun,propriétaire,1,employé qualifié,1,oui,oui,0
+aucun compte,6,compte critique,radio ou télévision,700,inconnue ou aucune,>= 7 ans,4,homme célibataire,aucun,4,inconnu ou aucun,36,aucun,logé gratuitement,2,employé qualifié,1,non,oui,0
+aucun compte,24,compte critique,réparations,5507,< 100 DM,>= 7 ans,3,homme célibataire,aucun,4,inconnu ou aucun,44,aucun,logé gratuitement,2,employé qualifié,1,non,oui,0
+< 0 DM,18,crédits en cours remboursés à temps,radio ou télévision,3190,< 100 DM,1 à 4 ans,2,"femme divorcée, séparée ou mariée",aucun,2,immobilier,24,aucun,propriétaire,1,employé qualifié,1,non,oui,1
+< 0 DM,48,aucun crédit ou tous remboursés,mobilier,7119,< 100 DM,1 à 4 ans,3,homme célibataire,aucun,4,inconnu ou aucun,53,aucun,logé gratuitement,2,employé qualifié,2,non,oui,1
+aucun compte,24,crédits en cours remboursés à temps,voiture d'occasion,3488,100 à 500 DM,4 à 7 ans,3,"femme divorcée, séparée ou mariée",aucun,4,voiture ou autre,23,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+0 à 200 DM,18,crédits en cours remboursés à temps,radio ou télévision,1113,< 100 DM,1 à 4 ans,4,"femme divorcée, séparée ou mariée",garant,4,immobilier,26,aucun,propriétaire,1,non qualifié résident,2,non,oui,0
+0 à 200 DM,26,crédits en cours remboursés à temps,voiture d'occasion,7966,< 100 DM,< 1 an,2,homme célibataire,aucun,3,voiture ou autre,30,aucun,propriétaire,2,employé qualifié,1,non,oui,0
+aucun compte,15,compte critique,études,1532,100 à 500 DM,1 à 4 ans,4,"femme divorcée, séparée ou mariée",aucun,3,voiture ou autre,31,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+aucun compte,4,compte critique,radio ou télévision,1503,< 100 DM,4 à 7 ans,2,homme célibataire,aucun,1,immobilier,42,aucun,propriétaire,2,non qualifié résident,2,non,oui,0
+< 0 DM,36,crédits en cours remboursés à temps,radio ou télévision,2302,< 100 DM,1 à 4 ans,4,homme divorcé ou séparé,aucun,4,voiture ou autre,31,aucun,locataire,1,employé qualifié,1,non,oui,1
+< 0 DM,6,crédits en cours remboursés à temps,voiture neuve,662,< 100 DM,< 1 an,3,homme célibataire,aucun,4,immobilier,41,aucun,propriétaire,1,non qualifié résident,2,oui,oui,0
+0 à 200 DM,36,crédits en cours remboursés à temps,études,2273,< 100 DM,4 à 7 ans,3,homme célibataire,aucun,1,voiture ou autre,32,aucun,propriétaire,2,employé qualifié,2,non,oui,0
+0 à 200 DM,15,crédits en cours remboursés à temps,voiture neuve,2631,100 à 500 DM,1 à 4 ans,2,"femme divorcée, séparée ou mariée",aucun,4,voiture ou autre,28,aucun,locataire,2,employé qualifié,1,oui,oui,1
+aucun compte,12,retards passés,voiture d'occasion,1503,< 100 DM,1 à 4 ans,4,homme marié ou veuf,aucun,4,immobilier,41,aucun,locataire,1,employé qualifié,1,non,oui,0
+aucun compte,24,crédits en cours remboursés à temps,radio ou télévision,1311,100 à 500 DM,4 à 7 ans,4,homme marié ou veuf,aucun,3,épargne-logement ou assurance vie,26,aucun,propriétaire,1,employé qualifié,1,oui,oui,0
+aucun compte,24,crédits en cours remboursés à temps,radio ou télévision,3105,inconnue ou aucune,< 1 an,4,homme célibataire,aucun,2,voiture ou autre,25,aucun,propriétaire,2,employé qualifié,1,non,oui,0
+>= 200 DM,21,compte critique,études,2319,< 100 DM,< 1 an,2,homme divorcé ou séparé,aucun,1,voiture ou autre,33,aucun,locataire,1,employé qualifié,1,non,oui,1
+< 0 DM,6,crédits en cours remboursés à temps,voiture neuve,1374,inconnue ou aucune,sans emploi,4,"femme divorcée, séparée ou mariée",aucun,3,épargne-logement ou assurance vie,75,aucun,propriétaire,1,cadre ou indépendant,1,oui,oui,0
+0 à 200 DM,18,compte critique,mobilier,3612,< 100 DM,>= 7 ans,3,"femme divorcée, séparée ou mariée",aucun,4,épargne-logement ou assurance vie,37,aucun,propriétaire,1,employé qualifié,1,oui,oui,0
+< 0 DM,48,crédits en cours remboursés à temps,voiture neuve,7763,< 100 DM,>= 7 ans,4,homme célibataire,aucun,4,inconnu ou aucun,42,banque,logé gratuitement,1,cadre ou indépendant,1,non,oui,1
+>= 200 DM,18,crédits en cours remboursés à temps,mobilier,3049,< 100 DM,< 1 an,1,"femme divorcée, séparée ou mariée",aucun,1,épargne-logement ou assurance vie,45,magasins,propriétaire,1,non qualifié résident,1,non,oui,0
+0 à 200 DM,12,crédits en cours remboursés à temps,radio ou télévision,1534,< 100 DM,< 1 an,1,homme marié ou veuf,aucun,1,immobilier,23,aucun,locataire,1,employé qualifié,1,non,oui,1
+aucun compte,24,retards passés,voiture neuve,2032,< 100 DM,>= 7 ans,4,homme célibataire,aucun,4,inconnu ou aucun,60,aucun,logé gratuitement,2,employé qualifié,1,oui,oui,0
+< 0 DM,30,crédits en cours remboursés à temps,mobilier,6350,inconnue ou aucune,>= 7 ans,4,homme célibataire,aucun,4,épargne-logement ou assurance vie,31,aucun,propriétaire,1,employé qualifié,1,non,oui,1
+>= 200 DM,18,crédits en cours remboursés à temps,mobilier,2864,< 100 DM,1 à 4 ans,2,homme célibataire,aucun,1,immobilier,34,aucun,propriétaire,1,non qualifié résident,2,non,oui,1
+aucun compte,12,compte critique,voiture neuve,1255,< 100 DM,>= 7 ans,4,homme célibataire,aucun,4,immobilier,61,aucun,propriétaire,2,non qualifié résident,1,non,oui,0
+< 0 DM,24,retards passés,voiture neuve,1333,< 100 DM,sans emploi,4,homme célibataire,aucun,2,immobilier,43,aucun,logé gratuitement,2,employé qualifié,2,non,oui,1
+aucun compte,24,compte critique,voiture neuve,2022,< 100 DM,1 à 4 ans,4,"femme divorcée, séparée ou mariée",aucun,4,voiture ou autre,37,aucun,propriétaire,1,employé qualifié,1,oui,oui,0
+aucun compte,24,crédits en cours remboursés à temps,radio ou télévision,1552,< 100 DM,4 à 7 ans,3,homme célibataire,aucun,1,voiture ou autre,32,banque,propriétaire,1,employé qualifié,2,non,oui,0
+< 0 DM,12,tous remboursés dans cette banque,radio ou télévision,626,< 100 DM,1 à 4 ans,4,"femme divorcée, séparée ou mariée",aucun,4,immobilier,24,banque,propriétaire,1,non qualifié résident,1,non,oui,1
+aucun compte,48,compte critique,voiture d'occasion,8858,inconnue ou aucune,4 à 7 ans,2,homme célibataire,aucun,1,inconnu ou aucun,35,aucun,logé gratuitement,2,employé qualifié,1,oui,oui,0
+aucun compte,12,compte critique,réparations,996,inconnue ou aucune,4 à 7 ans,4,"femme divorcée, séparée ou mariée",aucun,4,immobilier,23,aucun,propriétaire,2,employé qualifié,1,non,oui,0
+aucun compte,6,tous remboursés dans cette banque,radio ou télévision,1750,500 à 1000 DM,>= 7 ans,2,homme célibataire,aucun,4,épargne-logement ou assurance vie,45,banque,propriétaire,1,non qualifié résident,2,non,oui,0
+< 0 DM,48,crédits en cours remboursés à temps,radio ou télévision,6999,< 100 DM,4 à 7 ans,1,homme marié ou veuf,garant,1,immobilier,34,aucun,propriétaire,2,employé qualifié,1,oui,oui,1
+0 à 200 DM,12,compte critique,voiture neuve,1995,100 à 500 DM,< 1 an,4,homme célibataire,aucun,1,voiture ou autre,27,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+0 à 200 DM,9,crédits en cours remboursés à temps,études,1199,< 100 DM,4 à 7 ans,4,"femme divorcée, séparée ou mariée",aucun,4,épargne-logement ou assurance vie,67,aucun,propriétaire,2,cadre ou indépendant,1,oui,oui,0
+0 à 200 DM,12,crédits en cours remboursés à temps,radio ou télévision,1331,< 100 DM,< 1 an,2,homme célibataire,aucun,1,voiture ou autre,22,magasins,propriétaire,1,employé qualifié,1,non,oui,1
+0 à 200 DM,18,aucun crédit ou tous remboursés,voiture neuve,2278,100 à 500 DM,< 1 an,3,"femme divorcée, séparée ou mariée",aucun,3,voiture ou autre,28,aucun,propriétaire,2,employé qualifié,1,non,oui,1
+aucun compte,21,aucun crédit ou tous remboursés,voiture neuve,5003,inconnue ou aucune,1 à 4 ans,1,"femme divorcée, séparée ou mariée",aucun,4,épargne-logement ou assurance vie,29,banque,propriétaire,2,employé qualifié,1,oui,oui,1
+< 0 DM,24,tous remboursés dans cette banque,mobilier,3552,< 100 DM,4 à 7 ans,3,homme célibataire,aucun,4,voiture ou autre,27,banque,propriétaire,1,employé qualifié,1,non,oui,1
+0 à 200 DM,18,compte critique,mobilier,1928,< 100 DM,< 1 an,2,homme célibataire,aucun,2,immobilier,31,aucun,propriétaire,2,non qualifié résident,1,non,oui,1
+< 0 DM,24,crédits en cours remboursés à temps,voiture d'occasion,2964,inconnue ou aucune,>= 7 ans,4,homme célibataire,aucun,4,inconnu ou aucun,49,banque,logé gratuitement,1,employé qualifié,2,oui,oui,0
+< 0 DM,24,tous remboursés dans cette banque,radio ou télévision,1546,< 100 DM,4 à 7 ans,4,homme célibataire,garant,4,voiture ou autre,24,banque,locataire,1,non qualifié résident,1,non,oui,1
+>= 200 DM,6,retards passés,radio ou télévision,683,< 100 DM,< 1 an,2,"femme divorcée, séparée ou mariée",aucun,1,épargne-logement ou assurance vie,29,banque,propriétaire,1,employé qualifié,1,non,oui,0
+0 à 200 DM,36,crédits en cours remboursés à temps,voiture neuve,12389,inconnue ou aucune,1 à 4 ans,1,homme célibataire,aucun,4,inconnu ou aucun,37,aucun,logé gratuitement,1,employé qualifié,1,oui,oui,1
+0 à 200 DM,24,retards passés,entreprise,4712,inconnue ou aucune,1 à 4 ans,4,homme célibataire,aucun,2,épargne-logement ou assurance vie,37,banque,propriétaire,2,cadre ou indépendant,1,oui,oui,0
+0 à 200 DM,24,retards passés,radio ou télévision,1553,100 à 500 DM,4 à 7 ans,3,"femme divorcée, séparée ou mariée",aucun,2,épargne-logement ou assurance vie,23,aucun,locataire,2,employé qualifié,1,oui,oui,0
+< 0 DM,12,crédits en cours remboursés à temps,voiture neuve,1372,< 100 DM,4 à 7 ans,2,homme divorcé ou séparé,aucun,3,voiture ou autre,36,aucun,propriétaire,1,employé qualifié,1,non,oui,1
+aucun compte,24,compte critique,radio ou télévision,2578,>= 1000 DM,>= 7 ans,2,homme célibataire,aucun,2,voiture ou autre,34,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+0 à 200 DM,48,crédits en cours remboursés à temps,radio ou télévision,3979,inconnue ou aucune,4 à 7 ans,4,homme célibataire,aucun,1,voiture ou autre,41,aucun,propriétaire,2,employé qualifié,2,oui,oui,0
+< 0 DM,48,crédits en cours remboursés à temps,radio ou télévision,6758,< 100 DM,1 à 4 ans,3,"femme divorcée, séparée ou mariée",aucun,2,voiture ou autre,31,aucun,propriétaire,1,employé qualifié,1,oui,oui,1
+< 0 DM,24,crédits en cours remboursés à temps,mobilier,3234,< 100 DM,< 1 an,4,"femme divorcée, séparée ou mariée",aucun,4,immobilier,23,aucun,locataire,1,non qualifié résident,1,oui,oui,1
+aucun compte,30,compte critique,radio ou télévision,5954,< 100 DM,4 à 7 ans,3,homme célibataire,co-emprunteur,2,voiture ou autre,38,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+aucun compte,24,crédits en cours remboursés à temps,voiture d'occasion,5433,inconnue ou aucune,sans emploi,2,"femme divorcée, séparée ou mariée",aucun,4,épargne-logement ou assurance vie,26,aucun,locataire,1,cadre ou indépendant,1,oui,oui,0
+< 0 DM,15,crédits en cours remboursés à temps,entreprise,806,< 100 DM,1 à 4 ans,4,"femme divorcée, séparée ou mariée",aucun,4,épargne-logement ou assurance vie,22,aucun,propriétaire,1,non qualifié résident,1,non,oui,0
+0 à 200 DM,9,crédits en cours remboursés à temps,radio ou télévision,1082,< 100 DM,>= 7 ans,4,homme célibataire,aucun,4,voiture ou autre,27,aucun,propriétaire,2,non qualifié résident,1,non,oui,0
+aucun compte,15,compte critique,mobilier,2788,< 100 DM,4 à 7 ans,2,"femme divorcée, séparée ou mariée",co-emprunteur,3,voiture ou autre,24,banque,propriétaire,2,employé qualifié,1,non,oui,0
+0 à 200 DM,12,crédits en cours remboursés à temps,radio ou télévision,2930,< 100 DM,4 à 7 ans,2,"femme divorcée, séparée ou mariée",aucun,1,immobilier,27,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+aucun compte,24,compte critique,études,1927,inconnue ou aucune,1 à 4 ans,3,"femme divorcée, séparée ou mariée",aucun,2,voiture ou autre,33,aucun,propriétaire,2,employé qualifié,1,oui,oui,0
+0 à 200 DM,36,compte critique,voiture neuve,2820,< 100 DM,< 1 an,4,homme divorcé ou séparé,aucun,4,voiture ou autre,27,aucun,propriétaire,2,employé qualifié,1,non,oui,1
+aucun compte,24,crédits en cours remboursés à temps,reconversion,937,< 100 DM,< 1 an,4,homme marié ou veuf,aucun,3,voiture ou autre,27,aucun,propriétaire,2,non qualifié résident,1,non,oui,0
+0 à 200 DM,18,compte critique,voiture neuve,1056,< 100 DM,>= 7 ans,3,homme célibataire,garant,3,immobilier,30,banque,propriétaire,2,employé qualifié,1,non,oui,1
+0 à 200 DM,12,compte critique,voiture neuve,3124,< 100 DM,< 1 an,1,homme célibataire,aucun,3,immobilier,49,banque,propriétaire,2,non qualifié résident,2,non,oui,0
+aucun compte,9,crédits en cours remboursés à temps,mobilier,1388,< 100 DM,1 à 4 ans,4,"femme divorcée, séparée ou mariée",aucun,2,immobilier,26,aucun,locataire,1,employé qualifié,1,non,oui,0
+0 à 200 DM,36,crédits en cours remboursés à temps,réparations,2384,< 100 DM,< 1 an,4,homme célibataire,aucun,1,inconnu ou aucun,33,aucun,locataire,1,non qualifié résident,1,non,oui,1
+aucun compte,12,crédits en cours remboursés à temps,voiture neuve,2133,inconnue ou aucune,>= 7 ans,4,"femme divorcée, séparée ou mariée",aucun,4,inconnu ou aucun,52,aucun,logé gratuitement,1,cadre ou indépendant,1,oui,oui,0
+< 0 DM,18,crédits en cours remboursés à temps,mobilier,2039,< 100 DM,1 à 4 ans,1,"femme divorcée, séparée ou mariée",aucun,4,immobilier,20,banque,locataire,1,employé qualifié,1,non,oui,1
+< 0 DM,9,compte critique,voiture neuve,2799,< 100 DM,1 à 4 ans,2,homme célibataire,aucun,2,immobilier,36,aucun,locataire,2,employé qualifié,2,non,oui,0
+< 0 DM,12,crédits en cours remboursés à temps,mobilier,1289,< 100 DM,1 à 4 ans,4,homme célibataire,garant,1,épargne-logement ou assurance vie,21,aucun,propriétaire,1,non qualifié résident,1,non,oui,0
+< 0 DM,18,crédits en cours remboursés à temps,électroménager,1217,< 100 DM,1 à 4 ans,4,homme marié ou veuf,aucun,3,immobilier,47,aucun,propriétaire,1,non qualifié résident,1,oui,oui,1
+< 0 DM,12,compte critique,mobilier,2246,< 100 DM,>= 7 ans,3,homme célibataire,aucun,3,épargne-logement ou assurance vie,60,aucun,propriétaire,2,employé qualifié,1,non,oui,1
+< 0 DM,12,compte critique,radio ou télévision,385,< 100 DM,4 à 7 ans,4,"femme divorcée, séparée ou mariée",aucun,3,immobilier,58,aucun,propriétaire,4,non qualifié résident,1,oui,oui,0
+0 à 200 DM,24,retards passés,voiture neuve,1965,inconnue ou aucune,1 à 4 ans,4,"femme divorcée, séparée ou mariée",aucun,4,voiture ou autre,42,aucun,locataire,2,employé qualifié,1,oui,oui,0
+aucun compte,21,crédits en cours remboursés à temps,entreprise,1572,>= 1000 DM,>= 7 ans,4,"femme divorcée, séparée ou mariée",aucun,4,immobilier,36,banque,propriétaire,1,non qualifié résident,1,non,oui,0
+0 à 200 DM,24,crédits en cours remboursés à temps,voiture neuve,2718,< 100 DM,1 à 4 ans,3,"femme divorcée, séparée ou mariée",aucun,4,épargne-logement ou assurance vie,20,aucun,locataire,1,non qualifié résident,1,oui,oui,1
+< 0 DM,24,tous remboursés dans cette banque,autre,1358,inconnue ou aucune,>= 7 ans,4,homme célibataire,aucun,3,voiture ou autre,40,magasins,propriétaire,1,cadre ou indépendant,1,oui,oui,1
+0 à 200 DM,6,tous remboursés dans cette banque,voiture neuve,931,100 à 500 DM,< 1 an,1,"femme divorcée, séparée ou mariée",aucun,1,épargne-logement ou assurance vie,32,magasins,propriétaire,1,non qualifié résident,1,non,oui,1
+< 0 DM,24,crédits en cours remboursés à temps,voiture neuve,1442,< 100 DM,4 à 7 ans,4,"femme divorcée, séparée ou mariée",aucun,4,voiture ou autre,23,aucun,locataire,2,employé qualifié,1,non,oui,1
+0 à 200 DM,24,aucun crédit ou tous remboursés,entreprise,4241,< 100 DM,1 à 4 ans,1,homme célibataire,aucun,4,immobilier,36,aucun,propriétaire,3,non qualifié résident,1,oui,oui,1
+aucun compte,18,compte critique,voiture neuve,2775,< 100 DM,4 à 7 ans,2,homme célibataire,aucun,2,épargne-logement ou assurance vie,31,banque,propriétaire,2,employé qualifié,1,non,oui,1
+aucun compte,24,retards passés,entreprise,3863,< 100 DM,1 à 4 ans,1,homme célibataire,aucun,2,inconnu ou aucun,32,aucun,logé gratuitement,1,employé qualifié,1,non,oui,0
+0 à 200 DM,7,crédits en cours remboursés à temps,radio ou télévision,2329,< 100 DM,< 1 an,1,"femme divorcée, séparée ou mariée",garant,1,immobilier,45,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+0 à 200 DM,9,crédits en cours remboursés à temps,mobilier,918,< 100 DM,1 à 4 ans,4,"femme divorcée, séparée ou mariée",aucun,1,épargne-logement ou assurance vie,30,aucun,propriétaire,1,employé qualifié,1,non,oui,1
+0 à 200 DM,24,tous remboursés dans cette banque,études,1837,< 100 DM,4 à 7 ans,4,"femme divorcée, séparée ou mariée",aucun,4,inconnu ou aucun,34,banque,logé gratuitement,1,non qualifié résident,1,non,oui,1
+aucun compte,36,crédits en cours remboursés à temps,mobilier,3349,< 100 DM,1 à 4 ans,4,"femme divorcée, séparée ou mariée",aucun,2,voiture ou autre,28,aucun,propriétaire,1,cadre ou indépendant,1,oui,oui,1
+>= 200 DM,10,crédits en cours remboursés à temps,mobilier,1275,< 100 DM,< 1 an,4,"femme divorcée, séparée ou mariée",aucun,2,épargne-logement ou assurance vie,23,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+< 0 DM,24,tous remboursés dans cette banque,mobilier,2828,500 à 1000 DM,1 à 4 ans,4,homme célibataire,aucun,4,immobilier,22,magasins,propriétaire,1,employé qualifié,1,oui,oui,0
+aucun compte,24,compte critique,entreprise,4526,< 100 DM,1 à 4 ans,3,homme célibataire,aucun,2,immobilier,74,aucun,propriétaire,1,cadre ou indépendant,1,oui,oui,0
+0 à 200 DM,36,crédits en cours remboursés à temps,radio ou télévision,2671,100 à 500 DM,1 à 4 ans,4,"femme divorcée, séparée ou mariée",co-emprunteur,4,inconnu ou aucun,50,aucun,logé gratuitement,1,employé qualifié,1,non,oui,1
+aucun compte,18,crédits en cours remboursés à temps,radio ou télévision,2051,< 100 DM,< 1 an,4,homme célibataire,aucun,1,immobilier,33,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+aucun compte,15,crédits en cours remboursés à temps,voiture d'occasion,1300,inconnue ou aucune,>= 7 ans,4,homme célibataire,aucun,4,inconnu ou aucun,45,banque,logé gratuitement,1,employé qualifié,2,non,oui,0
+< 0 DM,12,crédits en cours remboursés à temps,électroménager,741,100 à 500 DM,sans emploi,4,"femme divorcée, séparée ou mariée",aucun,3,épargne-logement ou assurance vie,22,aucun,propriétaire,1,employé qualifié,1,non,oui,1
+>= 200 DM,10,crédits en cours remboursés à temps,voiture neuve,1240,100 à 500 DM,>= 7 ans,1,"femme divorcée, séparée ou mariée",aucun,4,inconnu ou aucun,48,aucun,logé gratuitement,1,non qualifié résident,2,non,oui,1
+< 0 DM,21,crédits en cours remboursés à temps,radio ou télévision,3357,>= 1000 DM,< 1 an,4,"femme divorcée, séparée ou mariée",aucun,2,voiture ou autre,29,banque,propriétaire,1,employé qualifié,1,non,oui,0
+< 0 DM,24,tous remboursés dans cette banque,voiture d'occasion,3632,< 100 DM,1 à 4 ans,1,"femme divorcée, séparée ou mariée",garant,4,voiture ou autre,22,banque,locataire,1,employé qualifié,1,non,non,0
+aucun compte,18,retards passés,mobilier,1808,< 100 DM,4 à 7 ans,4,"femme divorcée, séparée ou mariée",aucun,1,immobilier,22,aucun,propriétaire,1,employé qualifié,1,non,oui,1
+0 à 200 DM,48,aucun crédit ou tous remboursés,entreprise,12204,inconnue ou aucune,1 à 4 ans,2,homme célibataire,aucun,2,voiture ou autre,48,banque,propriétaire,1,cadre ou indépendant,1,oui,oui,0
+0 à 200 DM,60,retards passés,radio ou télévision,9157,inconnue ou aucune,1 à 4 ans,2,homme célibataire,aucun,2,inconnu ou aucun,27,aucun,logé gratuitement,1,cadre ou indépendant,1,non,oui,0
+< 0 DM,6,compte critique,voiture neuve,3676,< 100 DM,1 à 4 ans,1,homme célibataire,aucun,3,immobilier,37,aucun,locataire,3,employé qualifié,2,non,oui,0
+0 à 200 DM,30,crédits en cours remboursés à temps,mobilier,3441,100 à 500 DM,1 à 4 ans,2,"femme divorcée, séparée ou mariée",co-emprunteur,4,voiture ou autre,21,aucun,locataire,1,employé qualifié,1,non,oui,1
+aucun compte,12,crédits en cours remboursés à temps,voiture neuve,640,< 100 DM,1 à 4 ans,4,homme divorcé ou séparé,aucun,2,immobilier,49,aucun,propriétaire,1,non qualifié résident,1,non,oui,0
+0 à 200 DM,21,compte critique,entreprise,3652,< 100 DM,4 à 7 ans,2,homme célibataire,aucun,3,épargne-logement ou assurance vie,27,aucun,propriétaire,2,employé qualifié,1,non,oui,0
+aucun compte,18,compte critique,voiture neuve,1530,< 100 DM,1 à 4 ans,3,homme célibataire,aucun,2,épargne-logement ou assurance vie,32,banque,propriétaire,2,employé qualifié,1,non,oui,1
+aucun compte,48,crédits en cours remboursés à temps,entreprise,3914,inconnue ou aucune,1 à 4 ans,4,homme divorcé ou séparé,aucun,2,immobilier,38,banque,propriétaire,1,employé qualifié,1,non,oui,1
+< 0 DM,12,crédits en cours remboursés à temps,mobilier,1858,< 100 DM,< 1 an,4,"femme divorcée, séparée ou mariée",aucun,1,voiture ou autre,22,aucun,locataire,1,employé qualifié,1,non,oui,0
+< 0 DM,18,crédits en cours remboursés à temps,radio ou télévision,2600,< 100 DM,1 à 4 ans,4,homme célibataire,aucun,4,inconnu ou aucun,65,aucun,logé gratuitement,2,employé qualifié,1,non,oui,1
+aucun compte,15,crédits en cours remboursés à temps,radio ou télévision,1979,inconnue ou aucune,>= 7 ans,4,homme célibataire,aucun,2,voiture ou autre,35,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+>= 200 DM,6,crédits en cours remboursés à temps,mobilier,2116,< 100 DM,1 à 4 ans,2,homme célibataire,aucun,2,immobilier,41,aucun,propriétaire,1,employé qualifié,1,oui,oui,0
+0 à 200 DM,9,tous remboursés dans cette banque,voiture neuve,1437,100 à 500 DM,4 à 7 ans,2,homme célibataire,aucun,3,inconnu ou aucun,29,aucun,propriétaire,1,employé qualifié,1,non,oui,1
+aucun compte,42,compte critique,mobilier,4042,500 à 1000 DM,1 à 4 ans,4,homme célibataire,aucun,4,immobilier,36,aucun,propriétaire,2,employé qualifié,1,oui,oui,0
+aucun compte,9,crédits en cours remboursés à temps,études,3832,inconnue ou aucune,>= 7 ans,1,homme célibataire,aucun,4,immobilier,64,aucun,propriétaire,1,non qualifié résident,1,non,oui,0
+< 0 DM,24,crédits en cours remboursés à temps,radio ou télévision,3660,< 100 DM,1 à 4 ans,2,"femme divorcée, séparée ou mariée",aucun,4,voiture ou autre,28,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+< 0 DM,18,tous remboursés dans cette banque,mobilier,1553,< 100 DM,1 à 4 ans,4,homme célibataire,aucun,3,voiture ou autre,44,banque,propriétaire,1,employé qualifié,1,non,oui,1
+0 à 200 DM,15,crédits en cours remboursés à temps,radio ou télévision,1444,inconnue ou aucune,< 1 an,4,homme célibataire,aucun,1,épargne-logement ou assurance vie,23,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+aucun compte,9,crédits en cours remboursés à temps,mobilier,1980,< 100 DM,< 1 an,2,"femme divorcée, séparée ou mariée",co-emprunteur,2,voiture ou autre,19,aucun,locataire,2,employé qualifié,1,non,oui,1
+0 à 200 DM,24,crédits en cours remboursés à temps,voiture neuve,1355,< 100 DM,< 1 an,3,"femme divorcée, séparée ou mariée",aucun,4,voiture ou autre,25,aucun,propriétaire,1,non qualifié résident,1,oui,oui,1
+aucun compte,12,crédits en cours remboursés à temps,études,1393,< 100 DM,>= 7 ans,4,homme célibataire,aucun,4,épargne-logement ou assurance vie,47,banque,propriétaire,3,employé qualifié,2,oui,oui,0
+aucun compte,24,crédits en cours remboursés à temps,radio ou télévision,1376,500 à 1000 DM,4 à 7 ans,4,"femme divorcée, séparée ou mariée",aucun,1,voiture ou autre,28,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+aucun compte,60,retards passés,radio ou télévision,15653,< 100 DM,4 à 7 ans,2,homme célibataire,aucun,4,voiture ou autre,21,aucun,propriétaire,2,employé qualifié,1,oui,oui,0
+aucun compte,12,crédits en cours remboursés à temps,radio ou télévision,1493,< 100 DM,< 1 an,4,"femme divorcée, séparée ou mariée",aucun,3,voiture ou autre,34,aucun,propriétaire,1,employé qualifié,2,non,oui,0
+< 0 DM,42,retards passés,radio ou télévision,4370,< 100 DM,4 à 7 ans,3,homme célibataire,aucun,2,épargne-logement ou assurance vie,26,banque,propriétaire,2,employé qualifié,2,oui,oui,1
+< 0 DM,18,crédits en cours remboursés à temps,études,750,< 100 DM,sans emploi,4,"femme divorcée, séparée ou mariée",aucun,1,immobilier,27,aucun,propriétaire,1,sans emploi ou non qualifié non résident,1,non,oui,1
+0 à 200 DM,15,crédits en cours remboursés à temps,réparations,1308,< 100 DM,>= 7 ans,4,homme célibataire,aucun,4,voiture ou autre,38,aucun,propriétaire,2,non qualifié résident,1,non,oui,0
+aucun compte,15,crédits en cours remboursés à temps,études,4623,100 à 500 DM,1 à 4 ans,3,homme célibataire,aucun,2,épargne-logement ou assurance vie,40,aucun,propriétaire,1,cadre ou indépendant,1,oui,oui,1
+aucun compte,24,compte critique,radio ou télévision,1851,< 100 DM,4 à 7 ans,4,homme marié ou veuf,garant,2,voiture ou autre,33,aucun,propriétaire,2,employé qualifié,1,oui,oui,0
+< 0 DM,18,compte critique,radio ou télévision,1880,< 100 DM,4 à 7 ans,4,homme marié ou veuf,aucun,1,épargne-logement ou assurance vie,32,aucun,propriétaire,2,cadre ou indépendant,1,oui,oui,0
+aucun compte,36,retards passés,entreprise,7980,inconnue ou aucune,< 1 an,4,homme célibataire,aucun,4,voiture ou autre,27,aucun,locataire,2,employé qualifié,1,oui,oui,1
+< 0 DM,30,aucun crédit ou tous remboursés,mobilier,4583,< 100 DM,1 à 4 ans,2,homme divorcé ou séparé,garant,2,immobilier,32,aucun,propriétaire,2,employé qualifié,1,non,oui,0
+aucun compte,12,crédits en cours remboursés à temps,voiture neuve,1386,500 à 1000 DM,1 à 4 ans,2,"femme divorcée, séparée ou mariée",aucun,2,épargne-logement ou assurance vie,26,aucun,propriétaire,1,employé qualifié,1,non,oui,1
+>= 200 DM,24,crédits en cours remboursés à temps,voiture neuve,947,< 100 DM,4 à 7 ans,4,homme célibataire,aucun,3,inconnu ou aucun,38,banque,logé gratuitement,1,employé qualifié,2,non,oui,1
+< 0 DM,12,crédits en cours remboursés à temps,études,684,< 100 DM,1 à 4 ans,4,homme célibataire,aucun,4,voiture ou autre,40,aucun,locataire,1,non qualifié résident,2,non,oui,1
+< 0 DM,48,crédits en cours remboursés à temps,études,7476,< 100 DM,4 à 7 ans,4,homme célibataire,aucun,1,inconnu ou aucun,50,aucun,logé gratuitement,1,cadre ou indépendant,1,oui,oui,0
+0 à 200 DM,12,crédits en cours remboursés à temps,mobilier,1922,< 100 DM,1 à 4 ans,4,homme célibataire,aucun,2,épargne-logement ou assurance vie,37,aucun,propriétaire,1,non qualifié résident,1,non,oui,1
+< 0 DM,24,crédits en cours remboursés à temps,voiture neuve,2303,< 100 DM,>= 7 ans,4,homme célibataire,co-emprunteur,1,immobilier,45,aucun,propriétaire,1,employé qualifié,1,non,oui,1
+0 à 200 DM,36,retards passés,voiture neuve,8086,100 à 500 DM,>= 7 ans,2,homme célibataire,aucun,4,voiture ou autre,42,aucun,propriétaire,4,cadre ou indépendant,1,oui,oui,1
+aucun compte,24,compte critique,voiture d'occasion,2346,< 100 DM,4 à 7 ans,4,homme célibataire,aucun,3,voiture ou autre,35,aucun,propriétaire,2,employé qualifié,1,oui,oui,0
+< 0 DM,14,crédits en cours remboursés à temps,voiture neuve,3973,< 100 DM,sans emploi,1,homme célibataire,aucun,4,inconnu ou aucun,22,aucun,logé gratuitement,1,employé qualifié,1,non,oui,0
+0 à 200 DM,12,crédits en cours remboursés à temps,voiture neuve,888,< 100 DM,>= 7 ans,4,homme célibataire,aucun,4,voiture ou autre,41,banque,propriétaire,1,non qualifié résident,2,non,oui,1
+aucun compte,48,crédits en cours remboursés à temps,radio ou télévision,10222,inconnue ou aucune,4 à 7 ans,4,homme célibataire,aucun,3,voiture ou autre,37,magasins,propriétaire,1,employé qualifié,1,oui,oui,0
+0 à 200 DM,30,aucun crédit ou tous remboursés,entreprise,4221,< 100 DM,1 à 4 ans,2,"femme divorcée, séparée ou mariée",aucun,1,voiture ou autre,28,aucun,propriétaire,2,employé qualifié,1,non,oui,0
+0 à 200 DM,18,compte critique,mobilier,6361,< 100 DM,>= 7 ans,2,homme célibataire,aucun,1,inconnu ou aucun,41,aucun,propriétaire,1,employé qualifié,1,oui,oui,0
+>= 200 DM,12,crédits en cours remboursés à temps,radio ou télévision,1297,< 100 DM,1 à 4 ans,3,homme marié ou veuf,aucun,4,immobilier,23,aucun,locataire,1,employé qualifié,1,non,oui,0
+< 0 DM,12,crédits en cours remboursés à temps,voiture neuve,900,inconnue ou aucune,1 à 4 ans,4,homme marié ou veuf,aucun,2,voiture ou autre,23,aucun,propriétaire,1,employé qualifié,1,non,oui,1
+aucun compte,21,crédits en cours remboursés à temps,mobilier,2241,< 100 DM,>= 7 ans,4,homme célibataire,aucun,2,immobilier,50,aucun,propriétaire,2,employé qualifié,1,non,oui,0
+0 à 200 DM,6,retards passés,mobilier,1050,< 100 DM,sans emploi,4,homme célibataire,aucun,1,épargne-logement ou assurance vie,35,magasins,propriétaire,2,cadre ou indépendant,1,oui,oui,0
+>= 200 DM,6,compte critique,études,1047,< 100 DM,1 à 4 ans,2,"femme divorcée, séparée ou mariée",aucun,4,épargne-logement ou assurance vie,50,aucun,propriétaire,1,non qualifié résident,1,non,oui,0
+aucun compte,24,compte critique,autre,6314,< 100 DM,sans emploi,4,homme célibataire,co-emprunteur,2,inconnu ou aucun,27,banque,propriétaire,2,cadre ou indépendant,1,oui,oui,0
+0 à 200 DM,30,tous remboursés dans cette banque,mobilier,3496,>= 1000 DM,1 à 4 ans,4,homme célibataire,aucun,2,voiture ou autre,34,magasins,propriétaire,1,employé qualifié,2,oui,oui,0
+aucun compte,48,tous remboursés dans cette banque,entreprise,3609,< 100 DM,1 à 4 ans,1,"femme divorcée, séparée ou mariée",aucun,1,immobilier,27,magasins,propriétaire,1,employé qualifié,1,non,oui,0
+< 0 DM,12,compte critique,voiture neuve,4843,< 100 DM,>= 7 ans,3,homme célibataire,co-emprunteur,4,épargne-logement ou assurance vie,43,aucun,locataire,2,employé qualifié,1,oui,oui,1
+>= 200 DM,30,compte critique,radio ou télévision,3017,< 100 DM,>= 7 ans,4,homme célibataire,aucun,4,épargne-logement ou assurance vie,47,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+aucun compte,24,compte critique,entreprise,4139,100 à 500 DM,1 à 4 ans,3,homme célibataire,aucun,3,épargne-logement ou assurance vie,27,aucun,propriétaire,2,non qualifié résident,1,oui,oui,0
+aucun compte,36,crédits en cours remboursés à temps,entreprise,5742,100 à 500 DM,4 à 7 ans,2,homme célibataire,aucun,2,voiture ou autre,31,aucun,propriétaire,2,employé qualifié,1,oui,oui,0
+aucun compte,60,crédits en cours remboursés à temps,voiture neuve,10366,< 100 DM,>= 7 ans,2,homme célibataire,aucun,4,épargne-logement ou assurance vie,42,aucun,propriétaire,1,cadre ou indépendant,1,oui,oui,0
+aucun compte,6,compte critique,voiture neuve,2080,500 à 1000 DM,1 à 4 ans,1,homme marié ou veuf,aucun,2,voiture ou autre,24,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+aucun compte,21,retards passés,entreprise,2580,500 à 1000 DM,< 1 an,4,homme célibataire,aucun,2,immobilier,41,banque,propriétaire,1,non qualifié résident,2,non,oui,1
+aucun compte,30,compte critique,radio ou télévision,4530,< 100 DM,4 à 7 ans,4,"femme divorcée, séparée ou mariée",aucun,4,voiture ou autre,26,aucun,locataire,1,cadre ou indépendant,1,oui,oui,0
+aucun compte,24,compte critique,mobilier,5150,< 100 DM,>= 7 ans,4,homme célibataire,aucun,4,voiture ou autre,33,aucun,propriétaire,1,employé qualifié,1,oui,oui,0
+0 à 200 DM,72,crédits en cours remboursés à temps,radio ou télévision,5595,100 à 500 DM,1 à 4 ans,2,homme marié ou veuf,aucun,2,voiture ou autre,24,aucun,propriétaire,1,employé qualifié,1,non,oui,1
+< 0 DM,24,crédits en cours remboursés à temps,radio ou télévision,2384,< 100 DM,>= 7 ans,4,homme célibataire,aucun,4,immobilier,64,banque,locataire,1,non qualifié résident,1,non,oui,0
+aucun compte,18,crédits en cours remboursés à temps,radio ou télévision,1453,< 100 DM,< 1 an,3,"femme divorcée, séparée ou mariée",aucun,1,immobilier,26,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+aucun compte,6,crédits en cours remboursés à temps,études,1538,< 100 DM,< 1 an,1,"femme divorcée, séparée ou mariée",aucun,2,inconnu ou aucun,56,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+aucun compte,12,crédits en cours remboursés à temps,radio ou télévision,2279,inconnue ou aucune,1 à 4 ans,4,homme célibataire,aucun,4,inconnu ou aucun,37,aucun,logé gratuitement,1,employé qualifié,1,oui,oui,0
+aucun compte,15,retards passés,radio ou télévision,1478,< 100 DM,1 à 4 ans,4,homme marié ou veuf,aucun,3,immobilier,33,banque,propriétaire,2,employé qualifié,1,non,oui,0
+aucun compte,24,compte critique,radio ou télévision,5103,< 100 DM,< 1 an,3,homme marié ou veuf,aucun,3,inconnu ou aucun,47,aucun,logé gratuitement,3,employé qualifié,1,oui,oui,0
+0 à 200 DM,36,retards passés,entreprise,9857,100 à 500 DM,4 à 7 ans,1,homme célibataire,aucun,3,épargne-logement ou assurance vie,31,aucun,propriétaire,2,non qualifié résident,2,oui,oui,0
+aucun compte,60,crédits en cours remboursés à temps,voiture neuve,6527,inconnue ou aucune,1 à 4 ans,4,homme célibataire,aucun,4,inconnu ou aucun,34,aucun,logé gratuitement,1,employé qualifié,2,oui,oui,0
+>= 200 DM,10,compte critique,radio ou télévision,1347,inconnue ou aucune,4 à 7 ans,4,homme célibataire,aucun,2,épargne-logement ou assurance vie,27,aucun,propriétaire,2,employé qualifié,1,oui,oui,0
+0 à 200 DM,36,retards passés,voiture neuve,2862,100 à 500 DM,>= 7 ans,4,homme célibataire,aucun,3,inconnu ou aucun,30,aucun,logé gratuitement,1,employé qualifié,1,non,oui,0
+aucun compte,9,crédits en cours remboursés à temps,radio ou télévision,2753,100 à 500 DM,>= 7 ans,3,homme célibataire,co-emprunteur,4,voiture ou autre,35,aucun,propriétaire,1,employé qualifié,1,oui,oui,0
+< 0 DM,12,crédits en cours remboursés à temps,voiture neuve,3651,>= 1000 DM,1 à 4 ans,1,homme célibataire,aucun,3,épargne-logement ou assurance vie,31,aucun,propriétaire,1,employé qualifié,2,non,oui,0
+< 0 DM,15,compte critique,mobilier,975,< 100 DM,1 à 4 ans,2,homme divorcé ou séparé,aucun,3,épargne-logement ou assurance vie,25,aucun,propriétaire,2,employé qualifié,1,non,oui,0
+0 à 200 DM,15,crédits en cours remboursés à temps,réparations,2631,100 à 500 DM,1 à 4 ans,3,"femme divorcée, séparée ou mariée",aucun,2,immobilier,25,aucun,propriétaire,1,non qualifié résident,1,non,oui,0
+0 à 200 DM,24,crédits en cours remboursés à temps,radio ou télévision,2896,100 à 500 DM,< 1 an,2,homme célibataire,aucun,1,voiture ou autre,29,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+< 0 DM,6,compte critique,voiture neuve,4716,inconnue ou aucune,< 1 an,1,homme célibataire,aucun,3,immobilier,44,aucun,propriétaire,2,non qualifié résident,2,non,oui,0
+aucun compte,24,crédits en cours remboursés à temps,radio ou télévision,2284,< 100 DM,4 à 7 ans,4,homme célibataire,aucun,2,voiture ou autre,28,aucun,propriétaire,1,employé qualifié,1,oui,oui,0
+aucun compte,6,crédits en cours remboursés à temps,voiture d'occasion,1236,500 à 1000 DM,1 à 4 ans,2,homme célibataire,aucun,4,épargne-logement ou assurance vie,50,aucun,locataire,1,employé qualifié,1,non,oui,0
+0 à 200 DM,12,crédits en cours remboursés à temps,radio ou télévision,1103,< 100 DM,4 à 7 ans,4,homme célibataire,garant,3,immobilier,29,aucun,propriétaire,2,employé qualifié,1,non,non,0
+aucun compte,12,compte critique,voiture neuve,926,< 100 DM,sans emploi,1,"femme divorcée, séparée ou mariée",aucun,2,épargne-logement ou assurance vie,38,aucun,propriétaire,1,sans emploi ou non qualifié non résident,1,non,oui,0
+aucun compte,18,compte critique,radio ou télévision,1800,< 100 DM,1 à 4 ans,4,homme célibataire,aucun,2,voiture ou autre,24,aucun,propriétaire,2,employé qualifié,1,non,oui,0
+>= 200 DM,15,crédits en cours remboursés à temps,études,1905,< 100 DM,>= 7 ans,4,homme célibataire,aucun,4,voiture ou autre,40,aucun,locataire,1,cadre ou indépendant,1,oui,oui,0
+aucun compte,12,crédits en cours remboursés à temps,mobilier,1123,500 à 1000 DM,1 à 4 ans,4,"femme divorcée, séparée ou mariée",aucun,4,voiture ou autre,29,aucun,locataire,1,non qualifié résident,1,non,oui,1
+< 0 DM,48,compte critique,voiture d'occasion,6331,< 100 DM,>= 7 ans,4,homme célibataire,aucun,4,inconnu ou aucun,46,aucun,logé gratuitement,2,employé qualifié,1,oui,oui,1
+>= 200 DM,24,crédits en cours remboursés à temps,radio ou télévision,1377,100 à 500 DM,>= 7 ans,4,"femme divorcée, séparée ou mariée",aucun,2,inconnu ou aucun,47,aucun,logé gratuitement,1,employé qualifié,1,oui,oui,0
+0 à 200 DM,30,retards passés,entreprise,2503,100 à 500 DM,>= 7 ans,4,homme célibataire,aucun,2,épargne-logement ou assurance vie,41,magasins,propriétaire,2,employé qualifié,1,non,oui,0
+0 à 200 DM,27,crédits en cours remboursés à temps,entreprise,2528,< 100 DM,< 1 an,4,"femme divorcée, séparée ou mariée",aucun,1,épargne-logement ou assurance vie,32,aucun,propriétaire,1,employé qualifié,2,oui,oui,0
+aucun compte,15,crédits en cours remboursés à temps,voiture neuve,5324,500 à 1000 DM,>= 7 ans,1,"femme divorcée, séparée ou mariée",aucun,4,inconnu ou aucun,35,aucun,logé gratuitement,1,employé qualifié,1,non,oui,0
+0 à 200 DM,48,crédits en cours remboursés à temps,voiture neuve,6560,100 à 500 DM,4 à 7 ans,3,homme célibataire,aucun,2,épargne-logement ou assurance vie,24,aucun,propriétaire,1,employé qualifié,1,non,oui,1
+0 à 200 DM,12,aucun crédit ou tous remboursés,mobilier,2969,< 100 DM,< 1 an,4,"femme divorcée, séparée ou mariée",aucun,3,épargne-logement ou assurance vie,25,aucun,locataire,2,employé qualifié,1,non,oui,1
+0 à 200 DM,9,crédits en cours remboursés à temps,radio ou télévision,1206,< 100 DM,>= 7 ans,4,"femme divorcée, séparée ou mariée",aucun,4,immobilier,25,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+0 à 200 DM,9,crédits en cours remboursés à temps,radio ou télévision,2118,< 100 DM,1 à 4 ans,2,homme célibataire,aucun,2,immobilier,37,aucun,propriétaire,1,non qualifié résident,2,non,oui,0
+aucun compte,18,compte critique,radio ou télévision,629,500 à 1000 DM,>= 7 ans,4,homme célibataire,aucun,3,épargne-logement ou assurance vie,32,banque,propriétaire,2,cadre ou indépendant,1,oui,oui,0
+< 0 DM,6,tous remboursés dans cette banque,études,1198,< 100 DM,>= 7 ans,4,"femme divorcée, séparée ou mariée",aucun,4,inconnu ou aucun,35,aucun,logé gratuitement,1,employé qualifié,1,non,oui,1
+aucun compte,21,crédits en cours remboursés à temps,voiture d'occasion,2476,inconnue ou aucune,>= 7 ans,4,homme célibataire,aucun,4,immobilier,46,aucun,propriétaire,1,cadre ou indépendant,1,oui,oui,0
+< 0 DM,9,compte critique,radio ou télévision,1138,< 100 DM,1 à 4 ans,4,homme célibataire,aucun,4,immobilier,25,aucun,propriétaire,2,non qualifié résident,1,non,oui,0
+0 à 200 DM,60,crédits en cours remboursés à temps,voiture neuve,14027,< 100 DM,4 à 7 ans,4,homme célibataire,aucun,2,inconnu ou aucun,27,aucun,propriétaire,1,cadre ou indépendant,1,oui,oui,1
+aucun compte,30,compte critique,voiture d'occasion,7596,inconnue ou aucune,>= 7 ans,1,homme célibataire,aucun,4,voiture ou autre,63,aucun,propriétaire,2,employé qualifié,1,non,oui,0
+aucun compte,30,compte critique,radio ou télévision,3077,inconnue ou aucune,>= 7 ans,3,homme célibataire,aucun,2,voiture ou autre,40,aucun,propriétaire,2,employé qualifié,2,oui,oui,0
+aucun compte,18,crédits en cours remboursés à temps,radio ou télévision,1505,< 100 DM,1 à 4 ans,4,homme célibataire,aucun,2,inconnu ou aucun,32,aucun,logé gratuitement,1,cadre ou indépendant,1,oui,oui,0
+>= 200 DM,24,compte critique,radio ou télévision,3148,inconnue ou aucune,1 à 4 ans,3,homme célibataire,aucun,2,voiture ou autre,31,aucun,propriétaire,2,employé qualifié,1,oui,oui,0
+0 à 200 DM,20,aucun crédit ou tous remboursés,voiture d'occasion,6148,100 à 500 DM,>= 7 ans,3,homme marié ou veuf,aucun,4,voiture ou autre,31,banque,propriétaire,2,employé qualifié,1,oui,oui,0
+>= 200 DM,9,aucun crédit ou tous remboursés,radio ou télévision,1337,< 100 DM,< 1 an,4,homme célibataire,aucun,2,voiture ou autre,34,aucun,propriétaire,2,cadre ou indépendant,1,oui,oui,1
+0 à 200 DM,6,tous remboursés dans cette banque,études,433,>= 1000 DM,< 1 an,4,"femme divorcée, séparée ou mariée",aucun,2,épargne-logement ou assurance vie,24,banque,locataire,1,employé qualifié,2,non,oui,1
+< 0 DM,12,crédits en cours remboursés à temps,voiture neuve,1228,< 100 DM,1 à 4 ans,4,"femme divorcée, séparée ou mariée",aucun,2,immobilier,24,aucun,propriétaire,1,non qualifié résident,1,non,oui,1
+0 à 200 DM,9,crédits en cours remboursés à temps,radio ou télévision,790,500 à 1000 DM,1 à 4 ans,4,"femme divorcée, séparée ou mariée",aucun,3,immobilier,66,aucun,propriétaire,1,non qualifié résident,1,non,oui,0
+aucun compte,27,crédits en cours remboursés à temps,voiture neuve,2570,< 100 DM,1 à 4 ans,3,"femme divorcée, séparée ou mariée",aucun,3,immobilier,21,aucun,locataire,1,employé qualifié,1,non,oui,1
+aucun compte,6,compte critique,voiture neuve,250,>= 1000 DM,1 à 4 ans,2,"femme divorcée, séparée ou mariée",aucun,2,immobilier,41,banque,propriétaire,2,non qualifié résident,1,non,oui,0
+aucun compte,15,compte critique,radio ou télévision,1316,500 à 1000 DM,1 à 4 ans,2,homme marié ou veuf,aucun,2,épargne-logement ou assurance vie,47,aucun,propriétaire,2,non qualifié résident,1,non,oui,0
+< 0 DM,18,crédits en cours remboursés à temps,radio ou télévision,1882,< 100 DM,1 à 4 ans,4,"femme divorcée, séparée ou mariée",aucun,4,voiture ou autre,25,banque,locataire,2,employé qualifié,1,non,oui,1
+0 à 200 DM,48,tous remboursés dans cette banque,entreprise,6416,< 100 DM,>= 7 ans,4,"femme divorcée, séparée ou mariée",aucun,3,inconnu ou aucun,59,aucun,locataire,1,employé qualifié,1,non,oui,1
+>= 200 DM,24,compte critique,entreprise,1275,>= 1000 DM,1 à 4 ans,2,homme divorcé ou séparé,aucun,4,immobilier,36,aucun,propriétaire,2,employé qualifié,1,oui,oui,0
+0 à 200 DM,24,retards passés,radio ou télévision,6403,< 100 DM,< 1 an,1,homme célibataire,aucun,2,voiture ou autre,33,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+< 0 DM,24,crédits en cours remboursés à temps,radio ou télévision,1987,< 100 DM,1 à 4 ans,2,homme célibataire,aucun,4,immobilier,21,aucun,locataire,1,non qualifié résident,2,non,oui,1
+0 à 200 DM,8,crédits en cours remboursés à temps,radio ou télévision,760,< 100 DM,4 à 7 ans,4,"femme divorcée, séparée ou mariée",garant,2,immobilier,44,aucun,propriétaire,1,non qualifié résident,1,non,oui,0
+aucun compte,24,crédits en cours remboursés à temps,voiture d'occasion,2603,>= 1000 DM,1 à 4 ans,2,"femme divorcée, séparée ou mariée",aucun,4,voiture ou autre,28,aucun,locataire,1,employé qualifié,1,oui,oui,0
+aucun compte,4,compte critique,voiture neuve,3380,< 100 DM,4 à 7 ans,1,"femme divorcée, séparée ou mariée",aucun,1,immobilier,37,aucun,propriétaire,1,employé qualifié,2,non,oui,0
+0 à 200 DM,36,tous remboursés dans cette banque,électroménager,3990,inconnue ou aucune,< 1 an,3,"femme divorcée, séparée ou mariée",aucun,2,inconnu ou aucun,29,banque,propriétaire,1,sans emploi ou non qualifié non résident,1,non,oui,0
+0 à 200 DM,24,crédits en cours remboursés à temps,voiture d'occasion,11560,< 100 DM,1 à 4 ans,1,"femme divorcée, séparée ou mariée",aucun,4,voiture ou autre,23,aucun,locataire,2,cadre ou indépendant,1,non,oui,1
+< 0 DM,18,crédits en cours remboursés à temps,voiture neuve,4380,100 à 500 DM,1 à 4 ans,3,homme célibataire,aucun,4,voiture ou autre,35,aucun,propriétaire,1,non qualifié résident,2,oui,oui,0
+aucun compte,6,compte critique,voiture neuve,6761,< 100 DM,4 à 7 ans,1,homme célibataire,aucun,3,inconnu ou aucun,45,aucun,propriétaire,2,cadre ou indépendant,2,oui,oui,0
+0 à 200 DM,30,aucun crédit ou tous remboursés,entreprise,4280,100 à 500 DM,1 à 4 ans,4,"femme divorcée, séparée ou mariée",aucun,4,voiture ou autre,26,aucun,locataire,2,non qualifié résident,1,non,oui,1
+< 0 DM,24,tous remboursés dans cette banque,voiture neuve,2325,100 à 500 DM,4 à 7 ans,2,homme célibataire,aucun,3,voiture ou autre,32,banque,propriétaire,1,employé qualifié,1,non,oui,0
+0 à 200 DM,10,tous remboursés dans cette banque,radio ou télévision,1048,< 100 DM,1 à 4 ans,4,homme célibataire,aucun,4,immobilier,23,magasins,propriétaire,1,non qualifié résident,1,non,oui,0
+aucun compte,21,crédits en cours remboursés à temps,radio ou télévision,3160,inconnue ou aucune,>= 7 ans,4,homme célibataire,aucun,3,épargne-logement ou assurance vie,41,aucun,propriétaire,1,employé qualifié,1,oui,oui,0
+< 0 DM,24,tous remboursés dans cette banque,mobilier,2483,500 à 1000 DM,1 à 4 ans,4,homme célibataire,aucun,4,immobilier,22,magasins,propriétaire,1,employé qualifié,1,oui,oui,0
+< 0 DM,39,compte critique,mobilier,14179,inconnue ou aucune,4 à 7 ans,4,homme célibataire,aucun,4,épargne-logement ou assurance vie,30,aucun,propriétaire,2,cadre ou indépendant,1,oui,oui,0
+< 0 DM,13,compte critique,entreprise,1797,< 100 DM,< 1 an,3,homme célibataire,aucun,1,épargne-logement ou assurance vie,28,banque,propriétaire,2,non qualifié résident,1,non,oui,0
+< 0 DM,15,crédits en cours remboursés à temps,voiture neuve,2511,< 100 DM,sans emploi,1,"femme divorcée, séparée ou mariée",aucun,4,voiture ou autre,23,aucun,locataire,1,employé qualifié,1,non,oui,0
+< 0 DM,12,crédits en cours remboursés à temps,voiture neuve,1274,< 100 DM,< 1 an,3,"femme divorcée, séparée ou mariée",aucun,1,immobilier,37,aucun,propriétaire,1,non qualifié résident,1,non,oui,1
+aucun compte,21,crédits en cours remboursés à temps,voiture d'occasion,5248,inconnue ou aucune,1 à 4 ans,1,homme célibataire,aucun,3,voiture ou autre,26,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+aucun compte,15,crédits en cours remboursés à temps,voiture d'occasion,3029,< 100 DM,4 à 7 ans,2,homme célibataire,aucun,2,voiture ou autre,33,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+< 0 DM,6,crédits en cours remboursés à temps,mobilier,428,< 100 DM,>= 7 ans,2,"femme divorcée, séparée ou mariée",aucun,1,épargne-logement ou assurance vie,49,banque,propriétaire,1,employé qualifié,1,oui,oui,0
+< 0 DM,18,crédits en cours remboursés à temps,voiture neuve,976,< 100 DM,< 1 an,1,"femme divorcée, séparée ou mariée",aucun,2,voiture ou autre,23,aucun,propriétaire,1,non qualifié résident,1,non,oui,1
+0 à 200 DM,12,crédits en cours remboursés à temps,entreprise,841,100 à 500 DM,4 à 7 ans,2,"femme divorcée, séparée ou mariée",aucun,4,immobilier,23,aucun,locataire,1,non qualifié résident,1,non,oui,0
+aucun compte,30,compte critique,radio ou télévision,5771,< 100 DM,4 à 7 ans,4,"femme divorcée, séparée ou mariée",aucun,2,voiture ou autre,25,aucun,propriétaire,2,employé qualifié,1,non,oui,0
+aucun compte,12,retards passés,réparations,1555,>= 1000 DM,>= 7 ans,4,homme célibataire,aucun,4,inconnu ou aucun,55,aucun,logé gratuitement,2,employé qualifié,2,non,oui,1
+< 0 DM,24,crédits en cours remboursés à temps,voiture neuve,1285,inconnue ou aucune,4 à 7 ans,4,"femme divorcée, séparée ou mariée",aucun,4,inconnu ou aucun,32,aucun,locataire,1,employé qualifié,1,non,oui,1
+>= 200 DM,6,compte critique,voiture neuve,1299,< 100 DM,1 à 4 ans,1,homme célibataire,aucun,1,immobilier,74,aucun,propriétaire,3,sans emploi ou non qualifié non résident,2,non,non,0
+>= 200 DM,15,compte critique,radio ou télévision,1271,inconnue ou aucune,1 à 4 ans,3,homme célibataire,aucun,4,inconnu ou aucun,39,aucun,logé gratuitement,2,employé qualifié,1,oui,oui,1
+aucun compte,24,crédits en cours remboursés à temps,voiture neuve,1393,< 100 DM,1 à 4 ans,2,homme célibataire,garant,2,immobilier,31,aucun,propriétaire,1,employé qualifié,1,oui,oui,0
+< 0 DM,12,compte critique,voiture neuve,691,< 100 DM,>= 7 ans,4,homme célibataire,aucun,3,épargne-logement ou assurance vie,35,aucun,propriétaire,2,employé qualifié,1,non,oui,1
+aucun compte,15,compte critique,voiture neuve,5045,inconnue ou aucune,>= 7 ans,1,"femme divorcée, séparée ou mariée",aucun,4,voiture ou autre,59,aucun,propriétaire,1,employé qualifié,1,oui,oui,0
+< 0 DM,18,compte critique,mobilier,2124,< 100 DM,1 à 4 ans,4,"femme divorcée, séparée ou mariée",aucun,4,immobilier,24,aucun,locataire,2,employé qualifié,1,non,oui,1
+< 0 DM,12,crédits en cours remboursés à temps,radio ou télévision,2214,< 100 DM,1 à 4 ans,4,homme célibataire,aucun,3,épargne-logement ou assurance vie,24,aucun,propriétaire,1,non qualifié résident,1,non,oui,0
+aucun compte,21,compte critique,voiture neuve,12680,inconnue ou aucune,>= 7 ans,4,homme célibataire,aucun,4,inconnu ou aucun,30,aucun,logé gratuitement,1,cadre ou indépendant,1,oui,oui,1
+aucun compte,24,compte critique,voiture neuve,2463,100 à 500 DM,4 à 7 ans,4,homme marié ou veuf,aucun,3,épargne-logement ou assurance vie,27,aucun,propriétaire,2,employé qualifié,1,oui,oui,0
+0 à 200 DM,12,crédits en cours remboursés à temps,radio ou télévision,1155,< 100 DM,>= 7 ans,3,homme marié ou veuf,garant,3,immobilier,40,banque,propriétaire,2,non qualifié résident,1,non,oui,0
+< 0 DM,30,crédits en cours remboursés à temps,mobilier,3108,< 100 DM,< 1 an,2,homme divorcé ou séparé,aucun,4,épargne-logement ou assurance vie,31,aucun,propriétaire,1,non qualifié résident,1,non,oui,1
+aucun compte,10,crédits en cours remboursés à temps,voiture d'occasion,2901,inconnue ou aucune,< 1 an,1,"femme divorcée, séparée ou mariée",aucun,4,immobilier,31,aucun,locataire,1,employé qualifié,1,non,oui,0
+0 à 200 DM,12,compte critique,mobilier,3617,< 100 DM,>= 7 ans,1,homme célibataire,aucun,4,voiture ou autre,28,aucun,locataire,3,employé qualifié,1,oui,oui,0
+aucun compte,12,compte critique,radio ou télévision,1655,< 100 DM,>= 7 ans,2,homme célibataire,aucun,4,immobilier,63,aucun,propriétaire,2,non qualifié résident,1,oui,oui,0
+< 0 DM,24,crédits en cours remboursés à temps,voiture d'occasion,2812,inconnue ou aucune,>= 7 ans,2,"femme divorcée, séparée ou mariée",aucun,4,immobilier,26,aucun,locataire,1,employé qualifié,1,non,oui,0
+< 0 DM,36,compte critique,études,8065,< 100 DM,1 à 4 ans,3,"femme divorcée, séparée ou mariée",aucun,2,inconnu ou aucun,25,aucun,propriétaire,2,cadre ou indépendant,1,oui,oui,1
+aucun compte,21,compte critique,voiture d'occasion,3275,< 100 DM,>= 7 ans,1,homme célibataire,aucun,4,voiture ou autre,36,aucun,propriétaire,1,cadre ou indépendant,1,oui,oui,0
+aucun compte,24,compte critique,radio ou télévision,2223,100 à 500 DM,>= 7 ans,4,homme célibataire,aucun,4,épargne-logement ou assurance vie,52,banque,propriétaire,2,employé qualifié,1,non,oui,0
+>= 200 DM,12,compte critique,voiture neuve,1480,500 à 1000 DM,sans emploi,2,homme célibataire,aucun,4,inconnu ou aucun,66,banque,logé gratuitement,3,sans emploi ou non qualifié non résident,1,non,oui,0
+< 0 DM,24,crédits en cours remboursés à temps,voiture neuve,1371,inconnue ou aucune,1 à 4 ans,4,"femme divorcée, séparée ou mariée",aucun,4,immobilier,25,aucun,locataire,1,employé qualifié,1,non,oui,1
+aucun compte,36,compte critique,voiture neuve,3535,< 100 DM,4 à 7 ans,4,homme célibataire,aucun,4,voiture ou autre,37,aucun,propriétaire,2,employé qualifié,1,oui,oui,0
+< 0 DM,18,crédits en cours remboursés à temps,radio ou télévision,3509,< 100 DM,4 à 7 ans,4,"femme divorcée, séparée ou mariée",garant,1,immobilier,25,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+aucun compte,36,compte critique,voiture d'occasion,5711,>= 1000 DM,>= 7 ans,4,homme célibataire,aucun,2,voiture ou autre,38,aucun,propriétaire,2,cadre ou indépendant,1,oui,oui,0
+0 à 200 DM,18,crédits en cours remboursés à temps,réparations,3872,< 100 DM,sans emploi,2,"femme divorcée, séparée ou mariée",aucun,4,voiture ou autre,67,aucun,propriétaire,1,employé qualifié,1,oui,oui,0
+0 à 200 DM,39,compte critique,radio ou télévision,4933,< 100 DM,4 à 7 ans,2,homme célibataire,garant,2,immobilier,25,aucun,propriétaire,2,employé qualifié,1,non,oui,1
+aucun compte,24,compte critique,voiture neuve,1940,>= 1000 DM,>= 7 ans,4,homme célibataire,aucun,4,immobilier,60,aucun,propriétaire,1,employé qualifié,1,oui,oui,0
+0 à 200 DM,12,aucun crédit ou tous remboursés,reconversion,1410,< 100 DM,1 à 4 ans,2,homme célibataire,aucun,2,immobilier,31,aucun,propriétaire,1,non qualifié résident,1,oui,oui,0
+0 à 200 DM,12,crédits en cours remboursés à temps,voiture neuve,836,100 à 500 DM,< 1 an,4,"femme divorcée, séparée ou mariée",aucun,2,épargne-logement ou assurance vie,23,banque,propriétaire,1,non qualifié résident,1,non,oui,1
+0 à 200 DM,20,crédits en cours remboursés à temps,voiture d'occasion,6468,inconnue ou aucune,sans emploi,1,homme divorcé ou séparé,aucun,4,immobilier,60,aucun,propriétaire,1,cadre ou indépendant,1,oui,oui,0
+0 à 200 DM,18,crédits en cours remboursés à temps,entreprise,1941,>= 1000 DM,1 à 4 ans,4,homme célibataire,aucun,2,épargne-logement ou assurance vie,35,aucun,propriétaire,1,non qualifié résident,1,oui,oui,0
+aucun compte,22,crédits en cours remboursés à temps,radio ou télévision,2675,500 à 1000 DM,>= 7 ans,3,homme célibataire,aucun,4,voiture ou autre,40,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+aucun compte,48,compte critique,voiture d'occasion,2751,inconnue ou aucune,>= 7 ans,4,homme célibataire,aucun,3,voiture ou autre,38,aucun,propriétaire,2,employé qualifié,2,oui,oui,0
+0 à 200 DM,48,retards passés,études,6224,< 100 DM,>= 7 ans,4,homme célibataire,aucun,4,inconnu ou aucun,50,aucun,logé gratuitement,1,employé qualifié,1,non,oui,1
+< 0 DM,40,compte critique,études,5998,< 100 DM,1 à 4 ans,4,homme célibataire,aucun,3,inconnu ou aucun,27,banque,propriétaire,1,employé qualifié,1,oui,oui,1
+0 à 200 DM,21,crédits en cours remboursés à temps,entreprise,1188,< 100 DM,>= 7 ans,2,"femme divorcée, séparée ou mariée",aucun,4,épargne-logement ou assurance vie,39,aucun,propriétaire,1,employé qualifié,2,non,oui,1
+aucun compte,24,crédits en cours remboursés à temps,voiture d'occasion,6313,inconnue ou aucune,>= 7 ans,3,homme célibataire,aucun,4,voiture ou autre,41,aucun,propriétaire,1,cadre ou indépendant,2,oui,oui,0
+aucun compte,6,compte critique,mobilier,1221,inconnue ou aucune,1 à 4 ans,1,homme marié ou veuf,aucun,2,épargne-logement ou assurance vie,27,aucun,propriétaire,2,employé qualifié,1,non,oui,0
+>= 200 DM,24,crédits en cours remboursés à temps,mobilier,2892,< 100 DM,>= 7 ans,3,homme divorcé ou séparé,aucun,4,inconnu ou aucun,51,aucun,logé gratuitement,1,employé qualifié,1,non,oui,0
+aucun compte,24,crédits en cours remboursés à temps,mobilier,3062,500 à 1000 DM,>= 7 ans,4,homme célibataire,aucun,3,inconnu ou aucun,32,aucun,locataire,1,employé qualifié,1,oui,oui,0
+aucun compte,9,crédits en cours remboursés à temps,mobilier,2301,100 à 500 DM,< 1 an,2,"femme divorcée, séparée ou mariée",aucun,4,épargne-logement ou assurance vie,22,aucun,locataire,1,employé qualifié,1,non,oui,0
+< 0 DM,18,crédits en cours remboursés à temps,voiture d'occasion,7511,inconnue ou aucune,>= 7 ans,1,homme célibataire,aucun,4,épargne-logement ou assurance vie,51,aucun,logé gratuitement,1,employé qualifié,2,oui,oui,1
+aucun compte,12,compte critique,mobilier,1258,< 100 DM,< 1 an,2,"femme divorcée, séparée ou mariée",aucun,4,épargne-logement ou assurance vie,22,aucun,locataire,2,non qualifié résident,1,non,oui,0
+aucun compte,24,retards passés,voiture neuve,717,inconnue ou aucune,>= 7 ans,4,homme marié ou veuf,aucun,4,voiture ou autre,54,aucun,propriétaire,2,employé qualifié,1,oui,oui,0
+0 à 200 DM,9,crédits en cours remboursés à temps,voiture neuve,1549,inconnue ou aucune,< 1 an,4,homme célibataire,aucun,2,immobilier,35,aucun,propriétaire,1,sans emploi ou non qualifié non résident,1,non,oui,0
+aucun compte,24,compte critique,études,1597,< 100 DM,>= 7 ans,4,homme célibataire,aucun,4,inconnu ou aucun,54,aucun,logé gratuitement,2,employé qualifié,2,non,oui,0
+0 à 200 DM,18,compte critique,radio ou télévision,1795,< 100 DM,>= 7 ans,3,"femme divorcée, séparée ou mariée",garant,4,immobilier,48,banque,locataire,2,non qualifié résident,1,oui,oui,0
+< 0 DM,20,compte critique,mobilier,4272,< 100 DM,>= 7 ans,1,"femme divorcée, séparée ou mariée",aucun,4,épargne-logement ou assurance vie,24,aucun,propriétaire,2,employé qualifié,1,non,oui,0
+aucun compte,12,compte critique,radio ou télévision,976,inconnue ou aucune,>= 7 ans,4,homme célibataire,aucun,4,voiture ou autre,35,aucun,propriétaire,2,employé qualifié,1,non,oui,0
+0 à 200 DM,12,crédits en cours remboursés à temps,voiture neuve,7472,inconnue ou aucune,sans emploi,1,"femme divorcée, séparée ou mariée",aucun,2,immobilier,24,aucun,locataire,1,sans emploi ou non qualifié non résident,1,non,oui,0
+< 0 DM,36,crédits en cours remboursés à temps,voiture neuve,9271,< 100 DM,4 à 7 ans,2,homme célibataire,aucun,1,voiture ou autre,24,aucun,propriétaire,1,employé qualifié,1,oui,oui,1
+0 à 200 DM,6,crédits en cours remboursés à temps,radio ou télévision,590,< 100 DM,< 1 an,3,homme marié ou veuf,aucun,3,immobilier,26,aucun,propriétaire,1,non qualifié résident,1,non,non,0
+aucun compte,12,compte critique,radio ou télévision,930,inconnue ou aucune,>= 7 ans,4,homme célibataire,aucun,4,immobilier,65,aucun,propriétaire,4,employé qualifié,1,non,oui,0
+0 à 200 DM,42,tous remboursés dans cette banque,voiture d'occasion,9283,< 100 DM,sans emploi,1,homme célibataire,aucun,2,inconnu ou aucun,55,banque,logé gratuitement,1,cadre ou indépendant,1,oui,oui,0
+0 à 200 DM,15,aucun crédit ou tous remboursés,voiture neuve,1778,< 100 DM,< 1 an,2,"femme divorcée, séparée ou mariée",aucun,1,immobilier,26,aucun,locataire,2,sans emploi ou non qualifié non résident,1,non,oui,1
+0 à 200 DM,8,crédits en cours remboursés à temps,entreprise,907,< 100 DM,< 1 an,3,homme marié ou veuf,aucun,2,immobilier,26,aucun,propriétaire,1,employé qualifié,1,oui,oui,0
+0 à 200 DM,6,crédits en cours remboursés à temps,radio ou télévision,484,< 100 DM,4 à 7 ans,3,homme marié ou veuf,garant,3,immobilier,28,banque,propriétaire,1,non qualifié résident,1,non,oui,0
+< 0 DM,36,compte critique,voiture d'occasion,9629,< 100 DM,4 à 7 ans,4,homme célibataire,aucun,4,voiture ou autre,24,aucun,propriétaire,2,employé qualifié,1,oui,oui,1
+< 0 DM,48,crédits en cours remboursés à temps,électroménager,3051,< 100 DM,1 à 4 ans,3,homme célibataire,aucun,4,voiture ou autre,54,aucun,propriétaire,1,employé qualifié,1,non,oui,1
+< 0 DM,48,crédits en cours remboursés à temps,voiture neuve,3931,< 100 DM,4 à 7 ans,4,homme célibataire,aucun,4,inconnu ou aucun,46,aucun,logé gratuitement,1,employé qualifié,2,non,oui,1
+0 à 200 DM,36,retards passés,voiture neuve,7432,< 100 DM,1 à 4 ans,2,"femme divorcée, séparée ou mariée",aucun,2,épargne-logement ou assurance vie,54,aucun,locataire,1,employé qualifié,1,non,oui,0
+aucun compte,6,crédits en cours remboursés à temps,électroménager,1338,500 à 1000 DM,1 à 4 ans,1,homme divorcé ou séparé,aucun,4,immobilier,62,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+aucun compte,6,compte critique,radio ou télévision,1554,< 100 DM,4 à 7 ans,1,"femme divorcée, séparée ou mariée",aucun,2,voiture ou autre,24,aucun,locataire,2,employé qualifié,1,oui,oui,0
+< 0 DM,36,crédits en cours remboursés à temps,autre,15857,< 100 DM,sans emploi,2,homme divorcé ou séparé,co-emprunteur,3,voiture ou autre,43,aucun,propriétaire,1,cadre ou indépendant,1,non,oui,0
+< 0 DM,18,crédits en cours remboursés à temps,radio ou télévision,1345,< 100 DM,1 à 4 ans,4,homme marié ou veuf,aucun,3,immobilier,26,banque,propriétaire,1,employé qualifié,1,non,oui,1
+aucun compte,12,crédits en cours remboursés à temps,voiture neuve,1101,< 100 DM,1 à 4 ans,3,homme marié ou veuf,aucun,2,immobilier,27,aucun,propriétaire,2,employé qualifié,1,oui,oui,0
+>= 200 DM,12,crédits en cours remboursés à temps,radio ou télévision,3016,< 100 DM,1 à 4 ans,3,homme marié ou veuf,aucun,1,voiture ou autre,24,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+< 0 DM,36,crédits en cours remboursés à temps,mobilier,2712,< 100 DM,>= 7 ans,2,homme célibataire,aucun,2,épargne-logement ou assurance vie,41,banque,propriétaire,1,employé qualifié,2,non,oui,1
+< 0 DM,8,compte critique,voiture neuve,731,< 100 DM,>= 7 ans,4,homme célibataire,aucun,4,immobilier,47,aucun,propriétaire,2,non qualifié résident,1,non,oui,0
+aucun compte,18,compte critique,mobilier,3780,< 100 DM,< 1 an,3,homme divorcé ou séparé,aucun,2,voiture ou autre,35,aucun,propriétaire,2,cadre ou indépendant,1,oui,oui,0
+< 0 DM,21,compte critique,voiture neuve,1602,< 100 DM,>= 7 ans,4,homme marié ou veuf,aucun,3,voiture ou autre,30,aucun,propriétaire,2,employé qualifié,1,oui,oui,0
+< 0 DM,18,compte critique,voiture neuve,3966,< 100 DM,>= 7 ans,1,"femme divorcée, séparée ou mariée",aucun,4,immobilier,33,banque,locataire,3,employé qualifié,1,oui,oui,1
+aucun compte,18,aucun crédit ou tous remboursés,entreprise,4165,< 100 DM,1 à 4 ans,2,homme célibataire,aucun,2,voiture ou autre,36,magasins,propriétaire,2,employé qualifié,2,non,oui,1
+< 0 DM,36,crédits en cours remboursés à temps,voiture d'occasion,8335,inconnue ou aucune,>= 7 ans,3,homme célibataire,aucun,4,inconnu ou aucun,47,aucun,logé gratuitement,1,employé qualifié,1,non,oui,1
+0 à 200 DM,48,retards passés,entreprise,6681,inconnue ou aucune,1 à 4 ans,4,homme célibataire,aucun,4,inconnu ou aucun,38,aucun,logé gratuitement,1,employé qualifié,2,oui,oui,0
+aucun compte,24,retards passés,entreprise,2375,500 à 1000 DM,1 à 4 ans,4,homme célibataire,aucun,2,voiture ou autre,44,aucun,propriétaire,2,employé qualifié,2,oui,oui,0
+< 0 DM,18,crédits en cours remboursés à temps,voiture neuve,1216,< 100 DM,< 1 an,4,"femme divorcée, séparée ou mariée",aucun,3,voiture ou autre,23,aucun,locataire,1,employé qualifié,1,oui,oui,1
+< 0 DM,45,aucun crédit ou tous remboursés,entreprise,11816,< 100 DM,>= 7 ans,2,homme célibataire,aucun,4,voiture ou autre,29,aucun,locataire,2,employé qualifié,1,non,oui,1
+0 à 200 DM,24,crédits en cours remboursés à temps,radio ou télévision,5084,inconnue ou aucune,>= 7 ans,2,"femme divorcée, séparée ou mariée",aucun,4,voiture ou autre,42,aucun,propriétaire,1,employé qualifié,1,oui,oui,0
+>= 200 DM,15,crédits en cours remboursés à temps,radio ou télévision,2327,< 100 DM,< 1 an,2,"femme divorcée, séparée ou mariée",aucun,3,immobilier,25,aucun,propriétaire,1,non qualifié résident,1,non,oui,1
+< 0 DM,12,aucun crédit ou tous remboursés,voiture neuve,1082,< 100 DM,1 à 4 ans,4,homme célibataire,aucun,4,voiture ou autre,48,banque,propriétaire,2,employé qualifié,1,non,oui,1
+aucun compte,12,crédits en cours remboursés à temps,radio ou télévision,886,inconnue ou aucune,1 à 4 ans,4,"femme divorcée, séparée ou mariée",aucun,2,voiture ou autre,21,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+aucun compte,4,crédits en cours remboursés à temps,mobilier,601,< 100 DM,< 1 an,1,"femme divorcée, séparée ou mariée",aucun,3,immobilier,23,aucun,locataire,1,non qualifié résident,2,non,oui,0
+< 0 DM,24,compte critique,voiture d'occasion,2957,< 100 DM,>= 7 ans,4,homme célibataire,aucun,4,épargne-logement ou assurance vie,63,aucun,propriétaire,2,employé qualifié,1,oui,oui,0
+aucun compte,24,compte critique,radio ou télévision,2611,< 100 DM,>= 7 ans,4,homme marié ou veuf,co-emprunteur,3,immobilier,46,aucun,propriétaire,2,employé qualifié,1,non,oui,0
+< 0 DM,36,crédits en cours remboursés à temps,mobilier,5179,< 100 DM,4 à 7 ans,4,homme célibataire,aucun,2,épargne-logement ou assurance vie,29,aucun,propriétaire,1,employé qualifié,1,non,oui,1
+aucun compte,21,retards passés,voiture d'occasion,2993,< 100 DM,1 à 4 ans,3,homme célibataire,aucun,2,immobilier,28,magasins,propriétaire,2,non qualifié résident,1,non,oui,0
+aucun compte,18,crédits en cours remboursés à temps,réparations,1943,< 100 DM,< 1 an,4,"femme divorcée, séparée ou mariée",aucun,4,immobilier,23,aucun,propriétaire,1,employé qualifié,1,non,oui,1
+aucun compte,24,tous remboursés dans cette banque,entreprise,1559,< 100 DM,4 à 7 ans,4,homme célibataire,aucun,4,voiture ou autre,50,banque,propriétaire,1,employé qualifié,1,oui,oui,0
+aucun compte,18,crédits en cours remboursés à temps,mobilier,3422,< 100 DM,>= 7 ans,4,homme célibataire,aucun,4,épargne-logement ou assurance vie,47,banque,propriétaire,3,employé qualifié,2,oui,oui,0
+0 à 200 DM,21,crédits en cours remboursés à temps,mobilier,3976,inconnue ou aucune,4 à 7 ans,2,homme célibataire,aucun,3,voiture ou autre,35,aucun,propriétaire,1,employé qualifié,1,oui,oui,0
+aucun compte,18,crédits en cours remboursés à temps,voiture neuve,6761,inconnue ou aucune,1 à 4 ans,2,homme célibataire,aucun,4,voiture ou autre,68,aucun,locataire,2,employé qualifié,1,non,oui,1
+aucun compte,24,crédits en cours remboursés à temps,voiture neuve,1249,< 100 DM,< 1 an,4,homme marié ou veuf,aucun,2,immobilier,28,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+< 0 DM,9,crédits en cours remboursés à temps,radio ou télévision,1364,< 100 DM,4 à 7 ans,3,homme célibataire,aucun,4,immobilier,59,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+< 0 DM,12,crédits en cours remboursés à temps,radio ou télévision,709,< 100 DM,>= 7 ans,4,homme célibataire,aucun,4,immobilier,57,magasins,propriétaire,1,non qualifié résident,1,non,oui,1
+< 0 DM,20,compte critique,voiture neuve,2235,< 100 DM,1 à 4 ans,4,homme marié ou veuf,garant,2,épargne-logement ou assurance vie,33,banque,locataire,2,employé qualifié,1,non,non,1
+aucun compte,24,compte critique,voiture d'occasion,4042,inconnue ou aucune,4 à 7 ans,3,homme célibataire,aucun,4,épargne-logement ou assurance vie,43,aucun,propriétaire,2,employé qualifié,1,oui,oui,0
+aucun compte,15,compte critique,radio ou télévision,1471,< 100 DM,1 à 4 ans,4,homme célibataire,aucun,4,inconnu ou aucun,35,aucun,logé gratuitement,2,employé qualifié,1,oui,oui,0
+< 0 DM,18,tous remboursés dans cette banque,voiture neuve,1442,< 100 DM,4 à 7 ans,4,homme célibataire,aucun,4,inconnu ou aucun,32,aucun,logé gratuitement,2,non qualifié résident,2,non,oui,1
+aucun compte,36,retards passés,voiture neuve,10875,< 100 DM,>= 7 ans,2,homme célibataire,aucun,2,voiture ou autre,45,aucun,propriétaire,2,employé qualifié,2,oui,oui,0
+aucun compte,24,crédits en cours remboursés à temps,voiture neuve,1474,100 à 500 DM,< 1 an,4,homme marié ou veuf,aucun,3,immobilier,33,aucun,propriétaire,1,employé qualifié,1,oui,oui,0
+aucun compte,10,crédits en cours remboursés à temps,reconversion,894,inconnue ou aucune,4 à 7 ans,4,"femme divorcée, séparée ou mariée",aucun,3,épargne-logement ou assurance vie,40,aucun,propriétaire,1,employé qualifié,1,oui,oui,0
+aucun compte,15,compte critique,mobilier,3343,< 100 DM,1 à 4 ans,4,homme célibataire,aucun,2,inconnu ou aucun,28,aucun,logé gratuitement,1,employé qualifié,1,oui,oui,0
+< 0 DM,15,crédits en cours remboursés à temps,voiture neuve,3959,< 100 DM,1 à 4 ans,3,"femme divorcée, séparée ou mariée",aucun,2,épargne-logement ou assurance vie,29,aucun,propriétaire,1,employé qualifié,1,oui,oui,1
+aucun compte,9,crédits en cours remboursés à temps,voiture neuve,3577,100 à 500 DM,1 à 4 ans,1,homme célibataire,garant,2,immobilier,26,aucun,locataire,1,employé qualifié,2,non,non,0
+aucun compte,24,compte critique,voiture d'occasion,5804,>= 1000 DM,1 à 4 ans,4,homme célibataire,aucun,2,immobilier,27,aucun,propriétaire,2,employé qualifié,1,non,oui,0
+aucun compte,18,retards passés,entreprise,2169,< 100 DM,1 à 4 ans,4,homme marié ou veuf,aucun,2,voiture ou autre,28,aucun,propriétaire,1,employé qualifié,1,oui,oui,1
+< 0 DM,24,crédits en cours remboursés à temps,radio ou télévision,2439,< 100 DM,< 1 an,4,"femme divorcée, séparée ou mariée",aucun,4,immobilier,35,aucun,propriétaire,1,employé qualifié,1,oui,oui,1
+aucun compte,27,compte critique,mobilier,4526,>= 1000 DM,< 1 an,4,homme célibataire,aucun,2,immobilier,32,magasins,propriétaire,2,non qualifié résident,2,oui,oui,0
+aucun compte,10,crédits en cours remboursés à temps,mobilier,2210,< 100 DM,1 à 4 ans,2,homme célibataire,aucun,2,immobilier,25,banque,locataire,1,non qualifié résident,1,non,oui,1
+aucun compte,15,crédits en cours remboursés à temps,mobilier,2221,500 à 1000 DM,1 à 4 ans,2,"femme divorcée, séparée ou mariée",aucun,4,voiture ou autre,20,aucun,locataire,1,employé qualifié,1,non,oui,0
+< 0 DM,18,crédits en cours remboursés à temps,radio ou télévision,2389,< 100 DM,< 1 an,4,"femme divorcée, séparée ou mariée",aucun,1,voiture ou autre,27,magasins,propriétaire,1,employé qualifié,1,non,oui,0
+aucun compte,12,compte critique,mobilier,3331,< 100 DM,>= 7 ans,2,homme célibataire,aucun,4,épargne-logement ou assurance vie,42,magasins,propriétaire,1,employé qualifié,1,non,oui,0
+aucun compte,36,crédits en cours remboursés à temps,entreprise,7409,inconnue ou aucune,>= 7 ans,3,homme célibataire,aucun,2,épargne-logement ou assurance vie,37,aucun,propriétaire,2,employé qualifié,1,non,oui,0
+< 0 DM,12,crédits en cours remboursés à temps,mobilier,652,< 100 DM,>= 7 ans,4,"femme divorcée, séparée ou mariée",aucun,4,épargne-logement ou assurance vie,24,aucun,locataire,1,employé qualifié,1,non,oui,0
+aucun compte,36,retards passés,mobilier,7678,500 à 1000 DM,4 à 7 ans,2,"femme divorcée, séparée ou mariée",aucun,4,voiture ou autre,40,aucun,propriétaire,2,employé qualifié,1,oui,oui,0
+>= 200 DM,6,compte critique,voiture neuve,1343,< 100 DM,>= 7 ans,1,homme célibataire,aucun,4,immobilier,46,aucun,propriétaire,2,employé qualifié,2,non,non,0
+< 0 DM,24,compte critique,entreprise,1382,100 à 500 DM,4 à 7 ans,4,homme célibataire,aucun,1,immobilier,26,aucun,propriétaire,2,employé qualifié,1,oui,oui,0
+aucun compte,15,crédits en cours remboursés à temps,électroménager,874,inconnue ou aucune,< 1 an,4,"femme divorcée, séparée ou mariée",aucun,1,immobilier,24,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+< 0 DM,12,crédits en cours remboursés à temps,mobilier,3590,< 100 DM,1 à 4 ans,2,homme célibataire,co-emprunteur,2,épargne-logement ou assurance vie,29,aucun,propriétaire,1,non qualifié résident,2,non,oui,0
+0 à 200 DM,11,compte critique,voiture neuve,1322,>= 1000 DM,1 à 4 ans,4,"femme divorcée, séparée ou mariée",aucun,4,voiture ou autre,40,aucun,propriétaire,2,employé qualifié,1,non,oui,0
+< 0 DM,18,tous remboursés dans cette banque,radio ou télévision,1940,< 100 DM,< 1 an,3,homme célibataire,co-emprunteur,4,inconnu ou aucun,36,banque,logé gratuitement,1,cadre ou indépendant,1,oui,oui,0
+aucun compte,36,crédits en cours remboursés à temps,radio ou télévision,3595,< 100 DM,>= 7 ans,4,homme célibataire,aucun,2,voiture ou autre,28,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+< 0 DM,9,crédits en cours remboursés à temps,voiture neuve,1422,< 100 DM,< 1 an,3,homme célibataire,aucun,2,inconnu ou aucun,27,aucun,logé gratuitement,1,cadre ou indépendant,1,oui,oui,1
+aucun compte,30,compte critique,radio ou télévision,6742,inconnue ou aucune,4 à 7 ans,2,homme célibataire,aucun,3,épargne-logement ou assurance vie,36,aucun,propriétaire,2,employé qualifié,1,non,oui,0
+aucun compte,24,crédits en cours remboursés à temps,voiture d'occasion,7814,< 100 DM,4 à 7 ans,3,homme célibataire,aucun,3,voiture ou autre,38,aucun,propriétaire,1,cadre ou indépendant,1,oui,oui,0
+aucun compte,24,crédits en cours remboursés à temps,voiture d'occasion,9277,inconnue ou aucune,1 à 4 ans,2,homme divorcé ou séparé,aucun,4,inconnu ou aucun,48,aucun,logé gratuitement,1,employé qualifié,1,oui,oui,0
+0 à 200 DM,30,compte critique,voiture neuve,2181,inconnue ou aucune,>= 7 ans,4,homme célibataire,aucun,4,immobilier,36,aucun,propriétaire,2,employé qualifié,1,non,oui,0
+aucun compte,18,compte critique,radio ou télévision,1098,< 100 DM,sans emploi,4,"femme divorcée, séparée ou mariée",aucun,4,voiture ou autre,65,aucun,propriétaire,2,sans emploi ou non qualifié non résident,1,non,oui,0
+0 à 200 DM,24,crédits en cours remboursés à temps,mobilier,4057,< 100 DM,4 à 7 ans,3,homme divorcé ou séparé,aucun,3,voiture ou autre,43,aucun,propriétaire,1,employé qualifié,1,oui,oui,1
+< 0 DM,12,crédits en cours remboursés à temps,études,795,< 100 DM,< 1 an,4,"femme divorcée, séparée ou mariée",aucun,4,épargne-logement ou assurance vie,53,aucun,propriétaire,1,employé qualifié,1,non,oui,1
+0 à 200 DM,24,compte critique,entreprise,2825,inconnue ou aucune,4 à 7 ans,4,homme célibataire,aucun,3,inconnu ou aucun,34,aucun,propriétaire,2,employé qualifié,2,oui,oui,0
+0 à 200 DM,48,crédits en cours remboursés à temps,entreprise,15672,< 100 DM,1 à 4 ans,2,homme célibataire,aucun,2,voiture ou autre,23,aucun,propriétaire,1,employé qualifié,1,oui,oui,1
+aucun compte,36,compte critique,voiture neuve,6614,< 100 DM,>= 7 ans,4,homme célibataire,aucun,4,voiture ou autre,34,aucun,propriétaire,2,cadre ou indépendant,1,oui,oui,0
+aucun compte,28,tous remboursés dans cette banque,voiture d'occasion,7824,inconnue ou aucune,< 1 an,3,homme célibataire,garant,4,immobilier,40,banque,locataire,2,employé qualifié,2,oui,oui,0
+< 0 DM,27,compte critique,entreprise,2442,< 100 DM,>= 7 ans,4,homme célibataire,aucun,4,voiture ou autre,43,magasins,propriétaire,4,cadre ou indépendant,2,oui,oui,0
+aucun compte,15,compte critique,radio ou télévision,1829,< 100 DM,>= 7 ans,4,homme célibataire,aucun,4,voiture ou autre,46,aucun,propriétaire,2,employé qualifié,1,oui,oui,0
+< 0 DM,12,compte critique,voiture neuve,2171,< 100 DM,1 à 4 ans,4,homme célibataire,aucun,4,épargne-logement ou assurance vie,38,banque,propriétaire,2,non qualifié résident,1,non,non,0
+0 à 200 DM,36,compte critique,voiture d'occasion,5800,< 100 DM,1 à 4 ans,3,homme célibataire,aucun,4,voiture ou autre,34,aucun,propriétaire,2,employé qualifié,1,oui,oui,0
+aucun compte,18,compte critique,radio ou télévision,1169,inconnue ou aucune,1 à 4 ans,4,homme célibataire,aucun,3,épargne-logement ou assurance vie,29,aucun,propriétaire,2,employé qualifié,1,oui,oui,0
+aucun compte,36,retards passés,voiture d'occasion,8947,inconnue ou aucune,4 à 7 ans,3,homme célibataire,aucun,2,voiture ou autre,31,magasins,propriétaire,1,cadre ou indépendant,2,oui,oui,0
+< 0 DM,21,crédits en cours remboursés à temps,radio ou télévision,2606,< 100 DM,< 1 an,4,"femme divorcée, séparée ou mariée",aucun,4,épargne-logement ou assurance vie,28,aucun,locataire,1,cadre ou indépendant,1,oui,oui,0
+aucun compte,12,compte critique,mobilier,1592,>= 1000 DM,4 à 7 ans,3,"femme divorcée, séparée ou mariée",aucun,2,épargne-logement ou assurance vie,35,aucun,propriétaire,1,employé qualifié,1,non,non,0
+aucun compte,15,crédits en cours remboursés à temps,mobilier,2186,inconnue ou aucune,4 à 7 ans,1,"femme divorcée, séparée ou mariée",aucun,4,immobilier,33,banque,locataire,1,non qualifié résident,1,non,oui,0
+< 0 DM,18,crédits en cours remboursés à temps,mobilier,4153,< 100 DM,1 à 4 ans,2,homme célibataire,co-emprunteur,3,voiture ou autre,42,aucun,propriétaire,1,employé qualifié,1,non,oui,1
+< 0 DM,16,compte critique,voiture neuve,2625,< 100 DM,>= 7 ans,2,homme célibataire,garant,4,épargne-logement ou assurance vie,43,banque,locataire,1,employé qualifié,1,oui,oui,1
+aucun compte,20,compte critique,voiture neuve,3485,inconnue ou aucune,< 1 an,2,homme divorcé ou séparé,aucun,4,immobilier,44,aucun,propriétaire,2,employé qualifié,1,oui,oui,0
+aucun compte,36,compte critique,voiture d'occasion,10477,inconnue ou aucune,>= 7 ans,2,homme célibataire,aucun,4,inconnu ou aucun,42,aucun,logé gratuitement,2,employé qualifié,1,non,oui,0
+aucun compte,15,crédits en cours remboursés à temps,radio ou télévision,1386,inconnue ou aucune,1 à 4 ans,4,homme marié ou veuf,aucun,2,immobilier,40,aucun,locataire,1,employé qualifié,1,oui,oui,0
+aucun compte,24,crédits en cours remboursés à temps,radio ou télévision,1278,< 100 DM,>= 7 ans,4,homme célibataire,aucun,1,immobilier,36,aucun,propriétaire,1,cadre ou indépendant,1,oui,oui,0
+< 0 DM,12,crédits en cours remboursés à temps,radio ou télévision,1107,< 100 DM,1 à 4 ans,2,homme célibataire,aucun,2,immobilier,20,aucun,locataire,1,cadre ou indépendant,2,oui,oui,0
+< 0 DM,21,crédits en cours remboursés à temps,voiture neuve,3763,inconnue ou aucune,4 à 7 ans,2,homme célibataire,co-emprunteur,2,immobilier,24,aucun,propriétaire,1,non qualifié résident,1,non,non,0
+0 à 200 DM,36,crédits en cours remboursés à temps,études,3711,inconnue ou aucune,1 à 4 ans,2,homme marié ou veuf,aucun,2,voiture ou autre,27,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+aucun compte,15,retards passés,voiture d'occasion,3594,< 100 DM,< 1 an,1,"femme divorcée, séparée ou mariée",aucun,2,épargne-logement ou assurance vie,46,aucun,propriétaire,2,non qualifié résident,1,non,oui,0
+0 à 200 DM,9,crédits en cours remboursés à temps,voiture neuve,3195,inconnue ou aucune,1 à 4 ans,1,"femme divorcée, séparée ou mariée",aucun,2,immobilier,33,aucun,propriétaire,1,non qualifié résident,1,non,oui,0
+aucun compte,36,retards passés,radio ou télévision,4454,< 100 DM,1 à 4 ans,4,"femme divorcée, séparée ou mariée",aucun,4,immobilier,34,aucun,propriétaire,2,employé qualifié,1,non,oui,0
+0 à 200 DM,24,compte critique,mobilier,4736,< 100 DM,< 1 an,2,"femme divorcée, séparée ou mariée",aucun,4,voiture ou autre,25,banque,propriétaire,1,non qualifié résident,1,non,oui,1
+0 à 200 DM,30,crédits en cours remboursés à temps,radio ou télévision,2991,inconnue ou aucune,>= 7 ans,2,"femme divorcée, séparée ou mariée",aucun,4,voiture ou autre,25,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+aucun compte,11,crédits en cours remboursés à temps,entreprise,2142,>= 1000 DM,>= 7 ans,1,homme divorcé ou séparé,aucun,2,immobilier,28,aucun,propriétaire,1,employé qualifié,1,oui,oui,0
+< 0 DM,24,tous remboursés dans cette banque,entreprise,3161,< 100 DM,1 à 4 ans,4,homme célibataire,aucun,2,épargne-logement ou assurance vie,31,aucun,locataire,1,employé qualifié,1,oui,oui,1
+0 à 200 DM,48,aucun crédit ou tous remboursés,autre,18424,< 100 DM,1 à 4 ans,1,"femme divorcée, séparée ou mariée",aucun,2,épargne-logement ou assurance vie,32,banque,propriétaire,1,cadre ou indépendant,1,oui,non,1
+aucun compte,10,crédits en cours remboursés à temps,voiture d'occasion,2848,100 à 500 DM,1 à 4 ans,1,homme célibataire,co-emprunteur,2,immobilier,32,aucun,propriétaire,1,employé qualifié,2,non,oui,0
+< 0 DM,6,crédits en cours remboursés à temps,voiture neuve,14896,< 100 DM,>= 7 ans,1,homme célibataire,aucun,4,inconnu ou aucun,68,banque,propriétaire,1,cadre ou indépendant,1,oui,oui,1
+< 0 DM,24,crédits en cours remboursés à temps,mobilier,2359,100 à 500 DM,sans emploi,1,homme divorcé ou séparé,aucun,1,épargne-logement ou assurance vie,33,aucun,propriétaire,1,employé qualifié,1,non,oui,1
+< 0 DM,24,crédits en cours remboursés à temps,mobilier,3345,< 100 DM,>= 7 ans,4,homme célibataire,aucun,2,épargne-logement ou assurance vie,39,aucun,locataire,1,cadre ou indépendant,1,oui,oui,1
+aucun compte,18,compte critique,mobilier,1817,< 100 DM,1 à 4 ans,4,"femme divorcée, séparée ou mariée",aucun,2,inconnu ou aucun,28,aucun,propriétaire,2,employé qualifié,1,non,oui,0
+aucun compte,48,retards passés,radio ou télévision,12749,500 à 1000 DM,4 à 7 ans,4,homme célibataire,aucun,1,voiture ou autre,37,aucun,propriétaire,1,cadre ou indépendant,1,oui,oui,0
+< 0 DM,9,crédits en cours remboursés à temps,radio ou télévision,1366,< 100 DM,< 1 an,3,"femme divorcée, séparée ou mariée",aucun,4,épargne-logement ou assurance vie,22,aucun,locataire,1,employé qualifié,1,non,oui,1
+0 à 200 DM,12,crédits en cours remboursés à temps,voiture neuve,2002,< 100 DM,4 à 7 ans,3,homme célibataire,aucun,4,épargne-logement ou assurance vie,30,aucun,locataire,1,employé qualifié,2,oui,oui,0
+< 0 DM,24,tous remboursés dans cette banque,mobilier,6872,< 100 DM,< 1 an,2,homme divorcé ou séparé,aucun,1,épargne-logement ou assurance vie,55,banque,propriétaire,1,employé qualifié,1,oui,oui,1
+< 0 DM,12,tous remboursés dans cette banque,voiture neuve,697,< 100 DM,< 1 an,4,homme célibataire,aucun,2,voiture ou autre,46,banque,propriétaire,2,employé qualifié,1,oui,oui,1
+< 0 DM,18,compte critique,mobilier,1049,< 100 DM,< 1 an,4,"femme divorcée, séparée ou mariée",aucun,4,épargne-logement ou assurance vie,21,aucun,locataire,1,employé qualifié,1,non,oui,0
+< 0 DM,48,crédits en cours remboursés à temps,voiture d'occasion,10297,< 100 DM,4 à 7 ans,4,homme célibataire,aucun,4,inconnu ou aucun,39,magasins,logé gratuitement,3,employé qualifié,2,oui,oui,1
+aucun compte,30,crédits en cours remboursés à temps,radio ou télévision,1867,inconnue ou aucune,>= 7 ans,4,homme célibataire,aucun,4,voiture ou autre,58,aucun,propriétaire,1,employé qualifié,1,oui,oui,0
+< 0 DM,12,retards passés,voiture neuve,1344,< 100 DM,1 à 4 ans,4,homme célibataire,aucun,2,immobilier,43,aucun,propriétaire,2,non qualifié résident,2,non,oui,0
+< 0 DM,24,crédits en cours remboursés à temps,mobilier,1747,< 100 DM,< 1 an,4,homme célibataire,co-emprunteur,1,épargne-logement ou assurance vie,24,aucun,propriétaire,1,non qualifié résident,1,non,non,0
+0 à 200 DM,9,crédits en cours remboursés à temps,radio ou télévision,1670,< 100 DM,< 1 an,4,"femme divorcée, séparée ou mariée",aucun,2,voiture ou autre,22,aucun,propriétaire,1,employé qualifié,1,oui,oui,1
+aucun compte,9,compte critique,voiture neuve,1224,< 100 DM,1 à 4 ans,3,homme célibataire,aucun,1,immobilier,30,aucun,propriétaire,2,employé qualifié,1,non,oui,0
+aucun compte,12,compte critique,radio ou télévision,522,500 à 1000 DM,>= 7 ans,4,homme célibataire,aucun,4,épargne-logement ou assurance vie,42,aucun,propriétaire,2,employé qualifié,2,oui,oui,0
+< 0 DM,12,crédits en cours remboursés à temps,radio ou télévision,1498,< 100 DM,1 à 4 ans,4,"femme divorcée, séparée ou mariée",aucun,1,voiture ou autre,23,banque,propriétaire,1,employé qualifié,1,non,oui,0
+0 à 200 DM,30,retards passés,radio ou télévision,1919,100 à 500 DM,< 1 an,4,homme célibataire,aucun,3,inconnu ou aucun,30,magasins,propriétaire,2,cadre ou indépendant,1,non,oui,1
+>= 200 DM,9,crédits en cours remboursés à temps,radio ou télévision,745,< 100 DM,1 à 4 ans,3,"femme divorcée, séparée ou mariée",aucun,2,immobilier,28,aucun,propriétaire,1,non qualifié résident,1,non,oui,1
+0 à 200 DM,6,crédits en cours remboursés à temps,radio ou télévision,2063,< 100 DM,< 1 an,4,homme marié ou veuf,aucun,3,voiture ou autre,30,aucun,locataire,1,cadre ou indépendant,1,oui,oui,0
+0 à 200 DM,60,crédits en cours remboursés à temps,études,6288,< 100 DM,1 à 4 ans,4,homme célibataire,aucun,4,inconnu ou aucun,42,aucun,logé gratuitement,1,employé qualifié,1,non,oui,1
+aucun compte,24,compte critique,voiture d'occasion,6842,inconnue ou aucune,1 à 4 ans,2,homme célibataire,aucun,4,épargne-logement ou assurance vie,46,aucun,propriétaire,2,cadre ou indépendant,2,oui,oui,0
+aucun compte,12,crédits en cours remboursés à temps,voiture neuve,3527,inconnue ou aucune,< 1 an,2,homme célibataire,aucun,3,épargne-logement ou assurance vie,45,aucun,propriétaire,1,cadre ou indépendant,2,oui,oui,0
+aucun compte,10,crédits en cours remboursés à temps,voiture neuve,1546,< 100 DM,1 à 4 ans,3,homme célibataire,aucun,2,immobilier,31,aucun,propriétaire,1,non qualifié résident,2,non,non,0
+aucun compte,24,crédits en cours remboursés à temps,mobilier,929,inconnue ou aucune,4 à 7 ans,4,homme célibataire,aucun,2,voiture ou autre,31,magasins,propriétaire,1,employé qualifié,1,oui,oui,0
+aucun compte,4,compte critique,voiture neuve,1455,< 100 DM,4 à 7 ans,2,homme célibataire,aucun,1,immobilier,42,aucun,propriétaire,3,non qualifié résident,2,non,oui,0
+< 0 DM,15,crédits en cours remboursés à temps,mobilier,1845,< 100 DM,< 1 an,4,"femme divorcée, séparée ou mariée",garant,1,épargne-logement ou assurance vie,46,aucun,locataire,1,employé qualifié,1,non,oui,0
+0 à 200 DM,48,aucun crédit ou tous remboursés,voiture neuve,8358,500 à 1000 DM,< 1 an,1,"femme divorcée, séparée ou mariée",aucun,1,voiture ou autre,30,aucun,propriétaire,2,employé qualifié,1,non,oui,0
+< 0 DM,24,tous remboursés dans cette banque,mobilier,3349,500 à 1000 DM,< 1 an,4,homme célibataire,aucun,4,inconnu ou aucun,30,aucun,logé gratuitement,1,employé qualifié,2,oui,oui,1
+aucun compte,12,crédits en cours remboursés à temps,voiture neuve,2859,inconnue ou aucune,sans emploi,4,homme célibataire,aucun,4,inconnu ou aucun,38,aucun,propriétaire,1,cadre ou indépendant,1,oui,oui,0
+aucun compte,18,crédits en cours remboursés à temps,mobilier,1533,< 100 DM,< 1 an,4,homme marié ou veuf,co-emprunteur,1,épargne-logement ou assurance vie,43,aucun,propriétaire,1,non qualifié résident,2,non,oui,1
+aucun compte,24,crédits en cours remboursés à temps,radio ou télévision,3621,100 à 500 DM,>= 7 ans,2,homme célibataire,aucun,4,voiture ou autre,31,aucun,propriétaire,2,employé qualifié,1,non,oui,1
+0 à 200 DM,18,compte critique,entreprise,3590,< 100 DM,sans emploi,3,homme marié ou veuf,aucun,3,voiture ou autre,40,aucun,propriétaire,3,sans emploi ou non qualifié non résident,2,oui,oui,0
+< 0 DM,36,retards passés,entreprise,2145,< 100 DM,4 à 7 ans,2,homme célibataire,aucun,1,voiture ou autre,24,aucun,propriétaire,2,employé qualifié,1,oui,oui,1
+0 à 200 DM,24,crédits en cours remboursés à temps,voiture d'occasion,4113,500 à 1000 DM,< 1 an,3,"femme divorcée, séparée ou mariée",aucun,4,voiture ou autre,28,aucun,locataire,1,employé qualifié,1,non,oui,1
+aucun compte,36,crédits en cours remboursés à temps,mobilier,10974,< 100 DM,sans emploi,4,"femme divorcée, séparée ou mariée",aucun,2,voiture ou autre,26,aucun,propriétaire,2,cadre ou indépendant,1,oui,oui,1
+< 0 DM,12,crédits en cours remboursés à temps,voiture neuve,1893,< 100 DM,1 à 4 ans,4,"femme divorcée, séparée ou mariée",garant,4,épargne-logement ou assurance vie,29,aucun,propriétaire,1,employé qualifié,1,oui,oui,0
+< 0 DM,24,compte critique,radio ou télévision,1231,>= 1000 DM,>= 7 ans,4,"femme divorcée, séparée ou mariée",aucun,4,épargne-logement ou assurance vie,57,aucun,locataire,2,cadre ou indépendant,1,oui,oui,0
+>= 200 DM,30,compte critique,radio ou télévision,3656,inconnue ou aucune,>= 7 ans,4,homme célibataire,aucun,4,épargne-logement ou assurance vie,49,magasins,propriétaire,2,non qualifié résident,1,non,oui,0
+0 à 200 DM,9,compte critique,radio ou télévision,1154,< 100 DM,>= 7 ans,2,homme célibataire,aucun,4,immobilier,37,aucun,propriétaire,3,non qualifié résident,1,non,oui,0
+< 0 DM,28,crédits en cours remboursés à temps,voiture neuve,4006,< 100 DM,1 à 4 ans,3,homme célibataire,aucun,2,voiture ou autre,45,aucun,propriétaire,1,non qualifié résident,1,non,oui,1
+0 à 200 DM,24,crédits en cours remboursés à temps,mobilier,3069,100 à 500 DM,>= 7 ans,4,homme célibataire,aucun,4,inconnu ou aucun,30,aucun,logé gratuitement,1,employé qualifié,1,non,oui,0
+aucun compte,6,compte critique,radio ou télévision,1740,< 100 DM,>= 7 ans,2,homme marié ou veuf,aucun,2,immobilier,30,aucun,locataire,2,employé qualifié,1,non,oui,0
+0 à 200 DM,21,retards passés,voiture neuve,2353,< 100 DM,1 à 4 ans,1,homme divorcé ou séparé,aucun,4,épargne-logement ou assurance vie,47,aucun,propriétaire,2,employé qualifié,1,non,oui,0
+aucun compte,15,crédits en cours remboursés à temps,voiture neuve,3556,inconnue ou aucune,1 à 4 ans,3,homme célibataire,aucun,2,inconnu ou aucun,29,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+aucun compte,24,crédits en cours remboursés à temps,radio ou télévision,2397,500 à 1000 DM,>= 7 ans,3,homme célibataire,aucun,2,voiture ou autre,35,banque,propriétaire,2,employé qualifié,1,oui,oui,1
+0 à 200 DM,6,crédits en cours remboursés à temps,réparations,454,< 100 DM,< 1 an,3,homme marié ou veuf,aucun,1,épargne-logement ou assurance vie,22,aucun,propriétaire,1,non qualifié résident,1,non,oui,0
+0 à 200 DM,30,crédits en cours remboursés à temps,radio ou télévision,1715,inconnue ou aucune,1 à 4 ans,4,"femme divorcée, séparée ou mariée",aucun,1,voiture ou autre,26,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+0 à 200 DM,27,compte critique,radio ou télévision,2520,500 à 1000 DM,1 à 4 ans,4,homme célibataire,aucun,2,épargne-logement ou assurance vie,23,aucun,propriétaire,2,non qualifié résident,1,non,oui,1
+aucun compte,15,crédits en cours remboursés à temps,radio ou télévision,3568,< 100 DM,>= 7 ans,4,"femme divorcée, séparée ou mariée",aucun,2,voiture ou autre,54,banque,locataire,1,cadre ou indépendant,1,oui,oui,0
+aucun compte,42,crédits en cours remboursés à temps,radio ou télévision,7166,inconnue ou aucune,4 à 7 ans,2,homme marié ou veuf,aucun,4,épargne-logement ou assurance vie,29,aucun,locataire,1,employé qualifié,1,oui,oui,0
+< 0 DM,11,compte critique,voiture neuve,3939,< 100 DM,1 à 4 ans,1,homme célibataire,aucun,2,immobilier,40,aucun,propriétaire,2,non qualifié résident,2,non,oui,0
+0 à 200 DM,15,crédits en cours remboursés à temps,réparations,1514,100 à 500 DM,1 à 4 ans,4,homme célibataire,garant,2,immobilier,22,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+aucun compte,24,crédits en cours remboursés à temps,voiture neuve,7393,< 100 DM,1 à 4 ans,1,homme célibataire,aucun,4,épargne-logement ou assurance vie,43,aucun,propriétaire,1,non qualifié résident,2,non,oui,0
+< 0 DM,24,tous remboursés dans cette banque,voiture neuve,1193,< 100 DM,sans emploi,1,"femme divorcée, séparée ou mariée",co-emprunteur,4,inconnu ou aucun,29,aucun,locataire,2,sans emploi ou non qualifié non résident,1,non,oui,1
+< 0 DM,60,crédits en cours remboursés à temps,entreprise,7297,< 100 DM,>= 7 ans,4,homme célibataire,co-emprunteur,4,inconnu ou aucun,36,aucun,locataire,1,employé qualifié,1,non,oui,1
+aucun compte,30,compte critique,radio ou télévision,2831,< 100 DM,1 à 4 ans,4,"femme divorcée, séparée ou mariée",aucun,2,voiture ou autre,33,aucun,propriétaire,1,employé qualifié,1,oui,oui,0
+>= 200 DM,24,crédits en cours remboursés à temps,radio ou télévision,1258,500 à 1000 DM,1 à 4 ans,3,"femme divorcée, séparée ou mariée",aucun,3,voiture ou autre,57,aucun,propriétaire,1,non qualifié résident,1,non,oui,0
+0 à 200 DM,6,crédits en cours remboursés à temps,radio ou télévision,753,< 100 DM,1 à 4 ans,2,"femme divorcée, séparée ou mariée",garant,3,immobilier,64,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+0 à 200 DM,18,retards passés,entreprise,2427,inconnue ou aucune,>= 7 ans,4,homme célibataire,aucun,2,épargne-logement ou assurance vie,42,aucun,propriétaire,2,employé qualifié,1,non,oui,0
+aucun compte,24,retards passés,voiture neuve,2538,< 100 DM,>= 7 ans,4,homme célibataire,aucun,4,voiture ou autre,47,aucun,propriétaire,2,non qualifié résident,2,non,oui,1
+0 à 200 DM,15,tous remboursés dans cette banque,voiture neuve,1264,100 à 500 DM,1 à 4 ans,2,homme marié ou veuf,aucun,2,épargne-logement ou assurance vie,25,aucun,locataire,1,employé qualifié,1,non,oui,1
+0 à 200 DM,30,compte critique,mobilier,8386,< 100 DM,4 à 7 ans,2,homme célibataire,aucun,2,épargne-logement ou assurance vie,49,aucun,propriétaire,1,employé qualifié,1,non,oui,1
+aucun compte,48,crédits en cours remboursés à temps,entreprise,4844,< 100 DM,sans emploi,3,homme célibataire,aucun,2,voiture ou autre,33,banque,locataire,1,cadre ou indépendant,1,oui,oui,1
+>= 200 DM,21,crédits en cours remboursés à temps,voiture neuve,2923,100 à 500 DM,1 à 4 ans,1,"femme divorcée, séparée ou mariée",aucun,1,voiture ou autre,28,banque,propriétaire,1,cadre ou indépendant,1,oui,oui,0
+< 0 DM,36,crédits en cours remboursés à temps,voiture d'occasion,8229,< 100 DM,1 à 4 ans,2,homme célibataire,aucun,2,épargne-logement ou assurance vie,26,aucun,propriétaire,1,employé qualifié,2,non,oui,1
+aucun compte,24,compte critique,mobilier,2028,< 100 DM,4 à 7 ans,2,homme célibataire,aucun,2,épargne-logement ou assurance vie,30,aucun,propriétaire,2,non qualifié résident,1,non,oui,0
+< 0 DM,15,compte critique,mobilier,1433,< 100 DM,1 à 4 ans,4,"femme divorcée, séparée ou mariée",aucun,3,épargne-logement ou assurance vie,25,aucun,locataire,2,employé qualifié,1,non,oui,0
+>= 200 DM,42,aucun crédit ou tous remboursés,entreprise,6289,< 100 DM,< 1 an,2,homme divorcé ou séparé,aucun,1,épargne-logement ou assurance vie,33,aucun,propriétaire,2,employé qualifié,1,non,oui,0
+aucun compte,13,crédits en cours remboursés à temps,radio ou télévision,1409,100 à 500 DM,sans emploi,2,"femme divorcée, séparée ou mariée",aucun,4,immobilier,64,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+< 0 DM,24,crédits en cours remboursés à temps,voiture d'occasion,6579,< 100 DM,sans emploi,4,homme célibataire,aucun,2,inconnu ou aucun,29,aucun,logé gratuitement,1,cadre ou indépendant,1,oui,oui,0
+0 à 200 DM,24,compte critique,radio ou télévision,1743,< 100 DM,>= 7 ans,4,homme célibataire,aucun,2,épargne-logement ou assurance vie,48,aucun,propriétaire,2,non qualifié résident,1,non,oui,0
+aucun compte,12,compte critique,études,3565,inconnue ou aucune,< 1 an,2,homme célibataire,aucun,1,épargne-logement ou assurance vie,37,aucun,propriétaire,2,non qualifié résident,2,non,oui,0
+aucun compte,15,tous remboursés dans cette banque,radio ou télévision,1569,100 à 500 DM,>= 7 ans,4,homme célibataire,aucun,4,voiture ou autre,34,banque,propriétaire,1,non qualifié résident,2,non,oui,0
+< 0 DM,18,crédits en cours remboursés à temps,radio ou télévision,1936,inconnue ou aucune,4 à 7 ans,2,homme marié ou veuf,aucun,4,voiture ou autre,23,aucun,locataire,2,non qualifié résident,1,non,oui,0
+< 0 DM,36,crédits en cours remboursés à temps,mobilier,3959,< 100 DM,sans emploi,4,homme célibataire,aucun,3,épargne-logement ou assurance vie,30,aucun,propriétaire,1,cadre ou indépendant,1,oui,oui,0
+aucun compte,12,crédits en cours remboursés à temps,voiture neuve,2390,inconnue ou aucune,>= 7 ans,4,homme célibataire,aucun,3,voiture ou autre,50,aucun,propriétaire,1,employé qualifié,1,oui,oui,0
+aucun compte,12,crédits en cours remboursés à temps,mobilier,1736,< 100 DM,4 à 7 ans,3,"femme divorcée, séparée ou mariée",aucun,4,immobilier,31,aucun,propriétaire,1,non qualifié résident,1,non,oui,0
+< 0 DM,30,crédits en cours remboursés à temps,voiture d'occasion,3857,< 100 DM,1 à 4 ans,4,homme divorcé ou séparé,aucun,4,épargne-logement ou assurance vie,40,aucun,propriétaire,1,cadre ou indépendant,1,oui,oui,0
+aucun compte,12,crédits en cours remboursés à temps,radio ou télévision,804,< 100 DM,>= 7 ans,4,homme célibataire,aucun,4,voiture ou autre,38,aucun,propriétaire,1,employé qualifié,1,non,oui,0
+< 0 DM,45,crédits en cours remboursés à temps,radio ou télévision,1845,< 100 DM,1 à 4 ans,4,homme célibataire,aucun,4,inconnu ou aucun,23,aucun,logé gratuitement,1,employé qualifié,1,oui,oui,1
+0 à 200 DM,45,compte critique,voiture d'occasion,4576,100 à 500 DM,sans emploi,3,homme célibataire,aucun,4,voiture ou autre,27,aucun,propriétaire,1,employé qualifié,1,non,oui,0

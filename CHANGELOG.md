@@ -4,6 +4,503 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Ver
 
 ## [Non publié]
 
+## [0.81.0] — 2026-12-22
+
+Sprint 19.21 : dernière partie du module MLOps, « gouverner ». Le cours « MLOps : du modèle à la production » est complet (13 leçons), et le jalon J4 du fil rouge est relié à ses leçons.
+
+### Ajouté
+- **Leçons mlops-11 à mlops-13** (#301) : fiche du modèle générée à chaque entraînement ; équité par tranche d'âge (taux d'accord, égalité des chances, parité prédictive, avec intervalles) et coût chiffré d'un seuil par groupe ; repères réglementaires (RGPD article 22, Loi 25 article 12.1, règlement européen sur l'IA : scoring de crédit à haut risque, obligations applicables au 2 décembre 2027 depuis le règlement (UE) 2026/1744) et vérification complète du jalon J4. 6 exercices.
+- **Service de crédit** : `fiche_modele.py`, exécuté par la CI ; taux d'accord par tranche d'âge dans les métriques ; test de complétude de la fiche.
+
+### Modifié
+- Jalon J4 du fil rouge relié à la leçon mlops-13 ; l'environnement de vérification MLflow épingle FastAPI, Starlette, pydantic, joblib et httpx2 aux versions du service.
+
+## [0.80.0] — 2026-12-22
+
+Sprint 19.20 : troisième partie du module MLOps, « surveiller ».
+
+### Ajouté
+- **Leçons mlops-07 à mlops-10** (#298) : journaux structurés, latence par percentiles, objectif de service et budget d'erreur ; dérive des données (PSI numérique et catégoriel, test de Kolmogorov-Smirnov, taille d'effet contre p-valeur) ; dérive de concept (étiquettes tardives et limitées aux dossiers acceptés, calibration par cohorte avec intervalle de Wilson) ; règles d'alerte avec persistance et repos, recalibration du logit évaluée sur une période suivante. 8 exercices.
+- `scripts/copier_service_mlops.py` : recopie les fichiers du service de crédit dans les leçons.
+
+### Modifié
+- Le service de `exemples/service-credit` écrit une ligne de journal JSON par requête (route, statut, latence, version du modèle, jamais le dossier) ; uvicorn tourne sans son journal d'accès ; le job CI vérifie la ligne dans les journaux du conteneur.
+
+## [0.79.0] — 2026-12-22
+
+Sprint 19.19 : deuxième partie du module MLOps, « servir et tester ».
+
+### Ajouté
+- **Leçons mlops-04 à mlops-06** (#295) : servir le modèle de crédit derrière une API FastAPI (validation pydantic, catégories contrôlées contre la fiche du modèle, décision au seuil de coût, version, point de santé) ; tester un modèle (contrat de l'API, tests directionnels et d'invariance, performance minimale, reproductibilité) ; conteneuriser (Dockerfile, utilisateur non root, point de santé) et intégrer en continu avec une porte de qualité. 6 exercices.
+- **`exemples/service-credit`** : le service réel des leçons (entraînement, API, tests pytest, Dockerfile, porte de qualité), avec des dépendances épinglées et auditées.
+- **Job CI « Construire et tester le service de crédit »** : entraîne le modèle, passe la porte de qualité et les tests, construit l'image Docker, la démarre et l'interroge. Un test unitaire vérifie que le code des leçons est identique aux fichiers du service.
+
+### Modifié
+- Le modèle du service exclut la variable « téléphone » : le test d'invariance de mlops-05 montre qu'elle changeait 10 % des décisions (coût de validation 0,510 → 0,535).
+
+## [0.78.0] — 2026-12-22
+
+Sprint 19.18 : première partie du module MLOps de la section IA, « suivre et versionner ».
+
+### Ajouté
+- **Cours « MLOps : du modèle à la production », leçons mlops-01 à mlops-03** (#292) : reproductibilité (graines, environnement, empreinte des données identique à celle de DVC) ; suivi d'expériences avec MLflow sur le fil rouge German Credit (runs, paramètres, métriques, étiquettes, recherche) ; registre de modèles (versions, alias champion et challenger, promotion avec marge, retour arrière). 6 exercices, nœud « MLOps » de la roadmap IA relié aux leçons.
+- **miniflow** : le sous-ensemble de MLflow dont le cours a besoin, en Python pur, chargé dans le navigateur à la place de MLflow.
+- **Job CI « Vérifier le code MLflow »** : défis, extraits et exercices rejoués avec MLflow 3.19 (mêmes sorties attendues), et test de contrat : miniflow n'utilise que des fonctions, méthodes et arguments qui existent dans MLflow.
+
+### Sécurité
+- `requirements-mlflow.txt` ajouté à l'audit des dépendances ; exception justifiée pour Pillow 13.0.0 (CVE-2026-137940, sans correctif), installé avec MLflow pour le seul job de vérification.
+
+## [0.77.0] — 2026-12-22
+
+Sprint 19.17 : dernière livraison du module 3 de la section IA. Le cours « LLM et IA générative » est complet (26 leçons).
+
+### Ajouté
+- **Leçons llm-24 à llm-26** (#289) : évaluer une application de LLM (jeu d'évaluation, incertitude et bootstrap apparié, LLM juge et kappa de Cohen) ; intégrer un LLM dans un service (FastAPI, reprises bornées, réponse dégradée, cache, coût, journaux) ; mini-projet et jalon J3 du fil rouge (contributions exactes d'une régression logistique sur German Credit, règle citée par le RAG, contrôle des chiffres non sourcés) avec les questions d'entretien du fragment.
+- 6 exercices ; le jalon J3 du projet fil rouge et l'étape « Applications LLM » de la roadmap ML renvoient aux nouvelles leçons.
+
+### Corrigé
+- llm-20 : la note de service citée pour une voiture neuve l'est avec ou sans mise en tête des notes de service (un effet du rédacteur factice) ; la leçon disait que la mise en tête en était la cause.
+
+## [0.76.0] — 2026-12-22
+
+Sprint 19.16 : troisième livraison du fragment 3c du module 3.
+
+### Ajouté
+- **Leçons du cours LLM sur les agents et la sécurité** (#286) : llm-21 (appels d'outils et boucle d'agent), llm-22 (MCP : les messages JSON-RPC du protocole, le SDK officiel), llm-23 (hallucinations, garde-fous et injection de prompt, avec une injection indirecte démontrée puis bloquée dans le code).
+- 6 exercices ; test de contrat des messages MCP contre le SDK mcp 2.4.0, épinglé dans `requirements-api.txt`.
+
+### Modifié
+- boucle_llm : enchaîne plusieurs outils (il appelle celui dont il sait remplir les arguments obligatoires avec ce que contient la conversation), et extrait une adresse électronique pour un argument texte.
+
+## [0.75.0] — 2026-12-22
+
+Sprint 19.15 : deuxième livraison du fragment 3c du module 3.
+
+### Ajouté
+- **Leçons RAG du cours LLM** (#283) : llm-19 (découpage ; recherche par TF-IDF, BM25, n-grammes de caractères, LSA et fusion de classements, mesurée en succès@k et MRR ; encodeur de phrases et cross-encoder) et llm-20 (contexte et citations vérifiées, hiérarchie des textes par les métadonnées, abstention, évaluation de bout en bout).
+- Jeux de données `politique-credit.txt` (politique de crédit automobile fictive, 33 sections, avec une annexe périmée et une note de service) et `politique-qr.json` (25 questions de référence).
+- 4 exercices ; sentence-transformers 6.3.0 dans `requirements-api.txt`.
+
+### Modifié
+- boucle_llm : pour répondre à partir d'un contexte, recopie le passage entier où les mots de la question reviennent le plus souvent, avec sa source (et non plus une seule phrase).
+
+## [0.74.0] — 2026-12-22
+
+Sprint 19.14 : première livraison du fragment 3c du module 3 (« Construire avec un LLM »).
+
+### Ajouté
+- **boucle_llm** (#280) : un LLM factice, déterministe et sans réseau, dont l'interface est celle du SDK Python d'Anthropic 2.23.0 (`messages.create`, blocs de contenu, `stop_reason`, `usage`, erreurs 400, 429 et 529, délais). Ses réponses viennent de règles simples (remplir un schéma JSON, choisir une étiquette, appeler un outil, répondre à partir d'un contexte), avec des pannes simulées et le mini-GPT du cours pour le texte libre. Chargé par le worker Python.
+- Test de contrat avec le SDK anthropic dans le job « Vérifier les API citées » ; anthropic 2.23.0 et pytest dans `requirements-api.txt`.
+- **Leçon llm-18 « Prompts et sorties structurées »** : consigne et délimiteurs, schéma pydantic imposé puis validé, refus des sorties incomplètes, reprises bornées sur les erreurs passagères ; 2 exercices.
+
+### Modifié
+- llm-15 et llm-17 : dans le SDK Python d'Anthropic 2.x, `temperature`, `top_p` et `top_k` ne font plus partie de `messages.create`, et les modèles Claude récents refusent les valeurs autres que celles par défaut ; les leçons le disent.
+
+## [0.73.0] — 2026-12-21
+
+Sprint 19.13 : troisième livraison du module 3 de la section IA ; le fragment 3b est complet.
+
+### Ajouté
+- **Cours LLM, chapitre « Faire tourner un LLM »** (#277) : quantification (par tenseur, par canal, par groupes) et distillation, mesurées sur le mini-GPT ; stratégies de décodage (glouton, température, top-k, top-p, faisceau, décodage spéculatif) ; service d'un LLM (cache KV, préremplissage et décodage, lots continus, PagedAttention, débit, mémoire et coût) ; questions d'entretien des fragments 3a et 3b.
+- 6 exercices ; étape « LLM : inférence et service » de la roadmap ML.
+
+## [0.72.0] — 2026-12-21
+
+Sprint 19.12 : deuxième livraison du module 3 de la section IA.
+
+### Ajouté
+- **Cours LLM, chapitre « Entraîner un LLM »** (#274) : pré-entraînement (chaîne de données, déduplication exacte et MinHash, empaquetage, échauffement et cosinus) ; affinage sur des instructions et perte masquée ; alignement sur des préférences (modèle de récompense, RLHF, DPO) ; affinage efficace (LoRA, QLoRA, PEFT).
+- 8 exercices ; étape « LLM : entraînement » de la roadmap ML.
+- trl 1.20.0, peft 0.22.0, accelerate 1.16.0 et datasets 5.2.0 dans `requirements-api.txt`, pour le job « Vérifier les API citées ».
+
+### Sécurité
+- CVE-2026-92786 (lightgbm jusqu'à 4.7.0, sans correctif publié), signalée pendant le sprint : exception justifiée dans l'audit et dans SECURITY.md. La faille demande de charger un fichier de modèle forgé, ce que Boucle ne fait jamais.
+
+## [0.71.0] — 2026-12-21
+
+Sprint 19.11 : première livraison du module 3 de la section IA (milestone « IA · Module 3 : LLM »).
+
+### Ajouté
+- **Cours « LLM et IA générative », chapitre « Fondations »** (#271) : modèles de langage et perplexité ; tokenisation BPE et ses variantes ; plongements (word2vec) ; attention multi-têtes et masque causal ; encodages de position et RoPE ; bloc transformer (pré-normalisation, RMSNorm, SwiGLU) ; BERT, GPT et T5 ; un mini-GPT entraîné sur les leçons de Boucle ; lois d'échelle et dimensionnement (calcul, mémoire, cache KV).
+- 20 exercices ; étape « LLM : fondations » de la roadmap ML ; le cours rejoint le groupe « Données et IA ».
+- Jeux de données `corpus-boucle.txt` (texte des leçons) et `minigpt-boucle.txt` (poids du mini-GPT), produits par `scripts/extraire_corpus.mjs` et `scripts/entrainer_minigpt.py`.
+- minikeras : couche `MultiHeadAttention` (masque causal, `value_dim`, `use_bias`, `output_shape`, `return_attention_scores`) et pertes par position (sorties `(lot, T, classes)`), vérifiées contre Keras 3.16.
+- Job CI « Vérifier les API citées » (`scripts/verifier_api.py`, `requirements-api.txt`) : les extraits non exécutés du cours LLM sont vérifiés aux versions épinglées de transformers, tokenizers et tiktoken.
+
+### Modifié
+- minikeras : les journaux de `fit` et le dictionnaire de `evaluate(return_dict=True)` sont rangés par ordre alphabétique, comme dans Keras 3 ; GELU est environ trois fois plus rapide (erf vectorisée).
+- Document de conception du module 3 : mesures du fragment 3a et repli sur des poids entraînés hors ligne.
+
+## [0.70.0] — 2026-12-21
+
+Sprint 19.10 : dernière livraison du module 2 de la section IA ; le milestone « IA · Module 2 : Deep learning » est clos.
+
+### Ajouté
+- **Cours Deep learning, chapitre « Pratique et projet »** (#267) : entraîner efficacement (taille des lots, tf.data, TensorBoard, GPU, précision mixte) ; aperçu de PyTorch ; compression (élagage, distillation) ; mini-projet réseau tabulaire sur German Credit, jalon J2 du fil rouge.
+- 8 exercices ; questions d'entretien du module 2 dans la leçon d'entretien du cours.
+
+### Modifié
+- La leçon d'entretien devient « Questions d'entretien : deep learning » et couvre tout le cours.
+- Le fil rouge « Plateforme de scoring de crédit assistée par IA » et la roadmap ML pointent vers le jalon J2.
+- minikeras : `model.inputs` et `model.outputs` sur les modèles fonctionnels.
+
+## [0.69.0] — 2026-12-21
+
+Sprint 19.9 : quatrième livraison du module 2 de la section IA.
+
+### Ajouté
+- **Cours Deep learning, chapitre « Modèles génératifs et graphes »** (#264) : autoencodeurs et autoencodeurs variationnels ; GAN et modèles de diffusion ; réseaux de neurones sur graphes.
+- 6 exercices ; étape « Modèles génératifs et graphes » de la roadmap ML.
+- networkx 3.4.2 (version de Pyodide 0.29.5) dans les dépendances de la CI.
+
+### Corrigé
+- Le test de la liste de précache échouait parfois en CI : le parcours de `public/` descendait dans `__pycache__`, où Python écrit des fichiers temporaires pendant les tests.
+
+## [0.68.0] — 2026-12-21
+
+Sprint 19.8 : troisième livraison du module 2 de la section IA.
+
+### Ajouté
+- **Cours Deep learning, chapitre « Séquences »** (#261) : réseaux récurrents ; LSTM et GRU ; plongements et classification de texte ; mécanisme d'attention.
+- **minikeras** : Embedding, SimpleRNN, LSTM, GRU, Bidirectional, GlobalAveragePooling1D, GlobalMaxPooling1D et Attention, avec la rétropropagation dans le temps ; initialiseur orthogonal.
+- 12 tests de parité minikeras / Keras de plus (60) ; 8 exercices ; étape « Séquences » de la roadmap ML.
+
+### Modifié
+- minikeras nomme les couches comme Keras, accepte une entrée inutilisée dans un modèle fonctionnel et refuse, comme Keras, une couche récurrente qui ne reçoit pas de séquence.
+- La vérification TensorFlow de la CI installe aussi pandas.
+
+## [0.67.0] — 2026-12-21
+
+Sprint 19.7 : deuxième livraison du module 2 de la section IA.
+
+### Ajouté
+- **Cours Deep learning, chapitre « Architectures convolutives »** (#258) : pas, remplissage, champ récepteur et pooling global ; API fonctionnelle et connexions résiduelles (ResNet) ; détection d'objets (IoU, NMS, YOLO) et segmentation (U-Net).
+- **minikeras** : API fonctionnelle (`keras.Model`, plusieurs entrées) ; couches Add, Concatenate, AveragePooling2D, GlobalAveragePooling2D, GlobalMaxPooling2D, UpSampling2D ; convolutions et pooling avec pas et remplissage généraux.
+- 16 tests de parité minikeras / Keras de plus (48), dont un ResNet minimal ; 6 exercices.
+
+### Modifié
+- Roadmap ML : l'étape « CNN et transformers » est reliée aux nouvelles leçons.
+- CI : délai du job TensorFlow porté à 30 minutes.
+
+## [0.66.0] — 2026-12-20
+
+Sprint 19.6 : première livraison du module 2 de la section IA (milestone « IA · Module 2 : Deep learning »).
+
+### Ajouté
+- **Cours Deep learning, chapitre « Entraîner un réseau profond »** (#255) : initialisation et gradients qui disparaissent ; optimiseurs et planification du taux d'apprentissage ; BatchNorm et LayerNorm ; décroissance des poids et augmentation de données.
+- **minikeras** : activations GELU, SiLU, ELU et leaky ReLU ; initialiseurs ; couches Activation, BatchNormalization, LayerNormalization, RandomFlip et GaussianNoise ; AdamW, Nesterov, décroissance des poids et écrêtage du gradient sur tous les optimiseurs ; planifications du taux d'apprentissage ; rappels LearningRateScheduler et ReduceLROnPlateau.
+- Tests de parité numérique entre minikeras et Keras 3 (`tests/tf`), dans le job TensorFlow de la CI.
+- 8 exercices du cours Deep learning, dont 4 « ligne fautive ».
+
+### Modifié
+- minikeras calcule la perte et les métriques d'entraînement de `fit` comme Keras (moyenne des lots, en mode entraînement), et RMSprop place epsilon sous la racine, comme Keras 3.
+- Le vérificateur TensorFlow couvre aussi les défis dont seuls les tests utilisent Keras, et les exercices courts.
+- Roadmap ML : les étapes « Réseaux de neurones » et « CNN et transformers » sont reliées aux leçons du cours.
+
+## [0.65.0] — 2026-12-20
+
+Sprint 19.5 : dernière livraison du module 1 de la section IA ; le milestone « IA · Module 1 : Machine Learning » est clos.
+
+### Ajouté
+- **Cours Machine Learning, section Évaluation et validation** (#252) : métriques de régression ; courbes ROC et précision-rappel, log-loss et seuil selon les coûts ; calibration ; stratégies de validation croisée (groupes, temps, imbriquée) ; recherche d'hyperparamètres (grille, aléatoire, halving, Optuna) ; interprétabilité (permutation, dépendance partielle, SHAP).
+- **Section Séries temporelles** (statsmodels 0.14.4) : stationnarité, autocorrélation et décomposition ; ARIMA et SARIMA contre les prévisions naïves ; variables de retard et validation walk-forward.
+- **Section Projet et entretien** : mini-projet de scoring de crédit sur German Credit, avec sa matrice de coûts ; questions d'entretien sur tout le module.
+- Jeu de données `german_credit.csv` (UCI, CC BY 4.0), construit à partir du fichier original par un script documenté.
+- Roadmap ML : nouvelle étape « Séries temporelles ».
+- 21 exercices, dont 11 « ligne fautive ».
+- Dépendances de la CI : statsmodels 0.14.4 et patsy 1.0.1, aux versions de Pyodide 0.29.5.
+
+### Modifié
+- sk-03 et sk-05 rejoignent la section Évaluation et validation.
+- Le projet « Du jeu de données à l'API de prédiction surveillée » devient le fil rouge de la section IA, « Plateforme de scoring de crédit assistée par IA », en 4 jalons (ML, deep learning, LLM, MLOps). Les jalons cochés de l'ancienne version ne sont pas repris.
+- Roadmap ML : l'étape « Évaluation et validation » est reliée à 11 leçons.
+
+## [0.64.0] — 2026-12-20
+
+Sprint 19.4 : troisième livraison du module 1 de la section IA (milestone « IA · Module 1 : Machine Learning »).
+
+### Ajouté
+- **Cours Machine Learning, section Méthodes d'ensemble** (#249) : boosting (AdaBoost, gradient boosting codé à la main) ; XGBoost, LightGBM, CatBoost et HistGradientBoosting avec arrêt précoce ; stacking et comparaison récapitulative des modèles sur les prêts.
+- **Section Apprentissage non supervisé** : k-means ; clustering hiérarchique et DBSCAN ; mélanges gaussiens et EM ; PCA, t-SNE et UMAP ; détection d'anomalies (Isolation Forest, Mahalanobis, LOF).
+- 13 exercices, dont 10 « ligne fautive ».
+- Dépendances de la CI : xgboost 2.1.4 et lightgbm 4.6.0, aux versions de Pyodide 0.29.5.
+
+### Modifié
+- sk-06 devient « Bagging et forêt aléatoire » : bootstrap, score hors sac, décorrélation par `max_features`, importance par impureté contre importance par permutation ; nouveau défi.
+- Roadmap ML : nouvelle étape « Apprentissage non supervisé » ; l'étape « Apprentissage supervisé » reçoit les trois leçons d'ensembles.
+
+## [0.63.0] — 2026-12-20
+
+Sprint 19.3 : deuxième livraison du module 1 de la section IA (milestone « IA · Module 1 : Machine Learning »).
+
+### Ajouté
+- **Cours Machine Learning, section Modèles linéaires** (#246) : régression linéaire (moindres carrés, R², RMSE, coefficients) ; descente de gradient batch, stochastique et par mini-lots ; régularisation Ridge, Lasso, ElasticNet ; régression logistique et softmax.
+- **Section Autres modèles** : Naive Bayes ; SVM (marge, perte charnière, noyaux) ; arbres de décision (Gini, entropie, élagage).
+- 15 exercices, dont 9 « ligne fautive ».
+
+### Modifié
+- sk-02 devient « Les k plus proches voisins (k-NN) » : théorie, choix de k, malédiction de la dimension, deux quiz de plus.
+- Roadmap ML : l'étape « Apprentissage supervisé » est reliée à 12 leçons.
+
+## [0.62.0] — 2026-12-19
+
+Sprint 19.2 : première livraison du module 1 de la section IA (milestone « IA · Module 1 : Machine Learning », qui reste ouvert pour les trois livraisons suivantes).
+
+### Ajouté
+- **Cours « Machine Learning »** (#243) dans le groupe « Données et IA » :
+  - Cadre : types d'apprentissage, pertes et risque empirique ; biais, variance et courbes d'apprentissage ;
+  - Préparer les données : nettoyage et valeurs aberrantes, encodage (one-hot, ordinal, target encoding), mise à l'échelle et création de variables, sélection de variables, classes déséquilibrées (pondération, SMOTE, seuil).
+- Jeu de données `prets.csv` : 2 006 demandes de prêt fictives et reproductibles, avec les défauts des vraies données.
+- 15 exercices, dont 11 « ligne fautive ».
+
+### Modifié
+- Les 7 leçons scikit-learn passent du cours Python data au cours Machine Learning, avec leurs identifiants (progression conservée).
+- sk-07 démontre la fuite par sélection de variables au lieu d'affirmer un gain chiffré ; sk-01 et sk-04 complétées.
+- Les tableaux de la théorie ont un style commun, avec défilement horizontal sur mobile.
+- Roadmap ML : les étapes « Apprentissage supervisé », « Évaluation et validation » et « Préparation des données » sont reliées aux leçons.
+
+## [0.61.0] — 2026-12-19
+
+Sprint 19.1 : premier module de la refonte de la section IA (milestone « IA · Module 0 : Maths pour le ML »).
+
+### Ajouté
+- **Cours « Maths pour le ML »** (#240), 9 leçons dans le groupe « Données et IA » :
+  - algèbre linéaire : vecteurs et similarité cosinus, matrices et systèmes, valeurs et vecteurs propres, SVD et rang faible ;
+  - calcul différentiel : dérivées partielles, gradient, règle de la chaîne, différentiation automatique miniature ;
+  - probabilités : variables aléatoires et lois usuelles, théorème de Bayes, maximum de vraisemblance ;
+  - mini-projet : une régression linéaire résolue par l'équation normale, la SVD et la descente de gradient, avec les questions d'entretien du module.
+- 17 exercices, dont 10 « ligne fautive » sur des bogues qui calculent faux sans lever d'erreur.
+
+### Modifié
+- Validation : un exercice « ligne fautive » peut fixer la sortie attendue du code corrigé, et la version fautive doit alors donner autre chose.
+- Roadmap ML : l'étape « Les maths utiles » est reliée aux leçons du nouveau cours.
+
+## [0.60.0] — 2026-12-19
+
+Sprint 18.14 : cours Rust. Fin du milestone « Cours Rust ».
+
+### Ajouté
+- **minirust** (#235) : un interpréteur Rust exécuté dans le navigateur, sans rien installer.
+  - vérifications du compilateur enseignées dans le cours : possession (E0382, E0505, E0507), emprunts (E0499, E0502, E0506, E0597), mutabilité (E0384, E0596, E0594), durées de vie (E0106, E0515), types (E0308, E0277), match exhaustif (E0004), noms inconnus (E0425) ;
+  - erreurs au format de rustc, avec une piste en français pour chaque code ;
+  - paniques comme en mode debug (indice, dépassement d'entier, unwrap, chaîne coupée au milieu d'un caractère) ;
+  - structures, énumérations, traits et objets trait, génériques, closures, itérateurs, Vec, String, HashMap, BTreeMap, VecDeque, formatage complet.
+- **Cours Rust** (#236) : 18 leçons en quatre sections (les bases ; possession et emprunts ; modéliser avec les types ; en pratique), 14 défis, 13 exercices, un mini-projet et les questions d'entretien.
+
+### Modifié
+- La validation du contenu compare chaque solution et chaque extrait Rust à rustc : même sortie et même verdict (refus du compilateur, panique ou succès). Filtre par préfixe : `node scripts/validate.mjs 'rs-*'`.
+- Roadmap Embarqué et IoT : nouveau nœud « Rust embarqué ».
+
+## [0.59.0] — 2026-12-13
+
+Sprint 18.13 : CUDA dans le cours C++. Fin du milestone « Section CUDA du cours C++ ».
+
+### Ajouté
+- **minicuda** (#230) : CUDA C émulé sur le processeur, faute de GPU dans le navigateur et en CI.
+  - noyaux `__global__`, lancement `<<<grille, bloc>>>` asynchrone, `dim3` et indices de threads ;
+  - mémoire du CPU et du GPU séparées, API `cudaMalloc`, `cudaMemcpy`, `cudaMallocManaged`, erreurs collantes et de configuration ;
+  - `__shared__` et `__syncthreads()`, opérations atomiques ;
+  - accès illégaux et courses critiques détectés et reproduits, signalés en fin de programme comme le ferait compute-sanitizer.
+- **Section « CUDA : programmer le GPU » du cours C++** (#231) : 12 leçons, du premier noyau à la réduction en mémoire partagée, avec la performance, l'écosystème, les pièges, un mini-projet et les questions d'entretien ; 6 défis et 7 exercices.
+
+### Modifié
+- Roadmap ML : nouveau nœud « Calcul sur GPU avec CUDA » ; roadmap Robotique : l'étape de déploiement embarqué renvoie à la section CUDA.
+- Le cours C++ est découpé en deux sections : « Les bases du C++ » et « CUDA : programmer le GPU ».
+
+## [0.58.0] — 2026-12-13
+
+Sprint 18.12 : cours Robotique et ROS 2. Fin du milestone « Cours Robotique interactif ».
+
+### Ajouté
+- **ROS 2 simulé** (#225) :
+  - CLI `ros2` (Jazzy) dans le terminal : nœuds, topics (`echo`, `hz`, `pub`), services, paramètres typés, interfaces, paquets, `run` avec `--ros-args`, `launch` de fichiers YAML (arguments, espaces de noms, remappages), `bag record/info/play` ;
+  - turtlesim (déplacements, murs, crayon, services), mimic, talker et listener, tf2_ros (`static_transform_publisher`, `tf2_echo` avec composition des repères), `view_frames` ;
+  - `ros2: command not found` tant que l'environnement n'est pas chargé ; critère `ros2` ;
+  - minirclpy : `rclpy` à temps simulé dans le navigateur (nœuds, minuteurs, topics, services, paramètres), avec un capteur de température et un robot à roues muni d'un lidar.
+- **Cours Robotique et ROS 2** (#227) : 15 leçons, de ROS 2 dans le terminal aux nœuds Python, odométrie, PID, filtre complémentaire, cinématique d'un bras et mission « s'arrêter avant le mur » ; 11 défis dont 6 avec graphiques, 11 exercices, pièges, mini-projet et entretien.
+
+### Modifié
+- Le groupe « Hardware et embarqué » devient « Hardware et robotique ».
+- Roadmap Robotique : les étapes ROS 2, contrôle, capteurs, cinématique et navigation renvoient aux nouvelles leçons.
+
+## [0.57.0] — 2026-12-13
+
+Sprint 18.11 : onglet Robotique. Fin du milestone « Onglet Robotique ».
+
+### Ajouté
+- **Onglet Robotique** (#222) :
+  - roadmap en six mois, un palier par mois (circuits et soudure, moteurs et capteurs, CAO et bras SO-101, ROS 2, contrôle et vision, apprentissage robotique), 21 étapes reliées aux leçons existantes ;
+  - blocs du programme : trois budgets, matériel mois par mois, règles de sécurité, prompt de binôme de laboratoire copiable, conseils de portfolio et d'embauche ;
+  - technologies ajoutées à l'article source : PlatformIO, micro-ROS, Docker pour ROS 2, RViz2, Foxglove et rosbag2, BehaviorTree.CPP, AprilTag, Webots, CI ROS 2 ;
+  - projet « Un bras robotique qui apprend par imitation » (SO-101 et LeRobot).
+
+### Modifié
+- Navigation : onglet « Robotique » entre Projets et Certifs.
+- Les roadmaps acceptent un champ `guide` facultatif pour les programmes qui ont un budget, du matériel et des règles de sécurité.
+
+## [0.56.0] — 2026-12-12
+
+Sprint 18.10 : projet fil rouge. Fin du milestone « Projet fil rouge DevOps » et de l'intégration des neuf outils DevOps.
+
+### Ajouté
+- **Projet fil rouge « la chaîne DevOps complète »** (#219) : Ansible prépare la machine de CI, Jenkins construit et publie l'image Docker, Argo CD déploie le chart Helm sur kind, Prometheus, Alertmanager et Grafana surveillent ; EKS en option payante, budget d'abord. 8 exigences, 7 jalons cochables, critères de réussite, 10 leçons liées.
+
+### Modifié
+- Feuille de route DevOps : nouveau nœud « Cloud AWS » et dernière étape « Projet fil rouge » ; portfolio conseillé mis à jour.
+
+## [0.55.0] — 2026-12-12
+
+Sprint 18.9 : module AWS. Fin du milestone « Module AWS : coûts et Lambda ».
+
+### Ajouté
+- **Coûts et Lambda dans le compte AWS simulé** (#214) :
+  - `aws budgets` (création, liste, alertes, suppression) et `aws ce get-cost-and-usage` calculé à partir des ressources du compte ;
+  - NAT Gateways et adresses IP Elastic : liste, suppression, libération (`InvalidIPAddress.InUse` tant que la passerelle existe) ;
+  - `aws lambda` (create-function, update-function-code, get-function, list-functions, delete-function, invoke) avec exécution du handler Python, erreurs et journaux réalistes ; `aws logs describe-log-groups` et `aws logs tail` ;
+  - `zip` et `unzip` dans le terminal ; critères `awsCosts` et `lambda`.
+- **Compléments du cours AWS** (#216) :
+  - 7 leçons : à quoi sert AWS, Lambda en pratique, EKS (optionnel et payant), budgets et alertes, ressources oubliées, pièges, mini-projet ;
+  - 3 défis (terminal Lambda, budget, chasse aux coûts) et 6 exercices courts.
+
+### Modifié
+- Feuille de route Cloud : chaque nœud renvoie aux leçons AWS correspondantes.
+
+## [0.54.0] — 2026-12-12
+
+Sprint 18.8 : module Grafana. Fin du milestone « Module Grafana ».
+
+### Ajouté
+- **Grafana simulé** (#209) :
+  - tableaux de bord JSON lus et vérifiés (erreurs bloquantes et avertissements), variables (`label_values`, custom, « All »), panneaux calculés avec le moteur PromQL, unités et seuils ;
+  - aperçu en direct du tableau de bord sous l'éditeur des défis ;
+  - paquet `grafana` et service `grafana-server`, provisionnement des sources de données et des tableaux de bord, API en lecture, journal ;
+  - curl accepte `-u` et `-k`.
+- **Module Grafana du cours Observabilité** (#211) :
+  - 8 leçons : à quoi ça sert, premier tableau de bord, variables, seuils et lisibilité, provisionnement, pièges, mini-projet, entretien ;
+  - 4 défis, dont 3 avec aperçu ;
+  - 10 exercices courts.
+
+### Modifié
+- Roadmap DevOps : le nœud Observabilité inclut les leçons Grafana.
+
+## [0.53.0] — 2026-12-11
+
+Sprint 18.7 : module Prometheus. Fin du milestone « Module Prometheus ».
+
+### Ajouté
+- **Collecte, exporters et Alertmanager simulés** (#204) :
+  - `prometheus.yml` lu et validé (messages de Prometheus 2.55) ; cibles, métrique `up` et `/api/v1/targets` ; cibles locales interrogées sur leur `/metrics` et lues au format d'exposition ;
+  - paquets `prometheus-node-exporter` et `prometheus-alertmanager` ;
+  - Alertmanager : routage, regroupement, inhibitions, silences ; `amtool` (check-config, config routes [test], alert query, silence) ;
+  - jq : tableaux, `@tsv`, `@csv`, `join`, interpolation.
+- **Module Prometheus du cours Observabilité** (#206) :
+  - 7 leçons : à quoi ça sert, collecte, exporters et instrumentation, Alertmanager, pièges, mini-projet, entretien ;
+  - 3 défis ;
+  - 9 exercices courts.
+
+### Modifié
+- Roadmap DevOps : les nœuds Observabilité et Fiabilité (SRE) sont reliés à leurs leçons.
+
+## [0.52.0] — 2026-12-11
+
+Sprint 18.6 : module Argo CD. Fin du milestone « Module Argo CD ».
+
+### Ajouté
+- **Simulateur Argo CD et dépôt GitOps** (#199) :
+  - `git` dans le terminal, réduit au GitOps (branche main) : init, clone, status, add, rm, commit, push, pull, log, diff, revert ;
+  - contrôleur Argo CD sur le cluster kind simulé : état voulu rendu tel quel ou avec Helm, Synced / OutOfSync, santé, synchronisation manuelle et automatique, prune, selfHeal, historique, retour arrière ;
+  - CLI `argocd` (login, app create / get / sync / diff / history / rollback / set / delete), installation par le manifeste officiel, Applications déclaratives avec finalizer.
+- **Cours Argo CD** (#201) :
+  - 11 leçons : à quoi ça sert, installation, première Application, Applications déclaratives, déploiement par commit, dérive, Helm et environnements, retour arrière, pièges, mini-projet, entretien ;
+  - 7 défis ;
+  - 11 exercices courts.
+
+### Modifié
+- Roadmap DevOps : nouveau nœud Argo CD après Helm.
+- `kubectl get applications` affiche l'état de synchronisation et la santé.
+
+## [0.51.0] — 2026-12-11
+
+Sprint 18.5 : module Helm. Fin du milestone « Module Helm ».
+
+### Ajouté
+- **Moteur Helm simulé** (#192) :
+  - gabarits Go (conditions, boucles, `with`, `define` / `include`, fonctions Sprig courantes) avec les messages d'erreur de Helm ;
+  - commande `helm` dans le terminal : create, lint, template, install, upgrade, history, rollback, get, status, uninstall ;
+  - releases versionnées dans des Secrets, objets appliqués au cluster kind simulé.
+- **Cours Helm** (#194) :
+  - 9 leçons : à quoi ça sert, structure d'un chart, gabarits et valeurs, helpers et conditions, mises à jour et retour arrière, valeurs par environnement, pièges, mini-projet, entretien ;
+  - 6 défis ;
+  - 11 exercices courts.
+
+### Modifié
+- Roadmap DevOps : nouveau nœud Helm après Kubernetes.
+- k8s-11 devient « Droits (RBAC) » et renvoie au cours Helm.
+
+## [0.50.0] — 2026-12-11
+
+Sprint 18.4 : module Kubernetes complet. Fin du milestone « Module Kubernetes ».
+
+### Ajouté
+- **Module Kubernetes** (#189) :
+  - « À quoi sert Kubernetes ? » ;
+  - 14 exercices courts sur de vrais manifestes et commandes ;
+  - « Pièges et erreurs classiques » ;
+  - mini-projet sur kind (API, PostgreSQL, Ingress, HPA, PDB) ;
+  - trois questions d'entretien de plus.
+
+### Modifié
+- Roadmap DevOps : le nœud Kubernetes est relié à ses leçons.
+
+## [0.49.0] — 2026-12-11
+
+Sprint 18.3 : module Ansible. Fin du milestone « Module Ansible ».
+
+### Ajouté
+- **Cours Ansible** (#186) :
+  - 10 leçons : à quoi ça sert, inventaire, playbooks, gabarits et handlers, rôles, idempotence et mode check, Vault, pièges, mini-projet, entretien ;
+  - 6 défis ;
+  - 13 exercices courts.
+- **Simulateur Ansible** : rôles et priorité des variables, `vars_files`, `ansible-vault` (encrypt, decrypt, view), `ansible-galaxy init`, `no_log`.
+
+### Modifié
+- Le cours « Exploitation » devient deux cours, « Ansible » et « Observabilité et SRE ». La progression est conservée et l'ancienne adresse redirige.
+- Roadmap DevOps : le nœud « Gestion de configuration » est relié à ses leçons.
+
+### Corrigé
+- Le fichier d'un défi « script » s'écrit même quand son dossier n'existe pas.
+- Échappement complet des expressions régulières construites dans le simulateur Ansible (alerte CodeQL).
+
+## [0.48.0] — 2026-12-11
+
+Sprint 18.2 : module Jenkins. Fin du milestone « Module Jenkins ».
+
+### Ajouté
+- **Simulateur Jenkinsfile** (#181) : analyse du pipeline déclaratif avec les messages d'erreur de Jenkins, builds simulés (branche, pull request, tag, stage en échec, validation refusée), graphe des stages, blocs post, console avec secrets masqués et alerte d'interpolation Groovy. Coloration Groovy ; les extraits Jenkinsfile s'analysent dans les leçons.
+- **Cours Jenkins** (#183) :
+  - 11 leçons, dont 6 défis simulés ;
+  - 12 exercices courts ;
+  - « Pièges et erreurs classiques », mini-projet et questions d'entretien.
+- Roadmap DevOps : nœud « Jenkins ».
+
+## [0.47.0] — 2026-12-11
+
+Sprint 18.1 : socle des modules DevOps et module Docker complet. Fin des milestones « Modules DevOps : socle » et « Module Docker ».
+
+### Ajouté
+- **Exercice « ligne fautive »** : cliquer la ligne qui casse un Dockerfile, un YAML ou une requête, avec diagnostic, indice et correction (#174).
+- **Exercices courts sur YAML, Dockerfile, PromQL et commandes** : la validation analyse le code complété ou corrigé (#174).
+- **Guide « Installer les outils DevOps »** (#installer-devops) : WSL 2, Docker, kind, Helm, Argo CD, Jenkins, Ansible, Prometheus et Grafana, compte AWS et CLI, Windows d'abord (#175).
+- **Module Docker** (#178) :
+  - « À quoi sert Docker ? » ;
+  - 18 exercices courts ;
+  - « Pièges et erreurs classiques » ;
+  - mini-projet API + PostgreSQL ;
+  - trois questions d'entretien de plus.
+
+### Modifié
+- Roadmap DevOps : le nœud « Conteneurs Docker » est relié à ses leçons.
+
 ## [0.46.0] — 2026-11-23
 
 Sprint 17.1 : aide aux exercices. Fin du milestone « Aide aux exercices ».

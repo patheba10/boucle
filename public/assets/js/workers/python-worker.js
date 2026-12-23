@@ -20,8 +20,15 @@ async function init() {
   pyodide.FS.writeFile(HOME + "/boucle_harness.py", harness);
   // Keras en NumPy, utilisé à la place de TensorFlow (absent de Pyodide) : voir harness._prepare_keras
   pyodide.FS.writeFile(HOME + "/minikeras.py", await (await fetch(new URL("../../py/minikeras.py", self.location))).text());
+  // rclpy simulé (ROS 2 absent de Pyodide), utilisé à la place de rclpy : voir harness._prepare_rclpy
+  pyodide.FS.writeFile(HOME + "/minirclpy.py", await (await fetch(new URL("../../py/minirclpy.py", self.location))).text());
+  // MLflow en Python pur pour le cours MLOps (MLflow absent de Pyodide) : voir harness._prepare_mlflow
+  pyodide.FS.writeFile(HOME + "/miniflow.py", await (await fetch(new URL("../../py/miniflow.py", self.location))).text());
+  // LLM factice du cours LLM (API calquée sur celle d'Anthropic, sans réseau) : voir boucle_llm.py
+  pyodide.FS.writeFile(HOME + "/boucle_llm.py", await (await fetch(new URL("../../py/boucle_llm.py", self.location))).text());
   // Interpréteur C du cours d'embarqué, et l'en-tête du microcontrôleur simulé
-  for (const f of ["minic.py", "mcu.h"]) pyodide.FS.writeFile(HOME + "/" + f, await (await fetch(new URL("../../py/" + f, self.location))).text());
+  // Interpréteur Rust du cours de Rust (analyse, vérifications du compilateur, exécution)
+  for (const f of ["minic.py", "minicuda.py", "mcu.h", "minirust.py", "minirust_vm.py", "minirust_lib.py", "minirust_verif.py"]) pyodide.FS.writeFile(HOME + "/" + f, await (await fetch(new URL("../../py/" + f, self.location))).text());
   pyodide.runPython(
     "import os, sys, json\n" +
     "sys.path.insert(0, '" + HOME + "')\n" +
@@ -44,7 +51,9 @@ const installed = new Set();
 
 async function loadPackages(id, code) {
   try {
-    await pyodide.loadPackagesFromImports(code, {
+    // miniflow importe pandas et NumPy lui-même : le code de l'élève ne les nomme pas toujours.
+    const scan = /\bmlflow\b/.test(code) ? "import numpy, pandas\n" + code : code;
+    await pyodide.loadPackagesFromImports(scan, {
       messageCallback: (msg) => self.postMessage({ id, status: msg }),
       errorCallback: () => {}
     });

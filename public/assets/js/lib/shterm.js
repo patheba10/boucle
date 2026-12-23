@@ -126,7 +126,9 @@ export function runScriptTests(ch, src) {
   return ch.tests.map((t) => {
     const sh = createShell({ ...(ch.setup || {}), ...(t.setup || {}), files: { ...((ch.setup || {}).files || {}), ...((t.setup || {}).files || {}) } });
     sh.fs.mkdir(file.replace(/\/[^/]*$/, "") || "/", "root", { parents: true });
-    sh.fs.write(file, src, "eleve"); const n = sh.fs.stat(file, "root"); n.owner = "eleve"; n.group = "eleve"; n.mode = ch.run ? 0o644 : 0o755;
+    // Dossier créé par root s'il manquait : on écrit alors en root, puis le fichier revient à l'élève.
+    try { sh.fs.write(file, src, "eleve"); } catch { sh.fs.write(file, src, "root"); }
+    const n = sh.fs.stat(file, "root"); n.owner = "eleve"; n.group = "eleve"; n.mode = ch.run ? 0o644 : 0o755;
     let cmd, r;
     if (t.run || ch.run) {
       // Fichier non exécutable (Dockerfile, compose.yaml) : on lance une suite de commandes et on garde toute la transcription.
@@ -142,6 +144,7 @@ export function runScriptTests(ch, src) {
     const fails = [];
     if (t.out !== undefined && norm(r.out) !== norm(t.out)) fails.push("sortie");
     if (t.outHas !== undefined && ![].concat(t.outHas).every((x) => r.out.includes(x))) fails.push("sortie");
+    if (t.outLacks !== undefined && [].concat(t.outLacks).some((x) => r.out.includes(x))) fails.push("la sortie affiche « " + [].concat(t.outLacks).find((x) => r.out.includes(x)) + " »");
     if (t.code !== undefined && r.code !== t.code) fails.push("code de sortie " + r.code + " au lieu de " + t.code);
     if (t.err !== undefined && !r.err.includes(t.err)) fails.push("message d'erreur");
     const crit = t.checks ? evaluate(sh, t.checks).filter((c) => !c.ok) : [];
